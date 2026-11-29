@@ -4,6 +4,7 @@ import { blogApi } from '../../../services/blogApi';
 import { categoryFor, formatNoteDate } from '../../../utils/marketNotes';
 import { safeImage } from '../../../seo/siteMeta';
 import { imageCreditContent } from '../Blog/imageCredit';
+import { prerendered, record } from '../../../services/pageData';
 
 // The newest published note: greatest publishedAt, whatever order the list
 // arrives in.
@@ -78,7 +79,13 @@ export function LatestNoteCard({ note }) {
 // when it is the same or newer (WO-4.48). So the card follows the index and
 // never names an older note than the build shipped.
 export default function LatestNote({ initialPosts }) {
-  const [posts, setPosts] = useState(initialPosts ?? null);
+  // On a hydrated page: the one note the prerender rendered, until the list
+  // arrives. WO-4.60.
+  const [posts, setPosts] = useState(() => {
+    if (initialPosts) return initialPosts;
+    const shipped = prerendered('latestNote');
+    return shipped ? [shipped] : null;
+  });
 
   useEffect(() => {
     if (initialPosts) return undefined;
@@ -91,6 +98,7 @@ export default function LatestNote({ initialPosts }) {
   }, [initialPosts]);
 
   const note = newestNote(posts);
+  useEffect(() => { if (!initialPosts) record('latestNote', note ?? null); }, [initialPosts, note]);
   if (!note) return null;
 
   return (

@@ -1,10 +1,17 @@
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App.jsx'
+import { mount } from './mount.jsx'
 import './index.css'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-)
+// A prerendered page that carries its data is hydrated; anything else is
+// rendered from nothing, as before. See mount.jsx and services/pageData.js.
+// WO-4.60.
+mount({
+  container: document.getElementById('root'),
+  doc: document,
+  pathname: window.location.pathname,
+  app: <App />,
+  createRoot,
+  hydrateRoot,
+})

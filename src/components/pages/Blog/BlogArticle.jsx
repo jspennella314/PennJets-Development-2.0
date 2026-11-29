@@ -7,6 +7,8 @@ import NewsletterSignup from '../../common/NewsletterSignup/NewsletterSignup';
 import NoteBody from './NoteBody';
 import { imageCreditContent } from './imageCredit';
 import { blogApi } from '../../../services/blogApi';
+import { prerendered, record } from '../../../services/pageData';
+import { packNote, sameNote, unpackNote } from './shippedNote';
 import { articleMeta, safeImage } from '../../../seo/siteMeta';
 import { categoryFor, formatNoteDate, noteThumbnail, relatedNotes } from '../../../utils/marketNotes';
 
@@ -14,9 +16,17 @@ const BlogArticle = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const [article, setArticle] = useState(null);
-  const [allNotes, setAllNotes] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // A prerendered note carries its own data (WO-4.60). On a hydrated page
+  // the first render is that note, with no spinner: the HTML already on the
+  // page. A slug with nothing shipped (a brand-new note, or a note reached by
+  // a link inside the app) starts empty and fetches, spinner and all.
+  const [shipped] = useState(() => {
+    const note = unpackNote(prerendered('article'));
+    return note && note.slug === slug ? { note, related: prerendered('related') || [] } : null;
+  });
+  const [article, setArticle] = useState(() => shipped?.note || null);
+  const [allNotes, setAllNotes] = useState(() => shipped?.related || []);
+  const [loading, setLoading] = useState(() => !shipped);
   const [error, setError] = useState(null);
 
   // Contact form state
@@ -30,8 +40,16 @@ const BlogArticle = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
+  // The slug this component is showing now, so an answer for a note the
+  // reader has already left is dropped.
+  const slugRef = useRef(slug);
+  slugRef.current = slug;
+
   useEffect(() => {
-    loadArticle();
+    // The note is already on the page: refresh it behind the reader's back.
+    // Otherwise load it, as before.
+    if (article && article.slug === slug) refreshArticle();
+    else loadArticle();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
 
@@ -41,12 +59,14 @@ const BlogArticle = () => {
   // the section does not render.
   useEffect(() => {
     let cancelled = false;
+    // An empty answer never replaces related notes already on the page.
+    const take = (posts) => { if (!cancelled && ((posts || []).length > 0 || !shipped)) setAllNotes(posts || []); };
     blogApi
-      .getAllPosts(undefined, undefined, { onBuildList: (posts) => { if (!cancelled) setAllNotes(posts || []); } })
-      .then((posts) => { if (!cancelled) setAllNotes(posts || []); })
+      .getAllPosts(undefined, undefined, { onBuildList: take })
+      .then(take)
       .catch(() => {});
     return () => { cancelled = true; };
-  }, []);
+  }, [shipped]);
 
   // View beacon: fire once per article view, after the article has rendered.
   // Guards: the loaded article must match the current slug (so a slug change does
@@ -59,6 +79,34 @@ const BlogArticle = () => {
     viewedSlugRef.current = slug;
     blogApi.recordView(slug);
   }, [article, slug]);
+
+  // What the prerender carries for the next reader: this note and the three
+  // related notes under it.
+  const relatedSlugs = article ? relatedNotes(allNotes, article, 3).map((n) => n.slug).join('|') : '';
+  useEffect(() => {
+    if (!article || article.slug !== slug) return;
+    record('article', packNote(article));
+    record('related', relatedNotes(allNotes, article, 3));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [article, slug, relatedSlugs]);
+
+  // One fetch after a hydrated render. A former slug still follows its
+  // redirectTo. A changed note replaces what is shown in one render, with no
+  // spinner in between; an unchanged one changes nothing. A failure leaves
+  // the page as it is: the note reads with the CRM down.
+  const refreshArticle = async () => {
+    try {
+      const data = await blogApi.getPost(slug, { quiet: true });
+      if (slugRef.current !== slug) return;
+      if (data && data.redirectTo && data.redirectTo !== `/blog/${slug}`) {
+        navigate(data.redirectTo + location.search + location.hash, { replace: true });
+        return;
+      }
+      setArticle((current) => (current && sameNote(current, data) ? current : data));
+    } catch (err) {
+      console.warn('[blog] Could not refresh this note; showing the copy that shipped with the page.');
+    }
+  };
 
   const loadArticle = async () => {
     try {

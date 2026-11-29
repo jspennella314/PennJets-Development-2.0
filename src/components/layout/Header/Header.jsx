@@ -2,6 +2,8 @@ import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Button from '../../common/Button/Button';
 import { sendConversion, SEND_TO_CALL } from '../../../content/googleAds';
+import usePrerenderedState from '../../../hooks/usePrerenderedState';
+import { isHydrating } from '../../../services/pageData';
 
 // What the banner says on a given local date. Joseph's wording (2026-09-22);
 // the year is read from the date, never typed. On 1 January, for that day
@@ -61,9 +63,15 @@ const Header = () => {
   // The banner and its count. The count is whole days only, so nothing in the
   // chrome changes every second (the review's layout-shift row 17); a minute
   // tick is enough to follow midnight in a tab left open. WO-4.49.
-  const [bannerDate, setBannerDate] = useState(() => bannerDateFor(new Date()));
-  const [daysLeft, setDaysLeft] = useState(() => daysLeftFor(new Date()));
-  const [dismissed, setDismissed] = useState(() => (typeof window === 'undefined' ? false : readDismissed(new Date().getFullYear())));
+  //
+  // On a hydrated page the first render uses the date and count the
+  // prerender wrote, and shows the banner whether or not it was dismissed,
+  // because that is the HTML on the page; index.html's rule already hides a
+  // dismissed banner before paint. The effect below then sets all three from
+  // this browser. WO-4.60.
+  const [bannerDate, setBannerDate] = usePrerenderedState('bannerDate', () => bannerDateFor(new Date()));
+  const [daysLeft, setDaysLeft] = usePrerenderedState('bannerDaysLeft', () => daysLeftFor(new Date()));
+  const [dismissed, setDismissed] = useState(() => (typeof window === 'undefined' || isHydrating() ? false : readDismissed(new Date().getFullYear())));
 
   useEffect(() => {
     const tick = () => {
@@ -72,9 +80,10 @@ const Header = () => {
       setDaysLeft(daysLeftFor(now));
     };
     tick();
+    if (readDismissed(new Date().getFullYear())) setDismissed(true);
     const timer = setInterval(tick, 60 * 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [setBannerDate, setDaysLeft]);
 
   // The countdown banner is on the home page only (Joseph, 2026-10-20).
   const showBanner = location.pathname === '/' && !dismissed;

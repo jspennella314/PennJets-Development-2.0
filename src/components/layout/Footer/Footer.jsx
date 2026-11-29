@@ -1,10 +1,14 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FaInstagram, FaFacebookF, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
 import { HiPhotograph } from 'react-icons/hi';
+import usePrerenderedState from '../../../hooks/usePrerenderedState';
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  // The year the prerender wrote, then the clock's after mount, so a page
+  // built on 31 December still hydrates on 1 January. WO-4.60.
+  const [currentYear, setCurrentYear] = usePrerenderedState('year', () => new Date().getFullYear());
+  useEffect(() => { setCurrentYear(new Date().getFullYear()); }, [setCurrentYear]);
 
   // Map icon components
   const iconMap = {

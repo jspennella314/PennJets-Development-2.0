@@ -46,7 +46,7 @@ function InquiryCard({ t }) {
         <ul className="mt-2 space-y-1 text-sm text-gray-600">
           <li>{t.category}</li>
           <li>Typically {t.seats} seats</li>
-          <li>Typical range ~{t.rangeNm.toLocaleString()} nm</li>
+          <li>Typical range ~{t.rangeNm.toLocaleString('en-US')} nm</li>
         </ul>
         <Link
           to={inquiryHref(t)}

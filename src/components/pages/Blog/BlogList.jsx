@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import Card from '../../common/Card/Card';
 import Button from '../../common/Button/Button';
 import { blogApi } from '../../../services/blogApi';
+import { isHydrating, prerendered, record } from '../../../services/pageData';
 import {
   CATEGORIES, categoryFor, formatNoteDate, hasCategory, noteThumbnail, showsUnderCategory,
 } from '../../../utils/marketNotes';
@@ -19,11 +20,22 @@ const EAGER_THUMBNAILS = 3;
 
 const BlogList = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const activeSlug = searchParams.get('category');
+
+  // A prerendered index carries its first ten notes, the count and the
+  // categories that have notes (WO-4.60). The hydration render starts from
+  // them, with no chip selected, because that is the HTML on the page; a
+  // ?category= in the address is applied straight after mount.
+  const [shipped] = useState(() => prerendered('index') || null);
+  const [mounted, setMounted] = useState(() => !isHydrating());
+  useEffect(() => { setMounted(true); }, []);
+
+  const activeSlug = mounted ? searchParams.get('category') : null;
   const activeCategory = CATEGORIES.find((c) => c.slug === activeSlug) || null;
 
-  const [allPosts, setAllPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [allPosts, setAllPosts] = useState(() => shipped?.posts || []);
+  // True until the whole list replaces the shipped first page.
+  const [partial, setPartial] = useState(() => !!shipped);
+  const [loading, setLoading] = useState(() => !shipped);
   const [visible, setVisible] = useState(PAGE_SIZE);
 
   // Newsletter form state
@@ -43,15 +55,21 @@ const BlogList = () => {
   // never shows fewer notes than the build. WO-4.48.
   useEffect(() => {
     let cancelled = false;
+    // An empty answer never replaces notes already on the page.
+    const take = (list) => {
+      if (cancelled || (shipped && list.length === 0)) return;
+      setAllPosts(list);
+      setPartial(false);
+    };
     blogApi
       .getAllPosts(undefined, undefined, {
-        onBuildList: (list) => { if (!cancelled) { setAllPosts(list); setLoading(false); } },
+        onBuildList: (list) => { take(list); if (!cancelled) setLoading(false); },
       })
-      .then((list) => { if (!cancelled) setAllPosts(list); })
+      .then(take)
       .catch((error) => { if (!cancelled) console.error('Error loading Market Notes:', error); })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, []);
+  }, [shipped]);
 
   // A chip filters the list already held: one list read per visit, none for
   // a category and none for "Load more". A note with no category shows under
@@ -61,7 +79,10 @@ const BlogList = () => {
     ? allPosts.filter((post) => showsUnderCategory(post, activeSlug))
     : allPosts;
   const shown = posts.slice(0, visible);
-  const remaining = posts.length - shown.length;
+  // While only the shipped first page is here, the count is the one it
+  // carried, so "26 notes" and "Load more" do not flicker in.
+  const count = partial && !activeSlug ? Math.max(shipped.total, posts.length) : posts.length;
+  const remaining = count - shown.length;
 
   // A different chip starts again at the first ten.
   useEffect(() => { setVisible(PAGE_SIZE); }, [activeSlug]);
@@ -71,9 +92,23 @@ const BlogList = () => {
   };
 
   // Only show a filter for a category that actually has notes.
-  const availableCategories = CATEGORIES.filter((c) =>
-    allPosts.some((post) => hasCategory(post, c.slug))
-  );
+  const availableCategories = CATEGORIES.filter((c) => (
+    partial
+      ? shipped.categories.includes(c.slug)
+      : allPosts.some((post) => hasCategory(post, c.slug))
+  ));
+
+  // What the prerender carries for the next reader: the first ten of the
+  // whole list, its length, and the categories on offer.
+  const categoryKey = availableCategories.map((c) => c.slug).join(',');
+  useEffect(() => {
+    if (partial || allPosts.length === 0) return;
+    record('index', {
+      posts: allPosts.slice(0, PAGE_SIZE),
+      total: allPosts.length,
+      categories: categoryKey ? categoryKey.split(',') : [],
+    });
+  }, [partial, allPosts, categoryKey]);
 
   const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
@@ -165,7 +200,7 @@ const BlogList = () => {
               {activeCategory ? activeCategory.label : 'Latest Market Notes'}
             </h1>
             <span className="text-gray-600">
-              {posts.length} {posts.length === 1 ? 'note' : 'notes'}
+              {count} {count === 1 ? 'note' : 'notes'}
             </span>
           </div>
 
