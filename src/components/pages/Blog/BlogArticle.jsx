@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useParams, useNavigate, useLocation } from 'react-router-dom';
 import Card from '../../common/Card/Card';
 import Button from '../../common/Button/Button';
 import NewsletterSignup from '../../common/NewsletterSignup/NewsletterSignup';
@@ -8,7 +8,7 @@ import NoteBody from './NoteBody';
 import { imageCreditContent } from './imageCredit';
 import { blogApi } from '../../../services/blogApi';
 import { articleMeta, safeImage } from '../../../seo/siteMeta';
-import { categoryFor, formatNoteDate, relatedNotes } from '../../../utils/marketNotes';
+import { categoryFor, formatNoteDate, noteThumbnail, relatedNotes } from '../../../utils/marketNotes';
 
 const BlogArticle = () => {
   const { slug } = useParams();
@@ -441,41 +441,42 @@ const BlogArticle = () => {
               </h2>
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {related.map((note) => (
-                  <article key={note.slug} className="flex flex-col overflow-hidden rounded-xl border border-gray-200">
-                    <button
-                      onClick={() => navigate(`/blog/${note.slug}`)}
-                      className="block w-full text-left focus:outline-none focus:ring-2 focus:ring-primary-500"
-                      aria-label={note.title}
-                    >
-                      <div className="aspect-[16/9] w-full overflow-hidden bg-gray-100">
-                        {safeImage(note.featuredImage) && (
-                          <img
-                            src={safeImage(note.featuredImage)}
-                            alt=""
-                            loading="lazy"
-                            className="h-full w-full object-cover"
-                            onError={(e) => { e.target.style.display = 'none'; }}
-                          />
-                        )}
-                      </div>
-                    </button>
+                  // One real link per card, as on the index: the whole card,
+                  // one focus stop. Was a button and a clickable h3. WO-4.59.
+                  <Link
+                    key={note.slug}
+                    to={`/blog/${note.slug}`}
+                    data-note-card
+                    className="group flex flex-col overflow-hidden rounded-xl border border-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
+                  >
+                    <div className="aspect-[400/210] w-full overflow-hidden bg-gray-100">
+                      {noteThumbnail(note) && (
+                        <img
+                          src={noteThumbnail(note)}
+                          alt=""
+                          width="400"
+                          height="210"
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover"
+                          onError={(e) => { e.target.style.display = 'none'; }}
+                        />
+                      )}
+                    </div>
                     <div className="flex flex-1 flex-col p-5">
                       {categoryFor(note) && (
                         <div className="text-xs font-semibold uppercase tracking-wide text-primary-700">
                           {categoryFor(note).label}
                         </div>
                       )}
-                      <h3
-                        className="mt-2 cursor-pointer text-lg font-semibold leading-snug text-gray-900 hover:text-primary-700"
-                        onClick={() => navigate(`/blog/${note.slug}`)}
-                      >
+                      <h3 className="mt-2 text-lg font-semibold leading-snug text-gray-900 group-hover:text-primary-700">
                         {note.title}
                       </h3>
                       <time dateTime={note.publishedAt} className="mt-2 text-sm text-gray-500">
                         {formatNoteDate(note.publishedAt)}
                       </time>
                     </div>
-                  </article>
+                  </Link>
                 ))}
               </div>
             </div>

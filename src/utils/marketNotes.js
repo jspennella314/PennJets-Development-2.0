@@ -1,5 +1,7 @@
 // Market Notes helpers shared by the article page and the index.
 
+import { safeImage } from '../seo/siteMeta';
+
 // A post's category is stored in the CRM's existing keywords array as a
 // prefixed value, e.g. "category:market-studies" (T1, 2026-09-20). A post with
 // no such keyword has no category: it shows no label and still appears in the
@@ -32,6 +34,22 @@ export function categoryFor(post) {
 // instead, so that use is gone (WO-4.31) and categoryKeyword() with it.
 export function hasCategory(post, slug) {
   return categoryFor(post)?.slug === slug;
+}
+
+// Whether a note shows when a chip is selected on the index: a note in that
+// category, and every note with no category at all (plan row S4), so an
+// uncategorised note is never hidden by choosing a chip. WO-4.59.
+export function showsUnderCategory(post, slug) {
+  const category = categoryFor(post);
+  return !category || category.slug === slug;
+}
+
+// The picture for a card: the 1200x630 social crop when the note has one
+// (WO-1.30; far lighter than the original), else the note's own picture.
+// Each goes through the same allow-list as every other note image, so a
+// hotlinked picture is not rendered. Null when there is nothing to show.
+export function noteThumbnail(post) {
+  return safeImage(post?.featuredImageSocial) ?? safeImage(post?.featuredImage);
 }
 
 // Keywords are also rendered as tags, so hide the bookkeeping ones.
