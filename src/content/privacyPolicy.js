@@ -19,7 +19,11 @@
 // section and the sharing paragraph changed in the same commit as the tag.
 // WO-4.58, 2026-11-02: the contact block's address and phone (the move to
 // the New York metro).
-export const LAST_UPDATED = '2 November 2026';
+// WO-4.61, 2026-11-29: the Facebook and Instagram lead forms (a new section
+// and the short version's fourth line) and two processors, Pushover and Make.
+// Wording approved by Joseph 2026-11-14. The Make line comes out in the same
+// change that turns the bridge off.
+export const LAST_UPDATED = '29 November 2026';
 
 // Until real aliases exist, every published address on this site is
 // joe@pennjets.com. privacy@, compliance@, info@ and inquiries@ were all dead
@@ -35,7 +39,7 @@ export const SHORT_VERSION = [
   'We use one advertising tag, Google Ads, to count charter enquiries that came from our ads. No remarketing, no profiling, no third-party analytics.',
   'Google\'s tag sets one cookie. We set none of our own.',
   'Reading an article is recorded against a session, not against you.',
-  'If you send us a form, it becomes a lead in our CRM and a broker reads it.',
+  'If you send us a form, here or on Facebook or Instagram, it becomes a lead in our CRM and a broker reads it.',
   'We do not sell your information.',
 ];
 
@@ -69,6 +73,14 @@ export const SECTIONS = [
       'The site has forms for charter, buying, selling, consulting, fractional shares, general contact, and a message form on each Market Note. Sending one creates a lead in our CRM and notifies a broker, who will reply to you.',
       'A lead holds your name and email address, along with whichever of phone, company and message you typed. It also records which service you chose, which Market Note you came from if you came from one, the campaign parameters on your link, and the address of the page you submitted from.',
       'We use this to answer you and to do the work you asked about. Nothing more.',
+    ],
+  },
+  {
+    id: 'lead-ads',
+    title: 'When you fill in one of our forms on Facebook or Instagram',
+    body: [
+      'Some of our advertisements on Facebook and Instagram open a form inside the app instead of sending you to this site. If you submit one, Meta passes us what you entered: your name, email address and phone number, and your answers to the questions on the form, such as the airports, dates and number of passengers for a charter. It becomes a lead in our CRM, the same as a form on this site, and a broker reads it and replies to you.',
+      'We use it to answer your request. Meta also holds what you entered under its own privacy policy. You can ask us to delete our copy at any time, as described below.',
     ],
   },
   {
@@ -108,6 +120,8 @@ export const SECTIONS = [
       'Neon, which holds the database.',
       'Upstash, which holds the short-lived rate limiting counters.',
       'Resend, which delivers our email.',
+      'Pushover, which sends the broker\'s phone a notification when a new lead arrives. The notification carries your name and email address.',
+      'Make, which carries a Facebook or Instagram form to our CRM.',
       'The social platforms we publish posts to, for the posts themselves.',
     ],
     after: [

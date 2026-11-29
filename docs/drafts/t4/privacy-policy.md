@@ -10,7 +10,7 @@
 
 > Decisions still outstanding are in `for-joseph-WO-4.10.md` beside this file.
 
-**Penn Jets LLC. Last updated 2 November 2026.**
+**Penn Jets LLC. Last updated 29 November 2026.**
 
 This page describes what happens to information when you use pennjets.com. It is written from what this site and the system behind it actually do, not from a template. If anything here is unclear, ask us and we will answer plainly.
 
@@ -19,7 +19,7 @@ This page describes what happens to information when you use pennjets.com. It is
 - We use one advertising tag, Google Ads, to count charter enquiries that came from our ads. No remarketing, no profiling, no third-party analytics.
 - Google's tag sets one cookie. We set none of our own.
 - Reading an article is recorded against a session, not against you.
-- If you send us a form, it becomes a lead in our CRM and a broker reads it.
+- If you send us a form, here or on Facebook or Instagram, it becomes a lead in our CRM and a broker reads it.
 - We do not sell your information.
 
 ## When you read a Market Note
@@ -45,6 +45,12 @@ The site has forms for charter, buying, selling, consulting, fractional shares, 
 A lead holds your name and email address, along with whichever of phone, company and message you typed. It also records which service you chose, which Market Note you came from if you came from one, the campaign parameters on your link, and the address of the page you submitted from.
 
 We use this to answer you and to do the work you asked about. Nothing more.
+
+## When you fill in one of our forms on Facebook or Instagram
+
+Some of our advertisements on Facebook and Instagram open a form inside the app instead of sending you to this site. If you submit one, Meta passes us what you entered: your name, email address and phone number, and your answers to the questions on the form, such as the airports, dates and number of passengers for a charter. It becomes a lead in our CRM, the same as a form on this site, and a broker reads it and replies to you.
+
+We use it to answer your request. Meta also holds what you entered under its own privacy policy. You can ask us to delete our copy at any time, as described below.
 
 ## When you subscribe to the newsletter
 
@@ -75,6 +81,8 @@ The companies that run our infrastructure and measure our advertising process it
 - Neon, which holds the database.
 - Upstash, which holds the short-lived rate limiting counters.
 - Resend, which delivers our email.
+- Pushover, which sends the broker's phone a notification when a new lead arrives. The notification carries your name and email address.
+- Make, which carries a Facebook or Instagram form to our CRM.
 - The social platforms we publish posts to, for the posts themselves.
 
 We may also disclose information where the law requires it.
