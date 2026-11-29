@@ -2,7 +2,7 @@
 wo: WO-4.61
 terminal: T4
 model: claude-fable-5-2
-tested_against: "site/wo-4.61-privacy-lead-ads 7b034ab (the order) + 63a66b8 (cache) on origin/main 7fd69dc (PR #22's merge); Node 22.19.0; npx vitest run, the full suite (21 files, 217 passed, exit 0; no other builder's node process was running); npm run lint exit 0; npm run build exit 0 (vite build + postbuild + prerender, 41 of 41 routes); each alone in the foreground; captures from the built dist served by vite preview on :4174 through Playwright with every non-local request aborted"
+tested_against: "site/wo-4.61-privacy-lead-ads 7b034ab (the order) + 63a66b8 (cache) on origin/main 7fd69dc (PR #22's merge); Node 22.19.0; npx vitest run, the full suite (21 files, 223 passed, exit 0, on the committed tree; 217 on the order commit alone, before the cache refresh; no other builder's node process was running); npm run lint exit 0; npm run build exit 0 (vite build + postbuild + prerender, 41 of 41 routes); each alone in the foreground; captures from the built dist served by vite preview on :4174 through Playwright with every non-local request aborted"
 status: built and pushed on site/wo-4.61-privacy-lead-ads; one PR for Joseph to merge; the captures are of the built site served locally, because a branch has no deployed preview (see "Not done")
 ---
 
@@ -75,7 +75,7 @@ The draft is generated from the copy file. After the commit, `node scripts/legal
 ```
 npx vitest run
  Test Files  21 passed (21)
-      Tests  217 passed (217)
+      Tests  223 passed (223)
 exit 0
 
 npm run lint
@@ -94,6 +94,8 @@ exit 0
 ```
 
 The build log also prints one `Failed to load resource: net::ERR_FAILED` per route. That is the prerender aborting the Google Ads request in every render (WO-4.56), not a failure.
+
+The suite was run twice. Before the build, on the order's changes alone, it was 217 passed. The build then refreshed the article cache from 20 notes to 26, and `NoteBody.test.js` has one test per cached note, so on the branch as committed it is 223 passed. The figure above is the second run.
 
 ## Side effects of the build, for the lead
 
