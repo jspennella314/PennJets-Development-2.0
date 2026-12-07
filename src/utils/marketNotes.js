@@ -59,9 +59,15 @@ export function displayTags(post) {
   );
 }
 
+export const NOTE_TIME_ZONE = 'America/New_York';
+
 export function formatNoteDate(dateString) {
   if (!dateString) return '';
-  return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  // One time zone for every reader and for the build (which runs in UTC):
+  // the date a note was published where Penn Jets is. With the browser's own
+  // zone, a note published in the evening showed one date in the static page
+  // and another after the app loaded. WO-4.60.
+  return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: NOTE_TIME_ZONE });
 }
 
 // Three related notes: same category first, then the most recent, never the

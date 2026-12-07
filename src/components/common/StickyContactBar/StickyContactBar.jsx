@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PHONE_HREF, quoteTargetFor } from './quoteTarget';
 import { sendConversion, SEND_TO_CALL } from '../../../content/googleAds';
+import usePrerenderedState from '../../../hooks/usePrerenderedState';
 
 // Two actions always within reach: call, or go to the inquiry form that fits
 // the page you are on. WO-4.11.
@@ -12,7 +13,10 @@ const StickyContactBar = () => {
   const barRef = useRef(null);
   // Hidden whenever something it must not cover is on screen: the footer, or a
   // form's submit button. Measured in WO-4.11 rather than assumed.
-  const [obscuring, setObscuring] = useState(false);
+  // On a hydrated page it starts from what the prerender's observer decided,
+  // which is what the static HTML's class says, so that React knows the
+  // class it has to change when this browser's observer answers. WO-4.60.
+  const [obscuring, setObscuring] = usePrerenderedState('stickyObscuring', false);
   // Also hidden while a form field has focus: with the keyboard up the bar
   // otherwise sits over the next field (review row 6, WO-4.47 row 12). WO-4.49.
   const [typing, setTyping] = useState(false);
@@ -68,7 +72,7 @@ const StickyContactBar = () => {
     mo.observe(document.body, { childList: true, subtree: true });
 
     return () => { io.disconnect(); mo.disconnect(); };
-  }, [pathname, hash]);
+  }, [pathname, hash, setObscuring]);
 
   const hidden = obscuring || typing;
 

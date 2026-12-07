@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import { chromium } from 'playwright';
+import { DATA_SCRIPT_ID, RECORD_GLOBAL, serializePageData } from '../src/services/pageData.js';
 
 const DIST = path.resolve('dist');
 const PORT = Number(process.env.PRERENDER_PORT || 4318);
@@ -32,6 +33,34 @@ const CONCURRENCY = Number(process.env.PRERENDER_CONCURRENCY || 1);
 // 404.html is the SPA deep-link shim. Its body is a redirect script, not a
 // page, and overwriting it would break every deep link on the site.
 const NEVER_PRERENDER = new Set(['404.html']);
+
+// Hydration (WO-4.60). Each rendered page carries the data it was rendered
+// from, in <script id="__pj" type="application/json">, and the app hydrates
+// a page that has it instead of rendering again from nothing. The data is
+// whatever the page's own components recorded on window.__pjRecord (see
+// src/services/pageData.js), plus the route, so it is by construction what
+// produced this HTML.
+//
+// A route listed here gets no data script and so stays on createRoot:
+//   /charter  the quote form splits into steps below 640 px, decided from
+//             the viewport at first render (useNarrowViewport). The static
+//             page is rendered at 1280, so a phone's first render differs
+//             from it, and hydrating would need a change to the form, which
+//             is under the hold.
+//   /gallery  its image list is set in an effect and never recorded.
+const NO_HYDRATE = new Set(['/charter', '/gallery']);
+const HYDRATE = { written: [], bytes: 0, skipped: [] };
+
+function withPageData(html, route, recordObject) {
+  if (NO_HYDRATE.has(route)) { HYDRATE.skipped.push(route); return html; }
+  const json = serializePageData({ path: route, ...(recordObject || {}) });
+  const tag = `<script id="${DATA_SCRIPT_ID}" type="application/json">${json}</script>`;
+  const at = html.lastIndexOf('</body>');
+  if (at < 0) return html;
+  HYDRATE.written.push(route);
+  HYDRATE.bytes += Buffer.byteLength(tag);
+  return html.slice(0, at) + tag + '\n' + html.slice(at);
+}
 
 // A redirect stub (a former Market Note URL, WO-4.54) is a meta refresh to the
 // note's current URL. Rendered, the browser follows the refresh and the stub
@@ -335,9 +364,61 @@ async function renderRoute(browser, route) {
 
   try {
     await page.goto(`http://localhost:${PORT}${route}`, { waitUntil: 'networkidle', timeout: 45000 });
-    await page.waitForTimeout(300);
-    const html = '<!DOCTYPE html>\n' + (await page.evaluate(() => document.documentElement.outerHTML)) + '\n';
-    return { html, beaconAttempts, articleHits, articleMisses, consoleErrors };
+    // Wait for the page to stop changing, not for a fixed time. The network
+    // going idle only says the answers have arrived; on a busy machine the
+    // app can take longer than the old fixed 300 ms to render them, and the
+    // snapshot then lacked whatever came last (seen 2026-11-29: the home
+    // page without its newest-note card, eight notes without their related
+    // notes). Three equal samples 150 ms apart is the same 300 ms when
+    // nothing is moving; the cap keeps a page that never settles from
+    // hanging the build. WO-4.60.
+    await page.evaluate(async () => {
+      const root = document.getElementById('root');
+      const size = () => (root ? root.innerHTML.length : 0);
+      let last = size();
+      let same = 0;
+      const started = Date.now();
+      while (same < 3 && Date.now() - started < 8000) {
+        await new Promise((r) => setTimeout(r, 150));
+        const now = size();
+        same = now === last ? same + 1 : 0;
+        last = now;
+      }
+    });
+    // The HTML and what the page recorded, read in one step so they are
+    // the same moment.
+    //
+    // Adjacent text nodes get the separator React's own server renderer
+    // writes between them (<!-- -->). JSX such as `© {year} Penn Jets` is
+    // three text nodes in the live DOM; serialised and parsed again they
+    // would be one, and hydration reports that as a text mismatch and
+    // renders the whole page again. Markup set through innerHTML (a note's
+    // body) never has adjacent text nodes, so it is not touched.
+    //
+    // A route left on createRoot is serialised exactly as before: no
+    // separators, no attribute added.
+    const { outer, recorded } = await page.evaluate(({ key, forHydration }) => {
+      const root = document.getElementById('root');
+      if (root && forHydration) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const firsts = [];
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          if (n.nextSibling && n.nextSibling.nodeType === Node.TEXT_NODE) firsts.push(n);
+        }
+        for (const t of firsts) t.parentNode.insertBefore(document.createComment(' '), t.nextSibling);
+        // React sets `muted` as a property, so it is not in the serialised
+        // HTML, and hydration does not set it again. Without the attribute
+        // the home page's hero video would arrive unmuted and the browser
+        // would refuse to autoplay it.
+        for (const v of root.querySelectorAll('video')) if (v.muted) v.setAttribute('muted', '');
+      }
+      return {
+        outer: document.documentElement.outerHTML,
+        recorded: JSON.parse(JSON.stringify(window[key] || {})),
+      };
+    }, { key: RECORD_GLOBAL, forHydration: !NO_HYDRATE.has(route) });
+    const html = '<!DOCTYPE html>\n' + outer + '\n';
+    return { html, recorded, beaconAttempts, articleHits, articleMisses, consoleErrors };
   } finally {
     await context.close();
   }
@@ -366,7 +447,7 @@ async function worker() {
     const { file, route } = jobs[i];
     const built = fs.readFileSync(file, 'utf8');
     try {
-      const { html, beaconAttempts, articleHits, articleMisses, consoleErrors } = await renderRoute(browser, route);
+      const { html, recorded, beaconAttempts, articleHits, articleMisses, consoleErrors } = await renderRoute(browser, route);
 
       const beforeText = bodyText(built);
       const afterText = bodyText(html);
@@ -407,7 +488,7 @@ async function worker() {
         continue;
       }
 
-      fs.writeFileSync(file, out);
+      fs.writeFileSync(file, withPageData(out, route, recorded));
       results.push({ route, skipped: false, before: beforeText.length, after: afterText.length,
         added, beaconAttempts, articleHits, articleMisses, consoleErrors, bytes: Buffer.byteLength(out), lostHead: [], dupes: [] });
     } catch (err) {
@@ -451,6 +532,8 @@ if (LIST.misses.length) {
   console.warn(`[prerender] ${LIST.misses.length} note-list read(s) allowed through to the CRM: ${LIST.misses.join(', ')}`);
 }
 console.log(`[prerender] ${GOOGLE.blocked} Google Ads tag request(s) blocked; none reached Google.`);
+console.log(`[prerender] ${HYDRATE.written.length} page(s) carry their data for hydration (${HYDRATE.bytes.toLocaleString()} bytes in all); ` +
+  `left on createRoot: ${HYDRATE.skipped.length ? HYDRATE.skipped.join(', ') : 'none'}.`);
 if (INV.hits) {
   console.log(`[prerender] ${INV.hits} inventory read(s) answered from scripts/crm-inventory.cache.json ` +
     `(${INVENTORY.length} listing(s)); none reached the CRM.`);

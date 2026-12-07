@@ -130,9 +130,11 @@ export const blogApi = {
   /**
    * Get a single blog post by slug
    * @param {string} slug - Post slug
+   * @param {{ quiet?: boolean }} [opts] - quiet: no console.error on failure
+   *   (the background refresh of a note that is already on the page, WO-4.60)
    * @returns {Promise<Object>} Blog post object
    */
-  async getPost(slug) {
+  async getPost(slug, { quiet = false } = {}) {
     try {
       const response = await fetch(`${CRM_API_URL}/api/public/blog/${slug}`);
 
@@ -143,7 +145,7 @@ export const blogApi = {
       const post = await response.json();
       return this.transformPost(post);
     } catch (error) {
-      console.error('Error fetching blog post:', error);
+      if (!quiet) console.error('Error fetching blog post:', error);
       throw error;
     }
   },
