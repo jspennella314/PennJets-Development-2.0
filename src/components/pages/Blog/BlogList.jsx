@@ -1,23 +1,30 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import Card from '../../common/Card/Card';
 import Button from '../../common/Button/Button';
 import { blogApi } from '../../../services/blogApi';
-import { CATEGORIES, categoryFor, hasCategory } from '../../../utils/marketNotes';
-import { safeImage } from '../../../seo/siteMeta';
+import {
+  CATEGORIES, categoryFor, formatNoteDate, hasCategory, noteThumbnail, showsUnderCategory,
+} from '../../../utils/marketNotes';
 
 const NEWSLETTER_API = 'https://www.pennforce.pennjets.com/api/public/newsletter/subscribe';
 
+// Ten cards at a time; "Load more" appends the next ten from the list the
+// page already holds. WO-4.59.
+export const PAGE_SIZE = 10;
+// Cards whose picture can be on the first screen at some width (one column at
+// 390, three at 1280) load at once; the rest are lazy.
+const EAGER_THUMBNAILS = 3;
+
 const BlogList = () => {
-  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const activeSlug = searchParams.get('category');
   const activeCategory = CATEGORIES.find((c) => c.slug === activeSlug) || null;
 
-  const [posts, setPosts] = useState([]);
   const [allPosts, setAllPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [visible, setVisible] = useState(PAGE_SIZE);
 
   // Newsletter form state
   const [email, setEmail] = useState('');
@@ -37,30 +44,27 @@ const BlogList = () => {
   useEffect(() => {
     let cancelled = false;
     blogApi
-      .getAllPosts(undefined, undefined, { onBuildList: (list) => { if (!cancelled) setAllPosts(list); } })
+      .getAllPosts(undefined, undefined, {
+        onBuildList: (list) => { if (!cancelled) { setAllPosts(list); setLoading(false); } },
+      })
       .then((list) => { if (!cancelled) setAllPosts(list); })
-      .catch(() => {});
+      .catch((error) => { if (!cancelled) console.error('Error loading Market Notes:', error); })
+      .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
   }, []);
 
-  // Filtered list. ?category= is the CRM's exact match on the keywords
-  // array (WO-1.16), so what comes back is shown as is. WO-4.31. The
-  // build's list, filtered the same way, shows while the CRM answers.
-  useEffect(() => {
-    let cancelled = false;
-    setLoading(true);
-    blogApi
-      .getAllPosts(activeSlug || undefined, undefined, {
-        onBuildList: (list) => { if (!cancelled) { setPosts(list); setLoading(false); } },
-      })
-      .then((data) => {
-        if (cancelled) return;
-        setPosts(data);
-      })
-      .catch((error) => { if (!cancelled) { console.error('Error loading Market Notes:', error); setPosts([]); } })
-      .finally(() => { if (!cancelled) setLoading(false); });
-    return () => { cancelled = true; };
-  }, [activeSlug]);
+  // A chip filters the list already held: one list read per visit, none for
+  // a category and none for "Load more". A note with no category shows under
+  // every chip (plan row S4). Until WO-4.59 each chip was its own
+  // ?category= request to the CRM (WO-4.31).
+  const posts = activeSlug
+    ? allPosts.filter((post) => showsUnderCategory(post, activeSlug))
+    : allPosts;
+  const shown = posts.slice(0, visible);
+  const remaining = posts.length - shown.length;
+
+  // A different chip starts again at the first ten.
+  useEffect(() => { setVisible(PAGE_SIZE); }, [activeSlug]);
 
   const selectCategory = (slug) => {
     setSearchParams(slug ? { category: slug } : {}, { replace: false });
@@ -70,15 +74,6 @@ const BlogList = () => {
   const availableCategories = CATEGORIES.filter((c) =>
     allPosts.some((post) => hasCategory(post, c.slug))
   );
-
-  const formatDate = (dateString) => {
-    const options = { year: 'numeric', month: 'long', day: 'numeric' };
-    return new Date(dateString).toLocaleDateString(undefined, options);
-  };
-
-  const handleReadMore = (slug) => {
-    navigate(`/blog/${slug}`);
-  };
 
   const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
@@ -122,22 +117,13 @@ const BlogList = () => {
         <meta name="keywords" content="market notes, private jets, aircraft market, aviation insights, industry trends" />
       </Helmet>
 
-      {/* Hero Section */}
-      <section className="bg-gray-900 text-white py-24 mt-16">
-        <div className="max-w-7xl mx-auto container-padding">
-          <div className="text-center max-w-3xl mx-auto">
-            <h1 className="heading-lg mb-6">Market Notes</h1>
-            <p className="body-lg text-gray-300">
-              Stay informed with the latest industry trends, aircraft reviews, and expert
-              insights from Penn Jets.
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* No hero: the page opens on the chips and the newest note (WO-4.59).
+          The wrapper's top margin clears the fixed header, as the hero's did. */}
+      <div className="mt-16">
 
       {/* Category Filter. Hidden until at least one note carries a category. */}
       {availableCategories.length > 0 && (
-      <section className="bg-gray-50 py-8">
+      <section className="bg-gray-50 py-6">
         <div className="max-w-7xl mx-auto container-padding">
           <div className="flex flex-wrap gap-3 justify-center">
             <button
@@ -171,12 +157,13 @@ const BlogList = () => {
       )}
 
       {/* Articles Grid */}
-      <section className="section-padding bg-white">
+      <section className="pt-8 pb-16 sm:pb-20 lg:pb-24 bg-white">
         <div className="max-w-7xl mx-auto container-padding">
-          <div className="flex justify-between items-center mb-8">
-            <h2 className="text-2xl font-bold">
+          <div className="flex justify-between items-center mb-6">
+            {/* The page's one h1, now that the hero and its h1 are gone. */}
+            <h1 className="text-2xl font-bold">
               {activeCategory ? activeCategory.label : 'Latest Market Notes'}
-            </h2>
+            </h1>
             <span className="text-gray-600">
               {posts.length} {posts.length === 1 ? 'note' : 'notes'}
             </span>
@@ -189,82 +176,93 @@ const BlogList = () => {
             </div>
           ) : posts.length === 0 ? (
             <div className="text-center py-12">
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">No notes here yet</h3>
+              <h2 className="text-xl font-semibold text-gray-900 mb-2">No notes here yet</h2>
               <p className="text-gray-600 mb-6">Nothing published in this category so far.</p>
               <Button variant="primary" onClick={() => selectCategory(null)}>
                 View All Market Notes
               </Button>
             </div>
           ) : (
+            <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {posts.map((post) => (
-                <Card key={post.id} className="overflow-hidden hover:shadow-lg transition-shadow">
-                  {/* Featured Image */}
-                  {safeImage(post.featuredImage) && (
-                    <div className="aspect-video bg-gray-200 rounded-lg mb-4 overflow-hidden">
-                      <img
-                        src={safeImage(post.featuredImage)}
-                        alt={post.title}
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          e.target.style.display = 'none';
-                          e.target.nextSibling.style.display = 'flex';
-                        }}
-                      />
-                      <div className="w-full h-full bg-gradient-to-br from-gray-300 to-gray-400 flex items-center justify-center text-gray-500" style={{display: 'none'}}>
+              {shown.map((post, index) => (
+                // The whole card is one real link: hover, middle-click,
+                // long-press and a crawler all get /blog/<slug>. Nothing
+                // inside it takes focus, so it is one focus stop. WO-4.59.
+                <Link
+                  key={post.id}
+                  to={`/blog/${post.slug}`}
+                  data-note-card
+                  className="group block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
+                >
+                  <Card className="h-full overflow-hidden">
+                    {/* The 1200x630 crop when the note has one, else the
+                        note's own picture; the box holds the crop's ratio
+                        either way, so nothing moves when it arrives. */}
+                    {noteThumbnail(post) && (
+                      <div className="aspect-[400/210] bg-gray-200 rounded-lg mb-4 overflow-hidden">
+                        <img
+                          src={noteThumbnail(post)}
+                          alt=""
+                          width="400"
+                          height="210"
+                          loading={index < EAGER_THUMBNAILS ? 'eager' : 'lazy'}
+                          decoding="async"
+                          className="w-full h-full object-cover"
+                          onError={(e) => { e.target.style.display = 'none'; }}
+                        />
+                      </div>
+                    )}
+
+                    <div className="space-y-3">
+                      {/* Category & Read Time */}
+                      <div className="flex items-center space-x-2">
+                        {categoryFor(post) && (
+                          <span className="bg-primary-100 text-primary-800 text-xs font-medium px-2 py-1 rounded">
+                            {categoryFor(post).label}
+                          </span>
+                        )}
+                        {post.readTimeMinutes && (
+                          <span className="text-sm text-gray-500">{post.readTimeMinutes} min read</span>
+                        )}
+                      </div>
+
+                      <h2 className="text-lg font-semibold text-gray-900 group-hover:text-primary-600">
                         {post.title}
+                      </h2>
+
+                      <p className="text-gray-600 text-sm line-clamp-3">
+                        {post.excerpt}
+                      </p>
+
+                      {/* Author & Date */}
+                      <div className="flex items-center justify-between text-sm text-gray-500 pt-2 border-t">
+                        <span>By {post.author.name}</span>
+                        <span>{formatNoteDate(post.publishedAt)}</span>
                       </div>
                     </div>
-                  )}
-
-                  <div className="space-y-3">
-                    {/* Category & Read Time */}
-                    <div className="flex items-center space-x-2">
-                      {categoryFor(post) && (
-                        <span className="bg-primary-100 text-primary-800 text-xs font-medium px-2 py-1 rounded">
-                          {categoryFor(post).label}
-                        </span>
-                      )}
-                      {post.readTimeMinutes && (
-                        <span className="text-sm text-gray-500">{post.readTimeMinutes} min read</span>
-                      )}
-                    </div>
-
-                    {/* Title */}
-                    <h3
-                      className="text-lg font-semibold text-gray-900 hover:text-primary-600 cursor-pointer"
-                      onClick={() => handleReadMore(post.slug)}
-                    >
-                      {post.title}
-                    </h3>
-
-                    {/* Excerpt */}
-                    <p className="text-gray-600 text-sm line-clamp-3">
-                      {post.excerpt}
-                    </p>
-
-                    {/* Author & Date */}
-                    <div className="flex items-center justify-between text-sm text-gray-500 pt-2 border-t">
-                      <span>By {post.author.name}</span>
-                      <span>{formatDate(post.publishedAt)}</span>
-                    </div>
-
-                    {/* Read More Button */}
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="w-full"
-                      onClick={() => handleReadMore(post.slug)}
-                    >
-                      Read More
-                    </Button>
-                  </div>
-                </Card>
+                  </Card>
+                </Link>
               ))}
             </div>
+
+            {/* The next ten, from the list already in the page. */}
+            {remaining > 0 && (
+              <div className="mt-10 text-center">
+                <button
+                  type="button"
+                  onClick={() => setVisible((n) => n + PAGE_SIZE)}
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-primary-600 px-6 text-sm font-medium text-primary-600 hover:bg-primary-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
+                >
+                  Load more
+                </button>
+              </div>
+            )}
+            </>
           )}
         </div>
       </section>
+      </div>
 
       {/* Newsletter Signup */}
       <section className="section-padding bg-primary-600 text-white">
