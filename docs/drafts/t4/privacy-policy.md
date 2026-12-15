@@ -10,7 +10,7 @@
 
 > Decisions still outstanding are in `for-joseph-WO-4.10.md` beside this file.
 
-**Penn Jets LLC. Last updated 29 November 2026.**
+**Penn Jets LLC. Last updated 15 December 2026.**
 
 This page describes what happens to information when you use pennjets.com. It is written from what this site and the system behind it actually do, not from a template. If anything here is unclear, ask us and we will answer plainly.
 
@@ -54,9 +54,11 @@ We use it to answer your request. Meta also holds what you entered under its own
 
 ## When you subscribe to the newsletter
 
-Your email address is stored as a contact and added to our Weekly Newsletter list.
+Your email address is stored as a contact and added to our Monthly Market Notes list.
 
 Newsletter emails include an unsubscribe link, and they carry a tracking pixel that records whether the message was opened and whether a link in it was clicked. This is the one place we measure something against an individual rather than a session. Unsubscribing stops both the messages and the measurement.
+
+The unsubscribe link removes you from all of our mailing lists, not only this one. We keep your address marked as unsubscribed, so that it is never sent a campaign again. If you subscribe again yourself, the mark is cleared.
 
 ## Keeping the site working
 
@@ -95,7 +97,7 @@ Leads and contacts stay in our CRM. We do not delete them automatically. If you 
 
 Write to joe@pennjets.com and tell us what you want. We will tell you what we hold about you, correct it, or delete it. You do not need to give a reason, and you do not need to be a customer.
 
-If you subscribed to the newsletter, the unsubscribe link in any message removes you immediately without writing to anyone.
+If you subscribed to the newsletter, the unsubscribe link in any message removes you from all of our mailing lists immediately, without writing to anyone. Your address stays on record, marked as unsubscribed; ask us to delete it and we will remove the record entirely.
 
 ## Contact
 
