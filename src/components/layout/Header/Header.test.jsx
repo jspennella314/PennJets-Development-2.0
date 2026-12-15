@@ -50,7 +50,9 @@ describe('the countdown banner (WO-4.49)', () => {
     expect(banner).not.toBeNull();
     const text = banner.textContent;
     const isNewYearsDay = new Date().getMonth() === 0 && new Date().getDate() === 1;
+    const isLastDay = new Date().getMonth() === 11 && new Date().getDate() === 31;
     if (isNewYearsDay) expect(text).toBe('Happy New Year!');
+    else if (isLastDay) expect(text).toBe(`Last day to close a ${new Date().getFullYear()} acquisition`);
     else expect(text).toMatch(new RegExp(`^Days left to close a ${new Date().getFullYear()} acquisition: \\d+$`));
     expect(text).not.toMatch(/Hours|Mins|Secs/);
   });

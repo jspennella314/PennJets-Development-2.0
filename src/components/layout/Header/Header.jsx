@@ -11,9 +11,14 @@ import { isHydrating } from '../../../services/pageData';
 // to next December under a greeting reads oddly. That is the lead's reading
 // of Joseph's instruction; showing the count that day is a one-line change if
 // he wants it. WO-4.29.
+//
+// On 31 December the count would read 0 on the last day a deal can close, so
+// the banner says so in words instead (Joseph, 2026-12-15; the sentence is
+// PROPOSED and his to approve before this merges).
 const bannerDateFor = (date) => ({
   year: date.getFullYear(),
   isNewYearsDay: date.getMonth() === 0 && date.getDate() === 1,
+  isLastDay: date.getMonth() === 11 && date.getDate() === 31,
 });
 
 // Whole days left until 31 December 23:59:59 local time, built from parts so
@@ -135,7 +140,9 @@ const Header = () => {
             <span className="font-semibold">
               {bannerDate.isNewYearsDay
                 ? 'Happy New Year!'
-                : `Days left to close a ${bannerDate.year} acquisition: ${daysLeft}`}
+                : bannerDate.isLastDay
+                  ? `Last day to close a ${bannerDate.year} acquisition`
+                  : `Days left to close a ${bannerDate.year} acquisition: ${daysLeft}`}
             </span>
           </div>
           <button
