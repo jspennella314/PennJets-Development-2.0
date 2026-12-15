@@ -97,7 +97,7 @@ Leads and contacts stay in our CRM. We do not delete them automatically. If you 
 
 Write to joe@pennjets.com and tell us what you want. We will tell you what we hold about you, correct it, or delete it. You do not need to give a reason, and you do not need to be a customer.
 
-If you subscribed to the newsletter, the unsubscribe link in any message removes you from all of our mailing lists immediately, without writing to anyone. Your address stays on record, marked as unsubscribed; ask us to delete it and we will remove the record entirely.
+If you subscribed to the newsletter, the unsubscribe link in any message lets you remove yourself from all of our mailing lists in one step, without writing to anyone. Your address stays on record, marked as unsubscribed; ask us to delete it and we will remove the record entirely.
 
 ## Contact
 

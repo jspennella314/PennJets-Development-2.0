@@ -1,6 +1,6 @@
 // The newsletter opt-out wording (WO-4.65): the policy describes the opt-out
-// as it works after WO-3.70. PROPOSED sentences; Joseph approves them before
-// the PR merges, and a change here is a copy change.
+// as it works after WO-3.70. The text is Joseph's, approved 2026-12-15 with
+// his change to the rights line; a change here is a copy change.
 
 import { describe, it, expect } from 'vitest';
 import { SECTIONS, LAST_UPDATED } from './privacyPolicy.js';
@@ -26,7 +26,7 @@ describe('the privacy policy describes the newsletter opt-out after WO-3.70', ()
   it('keeps the delete route under "Asking for a copy"', () => {
     const rights = body('rights');
     expect(rights[0]).toMatch(/or delete it\./);
-    expect(rights[1]).toBe('If you subscribed to the newsletter, the unsubscribe link in any message removes you from all of our mailing lists immediately, without writing to anyone. Your address stays on record, marked as unsubscribed; ask us to delete it and we will remove the record entirely.');
+    expect(rights[1]).toBe('If you subscribed to the newsletter, the unsubscribe link in any message lets you remove yourself from all of our mailing lists in one step, without writing to anyone. Your address stays on record, marked as unsubscribed; ask us to delete it and we will remove the record entirely.');
   });
 
   it('carries the date of this change', () => {

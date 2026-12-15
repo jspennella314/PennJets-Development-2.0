@@ -25,7 +25,8 @@
 // change that turns the bridge off.
 // WO-4.65, 2026-12-15: the newsletter's opt-out as it works after WO-3.70 (the
 // list's name, one link removes you from every list, the kept unsubscribed
-// mark). PROPOSED: Joseph approves these sentences before the PR merges.
+// mark). Wording approved by Joseph 2026-12-15, with his change to the
+// rights line ("lets you remove yourself ... in one step").
 export const LAST_UPDATED = '15 December 2026';
 
 // Until real aliases exist, every published address on this site is
@@ -144,7 +145,7 @@ export const SECTIONS = [
     title: 'Asking for a copy, or asking us to delete it',
     body: [
       `Write to ${PRIVACY_EMAIL} and tell us what you want. We will tell you what we hold about you, correct it, or delete it. You do not need to give a reason, and you do not need to be a customer.`,
-      'If you subscribed to the newsletter, the unsubscribe link in any message removes you from all of our mailing lists immediately, without writing to anyone. Your address stays on record, marked as unsubscribed; ask us to delete it and we will remove the record entirely.',
+      'If you subscribed to the newsletter, the unsubscribe link in any message lets you remove yourself from all of our mailing lists in one step, without writing to anyone. Your address stays on record, marked as unsubscribed; ask us to delete it and we will remove the record entirely.',
     ],
   },
 ];
