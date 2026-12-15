@@ -9,6 +9,7 @@ import * as TestUtils from 'react-dom/test-utils';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import Header from './Header';
+import { dismissKey, messageFor } from './bannerKeys';
 import { sendConversion, SEND_TO_CALL } from '../../../content/googleAds';
 
 vi.mock('../../../content/googleAds', async (importOriginal) => {
@@ -19,7 +20,9 @@ vi.mock('../../../content/googleAds', async (importOriginal) => {
 const act = React.act || TestUtils.act;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
-const KEY = `pj.banner.${new Date().getFullYear()}.dismissed`;
+// What a dismissal writes today: the greeting's key on 1 January, the
+// countdown's on any other day (WO-4.66).
+const KEY = dismissKey(new Date().getFullYear(), messageFor(new Date()));
 
 let roots = [];
 async function render(path) {

@@ -1,12 +1,14 @@
 ---
-change: the year-end banner's 31 December line (Joseph's request, 2026-12-15; no work order)
+change: the year-end banner's 31 December line (Joseph's request, 2026-12-15; recorded by the lead as WO-4.66 item 2)
 terminal: T4
 model: claude-opus-5-5
 tested_against: "site/banner-last-day fa56f16, cut from site/wo-4.63-s7-s9-banner 9bc9a28 (the dated banner test lives there); Header tests 2 files, 28 passed; eslint exit 0; npm run build exit 0 (44 of 44 routes); captures by Playwright 1.63 with the clock set (page.clock), on dist/ served by a GitHub-Pages-like server, every non-local request aborted"
-status: built and pushed; NEEDS JOSEPH: the sentence is proposed, not final; merge after WO-4.63
+status: built and pushed; APPROVED by Joseph 2026-12-15 as written ("Last day to close a 2026 acquisition"; "Happy New Year!" stays); WO-4.66 item 1 is built on top of it; merge after WO-4.63
 ---
 
 # The banner on 31 December: words in place of the 0
+
+> **Approved, 2026-12-15.** Joseph approved the line as written and kept "Happy New Year!" on 1 January. The lead recorded it as WO-4.66 item 2. Built without an order file, which the lead notes is not to happen again: next time a proposal comes in a report, and the work waits for the order. The text below is the note as it went to him.
 
 Joseph asked for the 31 December banner to show words instead of the count's 0, keeping "Happy New Year!" on 1 January. His message said `"[YOUR WORDS]"`, so the sentence below is **proposed**. It follows the existing line's wording, makes no claim the banner does not already make, and is his to approve or replace before this merges.
 
