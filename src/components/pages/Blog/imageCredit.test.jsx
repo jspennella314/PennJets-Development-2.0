@@ -20,7 +20,9 @@ import { LatestNoteCard } from '../Home/LatestNote';
 
 const html = (attribution) => renderToStaticMarkup(<>{imageCreditContent(attribution)}</>);
 
-const LINK = 'class="underline decoration-gray-300 underline-offset-2 hover:text-gray-700"';
+// inline-block py-[14px]: each credit link is a 44 px target (WO-4.63, S7).
+// The text, the links and their order are unchanged.
+const LINK = 'class="inline-block py-[14px] underline decoration-gray-300 underline-offset-2 hover:text-gray-700"';
 
 // WO-4.62's object, as WO-1.43 sends it.
 const AI = {

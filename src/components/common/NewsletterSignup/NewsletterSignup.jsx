@@ -31,7 +31,7 @@ const NewsletterSignup = ({ compact = false }) => {
         setSubmitStatus({ type: 'success', message: 'Thank you for subscribing!' });
         setEmail('');
       } else {
-        setSubmitStatus({ type: 'error', message: data.error || 'Subscription failed. Please try again.' });
+        setSubmitStatus({ type: 'error', message: 'Subscription failed. Please try again.' }); // never the CRM's raw error field (WO-4.63)
       }
     } catch (err) {
       setSubmitStatus({ type: 'error', message: 'Network error. Please try again.' });

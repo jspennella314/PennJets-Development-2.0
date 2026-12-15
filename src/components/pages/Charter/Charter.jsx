@@ -293,23 +293,23 @@ const QuoteForm = () => {
           {showTrip && (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className="text-sm font-medium">From (airport or city) *</span>
+                <span className="text-base font-medium">From (airport or city) *</span>
                 <input required value={from} onChange={(e) => setFrom(e.target.value)} placeholder="TEB / Teterboro" className={inputClass} />
               </label>
               <label className="block">
-                <span className="text-sm font-medium">To (airport or city) *</span>
+                <span className="text-base font-medium">To (airport or city) *</span>
                 <input required value={to} onChange={(e) => setTo(e.target.value)} placeholder="PBI / Palm Beach" className={inputClass} />
               </label>
               <label className="block">
-                <span className="text-sm font-medium">Departure Date *</span>
+                <span className="text-base font-medium">Departure Date *</span>
                 <input required type="date" value={date} onChange={(e) => setDate(e.target.value)} className={inputClass} />
               </label>
               <label className="block">
-                <span className="text-sm font-medium">Return Date (optional)</span>
+                <span className="text-base font-medium">Return Date (optional)</span>
                 <input type="date" value={retDate} onChange={(e) => setRetDate(e.target.value)} className={inputClass} />
               </label>
               <label className="block">
-                <span className="text-sm font-medium">Passengers *</span>
+                <span className="text-base font-medium">Passengers *</span>
                 <input required type="number" min={1} max={19} value={pax} onChange={(e) => setPax(parseInt(e.target.value || "0", 10))} className={inputClass} />
               </label>
             </div>
@@ -318,19 +318,19 @@ const QuoteForm = () => {
           {showContact && (
             <div className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${showTrip ? "mt-4" : ""}`}>
               <label className="block">
-                <span className="text-sm font-medium">Name *</span>
+                <span className="text-base font-medium">Name *</span>
                 <input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={inputClass} />
               </label>
               <label className="block">
-                <span className="text-sm font-medium">Email *</span>
+                <span className="text-base font-medium">Email *</span>
                 <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" className={inputClass} />
               </label>
               <label className="block sm:col-span-2">
-                <span className="text-sm font-medium">Phone *</span>
+                <span className="text-base font-medium">Phone *</span>
                 <input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" className={inputClass} />
               </label>
               <label className="block sm:col-span-2">
-                <span className="text-sm font-medium">Notes (pets, catering, ground, etc.)</span>
+                <span className="text-base font-medium">Notes (pets, catering, ground, etc.)</span>
                 <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} className={inputClass} />
               </label>
             </div>

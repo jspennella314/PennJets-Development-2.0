@@ -31,8 +31,9 @@ const PORT = Number(process.env.PRERENDER_PORT || 4318);
 const CONCURRENCY = Number(process.env.PRERENDER_CONCURRENCY || 1);
 
 // 404.html is the SPA deep-link shim. Its body is a redirect script, not a
-// page, and overwriting it would break every deep link on the site.
-const NEVER_PRERENDER = new Set(['404.html']);
+// page, and overwriting it would break every deep link on the site. spa.html
+// is where it sends them: the bare shell, which must stay bare (WO-4.63).
+const NEVER_PRERENDER = new Set(['404.html', 'spa.html']);
 
 // Hydration (WO-4.60). Each rendered page carries the data it was rendered
 // from, in <script id="__pj" type="application/json">, and the app hydrates
@@ -47,8 +48,8 @@ const NEVER_PRERENDER = new Set(['404.html']);
 //             page is rendered at 1280, so a phone's first render differs
 //             from it, and hydrating would need a change to the form, which
 //             is under the hold.
-//   /gallery  its image list is set in an effect and never recorded.
-const NO_HYDRATE = new Set(['/charter', '/gallery']);
+// (/gallery was here until the page was removed, WO-4.63.)
+const NO_HYDRATE = new Set(['/charter']);
 const HYDRATE = { written: [], bytes: 0, skipped: [] };
 
 function withPageData(html, route, recordObject) {

@@ -74,7 +74,6 @@ export const ROUTES = {
   '/terms-of-service': { title: 'Terms of Service | Penn Jets', description: 'Terms governing use of the Penn Jets website and services.' },
   '/cookie-policy': { title: 'Cookie Policy | Penn Jets', description: 'How the Penn Jets website uses cookies and similar technologies.' },
   '/compliance': { title: 'Compliance Statement | Penn Jets', description: 'Penn Jets compliance statement and air charter broker disclosure.' },
-  '/gallery': { title: 'Image Library | Penn Jets', description: 'Image library for Penn Jets Market Notes.', noindex: true },
 };
 
 // Routes that get a static HTML file at build time and a sitemap entry.

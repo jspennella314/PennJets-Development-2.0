@@ -179,7 +179,7 @@ const Contact = () => {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <label className="block">
-                    <span className="block text-sm font-medium text-gray-700 mb-1">Name *</span>
+                    <span className="block text-base font-medium text-gray-700 mb-1">Name *</span>
                     <input
                       type="text"
                       required
@@ -190,7 +190,7 @@ const Contact = () => {
                     />
                   </label>
                   <label className="block">
-                    <span className="block text-sm font-medium text-gray-700 mb-1">Email *</span>
+                    <span className="block text-base font-medium text-gray-700 mb-1">Email *</span>
                     <input
                       type="email"
                       required
@@ -205,7 +205,7 @@ const Contact = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <MoreFields summary="Add phone and company">
                     <label className="block">
-                      <span className="block text-sm font-medium text-gray-700 mb-1">Phone</span>
+                      <span className="block text-base font-medium text-gray-700 mb-1">Phone</span>
                       <input
                         type="tel"
                         autoComplete="tel"
@@ -215,7 +215,7 @@ const Contact = () => {
                       />
                     </label>
                     <label className="block">
-                      <span className="block text-sm font-medium text-gray-700 mb-1">Company</span>
+                      <span className="block text-base font-medium text-gray-700 mb-1">Company</span>
                       <input
                         type="text"
                         autoComplete="organization"
@@ -228,7 +228,7 @@ const Contact = () => {
                 </div>
 
                 <label className="block">
-                  <span className="block text-sm font-medium text-gray-700 mb-1">Service Interest</span>
+                  <span className="block text-base font-medium text-gray-700 mb-1">Service Interest</span>
                   <select
                     value={formData.service}
                     onChange={(e) => handleInputChange('service', e.target.value)}
@@ -244,7 +244,7 @@ const Contact = () => {
                 </label>
 
                 <label className="block">
-                  <span className="block text-sm font-medium text-gray-700 mb-1">Message *</span>
+                  <span className="block text-base font-medium text-gray-700 mb-1">Message *</span>
                   <textarea
                     rows={5}
                     required

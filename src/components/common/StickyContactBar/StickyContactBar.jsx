@@ -92,7 +92,7 @@ const StickyContactBar = () => {
           // A call is a Google Ads conversion from this button, on any page.
           // WO-4.56.
           onClick={() => sendConversion(SEND_TO_CALL)}
-          className="flex flex-1 items-center justify-center rounded-xl border border-gray-300 px-4 py-3 text-sm font-medium text-gray-900 hover:bg-gray-50"
+          className="flex flex-1 items-center justify-center rounded-xl border border-gray-300 px-4 py-3 text-base font-medium text-gray-900 hover:bg-gray-50"
           tabIndex={hidden ? -1 : 0}
         >
           Call
@@ -100,7 +100,7 @@ const StickyContactBar = () => {
         {target.to.startsWith('#') ? (
           <a
             href={target.to}
-            className="flex flex-1 items-center justify-center rounded-xl bg-gray-900 px-4 py-3 text-sm font-medium text-white hover:bg-black"
+            className="flex flex-1 items-center justify-center rounded-xl bg-gray-900 px-4 py-3 text-base font-medium text-white hover:bg-black"
             tabIndex={hidden ? -1 : 0}
           >
             {target.label}
@@ -108,7 +108,7 @@ const StickyContactBar = () => {
         ) : (
           <Link
             to={target.to}
-            className="flex flex-1 items-center justify-center rounded-xl bg-gray-900 px-4 py-3 text-sm font-medium text-white hover:bg-black"
+            className="flex flex-1 items-center justify-center rounded-xl bg-gray-900 px-4 py-3 text-base font-medium text-white hover:bg-black"
             tabIndex={hidden ? -1 : 0}
           >
             {target.label}

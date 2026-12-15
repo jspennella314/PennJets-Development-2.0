@@ -85,6 +85,8 @@ const About = () => {
                       <img
                         src={member.image}
                         alt={member.name}
+                        width={256}
+                        height={256}
                         className="w-full h-full object-cover"
                         onError={(e) => {
                           e.target.style.display = 'none';

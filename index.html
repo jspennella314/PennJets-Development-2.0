@@ -43,13 +43,15 @@
       // When the single page app is loaded further down in this file,
       // the correct url will be waiting in the browser's history for
       // the single page app to route accordingly.
+      // Penn Jets: 404.html now lands on /spa.html (the bare shell, WO-4.63);
+      // the old form, /?/, still decodes, so a cached 404.html keeps working.
       (function(l) {
         if (l.search[1] === '/' ) {
           var decoded = l.search.slice(1).split('&').map(function(s) {
             return s.replace(/~and~/g, '&')
           }).join('?');
           window.history.replaceState(null, null,
-              l.pathname.slice(0, -1) + decoded + l.hash
+              l.pathname.replace(/\/(spa\.html)?$/, '') + decoded + l.hash
           );
         }
       }(window.location))
