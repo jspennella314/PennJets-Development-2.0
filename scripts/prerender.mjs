@@ -276,6 +276,10 @@ function serve() {
 // ---- rendering one route ---------------------------------------------------
 async function renderRoute(browser, route) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  // Tells the page it is being prerendered, before any of its code runs. The
+  // Market Notes list reveals nothing more here, so the static index keeps
+  // its first ten cards (WO-4.64).
+  await context.addInitScript(() => { window.__pjPrerendering = true; });
   const page = await context.newPage();
   const beaconAttempts = [];
   const articleHits = [];
