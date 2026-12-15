@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigationType } from 'react-router-dom';
+import { readListMemory } from '../../pages/Blog/listMemory';
 
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
+  const navigationType = useNavigationType();
 
   useEffect(() => {
     // If there's a hash (anchor link), scroll to that element
@@ -17,6 +19,9 @@ const ScrollToTop = () => {
           });
         }
       }, 100);
+    } else if (navigationType === 'POP' && readListMemory()) {
+      // Back (or Forward) to a Market Notes list that remembered its count
+      // and scroll: the list puts the reader back where they were. WO-4.64.
     } else {
       // Otherwise, scroll to top when route changes
       window.scrollTo({
@@ -25,7 +30,7 @@ const ScrollToTop = () => {
         behavior: 'smooth'
       });
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, navigationType]);
 
   return null;
 };
