@@ -23,7 +23,11 @@
 // and the short version's fourth line) and two processors, Pushover and Make.
 // Wording approved by Joseph 2026-11-14. The Make line comes out in the same
 // change that turns the bridge off.
-export const LAST_UPDATED = '29 November 2026';
+// WO-4.65, 2026-12-15: the newsletter's opt-out as it works after WO-3.70 (the
+// list's name, one link removes you from every list, the kept unsubscribed
+// mark). Wording approved by Joseph 2026-12-15, with his change to the
+// rights line ("lets you remove yourself ... in one step").
+export const LAST_UPDATED = '15 December 2026';
 
 // Until real aliases exist, every published address on this site is
 // joe@pennjets.com. privacy@, compliance@, info@ and inquiries@ were all dead
@@ -87,8 +91,9 @@ export const SECTIONS = [
     id: 'newsletter',
     title: 'When you subscribe to the newsletter',
     body: [
-      'Your email address is stored as a contact and added to our Weekly Newsletter list.',
+      'Your email address is stored as a contact and added to our Monthly Market Notes list.',
       'Newsletter emails include an unsubscribe link, and they carry a tracking pixel that records whether the message was opened and whether a link in it was clicked. This is the one place we measure something against an individual rather than a session. Unsubscribing stops both the messages and the measurement.',
+      'The unsubscribe link removes you from all of our mailing lists, not only this one. We keep your address marked as unsubscribed, so that it is never sent a campaign again. If you subscribe again yourself, the mark is cleared.',
     ],
   },
   {
@@ -140,7 +145,7 @@ export const SECTIONS = [
     title: 'Asking for a copy, or asking us to delete it',
     body: [
       `Write to ${PRIVACY_EMAIL} and tell us what you want. We will tell you what we hold about you, correct it, or delete it. You do not need to give a reason, and you do not need to be a customer.`,
-      'If you subscribed to the newsletter, the unsubscribe link in any message removes you immediately without writing to anyone.',
+      'If you subscribed to the newsletter, the unsubscribe link in any message lets you remove yourself from all of our mailing lists in one step, without writing to anyone. Your address stays on record, marked as unsubscribed; ask us to delete it and we will remove the record entirely.',
     ],
   },
 ];
