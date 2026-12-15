@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
 // What the year-end banner shows on the days around 1 January, with the clock
-// set (WO-4.63, roadmap 3.4). Times are local, as the banner's are. These pin
-// what the code does today; the wording on those days is Joseph's.
+// set (WO-4.63, roadmap 3.4). Times are local, as the banner's are. The
+// wording on those days is Joseph's; 31 December's line (no longer a 0) is
+// his request of 2026-12-15, the sentence PROPOSED for his approval.
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import * as React from 'react';
@@ -44,8 +45,8 @@ afterEach(async () => {
 describe('the banner on the days around 1 January', () => {
   it.each([
     ['30 Dec 2026 10:00', new Date(2026, 11, 30, 10, 0), 'Days left to close a 2026 acquisition: 1'],
-    ['31 Dec 2026 00:01', new Date(2026, 11, 31, 0, 1), 'Days left to close a 2026 acquisition: 0'],
-    ['31 Dec 2026 23:00', new Date(2026, 11, 31, 23, 0), 'Days left to close a 2026 acquisition: 0'],
+    ['31 Dec 2026 00:01', new Date(2026, 11, 31, 0, 1), 'Last day to close a 2026 acquisition'],
+    ['31 Dec 2026 23:00', new Date(2026, 11, 31, 23, 0), 'Last day to close a 2026 acquisition'],
     ['1 Jan 2027 00:00', new Date(2027, 0, 1, 0, 0), 'Happy New Year!'],
     ['1 Jan 2027 23:59', new Date(2027, 0, 1, 23, 59), 'Happy New Year!'],
     ['2 Jan 2027 00:00', new Date(2027, 0, 2, 0, 0), 'Days left to close a 2027 acquisition: 363'],
@@ -56,10 +57,18 @@ describe('the banner on the days around 1 January', () => {
     expect(bannerText(el)).toBe(text);
   });
 
+  it('a tab left open from 30 to 31 December turns to the last-day line within a minute', async () => {
+    vi.setSystemTime(new Date(2026, 11, 30, 23, 59, 30));
+    const el = await render();
+    expect(bannerText(el)).toBe('Days left to close a 2026 acquisition: 1');
+    await act(async () => { vi.advanceTimersByTime(60 * 1000); });
+    expect(bannerText(el)).toBe('Last day to close a 2026 acquisition');
+  });
+
   it('a tab left open across midnight turns to the greeting within a minute', async () => {
     vi.setSystemTime(new Date(2026, 11, 31, 23, 59, 30));
     const el = await render();
-    expect(bannerText(el)).toBe('Days left to close a 2026 acquisition: 0');
+    expect(bannerText(el)).toBe('Last day to close a 2026 acquisition');
     await act(async () => { vi.advanceTimersByTime(60 * 1000); });
     expect(bannerText(el)).toBe('Happy New Year!');
   });
