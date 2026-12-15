@@ -42,6 +42,19 @@ const cards = (el) => [...el.querySelectorAll('a[data-note-card]')];
 const chips = (el) => [...el.querySelectorAll('button[aria-pressed]')].map((b) => b.textContent.trim());
 const settle = async () => { for (let i = 0; i < 6; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); }); };
 
+// IntersectionObserver as a switch the test throws (WO-4.64).
+let observers = [];
+class FakeIO {
+  constructor(cb) { this.cb = cb; this.targets = []; observers.push(this); }
+  observe(t) { this.targets.push(t); }
+  disconnect() { this.targets = []; observers = observers.filter((o) => o !== this); }
+  unobserve() {}
+}
+const nearEnd = async () => {
+  for (const o of [...observers]) if (o.targets.length) o.cb(o.targets.map((target) => ({ target, isIntersecting: true })));
+  await settle();
+};
+
 let roots = [];
 let release;
 function stubFetch({ hold = false } = {}) {
@@ -54,7 +67,7 @@ function stubFetch({ hold = false } = {}) {
   }));
 }
 
-beforeEach(() => { resetBuildListCache(); vi.spyOn(console, 'error').mockImplementation(() => {}); vi.spyOn(console, 'warn').mockImplementation(() => {}); });
+beforeEach(() => { observers = []; vi.stubGlobal('IntersectionObserver', FakeIO); window.history.replaceState(null, '', '/'); resetBuildListCache(); vi.spyOn(console, 'error').mockImplementation(() => {}); vi.spyOn(console, 'warn').mockImplementation(() => {}); });
 afterEach(async () => {
   for (const { root, el } of roots) { await act(async () => root.unmount()); el.remove(); }
   roots = [];
@@ -88,21 +101,40 @@ describe('the hydrated index', () => {
     expect(cards(el)[0]).toBe(firstCard); // adopted, not rebuilt
     expect(el.textContent).toContain('26 notes');
     expect(chips(el)).toEqual(['All', 'Market Studies', 'Market Notes']);
-    expect([...el.querySelectorAll('button')].some((b) => b.textContent.trim() === 'Load more')).toBe(true);
+    // No button since WO-4.64. The sentinel is in the first render, as it is
+    // in the prerendered HTML (26 notes, ten shown), but nothing is revealed
+    // until the whole list is here: the ten shipped cards are all it holds.
+    expect([...el.querySelectorAll('button')].some((b) => b.textContent.trim() === 'Load more')).toBe(false);
+    expect(html).toContain('data-reveal-sentinel');
+    expect(el.querySelector('[data-reveal-sentinel]')).toBe(firstCard.closest('section').querySelector('[data-reveal-sentinel]'));
+    expect(observers.filter((o) => o.targets.length).length).toBe(0);
     expect(recovered).toEqual([]);
     release();
     await settle();
     expect(recovered).toEqual([]);
   });
 
-  it('the whole list then replaces the first page, and "Load more" shows twenty', async () => {
+  it('the whole list then replaces the first page, and nearing the end shows twenty', async () => {
     stubFetch();
     const { el } = await renderHydrating('/blog');
     await settle();
-    const more = [...el.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Load more');
-    await act(async () => { more.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+    expect(el.querySelector('[data-reveal-sentinel]')).not.toBeNull();
+    await nearEnd();
     expect(cards(el).length).toBe(20);
     expect(el.textContent).toContain('26 notes');
+  });
+
+  it('a remembered count (a reload, or a return from another site) hydrates at ten, then restores the count and the scroll', async () => {
+    const scrolls = [];
+    vi.spyOn(window, 'scrollTo').mockImplementation((x, y) => { scrolls.push(typeof x === 'object' ? x.top : y); });
+    window.history.replaceState({ pjNotes: { count: 20, scrollY: 1800 } }, '', '/blog');
+    stubFetch();
+    const { el, recovered } = await renderHydrating('/blog');
+    expect(recovered).toEqual([]);
+    await settle();
+    expect(cards(el).length).toBe(20);
+    expect(scrolls).toContain(1800);
+    expect(recovered).toEqual([]);
   });
 
   it('?category= is applied after the hydration render, not during it', async () => {

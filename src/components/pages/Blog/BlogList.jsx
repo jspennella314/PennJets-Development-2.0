@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import Card from '../../common/Card/Card';
 import Button from '../../common/Button/Button';
 import { blogApi } from '../../../services/blogApi';
@@ -8,18 +8,24 @@ import { isHydrating, prerendered, record } from '../../../services/pageData';
 import {
   CATEGORIES, categoryFor, formatNoteDate, hasCategory, noteThumbnail, showsUnderCategory,
 } from '../../../utils/marketNotes';
+import { readListMemory, writeListMemory } from './listMemory';
 
 const NEWSLETTER_API = 'https://www.pennforce.pennjets.com/api/public/newsletter/subscribe';
 
-// Ten cards at a time; "Load more" appends the next ten from the list the
-// page already holds. WO-4.59.
+// Ten cards at a time from the list the page already holds (WO-4.59). Since
+// WO-4.64 there is no button: the next ten appear as the reader nears the end
+// of the list (a sentinel within about one screen of the viewport), or
+// tabs into the last card, until every note is shown.
 export const PAGE_SIZE = 10;
+// How far below the viewport the sentinel counts as "near": one screen.
+export const REVEAL_MARGIN = '0px 0px 100% 0px';
 // Cards whose picture can be on the first screen at some width (one column at
 // 390, three at 1280) load at once; the rest are lazy.
 const EAGER_THUMBNAILS = 3;
 
 const BlogList = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
 
   // A prerendered index carries its first ten notes, the count and the
   // categories that have notes (WO-4.60). The hydration render starts from
@@ -36,7 +42,22 @@ const BlogList = () => {
   // True until the whole list replaces the shipped first page.
   const [partial, setPartial] = useState(() => !!shipped);
   const [loading, setLoading] = useState(() => !shipped);
-  const [visible, setVisible] = useState(PAGE_SIZE);
+  // How many cards are shown. A return to this history entry (Back from a
+  // note) starts from the count it left with; anything else from ten. The
+  // hydration render is always ten, because that is the HTML on the page;
+  // a remembered count is applied straight after it. WO-4.64.
+  const [visible, setVisible] = useState(() => {
+    if (isHydrating()) return PAGE_SIZE;
+    const memory = readListMemory();
+    return memory ? Math.max(PAGE_SIZE, memory.count) : PAGE_SIZE;
+  });
+  // The scroll position to put back once the remembered cards are on the
+  // page; null when there is nothing to restore.
+  const [pendingScroll, setPendingScroll] = useState(() => (isHydrating() ? null : readListMemory()?.scrollY ?? null));
+  // The polite live region's sentence after a reveal.
+  const [announcement, setAnnouncement] = useState('');
+  const sentinelRef = useRef(null);
+  const revealedRef = useRef(false);
 
   // Newsletter form state
   const [email, setEmail] = useState('');
@@ -72,7 +93,7 @@ const BlogList = () => {
   }, [shipped]);
 
   // A chip filters the list already held: one list read per visit, none for
-  // a category and none for "Load more". A note with no category shows under
+  // a category and none for a reveal. A note with no category shows under
   // every chip (plan row S4). Until WO-4.59 each chip was its own
   // ?category= request to the CRM (WO-4.31).
   const posts = activeSlug
@@ -80,12 +101,90 @@ const BlogList = () => {
     : allPosts;
   const shown = posts.slice(0, visible);
   // While only the shipped first page is here, the count is the one it
-  // carried, so "26 notes" and "Load more" do not flicker in.
+  // carried, so "26 notes" does not flicker in.
   const count = partial && !activeSlug ? Math.max(shipped.total, posts.length) : posts.length;
-  const remaining = count - shown.length;
+  // More notes than cards shown: the sentinel is in the page. Read from the
+  // count, which the prerender and the hydration render agree on, so the
+  // static HTML and the first render match.
+  const hasMore = !loading && shown.length < count;
+  // A reveal can happen: the notes are held, not only the shipped first ten.
+  const canReveal = hasMore && !partial && shown.length < posts.length;
 
-  // A different chip starts again at the first ten.
-  useEffect(() => { setVisible(PAGE_SIZE); }, [activeSlug]);
+  // Each history entry is its own list. A chip pushes a new entry and starts
+  // again at ten; Back to an entry this list left restores its count and
+  // scroll. The first entry keeps what the first render chose. WO-4.64.
+  const firstEntry = useRef(true);
+  useEffect(() => {
+    if (!mounted) return;
+    const memory = readListMemory();
+    if (memory) {
+      setVisible(Math.max(PAGE_SIZE, memory.count));
+      setPendingScroll(memory.scrollY);
+    } else if (!firstEntry.current) {
+      setVisible(PAGE_SIZE);
+      setPendingScroll(null);
+    }
+    firstEntry.current = false;
+  }, [mounted, location.key]);
+
+  // Put the scroll back once the remembered cards are rendered.
+  useEffect(() => {
+    if (pendingScroll === null || loading) return;
+    if (shown.length < Math.min(visible, posts.length)) return;
+    // At once, not with the stylesheet's smooth scroll: the reader should
+    // land where they were, not watch the list fly past.
+    window.scrollTo({ top: pendingScroll, left: 0, behavior: 'instant' });
+    setPendingScroll(null);
+  }, [pendingScroll, loading, shown.length, visible, posts.length]);
+
+  // Remember the count and the scroll on this entry, so Back finds them. Not
+  // while a restore is pending: the browser's own scroll on arrival would
+  // overwrite what is about to be put back.
+  const shownRef = useRef(shown.length);
+  shownRef.current = shown.length;
+  const pendingRef = useRef(pendingScroll);
+  pendingRef.current = pendingScroll;
+  const remember = useCallback(() => {
+    if (pendingRef.current !== null) return;
+    writeListMemory({ count: shownRef.current, scrollY: window.scrollY });
+  }, []);
+  useEffect(() => {
+    if (!mounted) return undefined;
+    let timer;
+    const onScroll = () => { clearTimeout(timer); timer = setTimeout(remember, 120); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { clearTimeout(timer); window.removeEventListener('scroll', onScroll); };
+  }, [mounted, remember]);
+  useEffect(() => { if (mounted && !loading) remember(); }, [mounted, loading, shown.length, remember]);
+
+  const revealMore = useCallback(() => {
+    revealedRef.current = true;
+    setVisible((v) => v + PAGE_SIZE);
+  }, []);
+
+  // Say what a reveal added, once, politely.
+  useEffect(() => {
+    if (!revealedRef.current) return;
+    revealedRef.current = false;
+    setAnnouncement(`Showing ${shown.length} of ${count} Market Notes`);
+  }, [shown.length, count]);
+
+  // The sentinel after the last card. Re-armed after every reveal, so if it
+  // is still within a screen the next ten follow. Never in the prerender,
+  // whose index carries the first ten only. Without IntersectionObserver,
+  // every note is shown.
+  useEffect(() => {
+    if (!mounted || !canReveal || pendingScroll !== null) return undefined;
+    if (window.__pjPrerendering) return undefined;
+    if (!('IntersectionObserver' in window)) { setVisible(posts.length); return undefined; }
+    const el = sentinelRef.current;
+    if (!el) return undefined;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); revealMore(); }
+    }, { rootMargin: REVEAL_MARGIN });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [mounted, canReveal, pendingScroll, shown.length, posts.length, revealMore]);
 
   const selectCategory = (slug) => {
     setSearchParams(slug ? { category: slug } : {}, { replace: false });
@@ -219,16 +318,22 @@ const BlogList = () => {
             </div>
           ) : (
             <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* One list, in reading order (WO-4.64). */}
+            <ul role="list" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {shown.map((post, index) => (
-                // The whole card is one real link: hover, middle-click,
-                // long-press and a crawler all get /blog/<slug>. Nothing
-                // inside it takes focus, so it is one focus stop. WO-4.59.
+                <li key={post.id}>
+                {/* The whole card is one real link: hover, middle-click,
+                    long-press and a crawler all get /blog/<slug>. Nothing
+                    inside it takes focus, so it is one focus stop. WO-4.59.
+                    Tabbing into the last card shown reveals the next ten, so
+                    the keyboard reaches every note before the footer; a click
+                    keeps the count and scroll for Back. WO-4.64. */}
                 <Link
-                  key={post.id}
                   to={`/blog/${post.slug}`}
                   data-note-card
-                  className="group block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
+                  onClick={remember}
+                  onFocus={canReveal && index === shown.length - 1 ? revealMore : undefined}
+                  className="group block h-full rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
                 >
                   <Card className="h-full overflow-hidden">
                     {/* The 1200x630 crop when the note has one, else the
@@ -278,23 +383,20 @@ const BlogList = () => {
                     </div>
                   </Card>
                 </Link>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            {/* The next ten, from the list already in the page. */}
-            {remaining > 0 && (
-              <div className="mt-10 text-center">
-                <button
-                  type="button"
-                  onClick={() => setVisible((n) => n + PAGE_SIZE)}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-primary-600 px-6 text-sm font-medium text-primary-600 hover:bg-primary-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
-                >
-                  Load more
-                </button>
-              </div>
-            )}
+            {/* The sentinel: within a screen of it, the next ten appear. Gone
+                at the true end, so the newsletter and the footer follow the
+                last card with nothing in between. */}
+            {hasMore && <div ref={sentinelRef} data-reveal-sentinel aria-hidden="true" className="h-px" />}
             </>
           )}
+
+          {/* Announces each reveal; always in the page, so the first one is
+              heard. */}
+          <p className="sr-only" role="status" aria-live="polite" data-reveal-status>{announcement}</p>
         </div>
       </section>
       </div>
