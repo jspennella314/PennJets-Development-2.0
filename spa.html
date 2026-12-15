@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- keywords and author are set per route by Helmet, in PageMeta and, for a
+         Market Note, in BlogArticle. They were static here as well, so a note
+         page served two of each and they disagreed. WO-4.23. Google has not
+         used the keywords meta for ranking since 2009; nothing replaced it. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://www.pennforce.pennjets.com">
+
+    <!-- A reader who dismissed this year's countdown banner never sees the
+         prerendered one flash: the class hides it and docks the header at 0
+         (src/index.css) before the app mounts. The key is Header.jsx's.
+         The two chrome heights the prerender measured at desktop width are
+         dropped too, so the first paint uses the stylesheet's per-width
+         values and a phone does not see the header move when the app
+         measures. WO-4.49. -->
+    <script>
+      try {
+        document.documentElement.style.removeProperty('--pj-banner-h');
+        document.documentElement.style.removeProperty('--pj-header-h');
+        if (localStorage.getItem('pj.banner.' + new Date().getFullYear() + '.dismissed') === '1') {
+          document.documentElement.classList.add('pj-banner-dismissed');
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- Start Single Page Apps for GitHub Pages -->
+    <script type="text/javascript">
+      // Single Page Apps for GitHub Pages
+      // MIT License
+      // https://github.com/rafgraph/spa-github-pages
+      // This script checks to see if a redirect is present in the query string,
+      // converts it back into the correct url and adds it to the
+      // browser's history using window.history.replaceState(...),
+      // which won't cause the browser to attempt to load the new url.
+      // When the single page app is loaded further down in this file,
+      // the correct url will be waiting in the browser's history for
+      // the single page app to route accordingly.
+      // Penn Jets: 404.html now lands on /spa.html (the bare shell, WO-4.63);
+      // the old form, /?/, still decodes, so a cached 404.html keeps working.
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.replace(/\/(spa\.html)?$/, '') + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <!-- End Single Page Apps for GitHub Pages -->
+
+    <!-- Google Ads tag, AW-18544502023 (WO-4.56; the cookie and privacy
+         policies describe it). After the WO-4.49 chrome script, so first
+         paint is unchanged, and after the SPA redirect above, so a deep link
+         is counted at its real address rather than GitHub's /?/ form.
+         Conversions are sent from src/content/googleAds.js only.
+         allow_ad_personalization_signals false: no remarketing audience is
+         built from this site. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18544502023"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-18544502023', { allow_ad_personalization_signals: false });
+    </script>
+    <script type="module" crossorigin src="/assets/index-4451573c.js"></script>
+    <link rel="stylesheet" href="/assets/index-0ebd073f.css">
+      <title data-rh="true">Penn Jets | Private Jet Brokerage &amp; Aviation Consulting</title>
+    <meta data-rh="true" name="description" content="Independent aircraft brokerage and consulting from Teterboro and the New York metro area. Buy, sell, or charter with someone who shows you the numbers.">
+    <link data-rh="true" rel="canonical" href="https://www.pennjets.com/">
+    <meta data-rh="true" property="og:site_name" content="Penn Jets">
+    <meta data-rh="true" property="og:type" content="website">
+    <meta data-rh="true" property="og:title" content="Penn Jets | Private Jet Brokerage &amp; Aviation Consulting">
+    <meta data-rh="true" property="og:description" content="Independent aircraft brokerage and consulting from Teterboro and the New York metro area. Buy, sell, or charter with someone who shows you the numbers.">
+    <meta data-rh="true" property="og:url" content="https://www.pennjets.com/">
+    <meta data-rh="true" property="og:image" content="https://www.pennjets.com/images/og-card.png">
+    <meta data-rh="true" name="twitter:card" content="summary_large_image">
+    <meta data-rh="true" name="twitter:title" content="Penn Jets | Private Jet Brokerage &amp; Aviation Consulting">
+    <meta data-rh="true" name="twitter:description" content="Independent aircraft brokerage and consulting from Teterboro and the New York metro area. Buy, sell, or charter with someone who shows you the numbers.">
+    <meta data-rh="true" name="twitter:image" content="https://www.pennjets.com/images/og-card.png">
+    <meta data-rh="true" name="robots" content="noindex">
+  </head>
+  <body>
+    <div id="root"></div>
+    
+  </body>
+</html>
