@@ -3,12 +3,39 @@ wo: WO-4.65
 terminal: T4
 model: claude-opus-5-5
 tested_against: "site/wo-4.65-policy-opt-out 4adc709 (the order) + 7d649c0 (cache) on origin/main e8b4b53 (PR #26's merge); touched tests: npx vitest run on privacyNewsletter, privacyLeadAds and policyHosts (3 files, 12 passed); eslint exit 0; npm run build exit 0 (vite build + postbuild + prerender, 44 of 44 routes); no full suite (T3 is the other builder); captures by Playwright: after = the built dist served by vite preview on :4174 with every non-local request aborted, before = the live https://www.pennjets.com/privacy-policy read 2026-12-15 with Google's tag blocked"
-status: built and pushed on site/wo-4.65-policy-opt-out; NEEDS JOSEPH: every changed sentence is proposed, not final; merge only after his approval and when WO-3.70 is live
+status: wording APPROVED by Joseph 2026-12-15 with one change (below); branch ready for his PR; WO-3.70 live since 2026-12-11, so nothing holds the merge
 ---
 
 # WO-4.65 report: the privacy policy describes the newsletter opt-out as it works after WO-3.70
 
-## Needs Joseph: the sentences, before and after
+## Approval (2026-12-15)
+
+Joseph approved the wording with one change and one decision:
+
+1. **The rights line** now reads "…the unsubscribe link in any message **lets you remove yourself from all of our mailing lists in one step**, without writing to anyone." It replaces "removes you from all of our mailing lists immediately, without writing to anyone".
+2. **Kept:** "ask us to delete it and we will remove the record entirely."
+3. **Kept:** "never sent a campaign again". **The section title is left as it is.**
+
+WO-3.70 has been live since 11 December, so the merge waits on nothing.
+
+The approved text, as committed, is the proposed text below with change 1 applied. The rights line as it now ships:
+
+> If you subscribed to the newsletter, the unsubscribe link in any message lets you remove yourself from all of our mailing lists in one step, without writing to anyone. Your address stays on record, marked as unsubscribed; ask us to delete it and we will remove the record entirely.
+
+The approval commit is the one after `04689c8`. It holds the copy change, the pinning test, the regenerated draft, and the approval note in both files' comments. The cache refresh is in its own commit: the CRM now has 30 notes. The rebuild was the one build for that commit:
+
+```
+touched tests: Test Files 3 passed (3), Tests 12 passed (12), exit 0
+eslint exit 0
+npm run build exit 0
+[postbuild] article bodies: 29 from cache, 1 fetched (each fetch writes one ContentAnalytics row; reuse writes none)
+[prerender] 45 of 45 routes rendered in 69.2s, 281,682 characters of body text added
+[prerender] 45 Google Ads tag request(s) blocked; none reached Google.
+```
+
+`dist/privacy-policy.html` contains the approved rights line once, and the old phrase and "Weekly Newsletter" zero times. `wo-4.65-rights-after-390.png` and `-1280.png` were re-taken from this build: the DOM text matched, with 0 overflow and 0 page errors. The other captures are unaffected.
+
+## As first proposed: the sentences, before and after
 
 **Every sentence below is a proposal.** It carries only the four facts in the order, with no claim of T4's own. Joseph approves or rewrites the text, and the PR merges only after that and once WO-3.70 is live.
 
