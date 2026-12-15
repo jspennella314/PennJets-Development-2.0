@@ -8,7 +8,6 @@ import AircraftListing from './components/pages/AircraftListing/AircraftListing'
 import Contact from './components/pages/Contact/Contact';
 import BlogList from './components/pages/Blog/BlogList';
 import BlogArticle from './components/pages/Blog/BlogArticle';
-import Gallery from './components/pages/Gallery/Gallery';
 import PennShare from './components/pages/PennShare/PennShare';
 import Charter from './components/pages/Charter/Charter';
 import Buy from './components/pages/Buy/Buy';
@@ -31,9 +30,10 @@ function App() {
         <ScrollToTop />
         <div className="min-h-screen flex flex-col">
           <Header />
-          {/* The sticky bar's measured height (71 px at 390) plus the safe-area
+          {/* The sticky bar's measured height (75 px at 390 since its labels went
+              to 16 px in WO-4.63; 71 before) plus the safe-area
               inset. WO-4.49. */}
-          <main className="flex-1 pb-[calc(72px+env(safe-area-inset-bottom))]">
+          <main className="flex-1 pb-[calc(76px+env(safe-area-inset-bottom))]">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
@@ -56,7 +56,10 @@ function App() {
               <Route path="/contact" element={<Contact />} />
               <Route path="/blog" element={<BlogList />} />
               <Route path="/blog/:slug" element={<BlogArticle />} />
-              <Route path="/gallery" element={<Gallery />} />
+              {/* The image library page is removed (Joseph, Round 7 plan,
+                  decision 6). Old links land on the home page; the pictures
+                  under /images/Gallery/ stay, Market Notes use them. WO-4.63. */}
+              <Route path="/gallery" element={<Navigate to="/" replace />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms-of-service" element={<TermsOfService />} />
               <Route path="/cookie-policy" element={<CookiePolicy />} />

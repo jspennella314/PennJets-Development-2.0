@@ -137,7 +137,7 @@ const BlogList = () => {
         setSubmitStatus({ type: 'success', message: 'Thank you for subscribing!' });
         setEmail('');
       } else {
-        setSubmitStatus({ type: 'error', message: data.error || 'Subscription failed. Please try again.' });
+        setSubmitStatus({ type: 'error', message: 'Subscription failed. Please try again.' }); // never the CRM's raw error field (WO-4.63)
       }
     } catch (error) {
       setSubmitStatus({ type: 'error', message: 'Network error. Please try again.' });
@@ -164,7 +164,7 @@ const BlogList = () => {
             <button
               onClick={() => selectCategory(null)}
               aria-pressed={!activeSlug}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`min-h-[44px] px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                 !activeSlug
                   ? 'bg-primary-600 text-white'
                   : 'bg-white text-gray-600 hover:bg-primary-50 hover:text-primary-600'
@@ -177,7 +177,7 @@ const BlogList = () => {
                 key={category.slug}
                 onClick={() => selectCategory(category.slug)}
                 aria-pressed={activeSlug === category.slug}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                className={`min-h-[44px] px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   activeSlug === category.slug
                     ? 'bg-primary-600 text-white'
                     : 'bg-white text-gray-600 hover:bg-primary-50 hover:text-primary-600'

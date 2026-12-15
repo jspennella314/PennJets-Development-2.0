@@ -61,7 +61,7 @@ export const ListingDetail = ({ listing, navigate }) => {
           <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2">
             {listing.images.map((src, i) => (
               <div key={src} className={`aspect-video bg-gray-200 rounded-lg overflow-hidden${i === 0 ? ' md:col-span-2' : ''}`}>
-                <img src={src} alt={i === 0 ? name : ''} loading={i === 0 ? 'eager' : 'lazy'} className="w-full h-full object-cover" />
+                <img src={src} alt={i === 0 ? name : ''} width={1600} height={900} loading={i === 0 ? 'eager' : 'lazy'} className="w-full h-full object-cover" />
               </div>
             ))}
           </div>

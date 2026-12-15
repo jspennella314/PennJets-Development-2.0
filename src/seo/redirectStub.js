@@ -9,7 +9,8 @@
 // The same template serves a retired site page: /services, gone since
 // WO-4.53, answered 404 from Pages before the SPA could send it on. Its stub
 // goes to the home page's paths section, noindex. WO-4.54 Part 2 addendum,
-// built in WO-4.56's pre-PR commit.
+// built in WO-4.56's pre-PR commit. /gallery, removed in WO-4.63, goes to the
+// home page the same way.
 
 import { SITE_URL } from './siteMeta.js';
 
@@ -55,6 +56,16 @@ export function servicesStubHtml() {
     title: 'Penn Jets',
     base: `${SITE_URL}/`,
     hash: '#paths',
+    noindex: true,
+    moved: 'This page has moved:',
+  });
+}
+
+// The removed /gallery page, written to dist/gallery.html. WO-4.63.
+export function galleryStubHtml() {
+  return stubHtml({
+    title: 'Penn Jets',
+    base: `${SITE_URL}/`,
     noindex: true,
     moved: 'This page has moved:',
   });

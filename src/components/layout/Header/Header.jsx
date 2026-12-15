@@ -166,6 +166,8 @@ const Header = () => {
             <img
               src="/images/pennjets-logo-192.png"
               alt="Penn Jets"
+              width={192}
+              height={192}
               className="h-12 lg:h-16 w-auto"
               style={{ filter: 'brightness(0) saturate(100%)' }}
             />

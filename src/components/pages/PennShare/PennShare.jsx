@@ -203,6 +203,8 @@ const PennShare = () => {
                 <img
                   src="/images/PENNSHARE/PREMIER-1A.jpg"
                   alt="2006 Beechcraft Premier 1A"
+                  width={1536}
+                  height={1024}
                   className="w-full h-96 object-cover"
                   onError={(e) => {
                     e.target.src = '/api/placeholder/600/400';
@@ -247,6 +249,8 @@ const PennShare = () => {
                   <img
                     src="/images/PENNSHARE/PREMIER-1A.jpg"
                     alt="Premier 1A Interior Details"
+                    width={1536}
+                    height={1024}
                     className="w-full h-32 object-cover hover:scale-105 transition-transform"
                     onError={(e) => {
                       e.target.src = '/api/placeholder/400/200';
@@ -282,7 +286,7 @@ const PennShare = () => {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <label className="block">
-                  <span className="block text-sm font-medium text-gray-700 mb-2">Full Name *</span>
+                  <span className="block text-base font-medium text-gray-700 mb-2">Full Name *</span>
                   <input
                     type="text"
                     name="name"
@@ -295,7 +299,7 @@ const PennShare = () => {
                   />
                 </label>
                 <label className="block">
-                  <span className="block text-sm font-medium text-gray-700 mb-2">Email Address *</span>
+                  <span className="block text-base font-medium text-gray-700 mb-2">Email Address *</span>
                   <input
                     type="email"
                     name="email"
@@ -312,7 +316,7 @@ const PennShare = () => {
               <div className="grid md:grid-cols-2 gap-6">
                 <MoreFields summary="Add phone and share size">
                   <label className="block">
-                    <span className="block text-sm font-medium text-gray-700 mb-2">Phone Number</span>
+                    <span className="block text-base font-medium text-gray-700 mb-2">Phone Number</span>
                     <input
                       type="tel"
                       name="phone"
@@ -324,7 +328,7 @@ const PennShare = () => {
                     />
                   </label>
                   <label className="block">
-                    <span className="block text-sm font-medium text-gray-700 mb-2">Interest Level</span>
+                    <span className="block text-base font-medium text-gray-700 mb-2">Interest Level</span>
                     <select
                       name="interest"
                       value={formData.interest}
@@ -342,7 +346,7 @@ const PennShare = () => {
               </div>
 
               <label className="block">
-                <span className="block text-sm font-medium text-gray-700 mb-2">Additional Comments</span>
+                <span className="block text-base font-medium text-gray-700 mb-2">Additional Comments</span>
                 <textarea
                   name="comments"
                   rows={4}
@@ -355,7 +359,7 @@ const PennShare = () => {
 
               {/* The whole row is the target, 44 px tall, the box 20 px
                   (WO-4.47 row 7). WO-4.50. */}
-              <label htmlFor="consent" className="flex min-h-[44px] cursor-pointer items-center gap-3 text-sm text-gray-600">
+              <label htmlFor="consent" className="flex min-h-[44px] cursor-pointer items-center gap-3 text-base text-gray-600">
                 <input
                   type="checkbox"
                   id="consent"

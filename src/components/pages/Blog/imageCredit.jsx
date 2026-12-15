@@ -28,7 +28,9 @@ export function imageCreditContent(attribution) {
   const { credit, sourceUrl, license, licenseLabel, licenseUrl, modified, line } = attribution;
   if (license === AI_GENERATED) return line || null;
   if (!credit) return line || null;
-  const linkClass = 'underline decoration-gray-300 underline-offset-2 hover:text-gray-700';
+  // Each link is a 44 px target: 14 px above and below a 16 px line
+  // (WO-4.63, S7).
+  const linkClass = 'inline-block py-[14px] underline decoration-gray-300 underline-offset-2 hover:text-gray-700';
   const licensed = Boolean(licenseUrl && licenseLabel);
   return (
     <>

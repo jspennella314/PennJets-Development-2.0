@@ -51,19 +51,19 @@ const Consulting = () => {
           <form onSubmit={handleSubmit} className="rounded-2xl border p-6 shadow-sm lg:col-span-2">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className="text-sm font-medium">Name *</span>
+                <span className="text-base font-medium">Name *</span>
                 <input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={inputClass} />
               </label>
               <label className="block">
-                <span className="text-sm font-medium">Email *</span>
+                <span className="text-base font-medium">Email *</span>
                 <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" className={inputClass} />
               </label>
               <label className="block sm:col-span-2">
-                <span className="text-sm font-medium">Phone</span>
+                <span className="text-base font-medium">Phone</span>
                 <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" className={inputClass} />
               </label>
               <label className="block sm:col-span-2">
-                <span className="text-sm font-medium">What do you need help with? *</span>
+                <span className="text-base font-medium">What do you need help with? *</span>
                 <textarea
                   required
                   rows={6}
@@ -76,7 +76,7 @@ const Consulting = () => {
             </div>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs text-gray-500">By submitting, you agree to be contacted by Penn Jets about this request.</p>
+              <p className="text-base text-gray-500">By submitting, you agree to be contacted by Penn Jets about this request.</p>
               {/* No gate on Send: name, email and the need carry `required`,
                   so an empty one gets the browser's message at the field
                   instead of a grey button that says nothing (WO-4.47 row 2).
@@ -104,7 +104,7 @@ const Consulting = () => {
 
           <aside className="rounded-2xl border p-6 shadow-sm">
             <h2 className="text-base font-semibold">What we advise on</h2>
-            <ul className="mt-4 space-y-2 text-sm text-gray-700">
+            <ul className="mt-4 space-y-2 text-base text-gray-700">
               {/* Joseph's three (WO-4.53, approved 2026-10-28). The four
                   bullets before folded in: selection and mission fit into
                   fleet planning, cost and structure into ownership analysis,

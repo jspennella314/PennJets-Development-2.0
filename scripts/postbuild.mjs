@@ -22,11 +22,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  SITE_URL, SITE_NAME, DEFAULT_IMAGE, STATIC_ROUTES, ROUTES,
+  SITE_URL, SITE_NAME, DEFAULT_IMAGE, DEFAULT_TITLE, DEFAULT_DESCRIPTION, STATIC_ROUTES, ROUTES,
   canonicalFor, absoluteImage, articleMeta, isAllowedImage,
 } from '../src/seo/siteMeta.js';
 import { fetchAllPosts } from '../src/services/blogPaging.js';
-import { redirectStubs, servicesStubHtml } from '../src/seo/redirectStub.js';
+import { redirectStubs, servicesStubHtml, galleryStubHtml } from '../src/seo/redirectStub.js';
 
 const DIST = path.resolve('dist');
 const CRM = (process.env.VITE_CRM_API_URL || 'https://www.pennforce.pennjets.com').replace(/\/$/, '');
@@ -82,6 +82,18 @@ for (const route of Object.keys(ROUTES)) {
   writeFile(rel, renderShell(meta));
   written.push(rel);
 }
+
+// ---- the deep-link landing page -------------------------------------------
+// 404.html sends an address with no file of its own here (/spa.html?/path),
+// and index.html's decode script puts the real path back before the app
+// starts. It is the shell with no prerendered body, so a 404 or a note newer
+// than this build no longer lands on the home page's markup and starts its
+// hero video and pictures. noindex; not a route, never in the sitemap, and
+// prerender leaves it alone. WO-4.63.
+writeFile('spa.html', renderShell({
+  title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, url: canonicalFor('/'),
+  image: absoluteImage(DEFAULT_IMAGE), type: 'website', noindex: true,
+}));
 
 // ---- Market Notes from the CRM -------------------------------------------
 //
@@ -337,6 +349,9 @@ for (const post of posts) {
   // The retired /services page (WO-4.53) to the home page's paths, noindex.
   writeFile('services.html', servicesStubHtml());
   console.log('[postbuild] wrote the /services stub -> /#paths');
+  // The removed /gallery page (WO-4.63) to the home page, noindex.
+  writeFile('gallery.html', galleryStubHtml());
+  console.log('[postbuild] wrote the /gallery stub -> /');
 }
 
 // ---- sitemap ---------------------------------------------------------------

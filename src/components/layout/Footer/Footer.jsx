@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FaInstagram, FaFacebookF, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
-import { HiPhotograph } from 'react-icons/hi';
 import usePrerenderedState from '../../../hooks/usePrerenderedState';
 
 const Footer = () => {
@@ -12,7 +11,6 @@ const Footer = () => {
 
   // Map icon components
   const iconMap = {
-    gallery: <HiPhotograph className="w-4 h-4" />,
     instagram: <FaInstagram className="w-4 h-4" />,
     facebook: <FaFacebookF className="w-4 h-4" />,
     linkedin: <FaLinkedinIn className="w-4 h-4" />,
@@ -77,9 +75,11 @@ const Footer = () => {
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto container-padding">
         <div className="py-12 lg:py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
+          {/* Two columns of links on a phone, the company block across both
+              (WO-4.63, S7). */}
+          <div className="grid grid-cols-2 lg:grid-cols-6 gap-x-6 gap-y-8 lg:gap-8">
             {/* Company Info */}
-            <div className="lg:col-span-2">
+            <div className="col-span-2">
               <Link to="/" className="flex items-center space-x-2 mb-4">
                 <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
                   <span className="text-white font-bold text-lg">P</span>
@@ -99,7 +99,9 @@ const Footer = () => {
             {footerSections.map((section) => (
               <div key={section.title}>
                 <h3 className="text-lg font-semibold mb-4">{section.title}</h3>
-                <ul className="space-y-3">
+                {/* Each link is a row at least 44 px high (WO-4.63, S7); the rows
+                    replace the 12 px gaps that spaced them before. */}
+                <ul>
                   {section.links.map((link) => (
                     <li key={link.name}>
                       {link.external ? (
@@ -107,7 +109,7 @@ const Footer = () => {
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-gray-400 hover:text-white transition-colors flex items-center gap-2"
+                          className="text-gray-400 hover:text-white transition-colors flex min-h-[44px] items-center gap-2"
                         >
                           {link.iconKey && iconMap[link.iconKey]}
                           {link.name}
@@ -115,7 +117,7 @@ const Footer = () => {
                       ) : (
                         <Link
                           to={link.href}
-                          className="text-gray-400 hover:text-white transition-colors flex items-center gap-2"
+                          className="text-gray-400 hover:text-white transition-colors flex min-h-[44px] items-center gap-2"
                         >
                           {link.iconKey && iconMap[link.iconKey]}
                           {link.name}

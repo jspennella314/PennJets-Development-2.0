@@ -64,43 +64,43 @@ const Sell = () => {
           <form onSubmit={handleSubmit} className="rounded-2xl border p-6 shadow-sm lg:col-span-2">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className="text-sm font-medium">Name *</span>
+                <span className="text-base font-medium">Name *</span>
                 <input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={inputClass} />
               </label>
               <label className="block">
-                <span className="text-sm font-medium">Email *</span>
+                <span className="text-base font-medium">Email *</span>
                 <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" className={inputClass} />
               </label>
               <label className="block">
-                <span className="text-sm font-medium">Make</span>
+                <span className="text-base font-medium">Make</span>
                 <input value={make} onChange={(e) => setMake(e.target.value)} placeholder="Beechcraft" className={inputClass} />
               </label>
               <label className="block">
-                <span className="text-sm font-medium">Model</span>
+                <span className="text-base font-medium">Model</span>
                 <input value={model} onChange={(e) => setModel(e.target.value)} placeholder="Premier 1A" className={inputClass} />
               </label>
               <label className="block">
-                <span className="text-sm font-medium">Year</span>
+                <span className="text-base font-medium">Year</span>
                 <input type="number" min={1950} max={2100} value={year} onChange={(e) => setYear(e.target.value)} placeholder="2006" className={inputClass} />
               </label>
               <MoreFields summary="Add phone, total time and location">
                 <label className="block sm:col-span-2">
-                  <span className="text-sm font-medium">Phone</span>
+                  <span className="text-base font-medium">Phone</span>
                   <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" className={inputClass} />
                 </label>
                 <label className="block">
-                  <span className="text-sm font-medium">Total time</span>
+                  <span className="text-base font-medium">Total time</span>
                   <input value={totalTime} onChange={(e) => setTotalTime(e.target.value)} placeholder="4,200 hours" className={inputClass} />
                 </label>
                 <label className="block sm:col-span-2">
-                  <span className="text-sm font-medium">Location</span>
+                  <span className="text-base font-medium">Location</span>
                   <input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Teterboro, NJ" className={inputClass} />
                 </label>
               </MoreFields>
             </div>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs text-gray-500">By submitting, you agree to be contacted by Penn Jets about this aircraft.</p>
+              <p className="text-base text-gray-500">By submitting, you agree to be contacted by Penn Jets about this aircraft.</p>
               {/* No gate on Send: name and email carry `required`, so an empty
                   one gets the browser's message at the field instead of a grey
                   button that says nothing (WO-4.47 row 2). WO-4.50. */}
@@ -127,7 +127,7 @@ const Sell = () => {
 
           <aside className="rounded-2xl border p-6 shadow-sm">
             <h2 className="text-base font-semibold">How selling with Penn Jets works</h2>
-            <ol className="mt-4 space-y-3 text-sm text-gray-700">
+            <ol className="mt-4 space-y-3 text-base text-gray-700">
               <li className="flex gap-3"><span className="font-semibold">1.</span><span>We review the aircraft, its logs and its position in the current market.</span></li>
               <li className="flex gap-3"><span className="font-semibold">2.</span><span>We agree an asking price and a plan, and take it to buyers. Photography of the aircraft, taken by Penn Jets or arranged locally.</span></li>
               <li className="flex gap-3"><span className="font-semibold">3.</span><span>We manage the offer, inspection and closing with you.</span></li>

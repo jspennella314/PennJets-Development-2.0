@@ -326,6 +326,8 @@ const BlogArticle = () => {
                 <img
                   src={heroImage}
                   alt=""
+                  width={1600}
+                  height={900}
                   className="h-full w-full object-cover"
                   onError={(e) => { e.target.style.display = 'none'; }}
                 />
@@ -410,7 +412,7 @@ const BlogArticle = () => {
               <Card>
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label htmlFor="note-name" className="mb-1 block text-sm font-medium text-gray-700">Name *</label>
+                    <label htmlFor="note-name" className="mb-1 block text-base font-medium text-gray-700">Name *</label>
                     <input
                       id="note-name"
                       type="text"
@@ -422,7 +424,7 @@ const BlogArticle = () => {
                     />
                   </div>
                   <div>
-                    <label htmlFor="note-email" className="mb-1 block text-sm font-medium text-gray-700">Email *</label>
+                    <label htmlFor="note-email" className="mb-1 block text-base font-medium text-gray-700">Email *</label>
                     <input
                       id="note-email"
                       type="email"
@@ -434,7 +436,7 @@ const BlogArticle = () => {
                     />
                   </div>
                   <div>
-                    <label htmlFor="note-phone" className="mb-1 block text-sm font-medium text-gray-700">Phone</label>
+                    <label htmlFor="note-phone" className="mb-1 block text-base font-medium text-gray-700">Phone</label>
                     <input
                       id="note-phone"
                       type="tel"
@@ -445,7 +447,7 @@ const BlogArticle = () => {
                     />
                   </div>
                   <div>
-                    <label htmlFor="note-message" className="mb-1 block text-sm font-medium text-gray-700">Message *</label>
+                    <label htmlFor="note-message" className="mb-1 block text-base font-medium text-gray-700">Message *</label>
                     <textarea
                       id="note-message"
                       rows={4}
