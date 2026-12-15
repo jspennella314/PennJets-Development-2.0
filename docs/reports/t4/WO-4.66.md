@@ -2,22 +2,29 @@
 wo: WO-4.66
 terminal: T4
 model: claude-opus-5-5
-tested_against: "site/wo-4.66-banner-dismissals d47f6f0, cut from site/banner-last-day f223607 (origin/main is still e8b4b53: neither WO-4.63 nor the banner branch is merged); Header tests 3 files, 77 passed (vitest related on Header.jsx and bannerKeys.js finds no others); eslint exit 0; npm run build exit 0 (44 of 44 routes); captures by Playwright 1.63 with the clock (page.clock) and the stored keys set before any script runs, on dist/ served by a GitHub-Pages-like server, every non-local request aborted; no full suite (T3 is the other builder)"
-status: built and pushed; one PR for Joseph; DATED: must be merged before 31 December; merge after WO-4.63 and site/banner-last-day (this branch contains the latter)
+tested_against: "site/wo-4.66-banner-dismissals d47f6f0, cut from site/banner-last-day f223607, then site main c4da521 (all four PRs merged, live 17:33 UTC) merged in at 3096258 and everything re-run on that tree: Header tests 3 files, 77 passed; eslint exit 0; npm run build exit 0 (44 of 44 routes, 0 CRM fetches); the 10 browser cases the same, the 2 Jan 390 capture byte-identical. First run, on f223607: Header tests 3 files, 77 passed (vitest related on Header.jsx and bannerKeys.js finds no others); eslint exit 0; npm run build exit 0 (44 of 44 routes); captures by Playwright 1.63 with the clock (page.clock) and the stored keys set before any script runs, on dist/ served by a GitHub-Pages-like server, every non-local request aborted; no full suite (T3 is the other builder)"
+status: built and pushed; one PR for Joseph against main c4da521, which it contains; DATED: must be merged before 31 December
 ---
 
 # WO-4.66 report: dismissing "Happy New Year!" no longer hides the 2027 countdown
 
-## Where it is, and the merge order
+## Where it is
 
 | Commit | What |
 |---|---|
 | `d47f6f0` | **The order**: item 1 (two dismissals) and item 2's comments (the 31 December line is approved) |
-| This commit | The report and 10 captures |
+| `698772a` | The report and 10 captures, as first pushed |
+| `3096258` | Site `main` `c4da521` merged in |
+| This commit | This section, updated for `main` |
 
-**Branch:** `site/wo-4.66-banner-dismissals`. **Neither WO-4.63 nor `site/banner-last-day` is merged** (`origin/main` is still `e8b4b53`), so, as the order says, it was cut from **`f223607`**, the head of `site/banner-last-day`. That branch carries WO-4.63.
+**Branch:** `site/wo-4.66-banner-dismissals`.
+- I first cut it from `f223607` (`site/banner-last-day`), because nothing was merged when the order went active.
+- The README's later line says to cut it from site `main` `c4da521`, now that all four PRs are merged and live. `c4da521` contains `f223607`, and the branch was already pushed, so rebasing it would need a force push, which is blocked. Instead **`main` is merged into the branch** (`3096258`, no conflicts).
+- **The PR against `main` shows only WO-4.66:** 18 files (index.html, the four Header files, bannerKeys.js and its test, the banner note, and this report with its captures).
 
-**Merge order:** WO-4.63, then this PR. It contains `site/banner-last-day`, so merging it brings in the 31 December line too. Either merge that branch first or let this one carry it; the history is the same. **It must be merged before 31 December.**
+**Re-run on the merged tree:** tests, lint and one build gave the same results as below (77/77, lint 0, build exit 0, 44 of 44 routes, no CRM fetch). The ten browser cases gave the same answers, and the 2 January capture at 390 is byte-identical to the committed one.
+
+**It must be merged before 31 December.**
 
 ## Item 1: two dismissals
 
