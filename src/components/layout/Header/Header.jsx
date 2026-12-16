@@ -4,6 +4,7 @@ import Button from '../../common/Button/Button';
 import { sendConversion, SEND_TO_CALL } from '../../../content/googleAds';
 import usePrerenderedState from '../../../hooks/usePrerenderedState';
 import { isHydrating } from '../../../services/pageData';
+import { NEW_YEAR, COUNTDOWN, dismissKey, isDismissed } from './bannerKeys';
 
 // What the banner says on a given local date. Joseph's wording (2026-09-22);
 // the year is read from the date, never typed. On 1 January, for that day
@@ -13,8 +14,8 @@ import { isHydrating } from '../../../services/pageData';
 // he wants it. WO-4.29.
 //
 // On 31 December the count would read 0 on the last day a deal can close, so
-// the banner says so in words instead (Joseph, 2026-12-15; the sentence is
-// PROPOSED and his to approve before this merges).
+// the banner says so in words instead: "Last day to close a {year}
+// acquisition", Joseph's approved line of 2026-12-15 (WO-4.66 item 2).
 const bannerDateFor = (date) => ({
   year: date.getFullYear(),
   isNewYearsDay: date.getMonth() === 0 && date.getDate() === 1,
@@ -28,12 +29,13 @@ const daysLeftFor = (now) => {
   return Math.max(0, Math.floor((end - now) / (1000 * 60 * 60 * 24)));
 };
 
-// The banner is dismissible, and the choice is kept per year so next year's
-// banner is new. index.html reads the same key before first paint and hides
-// the prerendered banner, so a returning reader never sees it flash. WO-4.49.
-const bannerKey = (year) => `pj.banner.${year}.dismissed`;
-const readDismissed = (year) => {
-  try { return window.localStorage.getItem(bannerKey(year)) === '1'; } catch (e) { return false; }
+// The banner is dismissible, per message and per year: closing "Happy New
+// Year!" hides only the greeting, and closing the countdown hides it for the
+// rest of its year (bannerKeys.js, WO-4.66; WO-4.49 kept one key for both).
+// index.html applies the same rule before first paint and hides the
+// prerendered banner, so a returning reader never sees it flash.
+const safeStorage = () => {
+  try { return window.localStorage; } catch (e) { return null; }
 };
 
 // The chrome's heights live in two custom properties on <html>: the header
@@ -76,7 +78,16 @@ const Header = () => {
   // this browser. WO-4.60.
   const [bannerDate, setBannerDate] = usePrerenderedState('bannerDate', () => bannerDateFor(new Date()));
   const [daysLeft, setDaysLeft] = usePrerenderedState('bannerDaysLeft', () => daysLeftFor(new Date()));
-  const [dismissed, setDismissed] = useState(() => (typeof window === 'undefined' || isHydrating() ? false : readDismissed(new Date().getFullYear())));
+  // Whether stored dismissals may be read yet: not in the hydration render,
+  // which must match the prerendered HTML (index.html's class hides a
+  // dismissed banner until then). Read on every render after that, so a tab
+  // left open from 1 to 2 January shows the countdown after a greeting was
+  // closed. A dismissal from this page view counts even where storage fails.
+  const [canRead, setCanRead] = useState(() => typeof window !== 'undefined' && !isHydrating());
+  const [closed, setClosed] = useState([]);
+  const message = bannerDate.isNewYearsDay ? NEW_YEAR : COUNTDOWN;
+  const messageKey = dismissKey(bannerDate.year, message);
+  const dismissed = closed.includes(messageKey) || (canRead && isDismissed(safeStorage(), bannerDate.year, message));
 
   useEffect(() => {
     const tick = () => {
@@ -85,10 +96,17 @@ const Header = () => {
       setDaysLeft(daysLeftFor(now));
     };
     tick();
-    if (readDismissed(new Date().getFullYear())) setDismissed(true);
+    setCanRead(true);
     const timer = setInterval(tick, 60 * 1000);
     return () => clearInterval(timer);
   }, [setBannerDate, setDaysLeft]);
+
+  // Once the app has read the stored dismissals, its own state decides, so
+  // index.html's pre-paint class goes; before paint, so nothing flashes.
+  // Left in place it would hide a countdown the app means to show. WO-4.66.
+  useLayoutEffect(() => {
+    if (canRead && typeof document !== 'undefined') document.documentElement.classList.remove('pj-banner-dismissed');
+  }, [canRead]);
 
   // The countdown banner is on the home page only (Joseph, 2026-10-20).
   const showBanner = location.pathname === '/' && !dismissed;
@@ -119,11 +137,11 @@ const Header = () => {
   }, []);
 
   const dismissBanner = () => {
-    try { window.localStorage.setItem(bannerKey(bannerDate.year), '1'); } catch (e) { /* private mode: dismissed for this page view */ }
+    try { window.localStorage.setItem(messageKey, '1'); } catch (e) { /* private mode: dismissed for this page view */ }
     // Dock the header now, in the click, so it moves up in the frame the
     // banner leaves, with no gap between them.
     setChromeVar('--pj-banner-h', 0);
-    setDismissed(true);
+    setClosed((keys) => [...keys, messageKey]);
   };
 
   const isActive = (href) => location.pathname === href;
