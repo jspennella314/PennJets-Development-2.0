@@ -104,6 +104,25 @@ The sticky contact bar on phones still reads "Request a Quote"
 (capital Q, `quoteTarget.js`). It is the site-wide bar, outside this
 order, and I left it alone.
 
+## The logo rule (the lead, 12:30 PM)
+
+- The new `/charter` keeps the site header unchanged, with the real
+  `public/images/pennjets-logo-192.png`. It shows at the top of every
+  capture.
+- **The header changes the logo's colour by a filter, on every page:**
+  `Header.jsx:197`, `style={{ filter: 'brightness(0) saturate(100%)' }}`,
+  draws the logo black on the solid white header. It has been there
+  since WO-4.49 (`32848d3`, 2026-10-20). Per the order, I changed
+  nothing.
+- `CLAUDE.md` gains the section "The Penn Jets signature logo always
+  appears (Joseph, 2026-12-16)". **The words are the order's**, not the
+  CRM `CLAUDE.md`'s: that file is outside my read-only scope (only
+  `docs/orders/t4/` and the integration spec), and git commands there
+  are barred. The lead can swap in the exact CRM wording if it differs.
+- The design images: the order says I'm not held on them, so the page is
+  built from the description. If they arrive before the merge, I'll
+  match them where it costs no time and list what differs.
+
 ## The payload (captured from the built page, 390; 1280 identical)
 
 One way, TEB → SCF, chosen by keyboard:
