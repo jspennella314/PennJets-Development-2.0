@@ -2,7 +2,7 @@
 ===== 390 =====
 picker file requested by load+300ms: false
 horizontal scroll check: {"scrollWidth":390,"innerWidth":390} NO horizontal scroll
-picker file fetched after idle: true /assets/lower48-airports-picker-b805d848.json
+picker file fetched after idle: true /assets/lower48-airports-picker-598469a0.json
 first-load requests to other origins (aborted): ["https://www.googletagmanager.com/gtag/js?id=AW-18544502023"]
 no price on the page: true
 From "Teter": ["TEB Teterboro Airport / Teterboro, NJ"]
@@ -10,13 +10,18 @@ From "TEB": ["TEB Teterboro Airport / Teterboro, NJ"]
 From "KTEB": ["TEB Teterboro Airport / Teterboro, NJ"]
 To "PBI": ["DJT President Donald J. Trump International Airport / West Palm Beach, FL formerly PBI"]
 To "SCF": ["SDL Scottsdale Airport / Scottsdale, AZ"]
-To "Ocean Reef": ["07FA Ocean Reef Club Airport / Key Largo, FL"]
-To "Hamptons": []
-To "Manhattan": ["MHK Manhattan Regional Airport / Manhattan, KS"]
+To "Ocean Reef": ["07FA Ocean Reef Club Airport / Key Largo, FL Florida Keys","MTH Florida Keys Marathon International Airport / Marathon, FL Florida Keys","EYW Key West International Airport / Key West, FL Florida Keys"]
+To "Hamptons": ["JPX Town of East Hampton Airport / East Hampton, NY Hamptons","FOK Francis S Gabreski Airport / Westhampton Beach, NY Hamptons"]
+To "Manhattan": ["TEB Teterboro Airport / Teterboro, NJ New York","HPN Westchester County Airport / White Plains, NY New York","MMU Morristown Municipal Airport / Morristown, NJ New York","MHK Manhattan Regional Airport / Manhattan, KS"]
+To "NYC": ["TEB Teterboro Airport / Teterboro, NJ New York","HPN Westchester County Airport / White Plains, NY New York","MMU Morristown Municipal Airport / Morristown, NJ New York"]
+To "Charleston": ["JZI Charleston Executive Airport / Johns Island, SC Charleston","CRW Yeager Airport / Charleston, WV","CHQ Mississippi County Airport / Charleston, MO","09M Charleston Municipal Airport / Charleston, MS"]
+To "Pahute": []
 To "Dover": ["ENV Wendover Airport / Wendover, UT","33N Delaware Airpark / Dover/Cheswold, DE"]
 To "Yuma": ["2V6 Yuma Municipal Airport / Yuma, CO"]
 JPX midsize notice: ["Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet."]
 JPX light notice: []
+MTP light notice (sentence not approved, expect none): []
+MTP midsize notice: ["Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Groton New London Airport (GON), 16 nm. We will confirm with the operator, or choose Light jet."]
 aria snapshot, From open: - group "Trip":
   - text: Trip
   - radio "Round trip" [checked]
@@ -30,9 +35,9 @@ aria snapshot, From open: - group "Trip":
   - button "More passengers": +
 - group "Aircraft":
   - text: Aircraft
-  - radio "Light jet Smaller cabin, shorter trips" [checked]
+  - radio "Light jet Smaller cabin, shorter trips"
   - text: Light jet Smaller cabin, shorter trips
-  - radio "Midsize jet More room, more range"
+  - radio "Midsize jet More room, more range" [checked]
   - text: Midsize jet More room, more range
 - text: From
 - combobox "From" [expanded]: Teter
@@ -40,12 +45,13 @@ aria snapshot, From open: - group "Trip":
   - option "TEB Teterboro Airport Teterboro, NJ" [selected]
 - button "Swap From and To"
 - text: To
-- combobox "To": JPX · Town of East Hampton Airport
+- combobox "To": MTP · Montauk Airport
 - text: Depart
 - textbox "Depart"
 - text: Return
 - textbox "Return"
 - button "Request a quote"
+- status: "Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Groton New London Airport (GON), 16 nm. We will confirm with the operator, or choose Light jet."
 keyboard: focus after Depart is 
 keyboard: step 2 heading focused: Where should we send your options?
 conversions after "Request a quote": []
@@ -61,7 +67,7 @@ double press: posts 1 conversions ["AW-18544502023/HfIdCJrgta4dEIfK2opF"]
 ===== 1280 =====
 picker file requested by load+300ms: true
 horizontal scroll check: {"scrollWidth":1280,"innerWidth":1280} NO horizontal scroll
-picker file fetched after idle: true /assets/lower48-airports-picker-b805d848.json
+picker file fetched after idle: true /assets/lower48-airports-picker-598469a0.json
 first-load requests to other origins (aborted): ["https://www.googletagmanager.com/gtag/js?id=AW-18544502023"]
 no price on the page: true
 From "Teter": ["TEB Teterboro Airport / Teterboro, NJ"]
@@ -69,13 +75,18 @@ From "TEB": ["TEB Teterboro Airport / Teterboro, NJ"]
 From "KTEB": ["TEB Teterboro Airport / Teterboro, NJ"]
 To "PBI": ["DJT President Donald J. Trump International Airport / West Palm Beach, FL formerly PBI"]
 To "SCF": ["SDL Scottsdale Airport / Scottsdale, AZ"]
-To "Ocean Reef": ["07FA Ocean Reef Club Airport / Key Largo, FL"]
-To "Hamptons": []
-To "Manhattan": ["MHK Manhattan Regional Airport / Manhattan, KS"]
+To "Ocean Reef": ["07FA Ocean Reef Club Airport / Key Largo, FL Florida Keys","MTH Florida Keys Marathon International Airport / Marathon, FL Florida Keys","EYW Key West International Airport / Key West, FL Florida Keys"]
+To "Hamptons": ["JPX Town of East Hampton Airport / East Hampton, NY Hamptons","FOK Francis S Gabreski Airport / Westhampton Beach, NY Hamptons"]
+To "Manhattan": ["TEB Teterboro Airport / Teterboro, NJ New York","HPN Westchester County Airport / White Plains, NY New York","MMU Morristown Municipal Airport / Morristown, NJ New York","MHK Manhattan Regional Airport / Manhattan, KS"]
+To "NYC": ["TEB Teterboro Airport / Teterboro, NJ New York","HPN Westchester County Airport / White Plains, NY New York","MMU Morristown Municipal Airport / Morristown, NJ New York"]
+To "Charleston": ["JZI Charleston Executive Airport / Johns Island, SC Charleston","CRW Yeager Airport / Charleston, WV","CHQ Mississippi County Airport / Charleston, MO","09M Charleston Municipal Airport / Charleston, MS"]
+To "Pahute": []
 To "Dover": ["ENV Wendover Airport / Wendover, UT","33N Delaware Airpark / Dover/Cheswold, DE"]
 To "Yuma": ["2V6 Yuma Municipal Airport / Yuma, CO"]
 JPX midsize notice: ["Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet."]
 JPX light notice: []
+MTP light notice (sentence not approved, expect none): []
+MTP midsize notice: ["Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Groton New London Airport (GON), 16 nm. We will confirm with the operator, or choose Light jet."]
 aria snapshot, From open: - group "Trip":
   - text: Trip
   - radio "Round trip" [checked]
@@ -89,9 +100,9 @@ aria snapshot, From open: - group "Trip":
   - button "More passengers": +
 - group "Aircraft":
   - text: Aircraft
-  - radio "Light jet Smaller cabin, shorter trips" [checked]
+  - radio "Light jet Smaller cabin, shorter trips"
   - text: Light jet Smaller cabin, shorter trips
-  - radio "Midsize jet More room, more range"
+  - radio "Midsize jet More room, more range" [checked]
   - text: Midsize jet More room, more range
 - text: From
 - combobox "From" [expanded]: Teter
@@ -99,12 +110,13 @@ aria snapshot, From open: - group "Trip":
   - option "TEB Teterboro Airport Teterboro, NJ" [selected]
 - button "Swap From and To"
 - text: To
-- combobox "To": JPX · Town of East Hampton Airport
+- combobox "To": MTP · Montauk Airport
 - text: Depart
 - textbox "Depart"
 - text: Return
 - textbox "Return"
 - button "Request a quote"
+- status: "Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Groton New London Airport (GON), 16 nm. We will confirm with the operator, or choose Light jet."
 keyboard: focus after Depart is 
 keyboard: step 2 heading focused: Where should we send your options?
 conversions after "Request a quote": []

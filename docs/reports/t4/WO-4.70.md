@@ -2,11 +2,11 @@
 wo: WO-4.70
 terminal: T4
 branch: site/wo-4.70-charter (cut from site/wo-4.67-policy-confirm dbe09d1, so one merge carries WO-4.67, WO-4.69 and WO-4.70)
-commit: 5257b88
-tested_against: "5257b88 built with npm run build (exit 0; vite + postbuild + prerender, 44 of 44 routes, 0 CRM calls), dist served by vite preview :4174; Playwright Chromium at 390x844 (touch, mobile) and 1280x900, DPR 1; every request off localhost aborted (registered first), the webhook stubbed to 200 {success:true} or 500; Google's tag aborted, conversions read from window.dataLayer; npx vitest run 35 files, 438 passed; npm run lint exit 0"
+commit: 1d80675
+tested_against: "1d80675 built with npm run build (exit 0; vite + postbuild + prerender, 44 of 44 routes, 0 CRM calls), dist served by vite preview :4174; Playwright Chromium at 390x844 (touch, mobile) and 1280x900, DPR 1; every request off localhost aborted (registered first), the webhook stubbed to 200 {success:true} or 500; Google's tag aborted, conversions read from window.dataLayer; npx vitest run 35 files, 443 passed (1d80675); npm run lint exit 0"
 model: claude-opus-5-5
 date: 2026-12-16
-status: built and pushed; three of Joseph's inputs outstanding (the privacy sentence, the design images, the place list by 2:00 PM); the copy is used as approved
+status: built on the 2026-12-16 data and 54 places, pushed, served for the phone; two of Joseph's sentences not yet approved (privacy: blocks merge; Light notice: does not)
 ---
 
 # WO-4.70 report: the new /charter, the booking bar
@@ -25,21 +25,85 @@ status: built and pushed; three of Joseph's inputs outstanding (the privacy sent
 Compare / PR: https://github.com/jspennella314/PennJets-Development-2.0/compare/main...site/wo-4.70-charter
 (no PR opened: no gh CLI on this machine).
 
-## Still waiting on Joseph (read first)
+## Update, 4:15 PM ET: the 1:20 PM and 4:00 PM additions (read first)
 
-1. **The privacy sentence (item 10).** It's not in the order file yet
-   (checked 12:24 ET), so the `forms` section is unchanged. It goes in
-   as one commit, with its test and draft, the moment the words are
-   added to the order. The PR must not merge without it.
-2. **The design images (Version B at 390 and 1280)** are not in the
-   folder. The page follows the order's description of Version B. When
-   the images arrive I compare them and correct what differs.
-3. **The place list.** If it's not in the folder by 2:00 PM, it ships
-   empty, as the order says. Then **typing "NYC" labels eight airports
-   "formerly NYC"**, which the order calls wrong, and the same goes for
-   WAS, CHI, DTT, MFW, QDF and QHO (WO-4.69 report). A place list that
-   covers those cities fixes it. Without one, the lead could order a
-   fix: a short list of codes that never take the "formerly" label.
+Commit `1d80675`, on top of `0fd5390`.
+
+- **Airport data replaced.** The 2026-12-16 JSON and `build.py` are
+  committed byte for byte. The committed blob hashes are: JSON
+  `598469a09a240175ac9d8534189f65e08dfe7e8fab072743adb75bd0418c6a29`
+  (394,885 bytes), `build.py` `3ee49f8c…`. The CSVs are under
+  `docs/data/airports/`, including `place-names-starter-list.csv`
+  (`a85cc489…`). All seven files match `CHANGES-2026-12-16.md`.
+- **`places.json`** is built from the CSV as the order maps it. It holds
+  54 places and no duplicate names, and `checkPlaces` finds no problem.
+  `suggest` is `{}`, because no note in the CSV names one.
+- **Notice on Light: the logic is built. The sentence is not approved,
+  so nothing shows yet.**
+  - `shortRunwayFor` finds an airport below the Light rule and names the
+    nearest airport that fits a light jet. Montauk (3,246 ft) is the
+    tested case.
+  - `LIGHT_SHORT_RUNWAY_SENTENCE` in `charterTrip.js` is `null`. Until it
+    is filled, Light shows no notice and sends no `Suggested airport`.
+  - When Joseph's words are written into the order as approved, filling
+    the constant is a one-line change.
+- **Privacy sentence: not approved** (checked 4:10 PM: the order still
+  says "use it when the lead writes approved").
+  - `CHARTER_TRIP_SENTENCE` in `privacyPolicy.js` is `null`. The forms
+    section and its draft are unchanged.
+  - Filling it adds the sentence as the forms section's third paragraph.
+    The draft is then regenerated (`node scripts/legal-drafts.mjs`).
+  - **The PR should not merge until it is filled.**
+- **Test expectations that changed:**
+  - The file size, hash and counts: 3,360/2,853/1,726 became
+    3,346/2,841/1,720.
+  - Added: the 15 removed codes are absent; CID and the kept fields are
+    present; no airport carries NYC, WAS, CHI, DTT, MFW, QDF or QHO as a
+    former code.
+  - Added on the shipped list: "NYC" gives TEB, HPN, MMU and nothing
+    else; "Hamptons" gives JPX, FOK; "Manhattan" gives TEB, HPN, MMU,
+    then MHK; "Charleston" gives JZI first and no CHS; the list has 54
+    places.
+  - Added: Light logic on Montauk.
+  - No earlier expectation named CHS or a removed field, so none had to
+    be rewritten.
+  - 443 tests pass in 35 files (was 438). Lint exit 0.
+- **Build** exits 0, with 44 of 44 routes. The JSON is emitted as
+  `assets/lower48-airports-picker-598469a0.json` (gzip 110.31 kB).
+  First-load JS is 384.77 kB (gzip 117.58), up from 380.75. The 4 kB
+  difference is the 54 places, which are bundled.
+- **Evidence re-run on the new build** (`WO-4.70-evidence.txt`;
+  captures replaced, plus `-nyc`, `-charleston` and `-pahute`), at 390
+  and 1280, identical:
+  - NYC: TEB, HPN, MMU, each labelled "New York"; nothing reads
+    "formerly NYC".
+  - Hamptons: JPX, FOK.
+  - Manhattan: TEB, HPN, MMU, then MHK.
+  - Charleston: JZI, then CRW, CHQ, 09M.
+  - Pahute: nothing.
+  - PBI: DJT, labelled "formerly PBI".
+  - The JPX notice shows on Midsize, unchanged. On Light, JPX and MTP
+    show none.
+  - The payloads and conversions are as before. There is no horizontal
+    scroll, and no price.
+- **For Joseph's eye: Montauk on Midsize suggests Groton, CT (GON), 16 nm,
+  across the water.** The CSV gives no `suggest` entry, so distance
+  decides. One `suggest` row (MTP → FOK) would make it Gabreski, 35 nm.
+  It's his call, so I left it out.
+- **Phone copy:** this build is served at
+  **http://172.20.5.154:4174/charter** (`vite preview --host`). The Wi-Fi
+  profile is Public and NordVPN is on, so the phone may not reach it;
+  I changed neither. A request sent from it is a real lead, and only
+  Joseph sends one.
+- **The design images** are still not in the folder. I'm not held on
+  them, per the order.
+
+## Still waiting on Joseph
+
+1. **The privacy sentence** (above). It's a merge blocker.
+2. **The Light notice sentence** (above). It doesn't block the merge:
+   Light simply shows no notice until the words are filled.
+3. The design images (not held).
 
 ## What is built (as on the captures)
 
