@@ -20,8 +20,8 @@ To "Dover": ["ENV Wendover Airport / Wendover, UT","33N Delaware Airpark / Dover
 To "Yuma": ["2V6 Yuma Municipal Airport / Yuma, CO"]
 JPX midsize notice: ["Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet."]
 JPX light notice: []
-MTP light notice (sentence not approved, expect none): []
-MTP midsize notice: ["Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Groton New London Airport (GON), 16 nm. We will confirm with the operator, or choose Light jet."]
+MTP light notice (approved 4:20 PM; expect FOK): ["Montauk Airport (3,246 ft runway) is short for a light jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator."]
+MTP midsize notice: ["Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet."]
 aria snapshot, From open: - group "Trip":
   - text: Trip
   - radio "Round trip" [checked]
@@ -51,7 +51,7 @@ aria snapshot, From open: - group "Trip":
 - text: Return
 - textbox "Return"
 - button "Request a quote"
-- status: "Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Groton New London Airport (GON), 16 nm. We will confirm with the operator, or choose Light jet."
+- status: "Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet."
 keyboard: focus after Depart is 
 keyboard: step 2 heading focused: Where should we send your options?
 conversions after "Request a quote": []
@@ -85,8 +85,8 @@ To "Dover": ["ENV Wendover Airport / Wendover, UT","33N Delaware Airpark / Dover
 To "Yuma": ["2V6 Yuma Municipal Airport / Yuma, CO"]
 JPX midsize notice: ["Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet."]
 JPX light notice: []
-MTP light notice (sentence not approved, expect none): []
-MTP midsize notice: ["Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Groton New London Airport (GON), 16 nm. We will confirm with the operator, or choose Light jet."]
+MTP light notice (approved 4:20 PM; expect FOK): ["Montauk Airport (3,246 ft runway) is short for a light jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator."]
+MTP midsize notice: ["Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet."]
 aria snapshot, From open: - group "Trip":
   - text: Trip
   - radio "Round trip" [checked]
@@ -116,7 +116,7 @@ aria snapshot, From open: - group "Trip":
 - text: Return
 - textbox "Return"
 - button "Request a quote"
-- status: "Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Groton New London Airport (GON), 16 nm. We will confirm with the operator, or choose Light jet."
+- status: "Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet."
 keyboard: focus after Depart is 
 keyboard: step 2 heading focused: Where should we send your options?
 conversions after "Request a quote": []

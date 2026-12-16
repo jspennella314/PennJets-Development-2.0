@@ -2,11 +2,11 @@
 wo: WO-4.70
 terminal: T4
 branch: site/wo-4.70-charter (cut from site/wo-4.67-policy-confirm dbe09d1, so one merge carries WO-4.67, WO-4.69 and WO-4.70)
-commit: 1d80675
-tested_against: "1d80675 built with npm run build (exit 0; vite + postbuild + prerender, 44 of 44 routes, 0 CRM calls), dist served by vite preview :4174; Playwright Chromium at 390x844 (touch, mobile) and 1280x900, DPR 1; every request off localhost aborted (registered first), the webhook stubbed to 200 {success:true} or 500; Google's tag aborted, conversions read from window.dataLayer; npx vitest run 35 files, 443 passed (1d80675); npm run lint exit 0"
+commit: 6b3c6ef
+tested_against: "6b3c6ef built with npm run build (exit 0; vite + postbuild + prerender, 44 of 44 routes, 0 CRM calls), dist served by vite preview :4174; Playwright Chromium at 390x844 (touch, mobile) and 1280x900, DPR 1; every request off localhost aborted (registered first), the webhook stubbed to 200 {success:true} or 500; Google's tag aborted, conversions read from window.dataLayer; npx vitest run 35 files, 446 passed (6b3c6ef); npm run lint exit 0"
 model: claude-opus-5-5
 date: 2026-12-16
-status: built on the 2026-12-16 data and 54 places, pushed, served for the phone; two of Joseph's sentences not yet approved (privacy: blocks merge; Light notice: does not)
+status: HANDED OVER 4:30 PM ET: both of Joseph's sentences in (approved 4:20 PM), MTP -> FOK in; built, tested, pushed, served for the phone
 ---
 
 # WO-4.70 report: the new /charter, the booking bar
@@ -21,11 +21,52 @@ status: built on the 2026-12-16 data and 54 places, pushed, served for the phone
 | `6ddd6de` | WO-4.69: the data, the search, the loader |
 | `cd05994` | "Last updated" reads 16 December 2026 (privacy policy + its draft) |
 | `5257b88` | WO-4.70: the page, the payload, the tests |
+| `5881980` | CLAUDE.md: the logo rule |
+| `1d80675` | The 2026-12-16 airport data, 54 places, Light notice logic |
+| `6b3c6ef` | The approved privacy sentence and Light notice; MTP → FOK |
 
 Compare / PR: https://github.com/jspennella314/PennJets-Development-2.0/compare/main...site/wo-4.70-charter
 (no PR opened: no gh CLI on this machine).
 
-## Update, 4:15 PM ET: the 1:20 PM and 4:00 PM additions (read first)
+## Handed over, 4:30 PM ET (read first)
+
+**Handed over.** `site/wo-4.70-charter` is pushed with everything the
+order asks for. Nothing of Joseph's is outstanding except the design
+images, which the order says I'm not held on.
+
+Commit `6b3c6ef` carries the 4:20 PM and 4:30 PM sections together:
+
+- **The privacy sentence**, word for word. `CHARTER_TRIP_SENTENCE` is the
+  third paragraph of the "When you send us a form" section, and the
+  draft is regenerated. The built `dist/privacy-policy.html` carries it.
+  A test holds the wording.
+- **The Light-jet notice**, word for word. `LIGHT_SHORT_RUNWAY_SENTENCE`
+  is filled. A Light notice now sends its `Suggested airport` line and
+  `fromSuggested` / `toSuggested`, as Midsize does; a page test checks
+  the POST body.
+- **`MTP → FOK`** is in `places.json` `suggest`. Montauk now names
+  Gabreski (FOK), 35 nm, on both tiers: FOK fits Light, so Joseph's
+  choice wins there too. Tests check both tiers and the page.
+- **Checks:** lint exits 0. Tests: 35 files, 446 passed (was 443). The
+  build exits 0 with 44 of 44 routes; first-load JS is 385.16 kB (gzip
+  117.65).
+- **The re-run on the built page, at 390 and 1280, identical**
+  (`WO-4.70-evidence.txt`; captures replaced):
+  - Montauk on Light: "Montauk Airport (3,246 ft runway) is short for a
+    light jet. Nearest airport that fits: Francis S Gabreski Airport
+    (FOK), 35 nm. We will confirm with the operator."
+  - Montauk on Midsize names FOK, 35 nm.
+  - East Hampton on Light shows no notice, because 4,255 ft fits a light
+    jet.
+  - The search lines, payloads and conversions are unchanged: 0 on
+    "Request a quote", 1 per accepted request, 0 on a refusal, 1 on a
+    double press.
+  - No horizontal scroll, and no price.
+- **Phone copy:** this build is served at
+  **http://172.20.5.154:4174/charter**. A request sent from it is a real
+  lead, and only Joseph sends one.
+
+## Update, 4:15 PM ET: the 1:20 PM and 4:00 PM additions
 
 Commit `1d80675`, on top of `0fd5390`.
 
@@ -100,10 +141,8 @@ Commit `1d80675`, on top of `0fd5390`.
 
 ## Still waiting on Joseph
 
-1. **The privacy sentence** (above). It's a merge blocker.
-2. **The Light notice sentence** (above). It doesn't block the merge:
-   Light simply shows no notice until the words are filled.
-3. The design images (not held).
+The design images only (not held). Both sentences arrived at 4:20 PM and
+are in `6b3c6ef` (above).
 
 ## What is built (as on the captures)
 
