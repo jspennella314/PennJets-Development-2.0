@@ -44,6 +44,8 @@ The site has forms for charter, buying, selling, consulting, fractional shares, 
 
 A lead holds your name and email address, along with whichever of phone, company and message you typed. It also records which service you chose, which Market Note you came from if you came from one, the campaign parameters on your link, and the address of the page you submitted from.
 
+A charter request also holds the trip you entered: the airports, the dates, the number of passengers, whether it is one way or a round trip, and the aircraft size you chose.
+
 We use this to answer you and to do the work you asked about. Nothing more.
 
 ## When you fill in one of our forms on Facebook or Instagram

@@ -22,8 +22,9 @@ vi.mock('../../../content/googleAds', async (importOriginal) => {
 // The real picker file, handed over at once (the loader itself is tested in
 // airportData.test.js). `loaded` switches it off to test a field with no file.
 const airports = vi.hoisted(() => ({ index: null, loaded: true, loads: 0 }));
-vi.mock('../../../services/airportData', () => ({
-  places: { places: [], suggest: {} },
+// The shipped place list (Joseph's 54 places and MTP → FOK).
+vi.mock('../../../services/airportData', async () => ({
+  places: JSON.parse((await import('node:fs')).readFileSync('src/data/airports/places.json', 'utf8')),
   loadAirports: async () => { airports.loads += 1; return airports.loaded ? airports.index : null; },
   loadAirportsWhenIdle: () => () => {},
 }));
@@ -291,7 +292,7 @@ describe('the short-runway notice', () => {
     const notice = 'Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet.';
     expect(el.textContent).toContain(notice);
     await click(el.querySelector('input[name="tier"][value="light"]'));
-    expect(el.textContent).not.toContain('is short for');
+    expect(el.textContent).not.toContain('is short for'); // 4,255 ft fits a light jet
     await click(el.querySelector('input[name="tier"][value="midsize"]'));
     expect(el.textContent).toContain(notice);
   });
@@ -359,6 +360,21 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     const [p] = posts;
     expect(p.message.split('\n').slice(-2)).toEqual(['Aircraft: Midsize jet', 'Suggested airport: FOK (Westhampton Beach, NY)']);
     expect(p.trip).toMatchObject({ to: { code: 'JPX' }, toSuggested: 'FOK', fromSuggested: null });
+  });
+
+  it('Montauk on Light: Joseph\'s light-jet notice names Gabreski, and the request carries it', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    await click(el.querySelector('input[name="tier"][value="light"]'));
+    await pick(el, 'To', 'MTP');
+    expect(el.textContent).toContain('Montauk Airport (3,246 ft runway) is short for a light jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator.');
+    await click(el.querySelector('input[name="tier"][value="midsize"]'));
+    expect(el.textContent).toContain('Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet.');
+    await click(el.querySelector('input[name="tier"][value="light"]'));
+    await stepOne(el, { from: 'TEB', to: 'MTP' });
+    await stepTwoSubmit(el);
+    const [p] = posts;
+    expect(p.message.split('\n').slice(-2)).toEqual(['Aircraft: Light jet', 'Suggested airport: FOK (Westhampton Beach, NY)']);
+    expect(p.trip).toMatchObject({ tier: 'light', to: { code: 'MTP' }, toSuggested: 'FOK', fromSuggested: null });
   });
 
   it('?model= puts "Aircraft of interest" first in Notes', async () => {

@@ -9,6 +9,9 @@ import {
   shortRunway, shortRunwayFor, LIGHT_SHORT_RUNWAY_SENTENCE,
 } from './charterTrip.js';
 
+const shippedPlaces = JSON.parse(fs.readFileSync(
+  fileURLToPath(new URL('../../../data/airports/places.json', import.meta.url)), 'utf8'));
+
 const index = prepareAirports(JSON.parse(fs.readFileSync(
   fileURLToPath(new URL('../../../data/airports/lower48-airports-picker.json', import.meta.url)), 'utf8')));
 
@@ -35,15 +38,18 @@ describe('charterTrip', () => {
       .toBe('Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet.');
   });
 
-  it('Light: the logic finds Montauk short and names a light-jet airport; no notice until Joseph\'s words are approved', () => {
+  it('Light: the notice is Joseph\'s light-jet sentence (approved 4:20 PM)', () => {
+    expect(shortRunwayText({ tier: 'light', airport: { name: 'Montauk Airport', runwayFt: 3246 }, nearest: { name: 'Francis S Gabreski Airport', code: 'FOK', distanceNm: 35 } }))
+      .toBe('Montauk Airport (3,246 ft runway) is short for a light jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator.');
+    expect(typeof LIGHT_SHORT_RUNWAY_SENTENCE).toBe('function');
+  });
+
+  it('Light: Montauk is short and, with the shipped list, names Gabreski on both tiers; East Hampton fits Light', () => {
     const mtp = { text: '', airport: index.byCode.get('MTP') };
-    const n = shortRunwayFor(index, mtp, 'light', null);
-    expect(n).toMatchObject({ tier: 'light', airport: { code: 'MTP' } });
-    expect(index.byCode.get(n.nearest.code).meetsLight).toBe(true);
-    expect(shortRunwayFor(index, { text: '', airport: index.byCode.get('JPX') }, 'light', null)).toBeNull();
-    expect(LIGHT_SHORT_RUNWAY_SENTENCE).toBeNull();
-    expect(shortRunway(index, mtp, 'light', null)).toBeNull();
-    expect(shortRunway(index, mtp, 'midsize', null)).toMatchObject({ tier: 'midsize' });
+    expect(shortRunwayFor(index, mtp, 'light', null).nearest.code).not.toBe('FOK');
+    expect(shortRunway(index, mtp, 'light', shippedPlaces)).toMatchObject({ tier: 'light', nearest: { code: 'FOK', distanceNm: 35, suggested: true } });
+    expect(shortRunway(index, mtp, 'midsize', shippedPlaces)).toMatchObject({ tier: 'midsize', nearest: { code: 'FOK', distanceNm: 35, suggested: true } });
+    expect(shortRunway(index, { text: '', airport: index.byCode.get('JPX') }, 'light', shippedPlaces)).toBeNull();
   });
 
   it('drops Notes when empty and keeps Return: one-way for a one-way trip', () => {

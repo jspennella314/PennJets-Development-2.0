@@ -50,9 +50,9 @@ export const SHORT_VERSION = [
 ];
 
 // WO-4.70: the sentence on the trip a /charter request holds. Joseph's words,
-// NOT YET APPROVED: it stays null, and the forms section shows nothing in its
-// place, until the lead writes "approved" in WO-4.70. Then it is that string.
-export const CHARTER_TRIP_SENTENCE = null;
+// approved 2026-12-16 (4:20 PM). Do not reword.
+export const CHARTER_TRIP_SENTENCE =
+  'A charter request also holds the trip you entered: the airports, the dates, the number of passengers, whether it is one way or a round trip, and the aircraft size you chose.';
 
 export const SECTIONS = [
   {

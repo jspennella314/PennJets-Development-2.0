@@ -54,11 +54,9 @@ const ft = (n) => Number(n).toLocaleString('en-US');
 const MIDSIZE_SENTENCE = ({ airport, nearest }) =>
   `${airport.name} (${ft(airport.runwayFt)} ft runway) is short for a midsize jet. Nearest airport that fits: ${nearest.name} (${nearest.code}), ${nearest.distanceNm} nm. We will confirm with the operator, or choose Light jet.`;
 
-// Joseph's words for Light: NOT YET APPROVED (WO-4.70, 1:20 PM addition).
-// Until the lead writes them into the order as approved, this stays null and
-// a Light jet shows no notice and sends no `Suggested airport`. When they
-// arrive, this becomes ({ airport, nearest }) => `...`, like the Midsize one.
-export const LIGHT_SHORT_RUNWAY_SENTENCE = null;
+// Joseph's words for Light, approved 2026-12-16 (WO-4.70, 4:20 PM). Do not reword.
+export const LIGHT_SHORT_RUNWAY_SENTENCE = ({ airport, nearest }) =>
+  `${airport.name} (${ft(airport.runwayFt)} ft runway) is short for a light jet. Nearest airport that fits: ${nearest.name} (${nearest.code}), ${nearest.distanceNm} nm. We will confirm with the operator.`;
 
 const SENTENCE = { midsize: MIDSIZE_SENTENCE, light: LIGHT_SHORT_RUNWAY_SENTENCE };
 

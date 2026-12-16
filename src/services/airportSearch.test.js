@@ -188,11 +188,11 @@ describe('searchAirports with places', () => {
       .toEqual(['Dover AFB: DOV is not in the picker', 'Nowhere: names no airport', 'suggest MTP: XXX is not in the picker']);
   });
 
-  it('the shipped place list is valid: Joseph\'s 54 places, no suggest', () => {
+  it('the shipped place list is valid: Joseph\'s 54 places, and his one suggest entry (MTP → FOK)', () => {
     expect(checkPlaces(index, shippedPlaces)).toEqual([]);
     expect(shippedPlaces.places).toHaveLength(54);
     expect(new Set(shippedPlaces.places.map((p) => p.name)).size).toBe(54);
-    expect(shippedPlaces.suggest).toEqual({});
+    expect(shippedPlaces.suggest).toEqual({ MTP: ['FOK'] });
   });
 
   it('with the shipped list: "NYC" gives TEB, HPN, MMU only; "Hamptons" JPX, FOK; "Manhattan" TEB, HPN, MMU, then MHK', () => {
@@ -214,10 +214,12 @@ describe('nearestFitting', () => {
     expect(nearestFitting(index, 'JPX', 'light')).toBeNull();
   });
 
-  it('Montauk (3,246 ft) on Light: the nearest airport that fits a light jet', () => {
+  it('Montauk (3,246 ft) on Light: by distance a light-jet airport; with the shipped list, Gabreski (FOK)', () => {
     const n = nearestFitting(index, 'MTP', 'light');
     expect(n).not.toBeNull();
     expect(index.byCode.get(n.code).meetsLight).toBe(true);
+    expect(nearestFitting(index, 'MTP', 'light', shippedPlaces)).toMatchObject({ code: 'FOK', distanceNm: 35, suggested: true });
+    expect(nearestFitting(index, 'MTP', 'midsize', shippedPlaces)).toMatchObject({ code: 'FOK', distanceNm: 35, suggested: true });
   });
 
   it('Joseph\'s suggest list wins over distance: Montauk gets FOK, not Groton', () => {

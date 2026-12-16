@@ -6,7 +6,7 @@ Joseph's files. The search (`src/services/airportSearch.js`) and the loader
 | File | What it is |
 |---|---|
 | `lower48-airports-picker.json` | The airports the search offers: 3,346, lower 48 + DC (Joseph's rebuild of 2026-12-16). Committed byte for byte as Joseph supplied it (394,885 bytes, sha256 `598469a09a240175ac9d8534189f65e08dfe7e8fab072743adb75bd0418c6a29`). Not in the page's first load: fetched once, on first focus of From/To or when the browser is idle. |
-| `places.json` | Joseph's place names ("Hamptons" → JPX, FOK) and his `suggest` list (an airport → the alternates he prefers to the nearest by distance, e.g. MTP → FOK). His words only. Joseph's 54 places, built from `docs/data/airports/place-names-starter-list.csv` (`place` → `name`, `also_matches` split on `;` → `also`, `airports_in_order` split on `>` → `airports`); `suggest` is empty. |
+| `places.json` | Joseph's place names ("Hamptons" → JPX, FOK) and his `suggest` list (an airport → the alternates he prefers to the nearest by distance, e.g. MTP → FOK). His words only. Joseph's 54 places, built from `docs/data/airports/place-names-starter-list.csv` (`place` → `name`, `also_matches` split on `;` → `also`, `airports_in_order` split on `>` → `airports`); `suggest` holds Joseph's one entry, MTP → FOK (2026-12-16, 4:30 PM). |
 | `build.py` | Joseph's build script, as supplied 2026-12-16 (sha256 `3ee49f8cb87f4115323ba121bd6b4c93f77d12bb56e7a8e20354407b80ce89df`). The rules and lists live here. |
 
 The four CSVs the build also writes (every row with its decision, and the
