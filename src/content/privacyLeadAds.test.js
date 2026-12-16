@@ -16,6 +16,12 @@ describe('the privacy policy covers a Facebook or Instagram lead form', () => {
     ]);
   });
 
+  it('the site forms section says what a charter request holds (Joseph, approved 2026-12-16)', () => {
+    const body = SECTIONS.find((x) => x.id === 'forms').body;
+    expect(body[2]).toBe('A charter request also holds the trip you entered: the airports, the dates, the number of passengers, whether it is one way or a round trip, and the aircraft size you chose.');
+    expect(body).toHaveLength(4);
+  });
+
   it('makes no promise about advertising audiences or sending back to Meta (struck 2026-11-14)', () => {
     const text = SECTIONS.find((x) => x.id === 'lead-ads').body.join(' ');
     expect(text).not.toMatch(/advertising audiences|for nothing else|send it back to Meta/i);

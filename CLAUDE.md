@@ -10,6 +10,13 @@ The public website for Penn Jets LLC: `https://www.pennjets.com`. Vite + React 1
 
 Penn Jets is a **private aviation sales and consulting** business: sole ownership, fractional, and charter sales, plus consulting engagements. It is **not** a Part 135 operator and does not have a fleet. Never write copy that implies Penn Jets operates aircraft, employs crew, or is a direct air carrier. Any regulatory, licensing, or legal claim on the site (broker status, carrier disclaimers, FAA language) goes to Joseph before it is written. Never invent aircraft availability, pricing, or transaction history.
 
+## The Penn Jets signature logo always appears (Joseph, 2026-12-16)
+
+The Penn Jets signature cursive logo always appears. The site header,
+with the real logo file it uses today (`public/images/pennjets-logo-192.png`),
+stays on every page, new pages included. Never redraw it, recolor it or
+substitute a typeface.
+
 ## Ownership
 
 - This terminal (T4) owns this entire repository.
