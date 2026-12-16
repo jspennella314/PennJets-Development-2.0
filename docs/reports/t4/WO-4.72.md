@@ -11,6 +11,18 @@ status: built and pushed; Penny is NOT live on PennForce (widget.js 404 at 4:34 
 
 # WO-4.72 report: Penny's loading line and the privacy policy's section
 
+## Update, 5:26 PM ET: the route is up, and still sets the cookies
+
+`GET https://www.pennforce.pennjets.com/api/public/penny/widget.js` now
+answers **200** (`text/javascript`, `max-age=300`), and it **still sends
+`Set-Cookie: __Host-authjs.csrf-token` and `__Secure-authjs.callback-url`**
+(I checked with curl, values not printed). The item 3 finding below
+stands for the live route. This is for the lead and T3: the CRM's auth
+middleware, or whatever sets them, should leave `/api/public/penny/*`
+alone. The order doesn't yet say "CRM live", so I haven't run the
+button, clearance or storage checks. The :4173 copy now loads her
+through the proxy.
+
 ## Stop and report: item 3, cookies (read first)
 
 Through the phone copy's proxy, PennForce's **current** answer to
