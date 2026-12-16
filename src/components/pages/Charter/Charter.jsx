@@ -117,12 +117,12 @@ const Benefits = () => {
     },
     {
       title: "We compare operators and show you the numbers",
-      // Joseph left this one unresolved: his note offered "approved as
-      // written" or "We compare certificated operators and tell you why we
-      // recommend the one we do." and both were still in the brackets. This
-      // is the first, the one he marked approved. Swapping is one line.
+      // Joseph's note offered "approved as written" or "We compare certificated
+      // operators and tell you why we recommend the one we do." The first ran
+      // until 2026-12-16, when it was swapped for his second wording: it stays
+      // true whether or not every operator's number goes to the client.
       body:
-        "You see what each certificated operator quoted and why one is recommended, not a single price with the reasoning left out.",
+        "We compare certificated operators and tell you why we recommend the one we do.",
     },
     {
       title: "Every flight is operated by a licensed Part 135 carrier",
@@ -279,8 +279,13 @@ const QuoteForm = () => {
   //
   // It replaced "The Premier 1A is available for charter through a licensed
   // operator Penn Jets works with.", removed by Joseph 2026-09-21.
+  //
+  // "a firm quote" became "a price estimate" on 2026-12-16 (Joseph): quotes go
+  // out labeled ESTIMATE and the operator is named only in the charter
+  // agreement, so neither this subtitle nor step 2 below may promise a firm
+  // quote or a named operator up front.
   return (
-    <Section id="quote" title="Request a Charter Quote" subtitle="Tell us the trip. We'll come back with options and a firm quote. Takes under a minute.">
+    <Section id="quote" title="Request a Charter Quote" subtitle="Tell us the trip. We'll come back with aircraft options and a price estimate. Takes under a minute.">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         {/* Form */}
         <form ref={formRef} onSubmit={handleSubmit} className="rounded-2xl border p-6 shadow-sm lg:col-span-2">
@@ -390,7 +395,7 @@ const QuoteForm = () => {
           <h3 className="text-base font-semibold">What happens next</h3>
           <ol className="mt-4 space-y-3 text-sm text-gray-700">
             <li className="flex gap-3"><span className="font-semibold">1.</span><span>We confirm the itinerary and passenger count with you.</span></li>
-            <li className="flex gap-3"><span className="font-semibold">2.</span><span>We source options from licensed Part 135 operators and send you a firm quote with the operator named.</span></li>
+            <li className="flex gap-3"><span className="font-semibold">2.</span><span>We source options from licensed Part 135 operators and send you a price estimate. The operator is named in your charter agreement before you sign.</span></li>
             <li className="flex gap-3"><span className="font-semibold">3.</span><span>You approve. The operator flies the trip; we coordinate the details.</span></li>
           </ol>
           <p className="mt-4 text-xs text-gray-500">{BROKER_DISCLOSURE}</p>
