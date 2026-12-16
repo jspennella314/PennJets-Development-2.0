@@ -22,11 +22,13 @@ import {
 const BROKER_DISCLOSURE =
   "Penn Jets LLC is an air charter broker, not a direct air carrier or direct foreign air carrier, and does not own, operate, or have operational control of any aircraft. All charter flights arranged by Penn Jets are operated by properly licensed direct air carriers or direct foreign air carriers, which have exclusive operational control of each flight.";
 
-// Light jet is shown but cannot be chosen (WO-4.70, 4:30 PM): Midsize is the
-// only tier a visitor can request, and the trip sent always carries it.
+// Large jet is shown last but cannot be chosen (WO-4.70, 5:20 PM): no request
+// carries it; the tier sent is light or midsize only. No description line.
+const SELECTABLE_TIERS = ["light", "midsize"];
 const TIERS = [
-  { id: "light", label: `${TIER_LABEL.light} · Coming soon`, line: "Smaller cabin, shorter trips", disabled: true },
+  { id: "light", label: TIER_LABEL.light, line: "Smaller cabin, shorter trips" },
   { id: "midsize", label: TIER_LABEL.midsize, line: "More room, more range" },
+  { id: "large", label: "Large jet · Coming soon", line: null, disabled: true },
 ];
 
 const HOW_IT_WORKS = [
@@ -193,7 +195,7 @@ function BookingBar() {
 
   const [type, setType] = useState("round_trip");
   const [passengers, setPassengers] = useState(4);
-  const tier = "midsize";
+  const [tier, setTier] = useState("midsize");
   const [from, setFrom] = useState(() => emptyEnd(searchParams.get("from") || ""));
   const [to, setTo] = useState(() => emptyEnd(searchParams.get("to") || ""));
   const [depart, setDepart] = useState("");
@@ -229,7 +231,7 @@ function BookingBar() {
   };
 
   const reset = () => {
-    setType("round_trip"); setPassengers(4);
+    setType("round_trip"); setPassengers(4); setTier("midsize");
     setFrom(emptyEnd()); setTo(emptyEnd()); setDepart(""); setRet("");
     setName(""); setEmail(""); setPhone(""); setNotes("");
     setStep(1);
@@ -241,7 +243,7 @@ function BookingBar() {
     sending.current = true;
     setIsSubmitting(true);
     setStatus(null);
-    const values = { from, to, depart, ret, type, passengers, tier: "midsize", notes, fromNotice, toNotice };
+    const values = { from, to, depart, ret, type, passengers, tier: SELECTABLE_TIERS.includes(tier) ? tier : "midsize", notes, fromNotice, toNotice };
     try {
       await blogApi.submitLead({
         name, email, phone, service: "charter",
@@ -287,13 +289,13 @@ function BookingBar() {
             </div>
           </div>
 
-          <fieldset className="mt-4 grid grid-cols-2 gap-3">
+          <fieldset className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
             <legend className="sr-only">Aircraft</legend>
             {TIERS.map((t) => (
               <label key={t.id} className={`rounded-xl border p-3 ${t.disabled ? "cursor-not-allowed border-gray-200 bg-gray-50 text-gray-400" : `cursor-pointer focus-within:ring-2 focus-within:ring-gray-900 ${tier === t.id ? "border-gray-900 bg-gray-50" : "border-gray-300"}`}`}>
-                <input type="radio" name="tier" value={t.id} checked={tier === t.id} disabled={t.disabled} aria-disabled={t.disabled ? "true" : undefined} onChange={() => {}} className="sr-only" />
+                <input type="radio" name="tier" value={t.id} checked={tier === t.id} disabled={t.disabled} aria-disabled={t.disabled ? "true" : undefined} onChange={() => { if (!t.disabled && SELECTABLE_TIERS.includes(t.id)) setTier(t.id); }} className="sr-only" />
                 <span className="block text-sm font-semibold">{t.label}</span>
-                <span className={`block text-xs ${t.disabled ? "text-gray-400" : "text-gray-600"}`}>{t.line}</span>
+                {t.line && <span className="block text-xs text-gray-600">{t.line}</span>}
               </label>
             ))}
           </fieldset>

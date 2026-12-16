@@ -35,7 +35,7 @@ describe('charterTrip', () => {
 
   it('the notice is Joseph\'s sentence, with a thousands comma', () => {
     expect(shortRunwayText({ airport: { name: 'Montauk Airport', runwayFt: 3246 }, nearest: { name: 'Francis S Gabreski Airport', code: 'FOK', distanceNm: 35 } }))
-      .toBe('Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator.');
+      .toBe('Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet.');
   });
 
   it('Light: the notice is Joseph\'s light-jet sentence (approved 4:20 PM)', () => {
