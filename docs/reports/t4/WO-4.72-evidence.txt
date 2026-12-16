@@ -1,0 +1,38 @@
+===== 390 =====
+[real proxy (CRM not live)] /: {"tag":0,"hookMatches":null,"button":null}
+[real proxy (CRM not live)] /buy: {"tag":0,"hookMatches":null,"button":null}
+[real proxy (CRM not live)] /blog: {"tag":0,"hookMatches":null,"button":null}
+[real proxy (CRM not live)] a Market Note (/blog/atlantic-aviation-valuation-flight…): script tags 0 button 0
+[real proxy (CRM not live)] home then in-page to /charter: path /charter script tags 0 (hiding is the widget's job, WO-3.81)
+[real proxy (CRM not live)] /charter opened directly: script tags 0 Penny requests 0
+[real proxy (CRM not live)] storage: {"local":[],"session":["pj_view_session"]} cookies ["__Host-authjs.csrf-token","__Secure-authjs.callback-url"]
+[real proxy (CRM not live)] penny requests: ["GET /api/public/penny/widget.js","-> 404","GET /api/public/penny/widget.js","-> 404","GET /api/public/penny/widget.js","-> 404","GET /api/public/penny/widget.js","-> 404","GET /api/public/penny/widget.js","-> 404"]
+[real proxy (CRM not live)] console errors (Penny-related only): []
+[stubbed widget (shows the loader works)] /: {"tag":1,"hookMatches":true,"button":"set"}
+[stubbed widget (shows the loader works)] /buy: {"tag":1,"hookMatches":true,"button":"set"}
+[stubbed widget (shows the loader works)] /blog: {"tag":1,"hookMatches":true,"button":"set"}
+[stubbed widget (shows the loader works)] a Market Note (/blog/atlantic-aviation-valuation-flight…): script tags 1 button 1
+[stubbed widget (shows the loader works)] home then in-page to /charter: path /charter script tags 1 (hiding is the widget's job, WO-3.81)
+[stubbed widget (shows the loader works)] /charter opened directly: script tags 0 Penny requests 0
+[stubbed widget (shows the loader works)] storage: {"local":[],"session":["pj_view_session"]} cookies []
+[stubbed widget (shows the loader works)] penny requests: ["GET /api/public/penny/widget.js","-> 200","GET /api/public/penny/widget.js","-> 200","GET /api/public/penny/widget.js","-> 200","GET /api/public/penny/widget.js","-> 200","GET /api/public/penny/widget.js","-> 200"]
+[stubbed widget (shows the loader works)] console errors (Penny-related only): []
+===== 1280 =====
+[real proxy (CRM not live)] /: {"tag":0,"hookMatches":null,"button":null}
+[real proxy (CRM not live)] /buy: {"tag":0,"hookMatches":null,"button":null}
+[real proxy (CRM not live)] /blog: {"tag":0,"hookMatches":null,"button":null}
+[real proxy (CRM not live)] a Market Note (/blog/atlantic-aviation-valuation-flight…): script tags 0 button 0
+[real proxy (CRM not live)] home then in-page to /charter: path /charter script tags 0 (hiding is the widget's job, WO-3.81)
+[real proxy (CRM not live)] /charter opened directly: script tags 0 Penny requests 0
+[real proxy (CRM not live)] storage: {"local":[],"session":["pj_view_session"]} cookies ["__Host-authjs.csrf-token","__Secure-authjs.callback-url"]
+[real proxy (CRM not live)] penny requests: ["GET /api/public/penny/widget.js","-> 404","GET /api/public/penny/widget.js","-> 404","GET /api/public/penny/widget.js","-> 404","GET /api/public/penny/widget.js","-> 404","GET /api/public/penny/widget.js","-> 404"]
+[real proxy (CRM not live)] console errors (Penny-related only): []
+[stubbed widget (shows the loader works)] /: {"tag":1,"hookMatches":true,"button":"set"}
+[stubbed widget (shows the loader works)] /buy: {"tag":1,"hookMatches":true,"button":"set"}
+[stubbed widget (shows the loader works)] /blog: {"tag":1,"hookMatches":true,"button":"set"}
+[stubbed widget (shows the loader works)] a Market Note (/blog/atlantic-aviation-valuation-flight…): script tags 1 button 1
+[stubbed widget (shows the loader works)] home then in-page to /charter: path /charter script tags 1 (hiding is the widget's job, WO-3.81)
+[stubbed widget (shows the loader works)] /charter opened directly: script tags 0 Penny requests 0
+[stubbed widget (shows the loader works)] storage: {"local":[],"session":["pj_view_session"]} cookies []
+[stubbed widget (shows the loader works)] penny requests: ["GET /api/public/penny/widget.js","-> 200","GET /api/public/penny/widget.js","-> 200","GET /api/public/penny/widget.js","-> 200","GET /api/public/penny/widget.js","-> 200","GET /api/public/penny/widget.js","-> 200"]
+[stubbed widget (shows the loader works)] console errors (Penny-related only): []
