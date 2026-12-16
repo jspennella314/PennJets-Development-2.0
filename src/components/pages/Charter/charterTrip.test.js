@@ -4,7 +4,10 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { prepareAirports } from '../../../services/airportSearch.js';
-import { QUICK_PICKS, endForMessage, endForTrip, emptyEnd, shortRunwayText, buildMessage } from './charterTrip.js';
+import {
+  QUICK_PICKS, endForMessage, endForTrip, emptyEnd, shortRunwayText, buildMessage,
+  shortRunway, shortRunwayFor, LIGHT_SHORT_RUNWAY_SENTENCE,
+} from './charterTrip.js';
 
 const index = prepareAirports(JSON.parse(fs.readFileSync(
   fileURLToPath(new URL('../../../data/airports/lower48-airports-picker.json', import.meta.url)), 'utf8')));
@@ -30,6 +33,17 @@ describe('charterTrip', () => {
   it('the notice is Joseph\'s sentence, with a thousands comma', () => {
     expect(shortRunwayText({ airport: { name: 'Montauk Airport', runwayFt: 3246 }, nearest: { name: 'Francis S Gabreski Airport', code: 'FOK', distanceNm: 35 } }))
       .toBe('Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet.');
+  });
+
+  it('Light: the logic finds Montauk short and names a light-jet airport; no notice until Joseph\'s words are approved', () => {
+    const mtp = { text: '', airport: index.byCode.get('MTP') };
+    const n = shortRunwayFor(index, mtp, 'light', null);
+    expect(n).toMatchObject({ tier: 'light', airport: { code: 'MTP' } });
+    expect(index.byCode.get(n.nearest.code).meetsLight).toBe(true);
+    expect(shortRunwayFor(index, { text: '', airport: index.byCode.get('JPX') }, 'light', null)).toBeNull();
+    expect(LIGHT_SHORT_RUNWAY_SENTENCE).toBeNull();
+    expect(shortRunway(index, mtp, 'light', null)).toBeNull();
+    expect(shortRunway(index, mtp, 'midsize', null)).toMatchObject({ tier: 'midsize' });
   });
 
   it('drops Notes when empty and keeps Return: one-way for a one-way trip', () => {

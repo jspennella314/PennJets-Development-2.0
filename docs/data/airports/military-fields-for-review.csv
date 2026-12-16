@@ -2,15 +2,22 @@ decision,how identified,faa,name,city,state,longest_paved_ft,scheduled_service
 REMOVED: shared civil-military,name names a civil airport or has airline service,FHU,Sierra Vista Municipal Airport / Libby Army Air Field,Fort Huachuca / Sierra Vista,AZ,12001,no
 REMOVED: shared civil-military,name names a civil airport or has airline service,NYL,Yuma International Airport / Marine Corps Air Station Yuma,Yuma,AZ,13300,yes
 REMOVED: shared civil-military,name names a civil airport or has airline service,DOV,Dover Civil Air Terminal/Dover Air Force Base,Dover,DE,12903,yes
+REMOVED: shared civil-military,"shared civil-military (named list, FAA owner is military)",VPS,Destin-Fort Walton Beach Airport,Valparaiso,FL,12004,yes
 REMOVED: shared civil-military,name names a civil airport or has airline service,LHW,MidCoast Regional Airport at Wright Army Airfield,Hinesville,GA,6500,no
 REMOVED: shared civil-military,name names a civil airport or has airline service,BLV,Scott AFB/Midamerica Airport,Belleville,IL,10000,yes
 REMOVED: shared civil-military,name names a civil airport or has airline service,ESF,Esler Army Airfield / Esler Regional Airport,Alexandria,LA,5998,no
 REMOVED: shared civil-military,name names a civil airport or has airline service,CEF,Westover Metropolitan Airport / Westover Air Reserve Base,Chicopee,MA,11597,no
+REMOVED: shared civil-military,civil airport named for a base (named list),FME,Fort Meade Executive Airport,Fort Meade(Odenton),MD,3000,no
+REMOVED: shared civil-military,"shared civil-military (named list, FAA owner is military)",TBN,Waynesville-St. Robert Regional Airport-Forney Field,Fort Leonard Wood,MO,6037,yes
 REMOVED: shared civil-military,name names a civil airport or has airline service,ECG,Elizabeth City Regional Airport & Coast Guard Air Station,Elizabeth City,NC,7219,no
+REMOVED: shared civil-military,civil airport named for a base (named list),LAW,Lawton Fort Sill Regional Airport,Lawton,OK,8599,yes
+REMOVED: shared civil-military,"shared civil-military (named list, FAA owner is military)",CHS,Charleston International Airport,Charleston,SC,9001,yes
 REMOVED: shared civil-military,name names a civil airport or has airline service,GRK,Killeen Regional Airport / Robert Gray Army Airfield,Fort Cavazos,TX,9997,yes
 REMOVED: shared civil-military,name names a civil airport or has airline service,SPS,Wichita Falls Municipal Airport / Sheppard Air Force Base,Wichita Falls,TX,13100,yes
+REMOVED: shared civil-military,"shared civil-military (named list, FAA owner is military)",CMY,Sparta Fort McCoy Airport,Sparta,WI,4697,no
 REMOVED: restricted government,restricted government (named list),PMD,Palmdale Regional Airport / USAF Plant 42 Airport,Palmdale,CA,12002,no
 REMOVED: restricted government,restricted government (named list),TTS,Space Florida Launch and Landing Facility,Titusville,FL,15001,no
+REMOVED: restricted government,restricted government (named list),L23,Pahute Mesa Airstrip,Mercury,NV,5712,no
 REMOVED: restricted government,restricted government (named list),WAL,Wallops Flight Facility Airport,Wallops Island,VA,8748,no
 REMOVED: military only,military word in the name or keywords,HUA,Redstone Army Air Field,Redstone Arsnl Huntsville,AL,7300,no
 REMOVED: military only,military word in the name or keywords,KNQB,Silverhill Naval Outlying Landing Field,Daphne,AL,3000,no
@@ -155,8 +162,12 @@ REMOVED: military only,military word in the name or keywords,NTU,Oceana Naval Ai
 REMOVED: military only,military word in the name or keywords,NYG,Quantico Marine Corps Airfield / Turner Field,Quantico,VA,4250,no
 REMOVED: military only,military (named list),W94,Camp Peary Landing Strip,Williamsburg,VA,5000,no
 REMOVED: military only,military word in the name or keywords,GRF,Gray Army Air Field,Joint Base Lewis McChord,WA,6124,no
+REMOVED: military only,military (named list),NOW,Port Angeles Cgas Airport,Port Angeles,WA,4500,no
 REMOVED: military only,military word in the name or keywords,NRA,Coupeville Nolf Airport,Coupeville,WA,5400,no
 REMOVED: military only,military word in the name or keywords,NUW,Whidbey Island Naval Air Station (Ault Field),Oak Harbor,WA,8001,no
 REMOVED: military only,military word in the name or keywords,SKA,Fairchild Air Force Base,Spokane,WA,13899,no
 REMOVED: military only,military word in the name or keywords,TCM,McChord Air Force Base,Tacoma,WA,10108,no
+REMOVED: military only,military (named list),Z99,Mettie Airstrip,Yakima,WA,4600,no
+REMOVED: military only,military (named list),VOK,Volk Field,Camp Douglas,WI,9000,no
 REMOVED: military only,military word in the name or keywords,3G5,Dawson Army Air Field,Camp Dawson (Kingwood),WV,4500,no
+REMOVED: military only,military (named list),GUR,Camp Guernsey Airport,Guernsey,WY,5060,no

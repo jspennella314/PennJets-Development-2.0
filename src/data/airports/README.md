@@ -5,9 +5,9 @@ Joseph's files. The search (`src/services/airportSearch.js`) and the loader
 
 | File | What it is |
 |---|---|
-| `lower48-airports-picker.json` | The airports the search offers: 3,360, lower 48 + DC. Committed byte for byte as Joseph supplied it (396,837 bytes, sha256 `b805d8484cca74a21ebfcbe6b573f65acc39fdbefdd4e0264525d918e810b0c6`). Not in the page's first load: fetched once, on first focus of From/To or when the browser is idle. |
-| `places.json` | Joseph's place names ("Hamptons" → JPX, FOK) and his `suggest` list (an airport → the alternates he prefers to the nearest by distance, e.g. MTP → FOK). His words only. Ships empty until he sends the list. |
-| `build.py` | Joseph's build script, as supplied (sha256 `817055bba21ffdd92dfde11383a9e9a441cc9f135d0a7c74fdc6a75ba82e17c9`). The rules and lists live here. |
+| `lower48-airports-picker.json` | The airports the search offers: 3,346, lower 48 + DC (Joseph's rebuild of 2026-12-16). Committed byte for byte as Joseph supplied it (394,885 bytes, sha256 `598469a09a240175ac9d8534189f65e08dfe7e8fab072743adb75bd0418c6a29`). Not in the page's first load: fetched once, on first focus of From/To or when the browser is idle. |
+| `places.json` | Joseph's place names ("Hamptons" → JPX, FOK) and his `suggest` list (an airport → the alternates he prefers to the nearest by distance, e.g. MTP → FOK). His words only. Joseph's 54 places, built from `docs/data/airports/place-names-starter-list.csv` (`place` → `name`, `also_matches` split on `;` → `also`, `airports_in_order` split on `>` → `airports`); `suggest` is empty. |
+| `build.py` | Joseph's build script, as supplied 2026-12-16 (sha256 `3ee49f8cb87f4115323ba121bd6b4c93f77d12bb56e7a8e20354407b80ce89df`). The rules and lists live here. |
 
 The four CSVs the build also writes (every row with its decision, and the
 military and private fields for review) are under `docs/data/airports/`,
@@ -28,9 +28,11 @@ is searchable as a former code).
   characters. Four-character (private-use) fields are out unless on
   `PRIVATE_ALLOW` (07FA Ocean Reef Club, FA54 Coral Creek).
 - Military, restricted government and shared civil-military fields are out
-  (`MILITARY`, `MILITARY_EXTRA`, `GOVERNMENT_RESTRICTED`; `JOINT_ALLOW` is
+  (`MILITARY`, `MILITARY_EXTRA`, `GOVERNMENT_RESTRICTED`, and since
+  2026-12-16 `SHARED_EXTRA`, `BASE_NAMED`, `CLOSED_FAA`; `JOINT_ALLOW` is
   empty).
-- A paved, open runway of 3,000 ft or more. Light jet: 3,500 ft. Midsize
+- A paved, open runway of 3,000 ft or more (PER counts as paved since
+  2026-12-16; composite COP/COM does not). Light jet: 3,500 ft. Midsize
   jet: 5,000 ft. The page reads these from the file's `rules`, never from
   code.
 

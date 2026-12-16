@@ -38,16 +38,16 @@ const removed = fs.readFileSync(file('../../docs/data/airports/military-fields-f
 
 describe('the shipped file', () => {
   it('is Joseph\'s file, byte for byte', () => {
-    expect(raw.length).toBe(396837);
+    expect(raw.length).toBe(394885);
     expect(crypto.createHash('sha256').update(raw).digest('hex'))
-      .toBe('b805d8484cca74a21ebfcbe6b573f65acc39fdbefdd4e0264525d918e810b0c6');
+      .toBe('598469a09a240175ac9d8534189f65e08dfe7e8fab072743adb75bd0418c6a29');
   });
 
-  it('holds 3,360 airports with unique FAA codes; 2,853 meet Light and 1,726 Midsize', () => {
-    expect(index.list).toHaveLength(3360);
-    expect(index.byCode.size).toBe(3360);
-    expect(index.list.filter((a) => a.meetsLight)).toHaveLength(2853);
-    expect(index.list.filter((a) => a.meetsMidsize)).toHaveLength(1726);
+  it('holds 3,346 airports with unique FAA codes; 2,841 meet Light and 1,720 Midsize (2026-12-16 file)', () => {
+    expect(index.list).toHaveLength(3346);
+    expect(index.byCode.size).toBe(3346);
+    expect(index.list.filter((a) => a.meetsLight)).toHaveLength(2841);
+    expect(index.list.filter((a) => a.meetsMidsize)).toHaveLength(1720);
   });
 
   it('has no airport name that carries one of build.py\'s military terms', () => {
@@ -61,6 +61,18 @@ describe('the shipped file', () => {
     expect(removed.length).toBeGreaterThan(100);
     expect(removed.filter((c) => index.byCode.has(c))).toEqual([]);
     for (const c of ['NYL', 'DOV', 'CKA', 'WAL', 'PMD', 'NBC']) expect(index.byCode.has(c)).toBe(false);
+  });
+
+  it('2026-12-16: the 15 fields Joseph removed are gone, CID is in, the kept fields stay', () => {
+    const gone = ['L23', 'VOK', 'NOW', 'Z99', 'GUR', 'CMY', 'TBN', 'VPS', 'CHS', 'LAW', 'FME', '3A7', 'M90', '8M9', '20R'];
+    expect(gone.filter((c) => index.byCode.has(c))).toEqual([]);
+    for (const c of ['CID', 'TEB', 'HPN', 'MMU', 'DJT', 'JPX', 'FOK', 'JZI', 'DTS', '07FA', 'FA54']) expect(index.byCode.has(c)).toBe(true);
+  });
+
+  it('2026-12-16: no airport carries a metro city code as a former code', () => {
+    for (const q of ['NYC', 'WAS', 'CHI', 'DTT', 'MFW', 'QDF', 'QHO']) {
+      expect(searchAirports(index, q).filter((x) => x.formerly)).toEqual([]);
+    }
   });
 
   it('reads the tier rules from the file, not from the code', () => {
@@ -176,8 +188,21 @@ describe('searchAirports with places', () => {
       .toEqual(['Dover AFB: DOV is not in the picker', 'Nowhere: names no airport', 'suggest MTP: XXX is not in the picker']);
   });
 
-  it('the shipped place list is valid', () => {
+  it('the shipped place list is valid: Joseph\'s 54 places, no suggest', () => {
     expect(checkPlaces(index, shippedPlaces)).toEqual([]);
+    expect(shippedPlaces.places).toHaveLength(54);
+    expect(new Set(shippedPlaces.places.map((p) => p.name)).size).toBe(54);
+    expect(shippedPlaces.suggest).toEqual({});
+  });
+
+  it('with the shipped list: "NYC" gives TEB, HPN, MMU only; "Hamptons" JPX, FOK; "Manhattan" TEB, HPN, MMU, then MHK', () => {
+    const nyc = searchAirports(index, 'NYC', { places: shippedPlaces });
+    expect(nyc.map((x) => x.code)).toEqual(['TEB', 'HPN', 'MMU']);
+    expect(nyc.every((x) => x.place === 'New York')).toBe(true);
+    expect(codes('Hamptons', { places: shippedPlaces }).slice(0, 2)).toEqual(['JPX', 'FOK']);
+    expect(codes('Manhattan', { places: shippedPlaces }).slice(0, 4)).toEqual(['TEB', 'HPN', 'MMU', 'MHK']);
+    expect(codes('Charleston', { places: shippedPlaces })[0]).toBe('JZI');
+    expect(codes('Charleston', { places: shippedPlaces })).not.toContain('CHS');
   });
 });
 
@@ -187,6 +212,12 @@ describe('nearestFitting', () => {
       code: 'FOK', name: 'Francis S Gabreski Airport', city: 'Westhampton Beach', state: 'NY', distanceNm: 19, suggested: false,
     });
     expect(nearestFitting(index, 'JPX', 'light')).toBeNull();
+  });
+
+  it('Montauk (3,246 ft) on Light: the nearest airport that fits a light jet', () => {
+    const n = nearestFitting(index, 'MTP', 'light');
+    expect(n).not.toBeNull();
+    expect(index.byCode.get(n.code).meetsLight).toBe(true);
   });
 
   it('Joseph\'s suggest list wins over distance: Montauk gets FOK, not Groton', () => {

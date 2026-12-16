@@ -1,4 +1,578 @@
 {
-  "places": [],
+  "places": [
+    {
+      "name": "New York",
+      "also": [
+        "NYC",
+        "Manhattan"
+      ],
+      "airports": [
+        "TEB",
+        "HPN",
+        "MMU"
+      ]
+    },
+    {
+      "name": "Hamptons",
+      "also": [
+        "Southampton",
+        "East Hampton",
+        "Sag Harbor",
+        "Bridgehampton"
+      ],
+      "airports": [
+        "JPX",
+        "FOK"
+      ]
+    },
+    {
+      "name": "Montauk",
+      "also": [],
+      "airports": [
+        "MTP",
+        "JPX",
+        "FOK"
+      ]
+    },
+    {
+      "name": "Long Island",
+      "also": [
+        "Nassau County",
+        "Suffolk County"
+      ],
+      "airports": [
+        "FRG",
+        "ISP",
+        "FOK"
+      ]
+    },
+    {
+      "name": "Greenwich",
+      "also": [
+        "Stamford",
+        "Westchester",
+        "Fairfield County"
+      ],
+      "airports": [
+        "HPN",
+        "BDR",
+        "OXC"
+      ]
+    },
+    {
+      "name": "Jersey Shore",
+      "also": [
+        "Monmouth",
+        "Asbury Park"
+      ],
+      "airports": [
+        "BLM",
+        "ACY"
+      ]
+    },
+    {
+      "name": "Philadelphia",
+      "also": [
+        "Main Line"
+      ],
+      "airports": [
+        "PNE",
+        "PHL",
+        "ILG"
+      ]
+    },
+    {
+      "name": "Boston",
+      "also": [
+        "Cambridge"
+      ],
+      "airports": [
+        "BED",
+        "BOS",
+        "OWD"
+      ]
+    },
+    {
+      "name": "Cape Cod",
+      "also": [
+        "Hyannis",
+        "Chatham"
+      ],
+      "airports": [
+        "HYA",
+        "CQX"
+      ]
+    },
+    {
+      "name": "Nantucket",
+      "also": [],
+      "airports": [
+        "ACK"
+      ]
+    },
+    {
+      "name": "Martha's Vineyard",
+      "also": [
+        "Vineyard",
+        "Edgartown"
+      ],
+      "airports": [
+        "MVY"
+      ]
+    },
+    {
+      "name": "Newport",
+      "also": [
+        "Rhode Island"
+      ],
+      "airports": [
+        "OQU",
+        "PVD"
+      ]
+    },
+    {
+      "name": "Washington DC",
+      "also": [
+        "DC",
+        "Georgetown",
+        "Northern Virginia"
+      ],
+      "airports": [
+        "IAD",
+        "HEF"
+      ]
+    },
+    {
+      "name": "Palm Beach",
+      "also": [
+        "West Palm Beach",
+        "Mar-a-Lago",
+        "Jupiter"
+      ],
+      "airports": [
+        "DJT",
+        "F45",
+        "BCT"
+      ]
+    },
+    {
+      "name": "Boca Raton",
+      "also": [
+        "Delray Beach"
+      ],
+      "airports": [
+        "BCT",
+        "FXE"
+      ]
+    },
+    {
+      "name": "Fort Lauderdale",
+      "also": [],
+      "airports": [
+        "FXE",
+        "FLL"
+      ]
+    },
+    {
+      "name": "Miami",
+      "also": [
+        "South Beach",
+        "Miami Beach",
+        "Coral Gables"
+      ],
+      "airports": [
+        "OPF",
+        "TMB",
+        "MIA"
+      ]
+    },
+    {
+      "name": "Naples",
+      "also": [],
+      "airports": [
+        "APF"
+      ]
+    },
+    {
+      "name": "Marco Island",
+      "also": [],
+      "airports": [
+        "MKY",
+        "APF"
+      ]
+    },
+    {
+      "name": "Boca Grande",
+      "also": [
+        "Gasparilla",
+        "Useppa"
+      ],
+      "airports": [
+        "FA54",
+        "PGD",
+        "VNC"
+      ]
+    },
+    {
+      "name": "Florida Keys",
+      "also": [
+        "Key Largo",
+        "Ocean Reef",
+        "Islamorada"
+      ],
+      "airports": [
+        "07FA",
+        "MTH",
+        "EYW"
+      ]
+    },
+    {
+      "name": "Key West",
+      "also": [],
+      "airports": [
+        "EYW"
+      ]
+    },
+    {
+      "name": "Orlando",
+      "also": [
+        "Disney",
+        "Windermere",
+        "Lake Nona"
+      ],
+      "airports": [
+        "ORL",
+        "MCO",
+        "SFB",
+        "ISM"
+      ]
+    },
+    {
+      "name": "Tampa",
+      "also": [
+        "St. Petersburg",
+        "Clearwater"
+      ],
+      "airports": [
+        "TPA",
+        "PIE",
+        "VDF"
+      ]
+    },
+    {
+      "name": "Sarasota",
+      "also": [
+        "Longboat Key",
+        "Siesta Key"
+      ],
+      "airports": [
+        "SRQ"
+      ]
+    },
+    {
+      "name": "Jacksonville",
+      "also": [
+        "Ponte Vedra",
+        "Amelia Island"
+      ],
+      "airports": [
+        "CRG",
+        "JAX",
+        "SGJ",
+        "FHB"
+      ]
+    },
+    {
+      "name": "Vero Beach",
+      "also": [],
+      "airports": [
+        "VRB"
+      ]
+    },
+    {
+      "name": "Stuart",
+      "also": [
+        "Hobe Sound",
+        "Jupiter Island"
+      ],
+      "airports": [
+        "SUA",
+        "F45"
+      ]
+    },
+    {
+      "name": "Charleston",
+      "also": [
+        "Kiawah",
+        "Sullivan's Island"
+      ],
+      "airports": [
+        "JZI"
+      ]
+    },
+    {
+      "name": "Hilton Head",
+      "also": [
+        "Bluffton",
+        "Palmetto Bluff"
+      ],
+      "airports": [
+        "HXD",
+        "SAV"
+      ]
+    },
+    {
+      "name": "Sea Island",
+      "also": [
+        "St. Simons",
+        "Golden Isles"
+      ],
+      "airports": [
+        "SSI",
+        "BQK"
+      ]
+    },
+    {
+      "name": "Atlanta",
+      "also": [
+        "Buckhead"
+      ],
+      "airports": [
+        "PDK",
+        "FTY",
+        "ATL"
+      ]
+    },
+    {
+      "name": "Nashville",
+      "also": [],
+      "airports": [
+        "BNA",
+        "JWN"
+      ]
+    },
+    {
+      "name": "Chicago",
+      "also": [],
+      "airports": [
+        "PWK",
+        "MDW",
+        "DPA",
+        "ORD"
+      ]
+    },
+    {
+      "name": "Aspen",
+      "also": [
+        "Snowmass"
+      ],
+      "airports": [
+        "ASE",
+        "RIL"
+      ]
+    },
+    {
+      "name": "Vail",
+      "also": [
+        "Beaver Creek"
+      ],
+      "airports": [
+        "EGE"
+      ]
+    },
+    {
+      "name": "Telluride",
+      "also": [],
+      "airports": [
+        "TEX",
+        "MTJ"
+      ]
+    },
+    {
+      "name": "Steamboat",
+      "also": [
+        "Steamboat Springs"
+      ],
+      "airports": [
+        "HDN",
+        "SBS"
+      ]
+    },
+    {
+      "name": "Denver",
+      "also": [
+        "Boulder",
+        "Cherry Creek"
+      ],
+      "airports": [
+        "APA",
+        "BJC",
+        "DEN"
+      ]
+    },
+    {
+      "name": "Park City",
+      "also": [
+        "Deer Valley"
+      ],
+      "airports": [
+        "SLC",
+        "HCR",
+        "PVU"
+      ]
+    },
+    {
+      "name": "Sun Valley",
+      "also": [
+        "Ketchum"
+      ],
+      "airports": [
+        "SUN"
+      ]
+    },
+    {
+      "name": "Jackson Hole",
+      "also": [
+        "Jackson WY",
+        "Teton Village"
+      ],
+      "airports": [
+        "JAC"
+      ]
+    },
+    {
+      "name": "Big Sky",
+      "also": [
+        "Yellowstone Club"
+      ],
+      "airports": [
+        "BZN"
+      ]
+    },
+    {
+      "name": "Lake Tahoe",
+      "also": [
+        "Tahoe",
+        "Truckee",
+        "Incline Village"
+      ],
+      "airports": [
+        "TRK",
+        "TVL",
+        "RNO"
+      ]
+    },
+    {
+      "name": "Napa",
+      "also": [
+        "Wine Country",
+        "Sonoma"
+      ],
+      "airports": [
+        "APC",
+        "STS"
+      ]
+    },
+    {
+      "name": "Los Angeles",
+      "also": [
+        "LA",
+        "Beverly Hills",
+        "Malibu"
+      ],
+      "airports": [
+        "VNY",
+        "BUR",
+        "SMO",
+        "LAX"
+      ]
+    },
+    {
+      "name": "Palm Springs",
+      "also": [
+        "Coachella",
+        "La Quinta",
+        "Indian Wells"
+      ],
+      "airports": [
+        "PSP",
+        "TRM"
+      ]
+    },
+    {
+      "name": "Scottsdale",
+      "also": [
+        "Phoenix",
+        "Paradise Valley"
+      ],
+      "airports": [
+        "SDL",
+        "PHX",
+        "DVT"
+      ]
+    },
+    {
+      "name": "Las Vegas",
+      "also": [
+        "Vegas"
+      ],
+      "airports": [
+        "LAS",
+        "HND",
+        "VGT"
+      ]
+    },
+    {
+      "name": "Dallas",
+      "also": [
+        "Highland Park"
+      ],
+      "airports": [
+        "DAL",
+        "ADS"
+      ]
+    },
+    {
+      "name": "Houston",
+      "also": [],
+      "airports": [
+        "HOU",
+        "SGR",
+        "IAH"
+      ]
+    },
+    {
+      "name": "Austin",
+      "also": [],
+      "airports": [
+        "AUS",
+        "EDC"
+      ]
+    },
+    {
+      "name": "San Francisco",
+      "also": [
+        "Silicon Valley",
+        "Palo Alto"
+      ],
+      "airports": [
+        "SJC",
+        "SFO",
+        "OAK",
+        "HWD"
+      ]
+    },
+    {
+      "name": "Seattle",
+      "also": [
+        "Bellevue"
+      ],
+      "airports": [
+        "BFI",
+        "SEA",
+        "PAE"
+      ]
+    }
+  ],
   "suggest": {}
 }

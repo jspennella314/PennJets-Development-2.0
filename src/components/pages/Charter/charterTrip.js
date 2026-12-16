@@ -39,21 +39,37 @@ export const endForTrip = (end) =>
     : { code: null, text: end.text.trim() };
 
 // The nearest airport that fits, for a chosen airport that is short for the
-// tier. Joseph's notice is worded for a midsize jet only, so a Light jet
-// shows none (an airport under the Light rule is listed for him in the
-// report). Null when there is nothing to say.
-export function shortRunway(index, end, tier, places) {
+// tier: Midsize below the midsize rule, Light below the light rule (Joseph,
+// 2026-12-16). Null when the airport fits or nothing nearer fits.
+export function shortRunwayFor(index, end, tier, places) {
   const a = end.airport;
-  if (!a || tier !== 'midsize' || meetsTier(a, tier) || !index) return null;
+  if (!a || !index || meetsTier(a, tier)) return null;
   const nearest = nearestFitting(index, a, tier, places);
-  return nearest ? { airport: a, nearest } : null;
+  return nearest ? { airport: a, nearest, tier } : null;
 }
 
 const ft = (n) => Number(n).toLocaleString('en-US');
 
-// Joseph's words, approved 2026-12-16. Do not reword.
-export const shortRunwayText = ({ airport, nearest }) =>
+// Joseph's words for Midsize, approved 2026-12-16. Do not reword.
+const MIDSIZE_SENTENCE = ({ airport, nearest }) =>
   `${airport.name} (${ft(airport.runwayFt)} ft runway) is short for a midsize jet. Nearest airport that fits: ${nearest.name} (${nearest.code}), ${nearest.distanceNm} nm. We will confirm with the operator, or choose Light jet.`;
+
+// Joseph's words for Light: NOT YET APPROVED (WO-4.70, 1:20 PM addition).
+// Until the lead writes them into the order as approved, this stays null and
+// a Light jet shows no notice and sends no `Suggested airport`. When they
+// arrive, this becomes ({ airport, nearest }) => `...`, like the Midsize one.
+export const LIGHT_SHORT_RUNWAY_SENTENCE = null;
+
+const SENTENCE = { midsize: MIDSIZE_SENTENCE, light: LIGHT_SHORT_RUNWAY_SENTENCE };
+
+// The notice the page shows (and the payload records): only for a tier that
+// has approved words.
+export function shortRunway(index, end, tier, places) {
+  if (!SENTENCE[tier]) return null;
+  return shortRunwayFor(index, end, tier, places);
+}
+
+export const shortRunwayText = (notice) => SENTENCE[notice.tier || 'midsize'](notice);
 
 export function buildMessage({ from, to, depart, ret, type, passengers, tier, notes, fromNotice, toNotice }) {
   const suggested = [fromNotice, toNotice]

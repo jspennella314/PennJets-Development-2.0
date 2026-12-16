@@ -20,7 +20,6 @@ faa,iata,icao,ourairports_ident,name,city,state,type,use,in_picker,latitude,long
 26A,,K26A,K26A,Ashland/Lineville Airport,Ashland,AL,small,public use,yes,33.28421,-85.80863,1065,no,1,4023,ASPH-G,4023,4023,yes,no,,
 2R5,,K2R5,K2R5,St Elmo Airport,St Elmo,AL,small,public use,yes,30.5019,-88.2751,132,no,1,3998,ASPH-G,3998,3998,yes,no,,
 33J,,K33J,K33J,Geneva Municipal Airport,Geneva,AL,small,public use,yes,31.05258,-85.86871,101,no,1,3998,ASPH-G,3998,3998,yes,no,,
-3A7,,K3A7,K3A7,Eutaw Municipal Airport,Eutaw,AL,small,public use,yes,32.82035,-87.86507,170,no,1,3600,ASP,3600,3600,yes,no,,
 3M8,,K3M8,K3M8,North Pickens Airport,Reform,AL,small,public use,yes,33.3868,-88.0066,237,no,1,5144,ASP,5144,5144,yes,yes,,
 4A6,,K4A6,K4A6,Scottsboro Municipal Word Field,Scottsboro,AL,small,public use,yes,34.6887,-86.0059,650,no,1,5240,ASPH-G,5240,5240,yes,yes,,
 4A9,,K4A9,K4A9,Isbell Field,Fort Payne,AL,small,public use,yes,34.4737,-85.7214,877,no,1,5001,ASP,5001,5001,yes,yes,,
@@ -343,7 +342,6 @@ LPC,LPC,KLPC,KLPC,Lompoc Airport,Lompoc,CA,small,public use,yes,34.6656,-120.468
 LSN,LSN,KLSN,KLSN,Los Banos Municipal Airport,Los Banos,CA,small,public use,yes,37.0629,-120.869,121,no,1,3801,ASP,3801,3801,yes,no,,
 LVK,LVK,KLVK,KLVK,Livermore Municipal Airport,Livermore,CA,small,public use,yes,37.6934,-121.82,400,no,2,5253,ASP,5253,5253,yes,yes,,
 M45,,M45,KM45,Alpine County Airport,Markleeville,CA,small,public use,yes,38.7347,-119.767,5867,no,1,4443,ASP,4443,,yes,no,Q82,Q82
-M90,,M90,KM90,William Robert Johnston Municipal Airport,Mendota,CA,small,public use,yes,36.7586,-120.371,162,no,1,3499,ASP,3499,3499,no,no,Q84,Q84
 MAE,MAE,KMAE,KMAE,Madera Municipal Airport,Madera,CA,small,public use,yes,36.9886,-120.112,255,no,2,5545,ASP,5545,5545,yes,yes,,
 MCC,MCC,KMCC,KMCC,McClellan Airfield,Sacramento,CA,medium,public use,yes,38.6676,-121.401,77,no,1,10599,CON,10599,10599,yes,yes,,McClellan AFB
 MCE,MCE,KMCE,KMCE,Merced Regional Macready Field,Merced,CA,medium,public use,yes,37.2847,-120.514,155,yes,1,5914,ASP,5914,5914,yes,yes,,
@@ -513,7 +511,7 @@ HVN,HVN,KHVN,KHVN,Tweed New Haven Airport,New Haven,CT,medium,public use,yes,41.
 IJD,,KIJD,KIJD,Windham Airport,North Windham,CT,small,public use,yes,41.744,-72.1803,247,no,2,4271,ASP,4271,4271,yes,no,,
 MMK,,KMMK,KMMK,Meriden Markham Municipal Airport,Meriden,CT,small,public use,yes,41.5087,-72.8295,103,no,1,3100,ASP,3100,3100,no,no,,
 OXC,OXC,KOXC,KOXC,Waterbury Oxford Airport,Oxford,CT,small,public use,yes,41.4786,-73.1352,726,no,1,5800,ASP,5800,5800,yes,yes,,
-DCA,DCA,KDCA,KDCA,Ronald Reagan Washington National Airport,Washington,DC,large,public use,yes,38.8521,-77.0377,15,yes,3,7169,ASP,7169,7169,yes,yes,WAS,WAS
+DCA,DCA,KDCA,KDCA,Ronald Reagan Washington National Airport,Washington,DC,large,public use,yes,38.8521,-77.0377,15,yes,3,7169,ASP,7169,7169,yes,yes,,WAS
 33N,,K33N,K33N,Delaware Airpark,Dover/Cheswold,DE,small,public use,yes,39.21874,-75.60042,56,no,1,4201,ASPH-G,4201,4201,yes,no,,
 D74,,,KD74,Chorman Airport,Farmington,DE,small,public use,yes,38.84967,-75.61284,66,no,1,3588,ASP,3588,3588,yes,no,,DE20
 EVY,,KEVY,KEVY,Summit Airport,Middletown,DE,small,public use,yes,39.5204,-75.7204,70,no,2,4488,ASP,4488,4488,yes,no,N92,N92
@@ -544,7 +542,7 @@ CRG,CRG,KCRG,KCRG,Jacksonville Executive at Craig Airport,Jacksonville,FL,medium
 CTY,CTY,KCTY,KCTY,Cross City Airport,Cross City,FL,small,public use,yes,29.6355,-83.1048,42,no,2,5005,ASP,5005,5005,yes,yes,,
 DAB,DAB,KDAB,KDAB,Daytona Beach International Airport,Daytona Beach,FL,medium,public use,yes,29.18255,-81.05946,34,yes,3,10500,ASP,10500,10500,yes,yes,,
 DED,,KDED,KDED,Deland Municipal Sidney H Taylor Field,Deland,FL,small,public use,yes,29.067,-81.2838,79,no,2,6001,ASP,6001,6001,yes,yes,,
-DJT,DJT,KDJT,KPBI,President Donald J. Trump International Airport,West Palm Beach,FL,large,public use,yes,26.6832,-80.0956,19,yes,3,10001,ASPH-G,10001,10001,yes,yes,PBI KPBI MFW,"PBI, KPBI, MFW, South Florida"
+DJT,DJT,KDJT,KPBI,President Donald J. Trump International Airport,West Palm Beach,FL,large,public use,yes,26.6832,-80.0956,19,yes,3,10001,ASPH-G,10001,10001,yes,yes,PBI KPBI,"PBI, KPBI, MFW, South Florida"
 DTS,DSI,KDTS,KDTS,Destin Executive Airport,Destin,FL,medium,public use,yes,30.4001,-86.4715,23,yes,1,5001,ASP,5001,5001,yes,yes,81J,"81J, Destin-Fort Walton Beach Airport"
 ECP,ECP,KECP,KECP,Northwest Florida Beaches International Airport,Panama City Beach,FL,medium,public use,yes,30.35711,-85.79541,69,yes,1,10000,CON,10000,10000,yes,yes,,Northwest Florida Beaches International Airport
 EVB,,KEVB,KEVB,New Smyrna Beach Municipal Airport,New Smyrna Beach,FL,small,public use,yes,29.0557,-80.9489,10,no,3,4856,ASPH-G,4856,4319,yes,no,34J,"34J, Jack Bolt Field"
@@ -554,7 +552,7 @@ F47,,KF47,KF47,St George Island Airport,Apalachicola,FL,small,public use,yes,29.
 FA54,,FA54,FA54,Coral Creek Airport,Placida,FL,small,"private use, allow-listed",yes,26.8545,-82.2512,4,no,1,6000,ASPH-F,6000,6000,yes,yes,,
 FHB,,KFHB,K55J,Fernandina Beach Municipal Airport,Fernandina Beach,FL,small,public use,yes,30.6118,-81.4612,16,no,3,5301,ASP,5301,5301,yes,yes,55J,55J
 FIN,,KFIN,KXFL,Flagler Executive Airport,Palm Coast,FL,small,public use,yes,29.4674,-81.2063,33,no,3,5500,ASP,5500,5500,yes,yes,XFL KXFL,"formerly X47, XFL, KXFL, NOLF Bunnell, Flagler County"
-FLL,FLL,KFLL,KFLL,Fort Lauderdale Hollywood International Airport,Fort Lauderdale,FL,large,public use,yes,26.0726,-80.1527,9,yes,2,9000,ASP,9000,9000,yes,yes,MFW,"MFW, South Florida"
+FLL,FLL,KFLL,KFLL,Fort Lauderdale Hollywood International Airport,Fort Lauderdale,FL,large,public use,yes,26.0726,-80.1527,9,yes,2,9000,ASP,9000,9000,yes,yes,,"MFW, South Florida"
 FMY,FMY,KFMY,KFMY,Page Field,Fort Myers,FL,medium,public use,yes,26.5866,-81.8633,17,no,2,6406,ASP,6406,6406,yes,yes,,
 FPR,FPR,KFPR,KFPR,Treasure Coast International Airport,Fort Pierce,FL,medium,public use,yes,27.4951,-80.3683,24,no,3,6492,ASP,6492,6492,yes,yes,,St Lucie County
 FPY,FPY,KFPY,K40J,Perry-Foley Airport,Perry,FL,small,public use,yes,30.0693,-83.5806,44,no,2,5013,ASP,5013,5013,yes,yes,40J,"40J, Perry Army Airfield"
@@ -573,7 +571,7 @@ LEE,LEE,KLEE,KLEE,Leesburg International Airport,Leesburg,FL,medium,public use,y
 LNA,LNA,KLNA,KLNA,Palm Beach County Park Airport,West Palm Beach,FL,small,public use,yes,26.593,-80.0851,14,no,3,3489,ASP,3489,3489,no,no,,
 MAI,,KMAI,KMAI,Marianna Municipal Airport,Marianna,FL,small,public use,yes,30.8378,-85.1819,110,no,2,6001,ASPH,6001,6001,yes,yes,,
 MCO,MCO,KMCO,KMCO,Orlando International Airport,Orlando,FL,large,public use,yes,28.4294,-81.309,96,yes,4,12005,PEM,12005,12005,yes,yes,,"Disney World,Epcot Center"
-MIA,MIA,KMIA,KMIA,Miami International Airport,Miami,FL,large,public use,yes,25.79601,-80.28975,8,yes,4,13016,ASP,13016,13016,yes,yes,MFW,"MFW, South Florida, Wilcox Field, Pan American Field"
+MIA,MIA,KMIA,KMIA,Miami International Airport,Miami,FL,large,public use,yes,25.79601,-80.28975,8,yes,4,13016,ASP,13016,13016,yes,yes,,"MFW, South Florida, Wilcox Field, Pan American Field"
 MKY,MRK,KMKY,KMKY,Marco Island Executive Airport,Marco Island,FL,small,public use,yes,25.995,-81.6725,5,no,1,5000,ASP,5000,5000,yes,yes,,
 MLB,MLB,KMLB,KMLB,Melbourne Orlando International Airport,Melbourne,FL,medium,public use,yes,28.10201,-80.64109,33,yes,3,10181,ASP,10181,10181,yes,yes,,
 MTH,MTH,KMTH,KMTH,Florida Keys Marathon International Airport,Marathon,FL,medium,public use,yes,24.72601,-81.05138,5,no,1,5008,ASP,5008,5008,yes,yes,,
@@ -603,7 +601,6 @@ TPA,TPA,KTPA,KTPA,Tampa International Airport,Tampa,FL,large,public use,yes,27.9
 TPF,TPF,KTPF,KTPF,Peter O Knight Airport,Tampa,FL,small,public use,yes,27.9156,-82.4493,8,no,2,3583,ASP,3583,3583,yes,no,,
 VDF,,KVDF,KVDF,Tampa Executive Airport,Tampa,FL,small,public use,yes,28.014,-82.3453,22,no,2,5000,ASP,5000,5000,yes,yes,X16,"X16, Vandenberg Airport"
 VNC,VNC,KVNC,KVNC,Venice Municipal Airport,Venice,FL,small,public use,yes,27.07054,-82.44082,18,no,2,5640,ASP,5640,5640,yes,yes,,Venice AAF
-VPS,VPS,KVPS,KVPS,Destin-Fort Walton Beach Airport,Valparaiso,FL,medium,public use,yes,30.48131,-86.51584,87,yes,2,12004,ASP,12004,12004,yes,yes,,Eglin AFB
 VQQ,VQQ,KVQQ,KVQQ,Cecil Airport,Jacksonville,FL,medium,public use,yes,30.2187,-81.8767,81,no,4,12504,PEM,12504,12504,yes,yes,NZC KNCZ,"NZC, KNCZ, Cecil Field NAS"
 VRB,VRB,KVRB,KVRB,Vero Beach Regional Airport,Vero Beach,FL,medium,public use,yes,27.6556,-80.4179,24,yes,3,7314,ASP,7314,7314,yes,yes,,Vero Beach Municipal
 X05,,X05,KX05,Pilot Country Airport,Brooksville,FL,small,public use,yes,28.3303,-82.4965,80,no,1,3700,ASP,3700,3700,yes,no,,
@@ -745,6 +742,7 @@ C27,,KC27,KC27,Manchester Municipal Airport,Manchester,IA,small,public use,yes,4
 CAV,,KCAV,KCAV,Clarion Municipal Airport,Clarion,IA,small,public use,yes,42.7419,-93.7589,1162,no,1,3455,CON,3455,3455,no,no,,
 CBF,CBF,KCBF,KCBF,Council Bluffs Municipal Airport,Council Bluffs,IA,small,public use,yes,41.2592,-95.7606,1253,no,2,5500,CON,5500,5500,yes,yes,,
 CCY,CCY,KCCY,KCCY,Northeast Iowa Regional Airport,Charles City,IA,medium,public use,yes,43.0726,-92.6108,1125,no,3,4000,CON,4000,4000,yes,no,,Charles City Municipal Airport
+CID,CID,KCID,KCID,The Eastern Iowa Airport,Cedar Rapids,IA,medium,public use,yes,41.8847,-91.7108,869,yes,2,8600,PER,8600,8600,yes,yes,,Cedar Rapids Municipal
 CIN,CIN,KCIN,KCIN,Arthur N Neu Airport,Carroll,IA,small,public use,yes,42.0462,-94.789,1204,no,2,5506,CON,5506,5506,yes,yes,,
 CKP,,KCKP,KCKP,Cherokee County Regional Airport,Cherokee,IA,small,public use,yes,42.7317,-95.5559,1227,no,2,4001,CON,4001,4001,yes,no,,
 CNC,,KCNC,KCNC,Chariton Municipal Airport,Chariton,IA,small,public use,yes,41.0196,-93.3597,1050,no,2,4000,CON,4000,4000,yes,no,,
@@ -901,14 +899,14 @@ LOT,LOT,KLOT,KLOT,Lewis University Airport,Chicago/Romeoville,IL,small,public us
 LWV,LWV,KLWV,KLWV,Lawrenceville Vincennes International Airport,Lawrenceville,IL,small,public use,yes,38.7643,-87.6055,430,no,3,5199,ASP,5199,5199,yes,yes,,George AAF
 M30,,KM30,KM30,Metropolis Municipal Airport,Metropolis,IL,small,public use,yes,37.18238,-88.75069,384,no,1,4002,ASP,4002,4002,yes,no,,
 MDH,MDH,KMDH,KMDH,Southern Illinois Airport,Murphysboro,IL,medium,public use,yes,37.7781,-89.252,411,no,3,6506,ASP,6506,6506,yes,yes,,Carbondale
-MDW,MDW,KMDW,KMDW,Chicago Midway International Airport,Chicago,IL,large,public use,yes,41.786,-87.7524,620,yes,4,6522,CON,6522,6522,yes,yes,CHI,CHI
+MDW,MDW,KMDW,KMDW,Chicago Midway International Airport,Chicago,IL,large,public use,yes,41.786,-87.7524,620,yes,4,6522,CON,6522,6522,yes,yes,,CHI
 MLI,MLI,KMLI,KMLI,Quad City International Airport,Moline,IL,medium,public use,yes,41.4485,-90.5075,590,yes,3,10002,PEM,10002,10002,yes,yes,,
 MQB,MQB,KMQB,KMQB,Macomb Municipal Airport,Macomb,IL,small,public use,yes,40.5201,-90.6524,707,no,1,5100,ASP,5100,5100,yes,yes,,
 MTO,MTO,KMTO,KMTO,Coles County Memorial Airport,Mattoon,IL,small,public use,yes,39.4779,-88.2792,722,no,3,6501,CON,6501,6501,yes,yes,,Charleston
 MVN,MVN,KMVN,KMVN,Mount Vernon Outland Airport,Mount Vernon,IL,small,public use,yes,38.32277,-88.85926,480,no,2,6496,ASP,6496,6496,yes,yes,,
 MWA,MWA,KMWA,KMWA,Veterans Airport of Southern Illinois,Marion,IL,medium,public use,yes,37.75121,-89.01657,472,yes,2,8012,ASP,8012,8012,yes,yes,,Williamson County Regional Airport
 OLY,OLY,KOLY,KOLY,Olney Noble Airport,Olney-Noble,IL,small,public use,yes,38.7218,-88.1764,482,no,2,4099,ASP,4099,4099,yes,no,,
-ORD,ORD,KORD,KORD,Chicago O'Hare International Airport,Chicago,IL,large,public use,yes,41.9786,-87.9048,680,yes,8,13000,CON,13000,13000,yes,yes,CHI,"CHI, Orchard Place"
+ORD,ORD,KORD,KORD,Chicago O'Hare International Airport,Chicago,IL,large,public use,yes,41.9786,-87.9048,680,yes,8,13000,CON,13000,13000,yes,yes,,"CHI, Orchard Place"
 PIA,PIA,KPIA,KPIA,General Wayne A. Downing Peoria International Airport,Peoria,IL,medium,public use,yes,40.66384,-89.69263,660,yes,2,10104,CON,10104,10104,yes,yes,,Peoria International Airport
 PJY,,KPJY,KPJY,Pinckneyville Du Quoin Airport,Pinckneyville,IL,small,public use,yes,37.9779,-89.3605,400,no,1,3999,ASP,3999,3999,yes,no,,
 PNT,,KPNT,KPNT,Pontiac Municipal Airport,Pontiac,IL,small,public use,yes,40.92426,-88.62447,666,no,1,5000,ASP,5000,5000,yes,yes,,
@@ -1112,7 +1110,6 @@ WLD,WLD,KWLD,KWLD,Strother Field,Winfield / Arkansas City,KS,small,public use,ye
 4M7,,K4M7,K4M7,Russellville Logan County Airport,Russellville,KY,small,public use,yes,36.79959,-86.81087,689,no,1,3999,ASP,3999,3999,yes,no,,
 6I2,,K6I2,K6I2,Lebanon Springfield Airport - George Hoerter Field,Springfield,KY,small,public use,yes,37.6335,-85.2418,866,no,1,5001,ASP,5001,5001,yes,yes,,
 8GK,,8GK,8GK,Gallatin County Airport,Sparta,KY,small,public use,yes,38.6795,-84.9289,830,no,1,5000,CON,5000,5000,yes,yes,,
-8M9,,K8M9,K8M9,Providence Webster County Airport,Providence,KY,small,public use,yes,37.4248,-87.7361,393,no,1,3800,ASP,3800,3800,yes,no,,
 AAS,,KAAS,KAAS,Taylor County Airport,Campbellsville,KY,small,public use,yes,37.35825,-85.30943,921,no,1,5004,ASP,5004,5004,yes,yes,,
 BRY,BRY,KBRY,KBRY,Samuels Field,Bardstown,KY,small,public use,yes,37.8143,-85.4996,669,no,1,5003,ASP,5003,5003,yes,yes,,
 BWG,BWG,KBWG,KBWG,Bowling Green Warren County Regional Airport,Bowling Green,KY,medium,public use,yes,36.9645,-86.4197,547,no,2,6501,ASP,6501,6501,yes,yes,,
@@ -1252,12 +1249,11 @@ TAN,,KTAN,KTAN,Taunton Municipal King Field,Taunton,MA,small,public use,yes,41.8
 2G4,ODM,K2G4,K2G4,Garrett County Airport,Accident,MD,small,public use,yes,39.58082,-79.33573,2933,no,1,5000,ASPH-E,5000,5000,yes,yes,,
 2W5,,2W5,K2W5,Maryland Airport,Indian Head,MD,small,public use,yes,38.59657,-77.07264,170,no,2,3740,TURF-F,3000,3000,no,no,,
 2W6,LTW,,K2W6,St. Mary's County Regional Airport,California,MD,small,public use,yes,38.3154,-76.5501,142,no,1,5350,ASPH-G,5350,5350,yes,yes,,
-BWI,BWI,KBWI,KBWI,Baltimore/Washington International Thurgood Marshall Airport,Baltimore,MD,large,public use,yes,39.1754,-76.6683,146,yes,3,10503,ASP,10503,10503,yes,yes,WAS,"WAS, Friendship International"
+BWI,BWI,KBWI,KBWI,Baltimore/Washington International Thurgood Marshall Airport,Baltimore,MD,large,public use,yes,39.1754,-76.6683,146,yes,3,10503,ASP,10503,10503,yes,yes,,"WAS, Friendship International"
 CGE,CGE,KCGE,KCGE,Cambridge Dorchester Airport,Cambridge,MD,small,public use,yes,38.5393,-76.0304,20,no,1,4477,ASP,4477,4477,yes,no,,
 DMW,,KDMW,KDMW,Carroll County Regional Jack B Poage Field,Westminster,MD,small,public use,yes,39.6083,-77.0077,789,no,1,5100,ASP,5100,5100,yes,yes,,
 ESN,ESN,KESN,KESN,Easton Airport / Newnam Field,Easton,MD,small,public use,yes,38.8042,-76.069,72,no,2,5500,ASP,5500,5500,yes,yes,,
 FDK,FDK,KFDK,KFDK,Frederick Municipal Airport,Frederick,MD,small,public use,yes,39.4176,-77.3743,303,no,2,5819,ASP,5819,5819,yes,yes,,
-FME,FME,KFME,KFME,Fort Meade Executive Airport,Fort Meade(Odenton),MD,medium,public use,yes,39.0854,-76.7594,150,no,1,3000,ASP,3000,3000,no,no,,"Fort George G. Meade Army Airfield, Tipton Airport"
 GAI,GAI,KGAI,KGAI,Montgomery County Airpark,Gaithersburg,MD,small,public use,yes,39.1683,-77.166,539,no,1,4202,ASP,4202,4202,yes,no,,
 HGR,HGR,KHGR,KHGR,Hagerstown Regional Richard A Henson Field,Hagerstown,MD,medium,public use,yes,39.70877,-77.72801,703,yes,2,7000,ASP,7000,7000,yes,yes,,
 MTN,MTN,KMTN,KMTN,Martin State Airport,Baltimore,MD,medium,public use,yes,39.3257,-76.4138,21,no,1,6999,CON,6999,6999,yes,yes,,
@@ -1342,7 +1338,7 @@ D95,,D95,KD95,Dupont-Lapeer Airport,Lapeer,MI,small,public use,yes,43.0666,-83.2
 D98,,D98,KD98,Romeo State Airport,Romeo,MI,small,public use,yes,42.7961,-82.975,739,no,1,4003,ASP,4003,4003,yes,no,,
 DET,DET,KDET,KDET,Coleman A. Young Municipal Airport,Detroit,MI,medium,public use,yes,42.4092,-83.0099,626,no,1,5092,ASP,5092,5092,yes,yes,,
 DRM,DRE,KDRM,KDRM,Drummond Island Airport,Drummond Island,MI,small,public use,yes,46.0093,-83.7439,668,no,2,4000,ASP,4000,4000,yes,no,,
-DTW,DTW,KDTW,KDTW,Detroit Metropolitan Wayne County Airport,Detroit,MI,large,public use,yes,42.21377,-83.35379,645,yes,6,12003,CON,12003,12003,yes,yes,DTT,"DTT, Detroit Metro Airport"
+DTW,DTW,KDTW,KDTW,Detroit Metropolitan Wayne County Airport,Detroit,MI,large,public use,yes,42.21377,-83.35379,645,yes,6,12003,CON,12003,12003,yes,yes,,"DTT, Detroit Metro Airport"
 DUH,,KDUH,KDUH,Toledo Suburban Airport,Lambertville,MI,small,public use,yes,41.7359,-83.6554,669,no,1,4807,ASP,4807,4807,yes,no,,
 ERY,,KERY,KERY,Luce County Airport,Newberry,MI,small,public use,yes,46.3112,-85.4573,869,no,2,4304,ASP,4304,4304,yes,no,,
 ESC,ESC,KESC,KESC,Delta County Airport,Escanaba,MI,medium,public use,yes,45.7232,-87.08862,609,yes,2,6498,ASP,6498,6498,yes,yes,,
@@ -1402,7 +1398,7 @@ Y89,,,KY89,Kalkaska City Airport,Kalkaska,MI,small,public use,yes,44.7252,-85.20
 Y93,,Y93,KY93,Atlanta Municipal Airport,Atlanta,MI,small,public use,yes,44.99692,-84.12669,875,no,2,3223,TURF-F,3000,3000,no,no,,
 Y94,,,KY94,East Jordan City Airport,East Jordan,MI,small,public use,yes,45.13095,-85.10782,642,no,1,3250,ASP,3250,3250,no,no,,
 Y95,,Y95,KY95,Hillman Airport,Hillman,MI,small,public use,yes,45.08321,-83.93878,850,no,2,3400,ASP,3400,3400,no,no,,
-YIP,YIP,KYIP,KYIP,Willow Run Airport,Detroit,MI,medium,public use,yes,42.2379,-83.5304,716,no,2,7543,CON,7543,7543,yes,yes,DTT,DTT
+YIP,YIP,KYIP,KYIP,Willow Run Airport,Detroit,MI,medium,public use,yes,42.2379,-83.5304,716,no,2,7543,CON,7543,7543,yes,yes,,DTT
 Z98,,KZ98,KZ98,Ottawa Executive Airport,Zeeland,MI,small,public use,yes,42.8172,-85.9281,740,no,1,3800,ASP,3800,3800,yes,no,,
 04Y,,,K04Y,Hawley Municipal Airport,Hawley,MN,small,public use,yes,46.8838,-96.3503,1208,no,1,3404,ASPH-G,3404,3404,no,no,,
 12D,,K12D,K12D,Tower Municipal Airport,Tower,MN,small,public use,yes,47.81815,-92.2861,1369,no,1,3400,ASPH-G,3400,3400,no,no,,
@@ -1595,7 +1591,6 @@ SIK,SIK,KSIK,KSIK,Sikeston Memorial Municipal Airport,Sikeston,MO,small,public u
 STJ,STJ,KSTJ,KSTJ,Rosecrans Memorial Airport,St Joseph,MO,medium,public use,yes,39.7719,-94.9097,826,no,2,8061,CON,8061,8061,yes,yes,,
 STL,STL,KSTL,KSTL,St. Louis Lambert International Airport,St Louis,MO,large,public use,yes,38.7487,-90.37,618,yes,4,11020,CON,11020,11020,yes,yes,,Lambert St Louis
 SUS,SUS,KSUS,KSUS,Spirit of St Louis Airport,St Louis,MO,medium,public use,yes,38.6621,-90.652,463,no,2,7486,CON,7486,7486,yes,yes,,
-TBN,TBN,KTBN,KTBN,Waynesville-St. Robert Regional Airport-Forney Field,Fort Leonard Wood,MO,medium,public use,yes,37.7416,-92.1407,1159,yes,1,6037,ASP,6037,6037,yes,yes,,
 TKX,KNT,KTKX,KTKX,Kennett Memorial Airport,Kennett,MO,small,public use,yes,36.2259,-90.0366,262,no,2,5000,CON,5000,5000,yes,yes,,
 TRX,TRX,KTRX,KTRX,Trenton Municipal Airport,Trenton,MO,small,public use,yes,40.0835,-93.5906,758,no,1,4307,ASP,4307,4307,yes,no,,
 TVB,,KTVB,KTVB,Cabool Memorial Airport,Cabool,MO,small,public use,yes,37.1324,-92.084,1220,no,1,3002,ASP,3002,3002,no,no,,
@@ -1997,18 +1992,18 @@ PSM,PSM,KPSM,KPSM,Portsmouth International Airport at Pease,Portsmouth,NH,medium
 4N1,,4N1,K4N1,Greenwood Lake Airport,West Milford,NJ,small,public use,yes,41.1282,-74.3467,791,no,1,3471,ASP,3471,3471,no,no,,
 ACY,ACY,KACY,KACY,Atlantic City International Airport,Atlantic City,NJ,medium,public use,yes,39.4562,-74.57751,75,yes,2,10001,ASP,10001,10001,yes,yes,,
 BLM,BLM,KBLM,KBLM,Monmouth Executive Airport,Belmar/Farmingdale,NJ,small,public use,yes,40.1869,-74.1249,153,no,2,7345,ASP,7345,7345,yes,yes,,
-CDW,CDW,KCDW,KCDW,Essex County Airport,Caldwell,NJ,small,public use,yes,40.8752,-74.2814,173,no,2,4552,ASP,4552,4552,yes,no,NYC,"Manhattan, New York City, NYC"
-EWR,EWR,KEWR,KEWR,Newark Liberty International Airport,Newark,NJ,large,public use,yes,40.6894,-74.17055,18,yes,3,11000,ASP,11000,11000,yes,yes,NYC,"Manhattan, New York City, NYC"
+CDW,CDW,KCDW,KCDW,Essex County Airport,Caldwell,NJ,small,public use,yes,40.8752,-74.2814,173,no,2,4552,ASP,4552,4552,yes,no,,"Manhattan, New York City, NYC"
+EWR,EWR,KEWR,KEWR,Newark Liberty International Airport,Newark,NJ,large,public use,yes,40.6894,-74.17055,18,yes,3,11000,ASP,11000,11000,yes,yes,,"Manhattan, New York City, NYC"
 FWN,,KFWN,KFWN,Sussex Airport,Sussex,NJ,small,public use,yes,41.2002,-74.623,421,no,1,3506,ASP,3506,3506,yes,no,,
-LDJ,LDJ,KLDJ,KLDJ,Linden Airport,Linden,NJ,small,public use,yes,40.6174,-74.2446,23,no,1,4140,ASP,4140,4140,yes,no,NYC,"Manhattan, New York City, NYC"
+LDJ,LDJ,KLDJ,KLDJ,Linden Airport,Linden,NJ,small,public use,yes,40.6174,-74.2446,23,no,1,4140,ASP,4140,4140,yes,no,,"Manhattan, New York City, NYC"
 MIV,MIV,KMIV,KMIV,Millville Municipal Airport,Millville,NJ,medium,public use,yes,39.3678,-75.0722,85,no,2,6003,ASP,6003,6003,yes,yes,,
 MJX,MJX,KMJX,KMJX,Ocean County Airport,Toms River,NJ,small,public use,yes,39.9275,-74.2924,82,no,2,5950,ASP,5950,5950,yes,yes,N44,"N44, Robert J. Miller Air Park"
-MMU,MMU,KMMU,KMMU,Morristown Municipal Airport,Morristown,NJ,medium,public use,yes,40.79906,-74.41495,187,no,2,5998,ASP,5998,5998,yes,yes,NYC,"Manhattan, New York City, NYC"
+MMU,MMU,KMMU,KMMU,Morristown Municipal Airport,Morristown,NJ,medium,public use,yes,40.79906,-74.41495,187,no,2,5998,ASP,5998,5998,yes,yes,,"Manhattan, New York City, NYC"
 N14,,KN14,KN14,Flying W Airport,Lumberton,NJ,small,public use,yes,39.9343,-74.8073,49,no,1,3496,ASP,3496,3496,no,no,,
 N81,,KN81,KN81,Hammonton Municipal Airport,Hammonton,NJ,small,public use,yes,39.6675,-74.7577,65,no,1,3601,ASP,3601,3601,yes,no,,
 N87,,N87,KN87,Trenton Robbinsville Airport,Robbinsville,NJ,small,public use,yes,40.2139,-74.6018,118,no,1,4275,ASP,4275,4275,yes,no,,
 OBI,,KOBI,KOBI,Woodbine Municipal Airport,Woodbine,NJ,small,public use,yes,39.2192,-74.7948,42,no,2,3304,ASP,3304,3304,no,no,,Formerly 1N4
-TEB,TEB,KTEB,KTEB,Teterboro Airport,Teterboro,NJ,medium,public use,yes,40.8501,-74.0608,9,yes,2,6997,ASP,6997,6997,yes,yes,NYC,"Manhattan, New York City, NYC"
+TEB,TEB,KTEB,KTEB,Teterboro Airport,Teterboro,NJ,medium,public use,yes,40.8501,-74.0608,9,yes,2,6997,ASP,6997,6997,yes,yes,,"Manhattan, New York City, NYC"
 TTN,TTN,KTTN,KTTN,Trenton Mercer Airport,Ewing Township,NJ,medium,public use,yes,40.2767,-74.8135,213,yes,2,6006,ASP,6006,6006,yes,yes,,
 VAY,LLY,KVAY,KVAY,South Jersey Regional Airport,Lumberton,NJ,small,public use,yes,39.9429,-74.8457,53,no,1,3881,ASP,3881,3881,yes,no,,"Burlington County Airport, Mount Holly"
 WWD,WWD,KWWD,KWWD,Cape May County Airport,Wildwood,NJ,medium,public use,yes,39.0085,-74.9083,23,no,2,5252,ASP,5252,5252,yes,yes,,
@@ -2084,7 +2079,6 @@ ELY,ELY,KELY,KELY,Ely Airport Yelland Field,Ely,NV,medium,public use,yes,39.2997
 FLX,FLX,KFLX,KFLX,Fallon Municipal Airport,Fallon,NV,small,public use,yes,39.4991,-118.749,3963,no,2,5705,ASP,5705,5705,yes,yes,,
 HND,HSH,KHND,KHND,Henderson Executive Airport,Las Vegas,NV,small,public use,yes,35.9728,-115.134,2492,no,2,6501,ASP,6501,6501,yes,yes,L15,"L15, Sky Harbor Airport"
 HTH,HTH,KHTH,KHTH,Hawthorne Industrial Airport,Hawthorne,NV,small,public use,yes,38.5444,-118.634,4215,no,2,6000,ASP,6000,6000,yes,yes,,
-L23,,,KL23,Pahute Mesa Airstrip,Mercury,NV,small,public use,yes,37.10211,-116.31284,5068,no,1,5712,ASP,5712,,yes,yes,,
 LAS,LAS,KLAS,KLAS,Harry Reid International Airport,Las Vegas,NV,large,public use,yes,36.08336,-115.15182,2181,yes,4,14835,ASP,14835,14835,yes,yes,,McCarran International Airport
 LOL,LOL,KLOL,KLOL,Derby Field,Lovelock,NV,medium,public use,yes,40.0664,-118.565,3904,no,2,5529,ASP,5529,5529,yes,yes,,
 LWL,LWL,KLWL,KLWL,Wells Municipal Airport/Harriet Field,Wells,NV,small,public use,yes,41.1171,-114.922,5772,no,2,5508,ASP,5508,5508,yes,yes,,
@@ -2129,19 +2123,19 @@ FRG,FRG,KFRG,KFRG,Republic Airport,East Farmingdale,NY,medium,public use,yes,40.
 FZY,,KFZY,KFZY,Oswego County Airport,Fulton,NY,small,public use,yes,43.3508,-76.3881,475,no,2,5196,ASP,5196,5196,yes,yes,,
 GFL,GFL,KGFL,KGFL,Floyd Bennett Memorial Airport,Glens Falls,NY,medium,public use,yes,43.3412,-73.6103,328,no,2,5000,ASP,5000,5000,yes,yes,,
 GVQ,,KGVQ,KGVQ,Genesee County Airport,Batavia,NY,small,public use,yes,43.0317,-78.1676,914,no,1,5499,ASP,5499,5499,yes,yes,,
-HPN,HPN,KHPN,KHPN,Westchester County Airport,White Plains,NY,medium,public use,yes,41.067,-73.7076,439,yes,2,6549,ASP,6549,6549,yes,yes,NYC,"Manhattan, New York City, NYC"
+HPN,HPN,KHPN,KHPN,Westchester County Airport,White Plains,NY,medium,public use,yes,41.067,-73.7076,439,yes,2,6549,ASP,6549,6549,yes,yes,,"Manhattan, New York City, NYC"
 HTF,,KHTF,K4G6,Hornell Municipal Airport,Hornell,NY,small,public use,yes,42.38214,-77.68211,1219,no,1,5000,ASP,5000,5000,yes,yes,4G6,4G6
 HWV,WSH,KHWV,KHWV,Brookhaven Calabro Airport,Shirley,NY,small,public use,yes,40.8219,-72.8694,81,no,2,4222,PEM,4222,4222,yes,no,,
 IAG,IAG,KIAG,KIAG,Niagara Falls International Airport,Niagara Falls,NY,medium,public use,yes,43.1073,-78.9462,589,yes,2,9826,PEM,9826,9826,yes,yes,,
 ISP,ISP,KISP,KISP,Long Island MacArthur Airport,Islip,NY,medium,public use,yes,40.79632,-73.1017,99,yes,3,7006,ASP,7006,7006,yes,yes,,Islip Airport
 ITH,ITH,KITH,KITH,Ithaca Tompkins Regional Airport,Ithaca,NY,medium,public use,yes,42.491,-76.4584,1099,yes,2,6977,ASP,6977,6977,yes,yes,,
 IUA,IUA,KIUA,D38,Canandaigua Airport,Ontario County IDA,NY,small,public use,yes,42.9089,-77.32523,814,no,1,5500,ASPH-G,5500,5500,yes,yes,,Canandaigua Airport
-JFK,JFK,KJFK,KJFK,John F. Kennedy International Airport,New York,NY,large,public use,yes,40.63945,-73.77932,13,yes,4,14511,PEM,14511,14511,yes,yes,NYC,"Manhattan, New York City, NYC, Idlewild, IDL, KIDL"
+JFK,JFK,KJFK,KJFK,John F. Kennedy International Airport,New York,NY,large,public use,yes,40.63945,-73.77932,13,yes,4,14511,PEM,14511,14511,yes,yes,,"Manhattan, New York City, NYC, Idlewild, IDL, KIDL"
 JHW,JHW,KJHW,KJHW,Chautauqua County-Jamestown Airport,Jamestown,NY,medium,public use,yes,42.15425,-79.25401,1723,no,2,5300,ASP,5300,5300,yes,yes,,
 JPX,HTO,KJPX,KHTO,Town of East Hampton Airport,East Hampton,NY,small,public use,yes,40.95995,-72.25105,55,no,2,4255,ASP,4255,4255,yes,no,KHTO,"KHTO, HTO"
 K09,,KK09,KK09,Piseco Airport,Piseco,NY,small,public use,yes,43.4534,-74.5176,1703,no,1,3016,ASP,3016,3016,no,no,,
 K16,,KK16,KK16,Becks Grove Airport,Rome,NY,small,public use,yes,43.25033,-75.60619,450,no,1,3000,ASP,3000,,no,no,,
-LGA,LGA,KLGA,KLGA,LaGuardia Airport,New York,NY,large,public use,yes,40.7772,-73.8726,21,yes,2,7002,ASP,7002,7002,yes,yes,NYC,"Manhattan, New York City, NYC, Glenn H. Curtiss Airport, North Beach Airport, La Guardia"
+LGA,LGA,KLGA,KLGA,LaGuardia Airport,New York,NY,large,public use,yes,40.7772,-73.8726,21,yes,2,7002,ASP,7002,7002,yes,yes,,"Manhattan, New York City, NYC, Glenn H. Curtiss Airport, North Beach Airport, La Guardia"
 LKP,LKP,KLKP,KLKP,Lake Placid Airport,Lake Placid,NY,small,public use,yes,44.2645,-73.9619,1747,no,1,4196,ASP,4196,4196,yes,no,,
 MAL,,KMAL,KMAL,Malone Dufort Airport,Malone,NY,small,public use,yes,44.8537,-74.3289,790,no,2,3994,ASP,3994,3994,yes,no,,
 MGJ,MGJ,KMGJ,KMGJ,Orange County Airport,Montgomery,NY,small,public use,yes,41.51,-74.2646,364,no,2,5006,PEM,5006,5006,yes,yes,,
@@ -2358,7 +2352,6 @@ JWG,,KJWG,KJWG,Watonga Regional Airport,Watonga,OK,small,public use,yes,35.8647,
 K44,,KK44,KK44,Beaver Municipal Airport,Beaver,OK,small,public use,yes,36.7989,-100.53,2491,no,2,4050,ASP,4050,4050,yes,no,,
 K49,,,KK49,Texhoma Municipal Airport,Texhoma,OK,small,public use,yes,36.5056,-101.814,3462,no,2,3564,ASP,3564,3564,yes,no,,
 K77,,KK77,KK77,Freedom Municipal Airport,Freedom,OK,small,public use,yes,36.75843,-99.10237,1517,no,1,3000,ASP,3000,,no,no,,
-LAW,LAW,KLAW,KLAW,Lawton Fort Sill Regional Airport,Lawton,OK,medium,public use,yes,34.5677,-98.4166,1110,yes,1,8599,CON,8599,8599,yes,yes,,
 MDF,,KMDF,KMDF,Mooreland Municipal Airport,Mooreland,OK,small,public use,yes,36.4848,-99.1942,1970,no,1,3500,ASP,3500,3500,yes,no,,
 MIO,MIO,KMIO,KMIO,Miami Municipal Airport,Miami,OK,small,public use,yes,36.9092,-94.8875,808,no,1,5020,ASP,5020,5020,yes,yes,,Miami Municipal
 MKO,MKO,KMKO,KMKO,Muskogee-Davis Regional Airport,Muskogee,OK,small,public use,yes,35.6565,-95.3667,611,no,3,7202,CON,7202,7202,yes,yes,,Davis Field
@@ -2545,7 +2538,6 @@ BNL,BNL,KBNL,KBNL,Barnwell Regional Airport,Barnwell,SC,small,public use,yes,33.
 CAE,CAE,KCAE,KCAE,Columbia Metropolitan Airport,Columbia,SC,medium,public use,yes,33.93817,-81.12302,236,yes,2,8601,ASP,8601,8601,yes,yes,,
 CDN,CDN,KCDN,KCDN,Woodward Field,Camden,SC,small,public use,yes,34.2836,-80.5649,302,no,2,5000,ASP,5000,5000,yes,yes,,
 CEU,CEU,KCEU,KCEU,Oconee County Regional Airport,Clemson,SC,small,public use,yes,34.6719,-82.8865,892,no,1,5000,ASP,5000,5000,yes,yes,,
-CHS,CHS,KCHS,KCHS,Charleston International Airport,Charleston,SC,large,public use,yes,32.89616,-80.03815,46,yes,2,9001,CON,9001,9001,yes,yes,,Charleston Air Force Base
 CKI,,KCKI,KCKI,Williamsburg Regional Airport,Kingstree,SC,small,public use,yes,33.7172,-79.857,67,no,1,5000,ASP,5000,5000,yes,yes,,
 CQW,HCW,KCQW,KCQW,Cheraw Municipal Airport/Lynch Bellinger Field,Cheraw,SC,small,public use,yes,34.7129,-79.957,239,no,1,5000,ASP,5000,5000,yes,yes,47J,47J
 CRE,CRE,KCRE,KCRE,Grand Strand Airport,North Myrtle Beach,SC,medium,public use,yes,33.8117,-78.7239,32,no,1,5997,ASP,5997,5997,yes,yes,,
@@ -2725,7 +2717,6 @@ XNX,,KXNX,KM33,Music City Executive Airport,Gallatin,TN,small,public use,yes,36.
 16X,,16X,16X,Propwash Airport,Justin,TX,small,public use,yes,33.0807,-97.3589,800,no,1,3000,ASPH-F,3000,3000,no,no,,Formerly 16XS
 1T7,,,K1T7,Kestrel Airpark,Spring Branch,TX,small,public use,yes,29.81154,-98.42578,1250,no,1,3000,ASPH-G,3000,3000,no,no,,
 1X1,,1X1,K1X1,Higgins-Lipscomb County Airport,Higgins,TX,small,public use,yes,36.1059,-100.0257,2566,no,1,3969,ASPH-G,3969,3969,yes,no,K1X1,K1X1
-20R,,K20R,K20R,Crystal City Municipal Airport,Crystal City,TX,small,public use,yes,28.6978,-99.8178,608,no,1,3550,ASPH-P,3550,3550,yes,no,,
 21F,,K21F,K21F,Jacksboro Municipal Airport,Jacksboro,TX,small,public use,yes,33.2287,-98.1467,1055,no,1,3220,ASPH-P,3220,3220,no,no,,
 22F,,K22F,K22F,Kent County Airport,Jayton,TX,small,public use,yes,33.2293,-100.569,2006,no,1,3300,ASPH-G,3300,3300,no,no,JYC,JYC
 23R,,K23R,K23R,Devine Municipal Airport,Devine,TX,small,public use,yes,29.1384,-98.9419,703,no,1,3399,ASPH-G,3399,3399,no,no,,
@@ -2834,8 +2825,8 @@ CVB,,KCVB,KCVB,Castroville Municipal Airport,Castroville,TX,small,public use,yes
 CWC,KIP,KCWC,KCWC,Kickapoo Downtown Airport,Wichita Falls,TX,small,public use,yes,33.8578,-98.4904,1003,no,1,4450,ASP,4450,4450,yes,no,KT47 T47 JKP,"KT47, T47, JKP"
 CXO,CXO,KCXO,KCXO,Conroe-North Houston Regional Airport,Houston,TX,medium,public use,yes,30.3518,-95.4145,245,no,2,7501,ASP,7501,7501,yes,yes,,"Montgomery County Airport, Lone Star Executive Airport"
 CZT,CZT,KCZT,KCZT,Dimmit County Airport,Carrizo Springs,TX,small,public use,yes,28.5222,-99.8236,599,no,1,5003,ASP,5003,5003,yes,yes,,
-DAL,DAL,KDAL,KDAL,Dallas Love Field,Dallas,TX,large,public use,yes,32.84478,-96.84765,487,yes,2,8800,CON,8800,8800,yes,yes,QDF,QDF
-DFW,DFW,KDFW,KDFW,Dallas Fort Worth International Airport,Dallas-Fort Worth,TX,large,public use,yes,32.8968,-97.038,607,yes,7,13401,CON,13401,13401,yes,yes,QDF,QDF
+DAL,DAL,KDAL,KDAL,Dallas Love Field,Dallas,TX,large,public use,yes,32.84478,-96.84765,487,yes,2,8800,CON,8800,8800,yes,yes,,QDF
+DFW,DFW,KDFW,KDFW,Dallas Fort Worth International Airport,Dallas-Fort Worth,TX,large,public use,yes,32.8968,-97.038,607,yes,7,13401,CON,13401,13401,yes,yes,,QDF
 DHT,DHT,KDHT,KDHT,Dalhart Municipal Airport,Dalhart,TX,medium,public use,yes,36.0226,-102.547,3991,no,2,6400,ASP,6400,6400,yes,yes,,
 DKR,,KDKR,KDKR,Houston County Airport,Crockett,TX,small,public use,yes,31.307,-95.4038,348,no,1,4000,ASP,4000,4000,yes,no,,T56
 DRT,DRT,KDRT,KDRT,Del Rio International Airport,Del Rio,TX,medium,public use,yes,29.3742,-100.927,1002,no,1,6300,ASP,6300,6300,yes,yes,,
@@ -2905,14 +2896,14 @@ H81,,H81,H81,River Falls Airport,Amarillo,TX,small,public use,yes,35.0825,-101.7
 HBV,,KHBV,KHBV,Jim Hogg County Airport,Hebbronville,TX,small,public use,yes,27.3496,-98.737,663,no,1,5003,ASP,5003,5003,yes,yes,,
 HDO,,KHDO,KHDO,South Texas Regional Airport at Hondo,Hondo,TX,small,public use,yes,29.3595,-99.1767,930,no,5,6002,CON,6002,6002,yes,yes,,Hondo Municipal Airport
 HHF,,KHHF,KHHF,Hemphill County Airport,Canadian,TX,small,public use,yes,35.8953,-100.404,2396,no,2,5004,ASP,5004,5004,yes,yes,,
-HOU,HOU,KHOU,KHOU,William P. Hobby Airport,Houston,TX,large,public use,yes,29.64534,-95.27681,46,yes,3,7602,CON,7602,7602,yes,yes,QHO,QHO
+HOU,HOU,KHOU,KHOU,William P. Hobby Airport,Houston,TX,large,public use,yes,29.64534,-95.27681,46,yes,3,7602,CON,7602,7602,yes,yes,,QHO
 HPY,HPY,KHPY,KHPY,Baytown Airport,Baytown,TX,small,public use,yes,29.7861,-94.9527,34,no,1,4334,ASP,4334,4334,yes,no,,
 HQZ,,KHQZ,KHQZ,Mesquite Metro Airport,Mesquite,TX,small,public use,yes,32.747,-96.5304,447,no,1,5999,CON,5999,5999,yes,yes,,
 HRL,HRL,KHRL,KHRL,Valley International Airport,Harlingen,TX,medium,public use,yes,26.2285,-97.6544,36,yes,3,9400,ASP,9400,9400,yes,yes,,
 HRX,,KHRX,KHRX,Hereford Municipal Airport,Hereford,TX,small,public use,yes,34.8578,-102.326,3788,no,2,6100,CONC,6100,6100,yes,yes,,
 HYI,,KHYI,KHYI,San Marcos Regional Airport,San Marcos,TX,medium,public use,yes,29.8927,-97.863,597,no,3,6330,ASP,6330,6330,yes,yes,,San Marcos Municipal
 I06,,KI06,KI06,City of Tulia-Swisher County Municipal Airport,Tulia,TX,small,public use,yes,34.5668,-101.781,3503,no,1,4900,ASP,4900,4900,yes,no,,
-IAH,IAH,KIAH,KIAH,George Bush Intercontinental Airport,Houston,TX,large,public use,yes,29.9844,-95.3414,97,yes,5,12001,CON,12001,12001,yes,yes,QHO,QHO
+IAH,IAH,KIAH,KIAH,George Bush Intercontinental Airport,Houston,TX,large,public use,yes,29.9844,-95.3414,97,yes,5,12001,CON,12001,12001,yes,yes,,QHO
 IKG,,KIKG,KIKG,Kleberg County Airport,Kingsville,TX,small,public use,yes,27.5509,-98.0309,130,no,1,6000,ASP,6000,6000,yes,yes,,
 ILE,ILE,KILE,KILE,Skylark Field,Killeen,TX,small,public use,yes,31.0858,-97.6865,848,no,1,5495,ASP,5495,5495,yes,yes,,
 INJ,,KINJ,KINJ,Hillsboro Municipal Airport,Hillsboro,TX,small,public use,yes,32.0835,-97.0972,686,no,1,3998,ASP,3998,3998,yes,no,5T5,5T5
@@ -3097,7 +3088,7 @@ HEF,MNZ,KHEF,KHEF,Washington Manassas Harry P. Davis Field,Manassas,VA,medium,pu
 HLX,,KHLX,KHLX,Twin County Airport,Hillsville,VA,small,public use,yes,36.7661,-80.8236,2693,no,1,4151,ASP,4151,4151,yes,no,,Galax
 HSP,HSP,KHSP,KHSP,Ingalls Field,Hot Springs,VA,small,public use,yes,37.9514,-79.8339,3793,no,1,5600,ASP,5600,5600,yes,yes,,
 HWY,,KHWY,KHWY,Warrenton Fauquier Airport,Midland,VA,small,public use,yes,38.5863,-77.7106,336,no,1,5000,ASPH-G,5000,,yes,yes,,Formerly W66
-IAD,IAD,KIAD,KIAD,Washington Dulles International Airport,Dulles,VA,large,public use,yes,38.9445,-77.4558,312,yes,4,11500,CONC-G,11500,11500,yes,yes,WAS,WAS
+IAD,IAD,KIAD,KIAD,Washington Dulles International Airport,Dulles,VA,large,public use,yes,38.9445,-77.4558,312,yes,4,11500,CONC-G,11500,11500,yes,yes,,WAS
 JFZ,,KJFZ,KJFZ,Tazewell County Airport,Cedar Bluff,VA,small,public use,yes,37.0637,-81.7983,2653,no,1,4299,ASP,4299,4299,yes,no,6V3 KBNK BNK,"6V3, KBNK, BNK, Richlands"
 JGG,,KJGG,KJGG,Williamsburg Jamestown Airport,Williamsburg,VA,small,public use,yes,37.2392,-76.7161,49,no,1,3204,ASP,3204,3204,no,no,,
 JYO,,KJYO,KJYO,Leesburg Executive Airport,Leesburg,VA,small,public use,yes,39.078,-77.5575,389,no,1,5500,ASP,5500,5500,yes,yes,,ADIZ
@@ -3173,7 +3164,6 @@ HQM,HQM,KHQM,KHQM,Bowerman Airport,Hoquiam,WA,medium,public use,yes,46.9712,-123
 KLS,KLS,KKLS,KKLS,Southwest Washington Regional Airport,Kelso,WA,medium,public use,yes,46.118,-122.898,20,no,1,4391,ASP,4391,4391,yes,no,,"Molt Taylor Field, Kelso-Longview Regional"
 M94,,,KM94,Desert Aire Regional Airport,Mattawa,WA,small,public use,yes,46.6874,-119.921,586,no,1,3665,ASP,3665,3665,yes,no,,
 MWH,MWH,KMWH,KMWH,Grant County International Airport,Moses Lake,WA,medium,public use,yes,47.2077,-119.32,1189,no,5,13503,PEM,13503,13503,yes,yes,LRN,"LRN, Larson AFB, Moses Lake AFB, Moses Lake AAB"
-NOW,,KNOW,KNOW,Port Angeles Cgas Airport,Port Angeles,WA,small,public use,yes,48.1415,-123.414,13,no,1,4500,ASP,4500,4500,yes,no,,
 OKH,ODW,KOKH,KOKH,AJ Eisenberg Airport,Oak Harbor,WA,small,public use,yes,48.2515,-122.674,193,no,1,3265,ASP,3265,3265,no,no,,"Formerly 76S, Wes Lupien"
 OLM,OLM,KOLM,KOLM,Olympia Regional Airport,Olympia,WA,medium,public use,yes,46.9694,-122.903,209,yes,2,5500,ASP,5500,5500,yes,yes,,
 OMK,OMK,KOMK,KOMK,Omak Airport,Omak,WA,small,public use,yes,48.4644,-119.518,1305,no,1,4667,ASP,4667,4667,yes,no,,
@@ -3207,7 +3197,6 @@ W01,,KW01,KW01,Tonasket Municipal Airport,Tonasket,WA,small,public use,yes,48.72
 W04,,,W04,Ocean Shores Municipal Airport,Ocean Shores,WA,small,public use,yes,46.99932,-124.14242,13,no,1,3100,ASPH-G,3100,,no,no,,
 W28,SQV,W28,KW28,Sequim Valley Airport,Sequim,WA,small,public use,yes,48.0981,-123.187,144,no,2,3500,GRS,3500,3500,yes,no,,
 YKM,YKM,KYKM,KYKM,Yakima Air Terminal McAllister Field,Yakima,WA,medium,public use,yes,46.5682,-120.544,1099,yes,2,7604,ASP,7604,7604,yes,yes,,
-Z99,,,US-0087,Mettie Airstrip,Yakima,WA,small,public use,yes,46.71496,-120.32882,2151,no,1,4600,PEM,4600,,yes,no,,Selah Creek Landing Zone
 3CU,,K3CU,K3CU,Cable Union Airport,Cable,WI,small,public use,yes,46.1942,-91.2464,1360,no,2,3709,ASP,3709,3709,yes,no,,
 3T3,,3T3,K3T3,Boyceville Municipal Airport,Boyceville,WI,small,public use,yes,45.044,-92.0204,967,no,1,3299,ASP,3299,3299,no,no,,
 44C,,K44C,K44C,Beloit Airport,Beloit,WI,small,public use,yes,42.4978,-88.9676,817,no,1,3300,ASP,3300,3300,no,no,,
@@ -3235,7 +3224,6 @@ C47,,KC47,KC47,Portage Municipal Airport,Portage,WI,small,public use,yes,43.5603
 C59,,KC59,C59,Lake Lawn Airport,Delavan,WI,small,public use,yes,42.6341,-88.6011,981,no,1,4423,ASPH-L,4423,4423,yes,no,,
 C74,,KC74,KC74,Cassville Municipal Airport,Cassville,WI,small,public use,yes,42.7042,-90.9646,627,no,1,3000,ASP,3000,3000,no,no,,
 CLI,CLI,KCLI,KCLI,Clintonville Municipal Airport,Clintonville,WI,small,public use,yes,44.6138,-88.7313,822,no,3,4599,ASP,4599,4599,yes,no,,
-CMY,CMY,KCMY,KCMY,Sparta Fort McCoy Airport,Sparta,WI,small,public use,yes,43.95801,-90.73789,837,no,2,4697,ASP,4697,4697,yes,no,,
 CWA,CWA,KCWA,KCWA,Central Wisconsin Airport,Mosinee,WI,medium,public use,yes,44.77745,-89.67024,1277,yes,2,7723,CON,7723,7723,yes,yes,,
 D25,,D25,KD25,Manitowish Waters Airport,Manitowish Waters,WI,small,public use,yes,46.122,-89.8823,1610,no,2,3498,ASP,3498,3498,no,no,,
 DLL,,KDLL,KDLL,Baraboo Wisconsin Dells Regional Airport,Baraboo,WI,small,public use,yes,43.5227,-89.7702,979,no,2,5010,ASP,5010,5010,yes,yes,,
@@ -3290,7 +3278,6 @@ UBE,,KUBE,KUBE,Cumberland Municipal Airport,Cumberland,WI,small,public use,yes,4
 UES,UES,KUES,KUES,Waukesha County Airport,Waukesha,WI,small,public use,yes,43.041,-88.2371,911,no,2,6250,CON,6250,6250,yes,yes,,
 UNU,UNU,KUNU,KUNU,Dodge County Airport,Juneau,WI,small,public use,yes,43.4266,-88.7032,934,no,2,5060,ASP,5060,5060,yes,yes,,
 VIQ,,KVIQ,KVIQ,Neillsville Municipal Airport,Neillsville,WI,small,public use,yes,44.5581,-90.5122,1237,no,1,3400,ASP,3400,3400,no,no,,
-VOK,VOK,KVOK,KVOK,Volk Field,Camp Douglas,WI,medium,public use,yes,43.939,-90.2534,912,no,1,9000,CON,9000,9000,yes,yes,,Camp Williams
 W11,,KW11,31WI,Sullivan Airport,Sullivan,WI,small,public use,yes,43.00743,-88.60224,875,no,2,4558,ASPH,4558,4558,yes,no,,"31WI, McDermott Air Park"
 Y23,,KY23,KY23,Chetek Municipal Southworth Airport,Chetek,WI,small,public use,yes,45.3062,-91.6362,1055,no,2,3401,ASP,3401,3401,no,no,,
 Y50,,KY50,KY50,Wautoma Municipal Airport,Wautoma,WI,small,public use,yes,44.0416,-89.3045,859,no,3,3300,ASP,3300,3300,no,no,,
@@ -3341,7 +3328,6 @@ EVW,EVW,KEVW,KEVW,Evanston-Uinta County Airport-Burns Field,Evanston,WY,medium,p
 FBR,FBR,KFBR,KFBR,Fort Bridger Airport,Fort Bridger,WY,small,public use,yes,41.3919,-110.407,7034,no,2,6404,ASP,6404,6404,yes,yes,,
 GCC,GCC,KGCC,KGCC,Northeast Wyoming Regional Airport,Gillette,WY,medium,public use,yes,44.3489,-105.539,4365,yes,2,7501,CON,7501,7501,yes,yes,,Gillette Campbell County Airport
 GEY,GEY,KGEY,KGEY,South Big Horn County Airport,Greybull,WY,small,public use,yes,44.5168,-108.083,3939,no,2,7003,ASP,7003,7003,yes,yes,,
-GUR,,KGUR,K7V6,Camp Guernsey Airport,Guernsey,WY,small,public use,yes,42.2596,-104.728,4400,no,1,5060,ASP,5060,5060,yes,yes,7V6,7V6
 HSG,THP,KHSG,KHSG,Hot Springs County Airport,Thermopolis,WY,small,public use,yes,43.7136,-108.38969,4895,no,1,6370,ASPH,6370,6370,yes,yes,,
 JAC,JAC,KJAC,KJAC,Jackson Hole Airport,Jackson,WY,medium,public use,yes,43.6073,-110.738,6451,yes,1,6300,ASP,6300,6300,yes,yes,,
 LAR,LAR,KLAR,KLAR,Laramie Regional Airport,Laramie,WY,medium,public use,yes,41.3121,-105.675,7284,yes,2,8503,ASP,8503,8503,yes,yes,,

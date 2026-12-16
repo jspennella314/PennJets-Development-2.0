@@ -25,6 +25,10 @@ What goes in the picker (lower 48 + DC only):
     airport, or one with scheduled airline service) are REMOVED too: no
     airport whose name carries a base name is offered (Joseph, 2026-12-15).
     A shared airport stays in only if its FAA identifier is on JOINT_ALLOW.
+    SHARED_EXTRA names shared airports the name test cannot see, where the
+    FAA records a military owner (FAA check, 2026-12-16). BASE_NAMED names
+    civil airports whose names carry a base name; they are removed the same way.
+  - not closed per the FAA (CLOSED_FAA).
   - paved, open runway of FLOOR feet or more.
 
 Codes:
@@ -35,6 +39,8 @@ Codes:
     IATA SCF; East Hampton: FAA JPX, IATA HTO).
   - Former codes from OurAirports keywords are searchable, except any that
     equal a live FAA, IATA or ICAO code in the file; those are dropped.
+    Metro city codes (NYC, WAS, CHI, ...) and any code found on more than
+    one airport are not former codes and are dropped too.
   - Search ranking for an exact code match: FAA > IATA > ICAO > former code.
 """
 import csv, json, re, sys
@@ -43,13 +49,31 @@ from collections import Counter
 LIGHT_MIN, MIDSIZE_MIN, FLOOR = 3500, 5000, 3000  # feet, longest paved open runway
 EXCLUDE_REGIONS = {"US-AK", "US-HI"}
 KEEP_TYPES = {"small_airport", "medium_airport", "large_airport"}
-PAVED = re.compile(r"ASP|CON|PEM|BIT|PAV|TAR|MAC|PSP|CEM|BRI", re.I)
+# PER (permanent) is a paved surface in OurAirports (Cedar Rapids CID; FAA check, 2026-12-16).
+# COP and COM (composite) are NOT counted: a composite runway can be part turf, so its length
+# overstates the paved length (Solberg N51: 5,598 ft, about 3,700 ft of it asphalt).
+PAVED = re.compile(r"ASP|CON|PEM|BIT|PAV|TAR|MAC|PSP|CEM|BRI|PER", re.I)
 MILITARY = re.compile(r"\b(Air Force|AFB|Naval|Navy|NAS|NAF|NOLF|OLF|MCAS|MCAF|Marine Corps|Army|AAF|AHP|Air National Guard|ANGB|Joint Base|JRB|Air Reserve|ARB|Space Force|Coast Guard|Military|Air Station)\b", re.I)
 CIVIL = re.compile(r"\b(Municipal|Regional|International|Civil|County Airport|Metropolitan|Midamerica|MidAmerica)\b", re.I)
 # Military fields whose names carry no military word (Joseph, 2026-12-15)
-MILITARY_EXTRA = {"POB", "HRT", "EGI", "XMR", "AFF", "MMT", "NID", "NXP", "9L2", "NUQ", "NEL", "TNX", "W94", "SH1", "CKA"}
+MILITARY_EXTRA = {"POB", "HRT", "EGI", "XMR", "AFF", "MMT", "NID", "NXP", "9L2", "NUQ", "NEL", "TNX", "W94", "SH1", "CKA",
+                  # military-owned per the FAA file of 2026-11-26 (T4, WO-4.69 report): Volk Field ANG, Port Angeles CGAS,
+                  # Mettie Airstrip (Yakima Training Center), Camp Guernsey
+                  "VOK", "NOW", "Z99", "GUR"}
 # Restricted government fields, removed like military (Joseph, 2026-12-15)
-GOVERNMENT_RESTRICTED = {"WAL", "TTS", "PMD"}
+GOVERNMENT_RESTRICTED = {"WAL", "TTS", "PMD", "L23"}  # L23: Pahute Mesa, Nevada Test Site (FAA check, 2026-12-16)
+# Shared civil-military airports whose OurAirports names carry no base word; the FAA owner is military
+# (FAA check, 2026-12-16): Destin-Fort Walton Beach (Eglin AFB), Charleston Intl (Charleston AFB),
+# Waynesville-St Robert (Fort Leonard Wood), Sparta/Fort McCoy. Removed like every shared airport
+# unless the FAA identifier is on JOINT_ALLOW.
+SHARED_EXTRA = {"VPS", "CHS", "TBN", "CMY"}
+# Civil airports whose names carry an Army post's name (Lawton-Fort Sill Regional, Fort Meade Executive).
+# Civil-owned, but no airport whose name carries a base name is offered. Removed unless on JOINT_ALLOW.
+BASE_NAMED = {"LAW", "FME"}
+# Closed indefinitely per the FAA file of 2026-11-26 (T4, WO-4.69 report)
+CLOSED_FAA = {"3A7", "M90", "8M9", "20R"}
+# Metro city codes, not former airport codes; never searchable as "formerly" (T4, WO-4.69 report)
+METRO_CODES = {"NYC", "WAS", "CHI", "DTT", "MFW", "QDF", "QHO"}
 # Private-use fields that stay in the picker despite the 4-character rule (Joseph, 2026-12-15)
 PRIVATE_ALLOW = {"07FA": "Ocean Reef Club", "FA54": "Coral Creek"}
 # Shared civil-military airports that stay in the picker. Empty: none is offered (Joseph, 2026-12-15).
@@ -88,9 +112,11 @@ def main(raw, out):
         faa = r["local_code"].strip()
         name = r["name"]
         is_mil = bool(MILITARY.search(name)) or "military" in r["keywords"].lower() or faa in MILITARY_EXTRA
-        joint = is_mil and (bool(CIVIL.search(name)) or r["scheduled_service"] == "yes")
+        joint = faa in SHARED_EXTRA or faa in BASE_NAMED or (is_mil and (bool(CIVIL.search(name)) or r["scheduled_service"] == "yes"))
         if not faa:
             use = "no FAA identifier"
+        elif faa in CLOSED_FAA:
+            use = "closed per FAA"
         elif faa in GOVERNMENT_RESTRICTED:
             use = "restricted government"
         elif faa in MILITARY_EXTRA:
@@ -133,10 +159,14 @@ def main(raw, out):
     def former(x):
         toks = [t.strip() for t in re.split(r"[,;]", x["keywords"])]
         own = {x["faa"], x["iata"], x["icao"]}
-        return [t for t in toks if re.fullmatch(r"K?[A-Z0-9]{3}", t) and t not in own and t not in live]
+        return [t for t in toks if re.fullmatch(r"K?[A-Z0-9]{3}", t) and t not in own and t not in live and t not in METRO_CODES]
 
+    # A former code belongs to one airport. A code found on two or more is a city or metro code: drop it.
+    shared_codes = {t for t, c in Counter(t for x in pick for t in set(former(x))).items() if c > 1}
+    if shared_codes:
+        print("former codes on more than one airport, dropped:", sorted(shared_codes))
     for x in rows:
-        x["former_codes_searchable"] = " ".join(former(x)) if x["in_picker"] == "yes" else ""
+        x["former_codes_searchable"] = " ".join(t for t in former(x) if t not in shared_codes) if x["in_picker"] == "yes" else ""
 
     cols = ["faa", "iata", "icao", "ourairports_ident", "name", "city", "state", "type", "use", "in_picker",
             "latitude", "longitude", "elevation_ft", "scheduled_service", "open_runways", "longest_runway_ft",
@@ -151,9 +181,11 @@ def main(raw, out):
 
     def paved(x):
         return x["longest_paved_ft"] or 0
-    flagged = {**{c: "military (named list)" for c in MILITARY_EXTRA}, **{c: "restricted government (named list)" for c in GOVERNMENT_RESTRICTED}}
+    flagged = {**{c: "military (named list)" for c in MILITARY_EXTRA}, **{c: "restricted government (named list)" for c in GOVERNMENT_RESTRICTED},
+               **{c: "shared civil-military (named list, FAA owner is military)" for c in SHARED_EXTRA},
+               **{c: "civil airport named for a base (named list)" for c in BASE_NAMED}}
     found = {x["faa"] for x in rows}
-    missing = sorted(c for c in set(flagged) | set(PRIVATE_ALLOW) | set(JOINT_ALLOW) if c not in found)
+    missing = sorted(c for c in set(flagged) | set(PRIVATE_ALLOW) | set(JOINT_ALLOW) | CLOSED_FAA if c not in found)
     if missing:
         print("WARNING: named codes not found in the data:", missing)
     rev = [x for x in rows if x["use"] in ("military", "joint civil-military", "restricted government") and paved(x) >= FLOOR]

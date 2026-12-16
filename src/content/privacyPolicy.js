@@ -49,6 +49,11 @@ export const SHORT_VERSION = [
   'We do not sell your information.',
 ];
 
+// WO-4.70: the sentence on the trip a /charter request holds. Joseph's words,
+// NOT YET APPROVED: it stays null, and the forms section shows nothing in its
+// place, until the lead writes "approved" in WO-4.70. Then it is that string.
+export const CHARTER_TRIP_SENTENCE = null;
+
 export const SECTIONS = [
   {
     id: 'reading',
@@ -78,6 +83,7 @@ export const SECTIONS = [
     body: [
       'The site has forms for charter, buying, selling, consulting, fractional shares, general contact, and a message form on each Market Note. Sending one creates a lead in our CRM and notifies a broker, who will reply to you.',
       'A lead holds your name and email address, along with whichever of phone, company and message you typed. It also records which service you chose, which Market Note you came from if you came from one, the campaign parameters on your link, and the address of the page you submitted from.',
+      ...(CHARTER_TRIP_SENTENCE ? [CHARTER_TRIP_SENTENCE] : []),
       'We use this to answer you and to do the work you asked about. Nothing more.',
     ],
   },
