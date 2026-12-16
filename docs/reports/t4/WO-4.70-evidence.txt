@@ -19,6 +19,7 @@ To "Pahute": []
 To "Dover": ["ENV Wendover Airport / Wendover, UT","33N Delaware Airpark / Dover/Cheswold, DE"]
 To "Yuma": ["2V6 Yuma Municipal Airport / Yuma, CO"]
 JPX midsize notice: ["Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet."]
+passengers after 12 presses of +: 8 plus disabled true plus label More passengers (8 is the most)
 tier options: ["Light jet\nSmaller cabin, shorter trips","Midsize jet\nMore room, more range","Large jet · Coming soon"]
 tier row widths fit: {"fieldset":326,"labels":[135,247,358],"scrollWidth":390,"innerWidth":390}
 after pressing Large: checked midsize large disabled true aria-disabled true
@@ -91,6 +92,7 @@ To "Pahute": []
 To "Dover": ["ENV Wendover Airport / Wendover, UT","33N Delaware Airpark / Dover/Cheswold, DE"]
 To "Yuma": ["2V6 Yuma Municipal Airport / Yuma, CO"]
 JPX midsize notice: ["Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet."]
+passengers after 12 presses of +: 8 plus disabled true plus label More passengers (8 is the most)
 tier options: ["Light jet\nSmaller cabin, shorter trips","Midsize jet\nMore room, more range","Large jet · Coming soon"]
 tier row widths fit: {"fieldset":1040,"labels":[459,809,1160],"scrollWidth":1280,"innerWidth":1280}
 after pressing Large: checked midsize large disabled true aria-disabled true

@@ -2,11 +2,11 @@
 wo: WO-4.70
 terminal: T4
 branch: site/wo-4.70-charter (cut from site/wo-4.67-policy-confirm dbe09d1, so one merge carries WO-4.67, WO-4.69 and WO-4.70)
-commit: e8ec16c
-tested_against: "e8ec16c built with npm run build (exit 0; vite + postbuild + prerender, 44 of 44 routes, 0 CRM calls), dist served by vite preview :4174; Playwright Chromium at 390x844 (touch, mobile) and 1280x900, DPR 1; every request off localhost aborted (registered first), the webhook stubbed to 200 {success:true} or 500; Google's tag aborted, conversions read from window.dataLayer; npx vitest run 35 files, 447 passed (e8ec16c); npm run lint exit 0"
+commit: 88a9048
+tested_against: "88a9048 built with npm run build (exit 0; vite + postbuild + prerender, 44 of 44 routes, 0 CRM calls), dist served by vite preview :4174; Playwright Chromium at 390x844 (touch, mobile) and 1280x900, DPR 1; every request off localhost aborted (registered first), the webhook stubbed to 200 {success:true} or 500; Google's tag aborted, conversions read from window.dataLayer; npx vitest run 35 files, 449 passed (88a9048); npm run lint exit 0"
 model: claude-opus-5-5
 date: 2026-12-16
-status: HANDED OVER 5:18 PM ET with Joseph's 5:20 PM correction (e8ec16c): Light selectable, Large jet Coming soon; built, tested, pushed; :4174 serves it, :4173 refreshed after the push
+status: HANDED OVER 5:23 PM ET: Joseph's 5:20 PM correction (e8ec16c) and the 5:30 PM passenger cap (88a9048); built, tested, pushed; :4174 serves it, :4173 refreshed after the push
 ---
 
 # WO-4.70 report: the new /charter, the booking bar
@@ -26,13 +26,34 @@ status: HANDED OVER 5:18 PM ET with Joseph's 5:20 PM correction (e8ec16c): Light
 | `6b3c6ef` | The approved privacy sentence and Light notice; MTP → FOK |
 | `af99c7c` | Label, sub-line, Light "Coming soon", Joseph's 5:00 PM words (change 3 and the two words reverted by e8ec16c) |
 | `e8ec16c` | The 5:20 PM correction: Light selectable again, Large jet "Coming soon" |
+| `88a9048` | The 5:30 PM item: passengers 1 to 8 |
 
 Compare / PR: https://github.com/jspennella314/PennJets-Development-2.0/compare/main...site/wo-4.70-charter
 (no PR opened: no gh CLI on this machine).
 
-## Handed over, 5:18 PM ET: Joseph's 5:20 PM correction (read first)
+## Handed over, 5:23 PM ET: Joseph's 5:20 PM correction and the 5:30 PM passenger cap (read first)
 
-**Handed over.** Commit `e8ec16c`. It supersedes change 3 and the two
+**Handed over.** Commits `e8ec16c` (the Light/Large correction) and
+`88a9048` (the passenger cap). The order allows "one commit or two, one
+hand-over". `e8ec16c` was already pushed when the 5:30 PM item arrived,
+and folding the cap into it would have needed a force push, which is
+blocked. So the cap is its own commit.
+
+- **Passengers 1 to 8** (5:30 PM):
+  - The plus button is `disabled` at 8, and its label then reads "More
+    passengers (8 is the most)". The minus button is disabled at 1, as
+    before.
+  - `buildMessage` and `buildTrip` clamp too, so `Passengers:` and
+    `trip.passengers` are 1 to 8 whatever they are given. A unit test
+    feeds 19, 9, 0, -3, "12", NaN and undefined; a page test sends a
+    request at the most and finds 8.
+  - On the built page at 390 and 1280: 12 presses of + stop at 8, the
+    plus button is disabled, and its label says so.
+- 35 files, 449 passed. Lint exits 0. The build exits 0 with 44 of 44
+  routes; JS is 385.57 kB (gzip 117.85). The evidence was re-run on this
+  build (`WO-4.70-evidence.txt`), and the results below still hold.
+
+The Light/Large correction (`e8ec16c`): It supersedes change 3 and the two
 word changes in the 5:03 PM section below.
 
 - **Change 3 reverted.** I reverted `af99c7c` and re-applied only
