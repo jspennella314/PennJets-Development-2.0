@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App.jsx'
 import { mount } from './mount.jsx'
 import './index.css'
+import { loadPennyWhenIdle } from './services/penny'
 
 // A prerendered page that carries its data is hydrated; anything else is
 // rendered from nothing, as before. See mount.jsx and services/pageData.js.
@@ -15,3 +16,6 @@ mount({
   createRoot,
   hydrateRoot,
 })
+
+// Penny, the AI assistant: off unless the build sets VITE_PENNY=on. WO-4.72.
+loadPennyWhenIdle()

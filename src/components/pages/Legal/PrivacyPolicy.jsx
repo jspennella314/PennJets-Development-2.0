@@ -69,7 +69,14 @@ const PrivacyPolicy = () => {
                   {s.list.map((item, i) => (
                     <li key={i} className="flex gap-3 text-gray-700">
                       <span aria-hidden="true" className="text-primary-600">•</span>
-                      <span>{item}</span>
+                      {typeof item === 'string' ? (
+                        <span>{item}</span>
+                      ) : (
+                        <span>
+                          {item.text}
+                          <a href={item.link.href} className="text-primary-700 underline hover:text-primary-800" target="_blank" rel="noopener noreferrer">{item.link.label}</a>.
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>

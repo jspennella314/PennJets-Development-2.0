@@ -10,7 +10,7 @@
 
 > Decisions still outstanding are in `for-joseph-WO-4.10.md` beside this file.
 
-**Penn Jets LLC. Last updated 15 December 2026.**
+**Penn Jets LLC. Last updated 16 December 2026.**
 
 This page describes what happens to information when you use pennjets.com. It is written from what this site and the system behind it actually do, not from a template. If anything here is unclear, ask us and we will answer plainly.
 
@@ -52,6 +52,10 @@ Some of our advertisements on Facebook and Instagram open a form inside the app 
 
 We use it to answer your request. Meta also holds what you entered under its own privacy policy. You can ask us to delete our copy at any time, as described below.
 
+## When you chat with Penny, our AI assistant
+
+Penny is an AI assistant on this site. What you type to her is sent to Anthropic, the company whose AI model writes her replies, through our CRM. We do not keep a conversation unless you send a request from it. If you do, the conversation is saved with your request as a lead in our CRM, the same as a form on this site. Penny cannot quote prices or confirm availability, and she can make mistakes.
+
 ## When you subscribe to the newsletter
 
 Your email address is stored as a contact and added to our Monthly Market Notes list.
@@ -85,6 +89,7 @@ The companies that run our infrastructure and measure our advertising process it
 - Resend, which delivers our email.
 - Pushover, which sends the broker's phone a notification when a new lead arrives. The notification carries your name and email address.
 - Make, which carries a Facebook or Instagram form to our CRM.
+- Anthropic, whose AI model writes Penny's replies from what you type to her. Its terms: [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms).
 - The social platforms we publish posts to, for the posts themselves.
 
 We may also disclose information where the law requires it.

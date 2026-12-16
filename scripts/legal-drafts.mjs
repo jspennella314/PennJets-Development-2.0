@@ -50,7 +50,7 @@ function table(head, rows) {
     out.push(`## ${s.title}`);
     for (const p of s.body || []) { out.push(''); out.push(p); }
     if (s.table) { out.push(''); out.push(...table(s.table.head, s.table.rows)); }
-    if (s.list) { out.push(''); for (const item of s.list) out.push(`- ${item}`); }
+    if (s.list) { out.push(''); for (const item of s.list) out.push(typeof item === 'string' ? `- ${item}` : `- ${item.text}[${item.link.label}](${item.link.href}).`); }
     for (const p of s.after || []) { out.push(''); out.push(p); }
   }
 
