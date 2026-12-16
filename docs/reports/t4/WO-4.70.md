@@ -2,11 +2,11 @@
 wo: WO-4.70
 terminal: T4
 branch: site/wo-4.70-charter (cut from site/wo-4.67-policy-confirm dbe09d1, so one merge carries WO-4.67, WO-4.69 and WO-4.70)
-commit: 6b3c6ef
-tested_against: "6b3c6ef built with npm run build (exit 0; vite + postbuild + prerender, 44 of 44 routes, 0 CRM calls), dist served by vite preview :4174; Playwright Chromium at 390x844 (touch, mobile) and 1280x900, DPR 1; every request off localhost aborted (registered first), the webhook stubbed to 200 {success:true} or 500; Google's tag aborted, conversions read from window.dataLayer; npx vitest run 35 files, 446 passed (6b3c6ef); npm run lint exit 0"
+commit: af99c7c
+tested_against: "af99c7c built with npm run build (exit 0; vite + postbuild + prerender, 44 of 44 routes, 0 CRM calls), dist served by vite preview :4174; Playwright Chromium at 390x844 (touch, mobile) and 1280x900, DPR 1; every request off localhost aborted (registered first), the webhook stubbed to 200 {success:true} or 500; Google's tag aborted, conversions read from window.dataLayer; npx vitest run 35 files, 446 passed (af99c7c); npm run lint exit 0"
 model: claude-opus-5-5
 date: 2026-12-16
-status: HANDED OVER 4:30 PM ET: both of Joseph's sentences in (approved 4:20 PM), MTP -> FOK in; built, tested, pushed, served for the phone
+status: HANDED OVER 5:12 PM ET with the 4:55 PM and 5:00 PM changes (af99c7c); built, tested, pushed, phone copies refreshed
 ---
 
 # WO-4.70 report: the new /charter, the booking bar
@@ -24,15 +24,58 @@ status: HANDED OVER 4:30 PM ET: both of Joseph's sentences in (approved 4:20 PM)
 | `5881980` | CLAUDE.md: the logo rule |
 | `1d80675` | The 2026-12-16 airport data, 54 places, Light notice logic |
 | `6b3c6ef` | The approved privacy sentence and Light notice; MTP → FOK |
+| `af99c7c` | Label, sub-line, Light "Coming soon", Joseph's 5:00 PM words |
 
 Compare / PR: https://github.com/jspennella314/PennJets-Development-2.0/compare/main...site/wo-4.70-charter
 (no PR opened: no gh CLI on this machine).
 
-## In progress, 4:58 PM ET: the three changes and two words of 4:30 and 5:00 PM
+## Handed over, 5:12 PM ET: the 4:55 PM and 5:00 PM sections (read first)
 
-**Expected hand-over: 5:40 PM ET.**
+**Handed over.** Commit `af99c7c`. I said 5:40 PM; it landed at 5:12.
 
-## Handed over, 4:30 PM ET (read first)
+- **The label** now reads "Private jet charter · We'll get you there."
+  The page's existing style shows it in capitals.
+- **The line under the headline** now reads "Penn Jets arranges charter
+  nationwide through a network of FAA-certificated operators."
+  "New York & New Jersey" no longer appears on `/charter`. The Contact
+  page and home page lines are unchanged, as ordered.
+- **Light jet · Coming soon:**
+  - The Light radio is `disabled` with `aria-disabled="true"`. It
+    can't be focused or chosen, and it's greyed. Its line "Smaller
+    cabin, shorter trips" stays.
+  - The tier is a constant `"midsize"`. The submitted values set
+    `tier: "midsize"` explicitly, so the message always reads
+    `Aircraft: Midsize jet` and `trip.tier` is `"midsize"`.
+  - The Light notice code and Joseph's approved Light sentence stay in
+    `charterTrip.js`, unreachable, and their unit tests still run.
+- **The Midsize notice** now ends "We will confirm with the operator."
+- **The privacy sentence** now ends "and the aircraft size." The draft
+  is regenerated, and `dist/privacy-policy.html` carries the new
+  wording.
+- **Tests:** the copy, the disabled Light radio and its `aria-disabled`,
+  the absence of "New York & New Jersey" and of "or choose Light jet",
+  pressing Light still sending Midsize (one-way and Montauk), and both
+  new sentences word for word. 35 files, 446 passed. Lint exits 0.
+- **Build:** exits 0, 44 of 44 routes. JS is 385.25 kB (gzip 117.69).
+- **Re-run on the built page, at 390 and 1280, identical**
+  (`WO-4.70-evidence.txt`; captures replaced; `-05-light-coming-soon`
+  replaces `-05-jpx-light-no-notice`):
+  - After pressing Light: Midsize is still checked, Light is disabled,
+    and `aria-disabled` is `true`.
+  - East Hampton and Montauk notices end at the operator. Montauk names
+    FOK, 35 nm.
+  - Every POST carries `Aircraft: Midsize jet`.
+  - Conversions: 0 on "Request a quote", 1 per accepted request, 0 on a
+    refusal, 1 on a double press.
+  - No horizontal scroll, and no price.
+- **A note on how this was built.** The OneDrive checkout refused the
+  branch switch (`cannot stat 'src'`: OneDrive made the folder a
+  reparse point). I left OneDrive alone, built from a git worktree
+  outside it, and pushed from there. The commit is identical either way.
+- **Phone:** http://172.20.5.154:4174/charter serves this build.
+
+## Handed over, 4:30 PM ET
+
 
 **Handed over.** `site/wo-4.70-charter` is pushed with everything the
 order asks for. Nothing of Joseph's is outstanding except the design
