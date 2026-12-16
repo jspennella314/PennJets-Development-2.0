@@ -1,6 +1,6 @@
 
 ===== 390 =====
-picker file requested by load+300ms: true
+picker file requested by load+300ms: false
 horizontal scroll check: {"scrollWidth":390,"innerWidth":390} NO horizontal scroll
 picker file fetched after idle: true /assets/lower48-airports-picker-598469a0.json
 first-load requests to other origins (aborted): ["https://www.googletagmanager.com/gtag/js?id=AW-18544502023"]
@@ -18,10 +18,14 @@ To "Charleston": ["JZI Charleston Executive Airport / Johns Island, SC Charlesto
 To "Pahute": []
 To "Dover": ["ENV Wendover Airport / Wendover, UT","33N Delaware Airpark / Dover/Cheswold, DE"]
 To "Yuma": ["2V6 Yuma Municipal Airport / Yuma, CO"]
-JPX midsize notice: ["Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator."]
-after pressing Light: checked tier midsize light disabled true aria-disabled true
-JPX notice after pressing Light: ["Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator."]
-MTP notice (expect FOK, ends at the operator): ["Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator."]
+JPX midsize notice: ["Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet."]
+tier options: ["Light jet\nSmaller cabin, shorter trips","Midsize jet\nMore room, more range","Large jet · Coming soon"]
+tier row widths fit: {"fieldset":326,"labels":[135,247,358],"scrollWidth":390,"innerWidth":390}
+after pressing Large: checked midsize large disabled true aria-disabled true
+after pressing Light: checked light
+JPX notice on Light (4,255 ft fits; expect none): []
+MTP notice on Light (expect FOK, light-jet sentence): ["Montauk Airport (3,246 ft runway) is short for a light jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator."]
+MTP notice on Midsize (expect FOK, "or choose Light jet"): ["Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet."]
 label and sub-line: ["Private jet charter · We'll get you there.","Penn Jets arranges charter nationwide through a network of FAA-certificated operators."]
 aria snapshot, From open: - group "Trip":
   - text: Trip
@@ -36,10 +40,12 @@ aria snapshot, From open: - group "Trip":
   - button "More passengers": +
 - group "Aircraft":
   - text: Aircraft
-  - radio "Light jet · Coming soon Smaller cabin, shorter trips" [disabled]
-  - text: Light jet · Coming soon Smaller cabin, shorter trips
+  - radio "Light jet Smaller cabin, shorter trips"
+  - text: Light jet Smaller cabin, shorter trips
   - radio "Midsize jet More room, more range" [checked]
   - text: Midsize jet More room, more range
+  - radio "Large jet · Coming soon" [disabled]
+  - text: Large jet · Coming soon
 - text: From
 - combobox "From" [expanded]: Teter
 - listbox "From":
@@ -52,7 +58,7 @@ aria snapshot, From open: - group "Trip":
 - text: Return
 - textbox "Return"
 - button "Request a quote"
-- status: "Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator."
+- status: "Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet."
 keyboard: focus after Depart is 
 keyboard: step 2 heading focused: Where should we send your options?
 conversions after "Request a quote": []
@@ -84,10 +90,14 @@ To "Charleston": ["JZI Charleston Executive Airport / Johns Island, SC Charlesto
 To "Pahute": []
 To "Dover": ["ENV Wendover Airport / Wendover, UT","33N Delaware Airpark / Dover/Cheswold, DE"]
 To "Yuma": ["2V6 Yuma Municipal Airport / Yuma, CO"]
-JPX midsize notice: ["Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator."]
-after pressing Light: checked tier midsize light disabled true aria-disabled true
-JPX notice after pressing Light: ["Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator."]
-MTP notice (expect FOK, ends at the operator): ["Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator."]
+JPX midsize notice: ["Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet."]
+tier options: ["Light jet\nSmaller cabin, shorter trips","Midsize jet\nMore room, more range","Large jet · Coming soon"]
+tier row widths fit: {"fieldset":1040,"labels":[459,809,1160],"scrollWidth":1280,"innerWidth":1280}
+after pressing Large: checked midsize large disabled true aria-disabled true
+after pressing Light: checked light
+JPX notice on Light (4,255 ft fits; expect none): []
+MTP notice on Light (expect FOK, light-jet sentence): ["Montauk Airport (3,246 ft runway) is short for a light jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator."]
+MTP notice on Midsize (expect FOK, "or choose Light jet"): ["Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet."]
 label and sub-line: ["Private jet charter · We'll get you there.","Penn Jets arranges charter nationwide through a network of FAA-certificated operators."]
 aria snapshot, From open: - group "Trip":
   - text: Trip
@@ -102,10 +112,12 @@ aria snapshot, From open: - group "Trip":
   - button "More passengers": +
 - group "Aircraft":
   - text: Aircraft
-  - radio "Light jet · Coming soon Smaller cabin, shorter trips" [disabled]
-  - text: Light jet · Coming soon Smaller cabin, shorter trips
+  - radio "Light jet Smaller cabin, shorter trips"
+  - text: Light jet Smaller cabin, shorter trips
   - radio "Midsize jet More room, more range" [checked]
   - text: Midsize jet More room, more range
+  - radio "Large jet · Coming soon" [disabled]
+  - text: Large jet · Coming soon
 - text: From
 - combobox "From" [expanded]: Teter
 - listbox "From":
@@ -118,7 +130,7 @@ aria snapshot, From open: - group "Trip":
 - text: Return
 - textbox "Return"
 - button "Request a quote"
-- status: "Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator."
+- status: "Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet."
 keyboard: focus after Depart is 
 keyboard: step 2 heading focused: Where should we send your options?
 conversions after "Request a quote": []

@@ -2,11 +2,11 @@
 wo: WO-4.70
 terminal: T4
 branch: site/wo-4.70-charter (cut from site/wo-4.67-policy-confirm dbe09d1, so one merge carries WO-4.67, WO-4.69 and WO-4.70)
-commit: af99c7c
-tested_against: "af99c7c built with npm run build (exit 0; vite + postbuild + prerender, 44 of 44 routes, 0 CRM calls), dist served by vite preview :4174; Playwright Chromium at 390x844 (touch, mobile) and 1280x900, DPR 1; every request off localhost aborted (registered first), the webhook stubbed to 200 {success:true} or 500; Google's tag aborted, conversions read from window.dataLayer; npx vitest run 35 files, 446 passed (af99c7c); npm run lint exit 0"
+commit: e8ec16c
+tested_against: "e8ec16c built with npm run build (exit 0; vite + postbuild + prerender, 44 of 44 routes, 0 CRM calls), dist served by vite preview :4174; Playwright Chromium at 390x844 (touch, mobile) and 1280x900, DPR 1; every request off localhost aborted (registered first), the webhook stubbed to 200 {success:true} or 500; Google's tag aborted, conversions read from window.dataLayer; npx vitest run 35 files, 447 passed (e8ec16c); npm run lint exit 0"
 model: claude-opus-5-5
 date: 2026-12-16
-status: HANDED OVER 5:03 PM ET with the 4:55 PM and 5:00 PM changes (af99c7c); built, tested, pushed, phone copies refreshed
+status: HANDED OVER 5:18 PM ET with Joseph's 5:20 PM correction (e8ec16c): Light selectable, Large jet Coming soon; built, tested, pushed; :4174 serves it, :4173 refreshed after the push
 ---
 
 # WO-4.70 report: the new /charter, the booking bar
@@ -24,12 +24,63 @@ status: HANDED OVER 5:03 PM ET with the 4:55 PM and 5:00 PM changes (af99c7c); b
 | `5881980` | CLAUDE.md: the logo rule |
 | `1d80675` | The 2026-12-16 airport data, 54 places, Light notice logic |
 | `6b3c6ef` | The approved privacy sentence and Light notice; MTP → FOK |
-| `af99c7c` | Label, sub-line, Light "Coming soon", Joseph's 5:00 PM words |
+| `af99c7c` | Label, sub-line, Light "Coming soon", Joseph's 5:00 PM words (change 3 and the two words reverted by e8ec16c) |
+| `e8ec16c` | The 5:20 PM correction: Light selectable again, Large jet "Coming soon" |
 
 Compare / PR: https://github.com/jspennella314/PennJets-Development-2.0/compare/main...site/wo-4.70-charter
 (no PR opened: no gh CLI on this machine).
 
-## Handed over, 5:03 PM ET: the 4:55 PM and 5:00 PM sections (read first)
+## Handed over, 5:18 PM ET: Joseph's 5:20 PM correction (read first)
+
+**Handed over.** Commit `e8ec16c`. It supersedes change 3 and the two
+word changes in the 5:03 PM section below.
+
+- **Change 3 reverted.** I reverted `af99c7c` and re-applied only
+  changes 1 and 2.
+  - Light jet is selectable again, and the request carries the tier the
+    visitor chose.
+  - `charterTrip.js` and `privacyPolicy.js` are byte-identical to
+    `8533451` (the diff is empty). So the Light notice works with its
+    approved sentence, the Midsize notice ends "We will confirm with the
+    operator, or choose Light jet." again, and the privacy sentence says
+    "the aircraft size you chose" again (draft regenerated).
+- **Kept:** the label "Private jet charter · We'll get you there." and
+  the line "Penn Jets arranges charter nationwide through a network of
+  FAA-certificated operators."
+- **Large jet · Coming soon:**
+  - It's the third option, last in the row (the row is now three
+    columns).
+  - It's `disabled` with `aria-disabled="true"`, greyed, and has no
+    description line.
+  - The tier can only be set to `light` or `midsize`. The submitted
+    values fall back to `midsize` if anything else were ever set, so no
+    request can carry Large.
+  - A page test presses Large, sends a request, and holds that the whole
+    POST body never matches /large/i and that `trip.tier` is light or
+    midsize.
+- **Tests:** 35 files, 447 passed. Lint exits 0.
+- **Build:** exits 0, 44 of 44 routes. JS is 385.42 kB (gzip 117.77).
+- **Re-run on the built page, at 390 and 1280, identical**
+  (`WO-4.70-evidence.txt`; `-05-light-chosen-large-coming-soon`
+  replaces `-05-light-coming-soon`):
+  - The three options fit in the row at 390: right edges at 135, 247
+    and 358 px inside 390, with no horizontal scroll.
+  - Pressing Large leaves Midsize checked; Large is disabled with
+    `aria-disabled` `true`.
+  - Pressing Light selects Light. East Hampton on Light shows no notice.
+    Montauk on Light: "…is short for a light jet. Nearest airport that
+    fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with
+    the operator."
+  - Montauk on Midsize: "…FOK, 35 nm. We will confirm with the
+    operator, or choose Light jet."
+  - No captured POST body mentions Large.
+  - Conversions: 0 on "Request a quote", 1 per accepted request, 0 on a
+    refusal, 1 on a double press.
+  - No price.
+- **Phone:** http://172.20.5.154:4174/charter serves this build. The
+  Penny test copy on :4173 is refreshed right after this push.
+
+## Handed over, 5:03 PM ET: the 4:55 PM and 5:00 PM sections (superseded in part by the 5:20 PM correction above)
 
 **Handed over.** Commit `af99c7c`. I said 5:40 PM; it was pushed at 5:03.
 
