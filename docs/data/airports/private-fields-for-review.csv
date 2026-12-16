@@ -1,0 +1,470 @@
+in_picker,faa,name,city,state,longest_paved_ft,longest_paved_lighted_ft,meets_light_jet,meets_midsize_jet
+no,07MT,Glasgow Industrial Airport,Glasgow,MT,13500,13500,yes,yes
+no,9NM9,Spaceport America,Truth or Consequences,NM,12000,,yes,yes
+no,8XS8,Reese Airpark,Lubbock,TX,10500,,yes,yes
+no,28TA,Duval County Ranch Co Airport,Freer,TX,10280,,yes,yes
+no,3NY8,Calverton Executive Airpark,Calverton,NY,10001,,yes,yes
+no,NM83,Industrial Airpark,Hobbs,NM,8810,,yes,yes
+no,04CA,Gray Butte Field,Palmdale,CA,8047,,yes,yes
+no,TT45,Nighthawks Nest Airport,Marion,TX,7634,,yes,yes
+no,NV65,Desert Rock Airport,Mercury,NV,7515,7515,yes,yes
+no,0ID2,Flying Joseph Ranch Airport,May,ID,7507,,yes,yes
+no,WY33,Antelope Run Ranch Airport,Daniel,WY,7500,7500,yes,yes
+no,17FL,Jumbolair-Greystone Airport,Ocala,FL,7380,7380,yes,yes
+no,06FA,William P Gwinn Airport,Jupiter,FL,7003,7003,yes,yes
+no,SN76,Sunflower Aerodrome Gliderport,Hutchinson,KS,7000,,yes,yes
+no,83TX,Texas A And M Flight Test Station Airport,Bryan,TX,7000,,yes,yes
+no,24CL,Boswell Airport,Corcoran,CA,6815,,yes,yes
+no,NV83,Hadley Airport,Round Mountain,NV,6776,,yes,yes
+no,25TS,Miller Airfield,Dalhart,TX,6500,,yes,yes
+no,FD48,Deep Forest Airport,Jacksonville,FL,6425,6425,yes,yes
+no,99CL,El Mirage Field Adelanto Airport,El Mirage,CA,6386,,yes,yes
+no,XA66,El Jardin Ranch Airport,Encinal,TX,6302,6302,yes,yes
+no,TX28,Devil's Finger Airport,Morgan,TX,6300,,yes,yes
+no,17XS,Quahadi Ranch Airport,Dublin,TX,6295,6295,yes,yes
+no,0TE7,LBJ Ranch Airport,Stonewall,TX,6291,,yes,yes
+no,XS44,Rancho del Cielo Airport,Fort Davis,TX,6280,,yes,yes
+no,TE37,Canyon Ranch Airport,Sonora,TX,6200,,yes,yes
+no,7TX5,Mabee Ranch Airport,Midland,TX,6080,,yes,yes
+no,14TS,O S Wyatt Airport,Realitos,TX,6010,,yes,yes
+no,6TE6,6666 Ranch Airport,Guthrie,TX,6005,6005,yes,yes
+no,00CA,Goldstone (GTS) Airport,Barstow,CA,6000,,yes,yes
+yes (allow-list),FA54,Coral Creek Airport,Placida,FL,6000,6000,yes,yes
+no,19MT,N Bar Ranch Airport,Grass Range,MT,6000,,yes,yes
+no,81NM,Diamond A Ranch Airport,Picacho,NM,6000,,yes,yes
+no,OR10,Roaring Springs Ranch Airport,Frenchglen,OR,6000,,yes,yes
+no,0XS7,Anacacho Ranch Airport,Brackettville,TX,6000,,yes,yes
+no,38XS,San Rafael Ranch Airport,Santa Elena,TX,6000,6000,yes,yes
+no,72TA,Pierce Field,Port O'Connor,TX,6000,,yes,yes
+no,TX07,Nix River Ranch Strip,Comstock,TX,6000,,yes,yes
+no,TX13,Mesa Vista Ranch Airport,Pampa,TX,6000,6000,yes,yes
+no,6TX2,Rancho Sabino Grande Airport,Utopia,TX,5998,5998,yes,yes
+no,0TE5,Santa Maria Ranch Airport,Laredo,TX,5992,,yes,yes
+no,31VA,Aberdeen Field,Smithfield,VA,5921,5921,yes,yes
+no,WY11,A Bar A Ranch Airstrip,Encampment,WY,5704,,yes,yes
+no,09GE,Elliott Field,Dawsonville,GA,5619,5619,yes,yes
+no,GA14,Pinebloom Plantation Airport,Albany,GA,5600,5600,yes,yes
+no,NM53,San Miguel Ranch Airport,Las Vegas,NM,5600,,yes,yes
+no,59FD,Big Cypress Airfield,Immokalee,FL,5596,,yes,yes
+no,XS75,West Ranch Airport,Round Mountain,TX,5561,5561,yes,yes
+no,2XA1,Great Horizon Ranch Airport,Cotulla,TX,5500,,yes,yes
+no,5TE0,Comanche Ranch Airport,Eagle Pass,TX,5500,5500,yes,yes
+no,TA25,Cook Canyon Ranch Airport,Ranger,TX,5500,,yes,yes
+no,TE26,Arrow 'S' Ranch Airport,Campbellton,TX,5500,,yes,yes
+no,2TA8,El Coyote Ranch Airport,Encino,TX,5499,5499,yes,yes
+no,79KY,Lucas Field,Nicholasville,KY,5488,5488,yes,yes
+no,41TT,Rancho Paraiso Airport,Mountain Home,TX,5432,,yes,yes
+no,XS94,Corralitos Airport,San Ygnacio,TX,5418,,yes,yes
+no,TE78,Fossil Creek Ranch Airport,Camp Wood,TX,5395,5395,yes,yes
+no,OG39,Longview Ranch Airport,Kimberly,OR,5335,,yes,yes
+no,XA89,Faith Ranch Airport,Carrizo Springs,TX,5305,,yes,yes
+no,9TE2,JL Bar Ranch,Sonora,TX,5301,,yes,yes
+no,WI31,Minnesuing Airport,Lake Nebagamon,WI,5300,,yes,yes
+no,NC01,Harvey Point Defense Testing Activity Airport,Hertford,NC,5291,,yes,yes
+no,CA90,Cadiz Airstrip,Cadiz,CA,5280,,yes,yes
+no,0TA7,Alta Vista Ranch Airport,Marfa,TX,5200,5200,yes,yes
+no,72TE,Chaparrosa Ranch Airport,La Pryor,TX,5200,5200,yes,yes
+no,89TS,Carter Ranch Airport,Oakwood,TX,5200,,yes,yes
+no,TA34,Flying G Airport,Crystal City,TX,5200,,yes,yes
+no,TX31,Edwards Lucian Wells Ranch Airport,Big Spring,TX,5200,5200,yes,yes
+no,2XS2,Indio-Faith Airport,Carrizo Springs,TX,5164,,yes,yes
+no,7TE7,Moore Field,Edinburg,TX,5150,,yes,yes
+no,04TT,4D Ranch Airport,Utopia,TX,5134,,yes,yes
+no,5AZ3,Pegasus Airpark,Queen Creek,AZ,5124,5124,yes,yes
+no,TE83,Westwind Ranch Airport,La Pryor,TX,5117,,yes,yes
+no,57FA,Lake X Airport,St Cloud,FL,5100,5100,yes,yes
+no,2VG2,Upperville Airport,Upperville,VA,5100,5100,yes,yes
+no,18TE,Alert Field,Big Sandy,TX,5093,5093,yes,yes
+no,NC12,Lee Creek Airport,Aurora,NC,5070,5070,yes,yes
+no,64OG,Antone Ranch Airport,Mitchell,OR,5069,,yes,yes
+no,88XS,Ranch at Double Gates Airport,Coleman,TX,5068,5068,yes,yes
+no,GE99,Heaven's Landing Airport,Clayton,GA,5062,,yes,yes
+no,88MI,Eagle II Airport,Lewiston,MI,5047,5047,yes,yes
+no,44SC,4 Holes Field,Orangeburg,SC,5010,5010,yes,yes
+no,0XA4,Seven Cs Ranch Airport,Encinal,TX,5005,,yes,yes
+no,2CN4,Wonderful Pistachios & Almonds Airport,Lost Hills,CA,5002,5002,yes,yes
+no,AL05,Sehoy Airport,Hurtsboro,AL,5000,5000,yes,yes
+no,AZ67,El Tiro Gliderport,Tucson,AZ,5000,,yes,yes
+no,CO92,Trinchera Ranch Airstrip,Fort Garland,CO,5000,5000,yes,yes
+no,FL60,Reynolds Airpark,Green Cove Springs,FL,5000,,yes,yes
+no,KZ01,Eglin Auxiliary Field 6 Airport,Valparaiso,FL,5000,,yes,yes
+no,72MI,Northwoods Airport,Watersmeet,MI,5000,5000,yes,yes
+no,01MT,Crystal Lakes Resort Airport,Fortine,MT,5000,,yes,yes
+no,0OK3,McKinley Ranch Airport,Geary,OK,5000,,yes,yes
+no,OG14,Silvies Valley Ranch Airport,Seneca,OR,5000,,yes,yes
+no,SD25,Infinity Landing Airport,Piedmont,SD,5000,,yes,yes
+no,42XS,Temple Ranch Airport,Freer,TX,5000,,yes,yes
+no,48XS,Maravillas Gap Ranch Airport,Marathon,TX,5000,,yes,yes
+no,62TX,Los Cerrito Airport,Uvalde,TX,5000,,yes,yes
+no,8TS9,Strait Ranch Airport,Encinal,TX,5000,5000,yes,yes
+no,TA89,Vaughan Ranch Airport,Mullin,TX,5000,,yes,yes
+no,TE27,Harrison Piloncillo Ranch Airport,Catarina,TX,5000,,yes,yes
+no,WY00,Red Reflet Ranch Airport,Ten Sleep,WY,5000,,yes,yes
+no,48TE,4M Ranch Airfield,Langtry,TX,4998,,yes,no
+no,MT86,Bar E Airport,Helena,MT,4975,,yes,no
+no,XS67,San Jose Island Airport,Rockport,TX,4901,4901,yes,no
+no,91TX,Paisano Ranch Airport,Calliham,TX,4900,4900,yes,no
+no,VA57,Powhatan Airport,King George,VA,4888,4888,yes,no
+no,NM86,Playas Air Strip,Playas,NM,4865,4865,yes,no
+no,TX25,Lochridge Ranch Airport,Athens,TX,4850,4850,yes,no
+no,TS80,Wildlife/Stroud Airport,Catarina,TX,4802,,yes,no
+no,73AZ,Dunton Ranch Airport,Kingman,AZ,4800,,yes,no
+no,09FA,Placid Lakes Airport,Lake Placid,FL,4800,4800,yes,no
+no,NM78,Hacienda Sur Luna Airport,Columbus,NM,4800,,yes,no
+no,96OR,Cable Creek Ranch Airport,Ukiah,OR,4800,,yes,no
+no,SD33,Sky Ranch for Boys Airport,Camp Crook,SD,4800,4800,yes,no
+no,2TX4,Lewis Ranch Airport,Encinal,TX,4800,4800,yes,no
+no,TS04,Rio Vista Ranch Airport,Del Rio,TX,4800,4800,yes,no
+no,3AZ5,Hualapai Airport,Peach Springs,AZ,4790,,yes,no
+no,XA08,Los Cuernos Ranch Airport,Cotulla,TX,4740,4740,yes,no
+no,75TA,Coleman Cattle Company Nr 1 Airport,Ackerly,TX,4725,,yes,no
+no,36CA,Stone Land County Airport,Stratford,CA,4720,,yes,no
+no,5CL7,Gene Wash Reservoir Airport,Parker Dam,CA,4704,,yes,no
+no,2TA6,Pyramid Ranch Airport,Fairfield,TX,4700,,yes,no
+no,XA93,Tortuga Ranch Airport,Brundage,TX,4700,4700,yes,no
+no,57AZ,La Cholla Airpark,Oro Valley,AZ,4670,4670,yes,no
+no,TT35,Mount Sharp Airpark,Wimberley,TX,4650,,yes,no
+no,XS59,Mellon Ranch Airport,Refugio,TX,4650,,yes,no
+no,FL34,Eglin Test Site B6 Airport,Valparaiso,FL,4629,,yes,no
+no,50XS,Hughes Ranch Airport,Quemado,TX,4608,,yes,no
+no,AL12,Kershaw Airport,Montgomery,AL,4600,4600,yes,no
+no,80FD,Brady Ranch Airport,Indiantown,FL,4600,,yes,no
+no,FD22,Melrose Landing Airport,Hawthorne,FL,4600,4600,yes,no
+no,NC06,Elk River Airport,Banner Elk,NC,4600,,yes,no
+no,3OL8,Harrison Airport,Welch,OK,4600,4600,yes,no
+no,2XS1,Harris Ranch Airport,Johnson City,TX,4600,4600,yes,no
+no,68TS,Bishop Field,Royse City,TX,4600,,yes,no
+no,8VA1,Slate River Airpark,Buckingham,VA,4600,,yes,no
+no,6AR5,Tidwell Flying Services Airport,Carlisle,AR,4584,,yes,no
+no,77NV,Flying Eagle Airport,Reno,NV,4564,4564,yes,no
+no,46XS,Canadian River Ranch Airport,Adrian,TX,4524,,yes,no
+no,MI31,Nartron Field,Reed City,MI,4506,,yes,no
+no,AL71,Willow Point Airport,Our Town,AL,4500,4500,yes,no
+no,1AZ0,Bishop Airfield,Mobile,AZ,4500,4500,yes,no
+no,82AZ,Ridgeline Airpark,Green Valley,AZ,4500,,yes,no
+no,46CN,Crystal Airport,Llano,CA,4500,,yes,no
+yes (allow-list),07FA,Ocean Reef Club Airport,Key Largo,FL,4500,4500,yes,no
+no,20GA,Earl L. Small Jr. Field/Stockmar Airport,Villa Rica,GA,4500,4500,yes,no
+no,1MY1,Carlson Agricultural Airport,Wendell,MN,4500,,yes,no
+no,18TA,West Kerr Ranch Airport,Junction,TX,4500,,yes,no
+no,1XS8,Pinon Ranch Airport,Brackettville,TX,4500,,yes,no
+no,84TE,W4 Ranch Airport,Morgan,TX,4500,,yes,no
+no,9TS3,Bella Vista Ranch Airport,Encinal,TX,4500,,yes,no
+no,6WA4,Ochoa Field,Othello,WA,4500,4500,yes,no
+no,FA40,Hidden Lake Airport,New Port Richey,FL,4425,4425,yes,no
+no,FL59,Buckingham Field,Fort Myers,FL,4416,4416,yes,no
+no,56FD,North American Farms Airport,Malone,FL,4400,,yes,no
+no,FA37,Wing South Airpark,Naples,FL,4400,4400,yes,no
+no,NV27,Circle L Ranch Airport,Dyer,NV,4400,,yes,no
+no,OK48,Higgs Airport,Burneyville,OK,4400,,yes,no
+no,OR07,Weddle Field,Long Creek,OR,4400,,yes,no
+no,25XA,Headwaters Airport,Stonewall,TX,4400,4400,yes,no
+no,4TE9,Squirrel Creek Ranch Airport,D'Hanis,TX,4400,,yes,no
+no,UT47,Grassy Meadows/Sky Ranch Landowners Assn Airport,Hurricane,UT,4400,4400,yes,no
+no,MO09,Sharpe Farms Airport,Lewistown,MO,4360,4360,yes,no
+no,55XS,Frontier Airport,Brackettville,TX,4316,,yes,no
+no,CN66,Hearst San Simeon Airstrip,San Simeon,CA,4302,,yes,no
+no,14AZ,Ruby Star Airpark,Sahuarita,AZ,4300,,yes,no
+no,1TX4,New Gulf Airport,Boling-Iago,TX,4300,,yes,no
+no,5TE4,Perkins Prothro Cimarron Ranch Airport,Kerrick,TX,4300,,yes,no
+no,WA09,Roche Harbor Airport,Roche Harbor,WA,4300,4300,yes,no
+no,89NY,Maxson Airfield,Alexandria Bay,NY,4280,4280,yes,no
+no,3TA6,Spring Ranch Airport,Brackettville,TX,4280,,yes,no
+no,XS93,Diamond O Ranch Airport,Santa Elena,TX,4259,4259,yes,no
+no,2XS3,Glad Oaks Airport,Palestine,TX,4250,,yes,no
+no,75TX,Leona Ranch Airport,Brackettville,TX,4250,4250,yes,no
+no,CN64,Desert Center Airport,Desert Center,CA,4200,,yes,no
+no,7CO0,Parkland Airport,Erie,CO,4200,4200,yes,no
+no,ID92,Foster Field - Dzone Skydiving Airport,Star,ID,4200,,yes,no
+no,2TS8,Bailey Airport,Stockdale,TX,4200,,yes,no
+no,3XS8,Ken Ada Ranch Airport,Waller,TX,4200,4200,yes,no
+no,TA65,Sportsman's World Airport,Palo Pinto,TX,4200,,yes,no
+no,TA81,Morning Star Ranch Airport,Del Rio,TX,4200,4200,yes,no
+no,74TE,Flat Top Ranch Airport,Walnut Springs,TX,4191,,yes,no
+no,37XA,Skydive Houston Airport,Waller,TX,4190,,yes,no
+no,2OR1,Big Muddy Ranch Airport,Fossil,OR,4185,4185,yes,no
+no,MD85,OAG Unmanned Center Airport,Piney Point,MD,4100,,yes,no
+no,63XS,Byram Ranch Airport,Henly,TX,4100,4100,yes,no
+no,7TE2,Cage Ranch Airport,Falfurrias,TX,4100,,yes,no
+no,TX65,Pinto Creek Airport,Brackettville,TX,4100,,yes,no
+no,VA42,Dogwood Airpark,Fredericksburg,VA,4100,4100,yes,no
+no,04WN,Stillwater Creek Airport,Royal City,WA,4100,,yes,no
+no,3TA0,Four Square Ranch Airport,Rocksprings,TX,4093,4093,yes,no
+no,09TS,Pitcock Rosillos Mountain Ranch Airport,Marathon,TX,4083,,yes,no
+no,FD38,Wellington Aero Club Airport,West Palm Beach,FL,4055,4055,yes,no
+no,KO61,Cameron Airpark,Cameron Park,CA,4051,4051,yes,no
+no,8TA0,John B Connally Ranch Airport,Floresville,TX,4050,,yes,no
+no,18AZ,Sky Ranch At Carefree Airport,Carefree,AZ,4029,4029,yes,no
+no,79AZ,Sentiel Airport,Marana,AZ,4025,,yes,no
+no,TT97,Seagraves Airport,Seagraves,TX,4010,4010,yes,no
+no,7FL6,Spruce Creek Airport,Daytona Beach,FL,4002,4002,yes,no
+no,3LA4,Little Pecan Island Airport,Grand Chenier,LA,4002,4002,yes,no
+no,3NJ6,Inductotherm Airport,Rancocas,NJ,4002,4002,yes,no
+no,6AL5,Big Sky Farms Airport,Speed,AL,4000,,yes,no
+no,21AZ,White Mountain Lake Airport,Show Low,AZ,4000,,yes,no
+no,2CL9,Mustang Airport,Galt,CA,4000,,yes,no
+no,6CA6,Eagle Ridge Ranch Airport,Railroad Flat,CA,4000,,yes,no
+no,CA20,Eagle's Nest Airport,Ione,CA,4000,,yes,no
+no,0CO2,Crested Butte Airpark,Crested Butte,CO,4000,4000,yes,no
+no,CO55,Christman Field,Fort Collins,CO,4000,,yes,no
+no,6FL3,Payson Ranch Airport,Punta Gorda,FL,4000,,yes,no
+no,IA24,Green Castle Airport,Oxford,IA,4000,4000,yes,no
+no,MD99,Moran Field,Westernport,MD,4000,4000,yes,no
+no,ME64,Skydive Lebanon Airport,West Lebanon,ME,4000,,yes,no
+no,23ND,Minnkota Private Airport,Center,ND,4000,4000,yes,no
+no,6NE3,Beaver Landing Airport,Tekamah,NE,4000,,yes,no
+no,NM05,Cielo Dorado Estates Airport,Anthony,NM,4000,4000,yes,no
+no,73OH,Thompson Drag Raceway Airport,Thompson,OH,4000,,yes,no
+no,7PA3,Charles G. Kalko Airport,Honesdale,PA,4000,4000,yes,no
+no,02TS,El Tesoro Ranch Airport,Charlotte,TX,4000,,yes,no
+no,1TE1,Briscoes Catarina Ranch Airport,Catarina,TX,4000,,yes,no
+no,39TE,Seminole Spraying Service Airport,Seminole,TX,4000,,yes,no
+no,47TX,Armstrong Ranch Airport,Armstrong,TX,4000,,yes,no
+no,7TA4,V Bar Airstrip,Fairfield,TX,4000,,yes,no
+no,95TX,Chupadera Ranch Airport,Carrizo Springs,TX,4000,,yes,no
+no,TA09,Flying W Airstrip,Uvalde,TX,4000,,yes,no
+no,TA24,Smoky Bend Ranch Airport,Mullin,TX,4000,,yes,no
+no,UT83,Thunder Ridge Airpark,Fruitland,UT,4000,,yes,no
+no,TE25,Back Porch Ranch Airport,Brackettville,TX,3995,,yes,no
+no,NY25,Camillus Airport,Warners,NY,3970,3970,yes,no
+no,XA05,Fairview Field,Sudan,TX,3960,,yes,no
+no,XS71,San Christoval Ranch Airport,Pawnee,TX,3955,,yes,no
+no,FA36,White Farms Airport,Chiefland,FL,3909,,yes,no
+no,27AZ,Eagle Roost Airpark,Aguila,AZ,3906,3906,yes,no
+no,1MI3,Black River Ranch Airport,Onaway,MI,3900,,yes,no
+no,41MS,Dixie Dusters Airport,Itta Bena,MS,3900,,yes,no
+no,MS03,Christmas Flying Service Airport,Shelby,MS,3900,,yes,no
+no,3WA3,Angel Park Airport,Kahlotus,WA,3900,3900,yes,no
+no,69TX,Green Lake Ranch Airport,Bloomington,TX,3898,,yes,no
+no,2WA2,Red Rock Field,Royal City,WA,3892,,yes,no
+no,LS70,Lake Air Service-Pine Island Airport,Jennings,LA,3875,,yes,no
+no,TX70,Eberly Ranch Airport,Chappell Hill,TX,3875,,yes,no
+no,5MN1,Nary National Shefland Field,Nary,MN,3850,3850,yes,no
+no,PA88,Nemacolin Airport,Farmington,PA,3845,3845,yes,no
+no,88AZ,Grapevine Airstrip,Roosevelt,AZ,3800,,yes,no
+no,93AZ,Inde Motorsports Ranch Airport,Willcox,AZ,3800,,yes,no
+no,CO15,Kelly Air Park,Elbert,CO,3800,,yes,no
+no,3KS9,Tri Rotor Airport,Ulysses,KS,3800,,yes,no
+no,MT08,Zortman Airport,Zortman,MT,3800,3800,yes,no
+no,0XA5,74 Ranch Airport,Campbellton,TX,3800,3800,yes,no
+no,85TX,Rutherford Ranch Airport,Buda,TX,3800,,yes,no
+no,94TX,River Bend Ranch Airport,Brady,TX,3800,,yes,no
+no,TS36,Silver Wings Airport,Fredricksburg,TX,3800,,yes,no
+no,WN53,Frontier Airpark,Lake Stevens,WA,3800,3800,yes,no
+no,WS51,Leeward Farm Airport,Soldiers Grove,WI,3791,3791,yes,no
+no,1CO5,Melon Field,Rocky Ford,CO,3780,3780,yes,no
+no,AR79,Flying G Ranch Airport,Tillar,AR,3750,,yes,no
+no,49CN,Rancho Tehama Airport,Red Bluff,CA,3750,,yes,no
+no,08MS,Midsouth Airpark,Coldwater,MS,3725,3725,yes,no
+no,2GA2,Swaids Field,Springfield,GA,3708,,yes,no
+no,05CL,Pope Valley Airport,Pope Valley,CA,3700,3700,yes,no
+no,CO25,Metrogro Farm Airport,Agate,CO,3700,,yes,no
+no,FL41,Okeelanta Airport,South Bay,FL,3700,,yes,no
+no,SC72,Chandelle Airport,Greer,SC,3700,,yes,no
+no,TS65,Ducote Airpark,San Angelo,TX,3700,3700,yes,no
+no,XS20,Dos Arroyos Ranch Airport,Mountain Home,TX,3700,,yes,no
+no,4WA0,B & G Farms Airport,Royal City,WA,3700,,yes,no
+no,5WA8,Hogan's Corner Airport,Hoquiam,WA,3700,,yes,no
+no,43CN,Corcoran Airport,Corcoran,CA,3690,3690,yes,no
+no,CO12,Brighton Van-Aire Estates Airport,Brighton,CO,3681,3681,yes,no
+no,5MS1,Rollang Field,Rolling Fork,MS,3670,,yes,no
+no,19TS,Silverhorn Ranch Airport,Freer,TX,3663,,yes,no
+no,WT18,Meise Field,Moses Lake,WA,3634,,yes,no
+no,TN95,Ridgely Airport,Ridgely,TN,3605,,yes,no
+no,92CA,Westlake Farms Airport,Stratford,CA,3600,3600,yes,no
+no,II32,Raceway Airport,Chandler,IN,3600,,yes,no
+no,25TA,Ferris Airport,Baytown,TX,3600,,yes,no
+no,1WA3,Columbia Crest Winery Airport,Paterson,WA,3600,,yes,no
+no,19LA,Self Forward Landing Strip,Leesville,LA,3574,,yes,no
+no,9MT0,Pale Morning Dun Ranch Airport,Fort Smith,MT,3550,,yes,no
+no,38XA,Walk-Air Airport,Tyler,TX,3550,3550,yes,no
+no,NE38,Aknux Airport,Prosser,NE,3545,,yes,no
+no,1GA0,Eagle Neck Airport,Shellman Bluff,GA,3535,3535,yes,no
+no,8FA8,Flying H Airport,Lake Placid,FL,3520,,yes,no
+no,00CL,Williams Ag Airport,Biggs,CA,3517,,yes,no
+no,TA35,Rancho Hielo Brazos Airport,Glen Rose,TX,3508,,yes,no
+no,0AZ2,Western Sky Airport,Salome,AZ,3500,,yes,no
+no,CL35,Warner Springs Gliderport Airport,Warner Springs,CA,3500,,yes,no
+no,15FL,Cannon Creek Airpark,Lake City,FL,3500,,yes,no
+no,56LA,Old Hickory Ranch Airport,Keithville,LA,3500,,yes,no
+no,14MS,Rose Field,Hickory,MS,3500,,yes,no
+no,33NR,Skyline Peak Airport,Mars Hill,NC,3500,,yes,no
+no,5NC5,The Duchy Airport,Haw River,NC,3500,,yes,no
+no,77NC,Winnabow Airport,Winnabow,NC,3500,3500,yes,no
+no,0NE6,Frager Field,Fairfield,NE,3500,,yes,no
+no,9OI5,Transportation Research Center of Ohio Airport,East Liberty,OH,3500,,yes,no
+no,9SD9,Weelborg Airport,Dell Rapids,SD,3500,,yes,no
+no,06TE,Ainsworth Airport,Cleveland,TX,3500,,yes,no
+no,0TX1,Pecan Plantation Airport,Granbury,TX,3500,3500,yes,no
+no,50TX,Kennedy Ranch Airport,Blanco,TX,3500,,yes,no
+no,TA78,Putty Ranch Airport,Hico,TX,3500,3500,yes,no
+no,TA95,Central Custom Ag Aviation Airport,Hartley,TX,3500,,yes,no
+no,UT65,Goshute Airport,Ibapah,UT,3500,,yes,no
+no,9WN2,Voyager Village Airstrip,Webster,WI,3500,3500,yes,no
+no,WV52,Green Bank Observatory Airport,Green Bank,WV,3500,,yes,no
+no,NM61,Runway Bay Airport,Logan,NM,3497,,no,no
+no,8CA8,Wallom Field,Lodi,CA,3488,3488,no,no
+no,22XS,Longhorn Auxiliary Landing Strip,Fort Hood,TX,3488,,no,no
+no,CO90,Usaf Academy Bullseye Aux Airstrip,Ellicott,CO,3487,,no,no
+no,TT91,Orth Pasture Airport,Junction,TX,3487,,no,no
+no,43TS,Aero Saylee Airport,Tilden,TX,3462,,no,no
+no,OH22,Stoltzfus Airfield,Kidron,OH,3460,,no,no
+no,5LL8,Hugh Van Voorst Airport,Union Hill,IL,3450,3450,no,no
+no,7NC2,Pine Island Airport,Corolla,NC,3450,,no,no
+no,3TA5,Blanco Landing Airport,Blanco,TX,3450,,no,no
+no,71TE,Moursund Ranch Airport,Round Mountain,TX,3450,3450,no,no
+no,19ME,Estcourt Airport,Estcourt,ME,3437,,no,no
+no,AZ82,Mogollon Airpark,Overgaard,AZ,3420,,no,no
+no,9IS0,Cedar Ridge Airport,Nauvoo,IL,3408,3408,no,no
+no,0KY1,Arnemann Farms Airport,Franklin,KY,3408,,no,no
+no,10AZ,Pierce Airport,Buckeye,AZ,3407,3407,no,no
+no,9WN1,Courtney Plummer Airport,Winneconne,WI,3403,3403,no,no
+no,2IL9,Meadow Creek Airport,Monee,IL,3400,3400,no,no
+no,04MS,Nick's Flying Service Inc Airport,Rolling Fork,MS,3400,,no,no
+no,97MT,Cabin Creek Landing Airport,Marion,MT,3400,3400,no,no
+no,NC19,Propst Airport,Concord,NC,3400,3400,no,no
+no,7ND8,Forest Airport,Langdon,ND,3400,,no,no
+no,43NE,Onion Crest Airpark,Kearney,NE,3400,3400,no,no
+no,WI07,Waupun Airport,Waupun,WI,3400,,no,no
+no,NV33,Farias Wheel Airport,Wellington,NV,3391,3391,no,no
+no,7TX0,Tom Danaher Airport,Wichita Falls,TX,3380,,no,no
+no,MT03,Lakeside Airport,Lakeside,MT,3376,,no,no
+no,66TX,Loma de Cometa Airport,Crystal City,TX,3366,,no,no
+no,89CA,Halter Ranch Airport,Paso Robles,CA,3353,,no,no
+no,NV88,Morris Ag Air Airport,Orovada,NV,3350,,no,no
+no,19AZ,Montezuma Airport,Camp Verde,AZ,3300,3300,no,no
+no,0CA9,Blech Ranch Airport,Shandon,CA,3300,,no,no
+no,7KY4,Spring Creek Airpark,Albany,KY,3300,3300,no,no
+no,LA40,F L Braughton Airport,Vidalia,LA,3300,,no,no
+no,MS10,Turner Field,Belzoni,MS,3300,,no,no
+no,23NR,Whitfield's East Airport,Fairfield,NC,3300,,no,no
+no,NC86,Rocking A Farm Airport,White Oak,NC,3300,,no,no
+no,OI85,Beam Farms Airport,Sabina,OH,3300,,no,no
+no,2XS8,Benson Airstrip,Uvalde,TX,3300,,no,no
+no,7TE6,Stovall Ranch Nr 1 Airport,El Campo,TX,3300,,no,no
+no,7XS7,Indian Springs Ranch Airport,Fredericksburg,TX,3300,,no,no
+no,TE62,High Man Tower Airstrip,Robstown,TX,3300,3300,no,no
+no,TE99,Barnstormer Airport,Whitney,TX,3300,,no,no
+no,2LA7,Costello Airport,Oak Grove,LA,3293,3293,no,no
+no,44XA,HFS Airport,Robstown,TX,3292,,no,no
+no,4TA0,Praire Aire Field,Damon,TX,3280,3280,no,no
+no,MD31,Forest Hill Airport,Forest Hill,MD,3261,,no,no
+no,27MD,Myles Landing Airport,Church Hill,MD,3250,,no,no
+no,CO80,Fowler Airport,Fowler,CO,3240,,no,no
+no,04NV,Kingston Ranch Airport,Sandy Valley,NV,3240,3240,no,no
+no,9KY9,Paintsville-Prestonsburg-Combs Field,Paintsville,KY,3239,,no,no
+no,CA73,Vanderford Ranch Company Airport,Yuba City,CA,3220,3220,no,no
+no,62NM,Seven Rivers Airport,Carlsbad,NM,3210,,no,no
+no,5AR1,Tillar Airport,Tillar,AR,3200,,no,no
+no,72CL,Iron Mountain Pumping Plant Airport,Desert Center,CA,3200,3200,no,no
+no,62FL,David Wine's Airstrip,Lake Wales,FL,3200,,no,no
+no,65LA,Southern Seaplane Airport,Belle Chasse,LA,3200,3200,no,no
+no,1MO3,Lake Viking Airport,Gallatin,MO,3200,,no,no
+no,MU46,Arrowhead Airpark,Belton,MO,3200,,no,no
+no,0MS0,Topton Air Estates Airport,Meridian,MS,3200,,no,no
+no,36MS,Edwards 1 Airport,Leland,MS,3200,,no,no
+no,16TX,Hamlin Airport,Hamlin,TX,3200,3200,no,no
+no,2XA0,Foard County Airport,Crowell,TX,3200,3200,no,no
+no,91TS,Songbird Ranch Airport,Rosharon,TX,3200,,no,no
+no,TA52,Flying Bull Ranch Airport,Barksdale,TX,3200,,no,no
+no,XS11,Idlewild Airport,Medina,TX,3200,,no,no
+no,XS91,Pickle Plantation Airport,Poynor,TX,3200,,no,no
+no,0WI4,Snow Crest Ranch Airport,Montello,WI,3200,,no,no
+no,36WI,Holland Air Park,Holmen,WI,3200,3200,no,no
+no,94FL,Pine Shadows Airpark,Fort Myers,FL,3195,3195,no,no
+no,MO84,Viburnum Airport,Viburnum,MO,3195,3195,no,no
+no,MN71,Bakko Aviation Airport,Glenwood,MN,3193,,no,no
+no,82ME,Red Pine Grove Airport,Clayton Lake,ME,3184,,no,no
+no,9IS2,Schertz Field,Gibson City,IL,3177,,no,no
+no,TT34,Newberry Ranches Airport,Langtry,TX,3164,,no,no
+no,40AR,Lost Bridge Village Airport,Garfield,AR,3150,,no,no
+no,83FL,Nassau Airport,Yulee,FL,3150,3150,no,no
+no,5KY5,Lowe Airport,Cadiz,KY,3150,,no,no
+no,93MS,Shelby Air Service Airport,Shelby,MS,3150,,no,no
+no,82IS,Landings Condominium Airport,Huntley,IL,3141,3141,no,no
+no,87MS,Maloney Airport,Tupelo,MS,3130,,no,no
+no,79NR,Wyatt Airport,Elizabeth City,NC,3130,,no,no
+no,1AZ2,Kirkland Valley Airport,Kirkland,AZ,3122,3122,no,no
+no,TN44,Deerfield Resort Airport,Lafollette,TN,3120,,no,no
+no,WA14,Connell City Airport,Connell,WA,3107,3107,no,no
+no,01CL,Swansboro Country Airport,Placerville,CA,3100,3100,no,no
+no,CL46,Quail Lake Airport,Gorman/Lancaster,CA,3100,,no,no
+no,57GA,Blue Ridge Skyport Airport,Blue Ridge,GA,3100,,no,no
+no,8GA3,Leesburg Spraying Airport,Leesburg,GA,3100,,no,no
+no,6LA2,Capozzoli Airport,Prairieville,LA,3100,,no,no
+no,OR17,Oxbow Ranch Airport,Prairie City,OR,3100,,no,no
+no,2SC5,Ridgewood Air Airport,Waterloo,SC,3100,,no,no
+no,86TN,Dumplin Field,Dandridge,TN,3100,,no,no
+no,66TE,The Landings Airport,Granbury,TX,3100,,no,no
+no,TA61,Kay Ranch Airport,Winona,TX,3100,,no,no
+no,5LS9,Ammons Airport,Zwolle,LA,3093,,no,no
+no,TT31,Y Bar Ranch Airport,Fowlerton,TX,3090,,no,no
+no,7XS0,Polly Ranch Airport,Friendswood,TX,3070,3070,no,no
+no,WT32,Hart Airport,Hartline,WA,3067,,no,no
+no,3SC4,Crooked Fence Farm Airport,Woodruff,SC,3033,,no,no
+no,2KY5,Womstead Field,Olive Hill,KY,3029,3029,no,no
+no,9CA7,Harris River Ranch Airport,Sanger,CA,3018,,no,no
+no,CA92,Paradise Skypark Airport,Paradise,CA,3017,3017,no,no
+no,MI93,Galloway Landings Airport,Caledonia,MI,3010,,no,no
+no,5AL5,Big River Airpark,Tuscumbia,AL,3000,3000,no,no
+no,4AR1,Shurley Field Airport,Cabot,AR,3000,,no,no
+no,0CA0,Pom Wonderful Airstrip,Del Rey,CA,3000,,no,no
+no,5CA7,Agro-West Airport,Five Points,CA,3000,3000,no,no
+no,67CA,Chapman Farms Airport,Chowchilla,CA,3000,,no,no
+no,68CA,Lake California Air Park,Cottonwood,CA,3000,,no,no
+no,9CL2,Christensen Ranch Airport,Hollister,CA,3000,,no,no
+no,CA60,Deer Creek Ranch Airport,Vina,CA,3000,,no,no
+no,1CD2,Tonga Airport,Platteville,CO,3000,,no,no
+no,4CO2,Owl Canyon Gliderport,Wellington,CO,3000,,no,no
+no,CO82,Land Airport,Keenesburg,CO,3000,,no,no
+no,23DE,Full Throttle Farm Airport,Clayton,DE,3000,,no,no
+no,4FL5,Ridge Landing Airport,Frostproof,FL,3000,,no,no
+no,9FD7,Fort Atkinson Plantation Airpark,Day,FL,3000,,no,no
+no,FL67,Evans Properties Inc Airport,Fort Pierce,FL,3000,,no,no
+no,3GE3,Broad River Air Park,Lavonia,GA,3000,,no,no
+no,7GA7,Berry Hill Airport,Stockbridge,GA,3000,3000,no,no
+no,GA62,Cedar Ridge Airport,Griffin,GA,3000,,no,no
+no,53KT,Liberty-Casey County Airport,Liberty,KY,3000,,no,no
+no,LA25,Central Farmers Coop Airport,Mamou,LA,3000,,no,no
+no,LA32,Lake Air Service Airport,Lake Arthur,LA,3000,,no,no
+no,06MO,Noahs Ark Airport,Waldron,MO,3000,3000,no,no
+no,MO56,Lost Mine Airport,Theodosia,MO,3000,,no,no
+no,MS57,Fred Netterville Lumber Company / Wilkinson Community Airport,Woodville,MS,3000,,no,no
+no,03NC,Pilots Ridge Airport,Carolina Beach,NC,3000,,no,no
+no,6NC1,Little Mountain Airport,Denver,NC,3000,3000,no,no
+no,NC25,Gold Hill Airport,Gold Hill,NC,3000,3000,no,no
+no,0NE9,Flying V Airport,Utica,NE,3000,,no,no
+no,NE30,Olson Field,Holdrege,NE,3000,,no,no
+no,NM24,Eastside Airport,Chama,NM,3000,,no,no
+no,NY05,Hogan Airport,Esperance,NY,3000,3000,no,no
+no,0OH8,Fry Airport,Piqua,OH,3000,,no,no
+no,3OK6,Don Brown Field,Beaver,OK,3000,,no,no
+no,OK85,Goddard Ranch Airport,Ardmore,OK,3000,,no,no
+no,97OG,Bybee Field,Nyssa,OR,3000,,no,no
+no,OG21,Dry Creek Airpark,Prineville,OR,3000,3000,no,no
+no,SC42,Hondarosa Airport,Wadmalaw Island,SC,3000,,no,no
+no,04TN,Hensley Airpark,Chuckey,TN,3000,,no,no
+no,3TN6,Wilson Field,Memphis,TN,3000,3000,no,no
+no,85TN,Tellico Plains Municipal Airport,Tellico Plains,TN,3000,,no,no
+no,88TN,Piney Creek Airport,Altamont,TN,3000,,no,no
+no,98TN,Landing At River'S Edge,Blaine,TN,3000,,no,no
+no,TN85,Hogue Airport,Spencer,TN,3000,,no,no
+no,03TE,Barronena Ranch Airport,Hebbronville,TX,3000,,no,no
+no,0TE4,Hilltop Lakes Airport,Hilltop Lakes,TX,3000,,no,no
+no,1TX6,Muxworthy Airport,Hamilton,TX,3000,3000,no,no
+no,25TX,Chennault Airfield,Conroe,TX,3000,,no,no
+no,29TX,Lockett Airport,Vernon,TX,3000,,no,no
+no,2XS5,Cross Triangle Ranch Airport,Twin Sisters,TX,3000,,no,no
+no,3TS1,White Wings Airport,Wimberley,TX,3000,,no,no
+no,4TS8,Glasscock Field,D'Hanis,TX,3000,,no,no
+no,5XS6,Old Reb Airport,Mercedes,TX,3000,,no,no
+no,60TE,Tierra Linda Ranch Airport,Kerrville,TX,3000,,no,no
+no,77XS,Garrett Ranch Airport,Danbury,TX,3000,,no,no
+no,8TE4,H & F Properties Airport,Crystal City,TX,3000,,no,no
+no,92XS,T R Funk Inc Airport,Raymondville,TX,3000,,no,no
+no,TA56,Floyd Ranch Airport,Orange Grove,TX,3000,,no,no
+no,TA70,W J E Airport,Tennessee Colony,TX,3000,,no,no
+no,XS12,Liberty Hill Air Ranch Airport,Liberty Hill,TX,3000,,no,no
+no,XS40,Jay Kay Ranch Airport,Pearsall,TX,3000,,no,no
+no,1WA6,Fall City Airport,Fall City,WA,3000,,no,no
+no,WV62,Windwood Fly-In Resort Airport,Davis,WV,3000,3000,no,no

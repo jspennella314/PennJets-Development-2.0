@@ -1,0 +1,6 @@
+# The airport files are Joseph's, committed byte for byte (WO-4.69). Their
+# hashes are in src/data/airports/README.md; line-ending conversion would
+# change them, so git stores them exactly as supplied.
+src/data/airports/lower48-airports-picker.json -text
+src/data/airports/build.py -text
+docs/data/airports/*.csv -text
