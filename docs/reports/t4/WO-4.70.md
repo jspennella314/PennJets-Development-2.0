@@ -28,6 +28,10 @@ status: HANDED OVER 4:30 PM ET: both of Joseph's sentences in (approved 4:20 PM)
 Compare / PR: https://github.com/jspennella314/PennJets-Development-2.0/compare/main...site/wo-4.70-charter
 (no PR opened: no gh CLI on this machine).
 
+## In progress, 4:58 PM ET: the three changes and two words of 4:30 and 5:00 PM
+
+**Expected hand-over: 5:40 PM ET.**
+
 ## Handed over, 4:30 PM ET (read first)
 
 **Handed over.** `site/wo-4.70-charter` is pushed with everything the
