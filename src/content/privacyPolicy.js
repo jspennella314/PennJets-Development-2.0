@@ -27,6 +27,8 @@
 // list's name, one link removes you from every list, the kept unsubscribed
 // mark). Wording approved by Joseph 2026-12-15, with his change to the
 // rights line ("lets you remove yourself ... in one step").
+// WO-4.67, 2026-12-15: subscribing again after an unsubscribe is confirmed by
+// email (WO-3.74). The sentence is Joseph's, approved 2026-12-15 as written.
 export const LAST_UPDATED = '15 December 2026';
 
 // Until real aliases exist, every published address on this site is
@@ -93,7 +95,7 @@ export const SECTIONS = [
     body: [
       'Your email address is stored as a contact and added to our Monthly Market Notes list.',
       'Newsletter emails include an unsubscribe link, and they carry a tracking pixel that records whether the message was opened and whether a link in it was clicked. This is the one place we measure something against an individual rather than a session. Unsubscribing stops both the messages and the measurement.',
-      'The unsubscribe link removes you from all of our mailing lists, not only this one. We keep your address marked as unsubscribed, so that it is never sent a campaign again. If you subscribe again yourself, the mark is cleared.',
+      'The unsubscribe link removes you from all of our mailing lists, not only this one. We keep your address marked as unsubscribed, so that it is never sent a campaign again. If you subscribe again, we email that address a link to confirm, and the mark is cleared only when the link is used.',
     ],
   },
   {
