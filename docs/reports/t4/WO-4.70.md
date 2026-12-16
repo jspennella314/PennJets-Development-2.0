@@ -6,7 +6,7 @@ commit: af99c7c
 tested_against: "af99c7c built with npm run build (exit 0; vite + postbuild + prerender, 44 of 44 routes, 0 CRM calls), dist served by vite preview :4174; Playwright Chromium at 390x844 (touch, mobile) and 1280x900, DPR 1; every request off localhost aborted (registered first), the webhook stubbed to 200 {success:true} or 500; Google's tag aborted, conversions read from window.dataLayer; npx vitest run 35 files, 446 passed (af99c7c); npm run lint exit 0"
 model: claude-opus-5-5
 date: 2026-12-16
-status: HANDED OVER 5:12 PM ET with the 4:55 PM and 5:00 PM changes (af99c7c); built, tested, pushed, phone copies refreshed
+status: HANDED OVER 5:03 PM ET with the 4:55 PM and 5:00 PM changes (af99c7c); built, tested, pushed, phone copies refreshed
 ---
 
 # WO-4.70 report: the new /charter, the booking bar
@@ -29,9 +29,9 @@ status: HANDED OVER 5:12 PM ET with the 4:55 PM and 5:00 PM changes (af99c7c); b
 Compare / PR: https://github.com/jspennella314/PennJets-Development-2.0/compare/main...site/wo-4.70-charter
 (no PR opened: no gh CLI on this machine).
 
-## Handed over, 5:12 PM ET: the 4:55 PM and 5:00 PM sections (read first)
+## Handed over, 5:03 PM ET: the 4:55 PM and 5:00 PM sections (read first)
 
-**Handed over.** Commit `af99c7c`. I said 5:40 PM; it landed at 5:12.
+**Handed over.** Commit `af99c7c`. I said 5:40 PM; it was pushed at 5:03.
 
 - **The label** now reads "Private jet charter · We'll get you there."
   The page's existing style shows it in capitals.
