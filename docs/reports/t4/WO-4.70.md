@@ -1,0 +1,290 @@
+---
+wo: WO-4.70
+terminal: T4
+branch: site/wo-4.70-charter (cut from site/wo-4.67-policy-confirm dbe09d1, so one merge carries WO-4.67, WO-4.69 and WO-4.70)
+commit: 5257b88
+tested_against: "5257b88 built with npm run build (exit 0; vite + postbuild + prerender, 44 of 44 routes, 0 CRM calls), dist served by vite preview :4174; Playwright Chromium at 390x844 (touch, mobile) and 1280x900, DPR 1; every request off localhost aborted (registered first), the webhook stubbed to 200 {success:true} or 500; Google's tag aborted, conversions read from window.dataLayer; npx vitest run 35 files, 438 passed; npm run lint exit 0"
+model: claude-opus-5-5
+date: 2026-12-16
+status: built and pushed; three of Joseph's inputs outstanding (the privacy sentence, the design images, the place list by 2:00 PM); the copy is used as approved
+---
+
+# WO-4.70 report: the new /charter, the booking bar
+
+## Commit
+
+`site/wo-4.70-charter`, pushed to origin.
+
+| Commit | What |
+|---|---|
+| `dbe09d1` | WO-4.67 (accepted earlier, carried) |
+| `6ddd6de` | WO-4.69: the data, the search, the loader |
+| `cd05994` | "Last updated" reads 16 December 2026 (privacy policy + its draft) |
+| `5257b88` | WO-4.70: the page, the payload, the tests |
+
+Compare / PR: https://github.com/jspennella314/PennJets-Development-2.0/compare/main...site/wo-4.70-charter
+(no PR opened: no gh CLI on this machine).
+
+## Still waiting on Joseph (read first)
+
+1. **The privacy sentence (item 10).** It's not in the order file yet
+   (checked 12:24 ET), so the `forms` section is unchanged. It goes in
+   as one commit, with its test and draft, the moment the words are
+   added to the order. The PR must not merge without it.
+2. **The design images (Version B at 390 and 1280)** are not in the
+   folder. The page follows the order's description of Version B. When
+   the images arrive I compare them and correct what differs.
+3. **The place list.** If it's not in the folder by 2:00 PM, it ships
+   empty, as the order says. Then **typing "NYC" labels eight airports
+   "formerly NYC"**, which the order calls wrong, and the same goes for
+   WAS, CHI, DTT, MFW, QDF and QHO (WO-4.69 report). A place list that
+   covers those cities fixes it. Without one, the lead could order a
+   fix: a short list of codes that never take the "formerly" label.
+
+## What is built (as on the captures)
+
+- **One dark band, no photo** (`from-gray-950 via-gray-900
+  to-primary-900`, the old hero's own tokens). Inside it:
+  - the approved label, headline and line;
+  - the booking bar in a white card: Round trip / One way, Passengers
+    (− 4 +, 1 to 19), Light jet / Midsize jet with their lines (Midsize
+    selected), From ⇅ To, Depart, Return (round trip only), **Request a
+    quote**;
+  - under the card, "Have an international request? Reach out
+    directly." (to /contact) and "Call (201) 241‑2749".
+- **Below the band:** "How it works" with Joseph's three steps, then
+  `BROKER_DISCLOSURE` word for word.
+- **Quick picks** TEB / HPN / MMU under From on a phone. They work with
+  no airport file (tested with the loader returning null).
+- **The search:** From and To are ARIA 1.2 comboboxes
+  (`role=combobox`, `aria-expanded`, `aria-controls`,
+  `aria-activedescendant`; a `listbox` of `option`s). Arrows, Enter,
+  Escape and touch all work. Choosing fills "`TEB · Teterboro
+  Airport`". Text that matches nothing stays as typed.
+- **The notice:** Joseph's sentence, for an airport under the Midsize
+  rule while Midsize is chosen. Switching to Light clears it, switching
+  back restores it, and the request always goes on.
+- **Step 2:**
+  - "Where should we send your options?" (focused when step 2 opens);
+  - the recap: `TEB → DJT · 2027-01-15 – 2027-01-18 · 4 passengers ·
+    Midsize jet` with **Edit**, which goes back with the trip kept;
+  - Name / Email / Phone / Notes (the live labels);
+  - **Send my request**;
+  - "By submitting you agree to be contacted about this request.
+    Privacy Policy" (link);
+  - after sending: "Thanks. Your request is in. We'll be in touch."
+- **Removed:** the "Travel, Simplified." hero and its line, the three
+  "Why charter through a broker" cards, the Popular routes tiles (after
+  launch, per the order), the "Ready to go wheels up?" footer block with
+  its "Buy an Aircraft" button, and "What happens next" (replaced by the
+  approved "How it works"). They're cut because "a line not listed here
+  is not approved". If Joseph wants any of them back, it's a few lines.
+- **No price anywhere** (tested: no `$`, "per hour", "/hr" or
+  "estimat" on the page). There was no fleet grid or estimator on main
+  to remove.
+
+### Labels for Joseph (needed, not in the approved list; plainest noun used)
+
+| Where | Text |
+|---|---|
+| Field labels | From, To, Depart, Return, Passengers, Round trip, One way (the order's own nouns) |
+| Field placeholder (From, To) | Airport or city (from the live label "From (airport or city)") |
+| Section heading | How it works (the order's heading for the three steps) |
+| Screen-reader only | "Trip" (trip-type group), "Aircraft" (tier group), "Fewer passengers" / "More passengers", "Swap From and To" |
+| Search result | "formerly PBI" (the order's own label); a place's name as a tag |
+| Recap | "N passengers", "Edit" (the order's word) |
+| Kept from the live page | "Name *", "Email *", "Phone *", "Notes (pets, catering, ground, etc.)", "Sending...", the error line, "Call (201) 241‑2749" |
+
+**On Light, an airport under 3,500 ft shows no notice.** Joseph's
+sentence is written for a midsize jet ("…or choose Light jet"). Montauk
+(3,246 ft) on Light is an example. It needs a Light version of the
+sentence from him, or he confirms that no notice is right.
+
+The sticky contact bar on phones still reads "Request a Quote"
+(capital Q, `quoteTarget.js`). It is the site-wide bar, outside this
+order, and I left it alone.
+
+## The payload (captured from the built page, 390; 1280 identical)
+
+One way, TEB → SCF, chosen by keyboard:
+
+```json
+{"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter",
+ "message":"Charter quote request\nFrom: TEB (Teterboro, NJ)\nTo: SDL (Scottsdale, AZ)\nDeparture: 2027-01-15\nReturn: one-way\nPassengers: 4\nAircraft: Midsize jet",
+ "pageUrl":"http://localhost:4174/charter",
+ "trip":{"v":1,"type":"one_way","tier":"midsize","passengers":4,"depart":"2027-01-15","return":null,
+   "from":{"code":"TEB","text":"Teterboro Airport, Teterboro, NJ"},"to":{"code":"SDL","text":"Scottsdale Airport, Scottsdale, AZ"},
+   "fromSuggested":null,"toSuggested":null}}
+```
+
+Round trip HPN → JPX (East Hampton, short for Midsize; the notice
+showed FOK):
+
+```json
+{"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter",
+ "message":"Charter quote request\nFrom: HPN (White Plains, NY)\nTo: JPX (East Hampton, NY)\nDeparture: 2027-01-15\nReturn: 2027-01-18\nPassengers: 4\nAircraft: Midsize jet\nSuggested airport: FOK (Westhampton Beach, NY)",
+ "pageUrl":"http://localhost:4174/charter",
+ "trip":{"v":1,"type":"round_trip","tier":"midsize","passengers":4,"depart":"2027-01-15","return":"2027-01-18",
+   "from":{"code":"HPN","text":"Westchester County Airport, White Plains, NY"},"to":{"code":"JPX","text":"Town of East Hampton Airport, East Hampton, NY"},
+   "fromSuggested":null,"toSuggested":"FOK"}}
+```
+
+A typed place with no match:
+
+```json
+{"message":"Charter quote request\nFrom: MMU (Morristown, NJ)\nTo: Lake Como villa strip\nDeparture: 2027-01-15\nReturn: 2027-01-18\nPassengers: 4\nAircraft: Midsize jet",
+ "trip":{"v":1,"type":"round_trip","tier":"midsize","passengers":4,"depart":"2027-01-15","return":"2027-01-18",
+   "from":{"code":"MMU","text":"Morristown Municipal Airport, Morristown, NJ"},"to":{"code":null,"text":"Lake Como villa strip"},
+   "fromSuggested":null,"toSuggested":null}}
+```
+
+- Every field sent before is still sent: `name`, `email`, `phone`,
+  `service: "charter"`, `message`, `pageUrl`, and `utm_*` when present.
+- `submitLead` gained `trip: trip || undefined`, so the buy, sell,
+  consulting and PennShare forms send exactly what they sent.
+- `?model=Premier 1A` still puts `Aircraft of interest: Premier 1A`
+  first in Notes (tested).
+- No webhook ID appears in this report or in the evidence log.
+
+## The conversion (built page, dataLayer)
+
+| Case | 390 | 1280 |
+|---|---|---|
+| Page load, "Request a quote", Edit | 0 | 0 |
+| Accepted one-way request | 1 (`AW-18544502023/HfIdCJrgta4dEIfK2opF`) | 1 |
+| Three accepted requests in one visit | 3 | 3 |
+| Refused (webhook 500) | 0, with the error line | 0 |
+| Double press (webhook delayed 800 ms) | 1 POST, 1 conversion | 1 POST, 1 conversion |
+
+`SEND_TO_CALL` stays on the call link (tested). **Enhanced
+conversions:** the code sets none. Google's tag was aborted here, so I
+can't say whether the Ads account reads the email field. That needs the
+live tag's requests after launch.
+
+## The "Done means" search lines (built page, both widths)
+
+| Typed | First results |
+|---|---|
+| Teter / TEB / KTEB | TEB Teterboro Airport, Teterboro, NJ |
+| PBI | DJT President Donald J. Trump International Airport, West Palm Beach, FL, formerly PBI |
+| SCF | SDL Scottsdale Airport |
+| Ocean Reef | 07FA Ocean Reef Club Airport, Key Largo, FL |
+| Hamptons | nothing (no place list; the test suite covers it with the example list) |
+| Manhattan | MHK Manhattan, KS (no place list; TEB, HPN, MMU first once the list has Manhattan, tested) |
+| Dover | ENV Wendover, UT; 33N Delaware Airpark, Dover/Cheswold, DE. No military or shared field |
+| Yuma | 2V6 Yuma Municipal, CO. No military or shared field |
+| East Hampton, Midsize | the notice: "...Francis S Gabreski Airport (FOK), 19 nm..." |
+| East Hampton, Light | no notice |
+
+"Dover" puts Wendover first. WO-4.69 ranks airports that fit the tier
+above the rest in each group, and Wendover fits Midsize while Delaware
+Airpark (Dover itself) does not. If Joseph would rather have a word that
+starts with the query first, that is a one-line swap in
+`airportSearch.js`.
+
+## Accessibility and layout
+
+- **Keyboard only:** focus From, type "Teter", ↓, Enter, Tab past swap
+  to To, "SCF", ↓, Enter, then Depart and Enter. Step 2 opened with its
+  heading focused, and the request went through.
+- **Names** from Playwright's accessibility tree:
+  - groups "Trip", "Passengers" and "Aircraft";
+  - radios "Round trip" and "One way";
+  - radios "Light jet Smaller cabin, shorter trips" and "Midsize jet
+    More room, more range";
+  - combobox "From" [expanded], with a listbox "From" whose option "TEB
+    Teterboro Airport Teterboro, NJ" is [selected];
+  - buttons "Swap From and To" and "Request a quote".
+
+  The full snapshot is in `WO-4.70-evidence.txt`.
+- **No horizontal scroll:** scrollWidth 390 at 390 and 1280 at 1280.
+- **Cookie policy:** no change. The search stores nothing (no cookie,
+  no local or session storage) and asks for no device location.
+
+## Captures (built dist, CRM stubbed)
+
+In `docs/reports/t4/`, `wo470-390-*` and `wo470-1280-*`:
+
+| Capture | Shows |
+|---|---|
+| 01-first-screen, 02-full | the page |
+| 03-search-teter, -pbi, -dover | the list open |
+| 04-jpx-midsize-notice, 05-jpx-light-no-notice | the notice, then none on Light |
+| 06-step2-recap, 07-success, 08-refused | step 2, the thanks line, the error line |
+
+The other search captures are in the scratchpad if wanted.
+
+## For Joseph's phone test
+
+`dist` of `5257b88` is served on the local network by my `vite preview
+--host`:
+
+**http://172.20.5.154:4174/charter**
+
+- It stays up until the lead says stop.
+- **A request sent from it is a real lead in PennForce** (the real
+  webhook). Only Joseph sends one.
+- Windows has this Wi-Fi marked **Public** and NordVPN is connected,
+  either of which can stop a phone reaching it. If the page doesn't
+  load on his phone, the fix is his to choose: allow Node.js on this
+  network in the Windows firewall, or turn off the VPN. I have not
+  changed either.
+
+## The revert
+
+Live now: site main **`21f9e44`** (PR #31). After this PR merges as
+merge commit `M`:
+
+1. `git fetch origin main:main && git switch -c site/revert-charter main`
+2. `git revert -m 1 M` (one commit; it takes out WO-4.67, WO-4.69 and
+   WO-4.70 together, because they ride one merge)
+3. `git push -u origin site/revert-charter`, open the PR, and Joseph
+   merges it. Pages redeploys in about two minutes and the site is
+   21f9e44's content again.
+
+To keep WO-4.67's policy sentence while reverting only the page, revert
+`5257b88` and `6ddd6de` instead of the merge: `git revert 5257b88
+6ddd6de`. `cd05994` (the date) can stay.
+
+## Build
+
+```
+> vite build && node scripts/postbuild.mjs && node scripts/prerender.mjs
+dist/index.html                                      4.87 kB │ gzip:   2.15 kB
+dist/assets/lower48-airports-picker-b805d848.json  396.84 kB │ gzip: 110.86 kB
+dist/assets/index-8404fb9e.css                      45.33 kB │ gzip:   7.78 kB
+dist/assets/index-68d53fcf.js                      380.75 kB │ gzip: 115.84 kB
+✓ built in 7.92s
+[prerender] 44 of 44 routes rendered in 73.6s
+[prerender] 30 view beacon(s) intercepted; none reached the CRM.
+[prerender] 44 Google Ads tag request(s) blocked; none reached Google.
+[prerender] ... left on createRoot: /charter.
+exit 0
+```
+
+The postbuild's article-cache refresh was restored, not committed.
+
+## Tests
+
+`npx vitest run`: **35 files, 438 passed**. That is 410 after WO-4.69,
+plus 28: `Charter.test.jsx` went from 5 to 29 cases with every WO-4.56
+case kept, and `charterTrip.test.js` adds 4. `npm run lint`: exit 0.
+
+## Scope
+
+This repository only. The CRM repo was read (`docs/orders/t4/`,
+`docs/integration/PENNJETS-SITE.md` §3), with no git commands there.
+The webhook IDs, the view beacon and analytics are untouched. The lead
+payload changed only as the order says (`message` format, `trip`
+added). The untracked `public/images/Gallery/` files are not mine and
+not committed.
+
+## Known gaps
+
+- The privacy sentence, the design images and the place list (above).
+- The page is built from the order's description, not from the Version
+  B images.
+- Timings and captures come from Playwright Chromium. No real iPhone or
+  Android has been tried; Joseph's phone test is the first.
+- WO-3.78 is not needed for launch (the lead). Until it is live, the
+  CRM drops `trip` and the `message` lines are the record.

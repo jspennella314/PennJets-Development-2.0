@@ -1,0 +1,118 @@
+
+===== 390 =====
+picker file requested by load+300ms: false
+horizontal scroll check: {"scrollWidth":390,"innerWidth":390} NO horizontal scroll
+picker file fetched after idle: true /assets/lower48-airports-picker-b805d848.json
+first-load requests to other origins (aborted): ["https://www.googletagmanager.com/gtag/js?id=AW-18544502023"]
+no price on the page: true
+From "Teter": ["TEB Teterboro Airport / Teterboro, NJ"]
+From "TEB": ["TEB Teterboro Airport / Teterboro, NJ"]
+From "KTEB": ["TEB Teterboro Airport / Teterboro, NJ"]
+To "PBI": ["DJT President Donald J. Trump International Airport / West Palm Beach, FL formerly PBI"]
+To "SCF": ["SDL Scottsdale Airport / Scottsdale, AZ"]
+To "Ocean Reef": ["07FA Ocean Reef Club Airport / Key Largo, FL"]
+To "Hamptons": []
+To "Manhattan": ["MHK Manhattan Regional Airport / Manhattan, KS"]
+To "Dover": ["ENV Wendover Airport / Wendover, UT","33N Delaware Airpark / Dover/Cheswold, DE"]
+To "Yuma": ["2V6 Yuma Municipal Airport / Yuma, CO"]
+JPX midsize notice: ["Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet."]
+JPX light notice: []
+aria snapshot, From open: - group "Trip":
+  - text: Trip
+  - radio "Round trip" [checked]
+  - text: Round trip
+  - radio "One way"
+  - text: One way
+- group "Passengers":
+  - text: Passengers
+  - button "Fewer passengers": −
+  - status: "4"
+  - button "More passengers": +
+- group "Aircraft":
+  - text: Aircraft
+  - radio "Light jet Smaller cabin, shorter trips" [checked]
+  - text: Light jet Smaller cabin, shorter trips
+  - radio "Midsize jet More room, more range"
+  - text: Midsize jet More room, more range
+- text: From
+- combobox "From" [expanded]: Teter
+- listbox "From":
+  - option "TEB Teterboro Airport Teterboro, NJ" [selected]
+- button "Swap From and To"
+- text: To
+- combobox "To": JPX · Town of East Hampton Airport
+- text: Depart
+- textbox "Depart"
+- text: Return
+- textbox "Return"
+- button "Request a quote"
+keyboard: focus after Depart is 
+keyboard: step 2 heading focused: Where should we send your options?
+conversions after "Request a quote": []
+ONE-WAY POST body: {"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter","message":"Charter quote request\nFrom: TEB (Teterboro, NJ)\nTo: SDL (Scottsdale, AZ)\nDeparture: 2027-01-15\nReturn: one-way\nPassengers: 4\nAircraft: Midsize jet","pageUrl":"http://localhost:4174/charter","trip":{"v":1,"type":"one_way","tier":"midsize","passengers":4,"depart":"2027-01-15","return":null,"from":{"code":"TEB","text":"Teterboro Airport, Teterboro, NJ"},"to":{"code":"SDL","text":"Scottsdale Airport, Scottsdale, AZ"},"fromSuggested":null,"toSuggested":null}}
+conversions after accepted one-way: ["AW-18544502023/HfIdCJrgta4dEIfK2opF"]
+ROUND-TRIP POST body: {"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter","message":"Charter quote request\nFrom: HPN (White Plains, NY)\nTo: JPX (East Hampton, NY)\nDeparture: 2027-01-15\nReturn: 2027-01-18\nPassengers: 4\nAircraft: Midsize jet\nSuggested airport: FOK (Westhampton Beach, NY)","pageUrl":"http://localhost:4174/charter","trip":{"v":1,"type":"round_trip","tier":"midsize","passengers":4,"depart":"2027-01-15","return":"2027-01-18","from":{"code":"HPN","text":"Westchester County Airport, White Plains, NY"},"to":{"code":"JPX","text":"Town of East Hampton Airport, East Hampton, NY"},"fromSuggested":null,"toSuggested":"FOK"}}
+TYPED-PLACE POST body: {"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter","message":"Charter quote request\nFrom: MMU (Morristown, NJ)\nTo: Lake Como villa strip\nDeparture: 2027-01-15\nReturn: 2027-01-18\nPassengers: 4\nAircraft: Midsize jet","pageUrl":"http://localhost:4174/charter","trip":{"v":1,"type":"round_trip","tier":"midsize","passengers":4,"depart":"2027-01-15","return":"2027-01-18","from":{"code":"MMU","text":"Morristown Municipal Airport, Morristown, NJ"},"to":{"code":null,"text":"Lake Como villa strip"},"fromSuggested":null,"toSuggested":null}}
+conversions after three accepted requests: ["AW-18544502023/HfIdCJrgta4dEIfK2opF","AW-18544502023/HfIdCJrgta4dEIfK2opF","AW-18544502023/HfIdCJrgta4dEIfK2opF"]
+other-origin requests (all aborted): ["https://www.googletagmanager.com/gtag/js?id=AW-18544502023"]
+refused: posts 1 conversions [] alert: Sorry, that didn't go through. Please try again or call (201) 241‑2749.
+double press: posts 1 conversions ["AW-18544502023/HfIdCJrgta4dEIfK2opF"]
+
+===== 1280 =====
+picker file requested by load+300ms: true
+horizontal scroll check: {"scrollWidth":1280,"innerWidth":1280} NO horizontal scroll
+picker file fetched after idle: true /assets/lower48-airports-picker-b805d848.json
+first-load requests to other origins (aborted): ["https://www.googletagmanager.com/gtag/js?id=AW-18544502023"]
+no price on the page: true
+From "Teter": ["TEB Teterboro Airport / Teterboro, NJ"]
+From "TEB": ["TEB Teterboro Airport / Teterboro, NJ"]
+From "KTEB": ["TEB Teterboro Airport / Teterboro, NJ"]
+To "PBI": ["DJT President Donald J. Trump International Airport / West Palm Beach, FL formerly PBI"]
+To "SCF": ["SDL Scottsdale Airport / Scottsdale, AZ"]
+To "Ocean Reef": ["07FA Ocean Reef Club Airport / Key Largo, FL"]
+To "Hamptons": []
+To "Manhattan": ["MHK Manhattan Regional Airport / Manhattan, KS"]
+To "Dover": ["ENV Wendover Airport / Wendover, UT","33N Delaware Airpark / Dover/Cheswold, DE"]
+To "Yuma": ["2V6 Yuma Municipal Airport / Yuma, CO"]
+JPX midsize notice: ["Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet."]
+JPX light notice: []
+aria snapshot, From open: - group "Trip":
+  - text: Trip
+  - radio "Round trip" [checked]
+  - text: Round trip
+  - radio "One way"
+  - text: One way
+- group "Passengers":
+  - text: Passengers
+  - button "Fewer passengers": −
+  - status: "4"
+  - button "More passengers": +
+- group "Aircraft":
+  - text: Aircraft
+  - radio "Light jet Smaller cabin, shorter trips" [checked]
+  - text: Light jet Smaller cabin, shorter trips
+  - radio "Midsize jet More room, more range"
+  - text: Midsize jet More room, more range
+- text: From
+- combobox "From" [expanded]: Teter
+- listbox "From":
+  - option "TEB Teterboro Airport Teterboro, NJ" [selected]
+- button "Swap From and To"
+- text: To
+- combobox "To": JPX · Town of East Hampton Airport
+- text: Depart
+- textbox "Depart"
+- text: Return
+- textbox "Return"
+- button "Request a quote"
+keyboard: focus after Depart is 
+keyboard: step 2 heading focused: Where should we send your options?
+conversions after "Request a quote": []
+ONE-WAY POST body: {"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter","message":"Charter quote request\nFrom: TEB (Teterboro, NJ)\nTo: SDL (Scottsdale, AZ)\nDeparture: 2027-01-15\nReturn: one-way\nPassengers: 4\nAircraft: Midsize jet","pageUrl":"http://localhost:4174/charter","trip":{"v":1,"type":"one_way","tier":"midsize","passengers":4,"depart":"2027-01-15","return":null,"from":{"code":"TEB","text":"Teterboro Airport, Teterboro, NJ"},"to":{"code":"SDL","text":"Scottsdale Airport, Scottsdale, AZ"},"fromSuggested":null,"toSuggested":null}}
+conversions after accepted one-way: ["AW-18544502023/HfIdCJrgta4dEIfK2opF"]
+ROUND-TRIP POST body: {"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter","message":"Charter quote request\nFrom: HPN (White Plains, NY)\nTo: JPX (East Hampton, NY)\nDeparture: 2027-01-15\nReturn: 2027-01-18\nPassengers: 4\nAircraft: Midsize jet\nSuggested airport: FOK (Westhampton Beach, NY)","pageUrl":"http://localhost:4174/charter","trip":{"v":1,"type":"round_trip","tier":"midsize","passengers":4,"depart":"2027-01-15","return":"2027-01-18","from":{"code":"HPN","text":"Westchester County Airport, White Plains, NY"},"to":{"code":"JPX","text":"Town of East Hampton Airport, East Hampton, NY"},"fromSuggested":null,"toSuggested":"FOK"}}
+TYPED-PLACE POST body: {"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter","message":"Charter quote request\nFrom: MMU (Morristown, NJ)\nTo: Lake Como villa strip\nDeparture: 2027-01-15\nReturn: 2027-01-18\nPassengers: 4\nAircraft: Midsize jet","pageUrl":"http://localhost:4174/charter","trip":{"v":1,"type":"round_trip","tier":"midsize","passengers":4,"depart":"2027-01-15","return":"2027-01-18","from":{"code":"MMU","text":"Morristown Municipal Airport, Morristown, NJ"},"to":{"code":null,"text":"Lake Como villa strip"},"fromSuggested":null,"toSuggested":null}}
+conversions after three accepted requests: ["AW-18544502023/HfIdCJrgta4dEIfK2opF","AW-18544502023/HfIdCJrgta4dEIfK2opF","AW-18544502023/HfIdCJrgta4dEIfK2opF"]
+other-origin requests (all aborted): ["https://www.googletagmanager.com/gtag/js?id=AW-18544502023"]
+refused: posts 1 conversions [] alert: Sorry, that didn't go through. Please try again or call (201) 241‑2749.
+double press: posts 1 conversions ["AW-18544502023/HfIdCJrgta4dEIfK2opF"]
