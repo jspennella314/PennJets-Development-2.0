@@ -18,7 +18,7 @@ describe('the privacy policy covers a Facebook or Instagram lead form', () => {
 
   it('the site forms section says what a charter request holds (Joseph, approved 2026-12-16)', () => {
     const body = SECTIONS.find((x) => x.id === 'forms').body;
-    expect(body[2]).toBe('A charter request also holds the trip you entered: the airports, the dates, the number of passengers, whether it is one way or a round trip, and the aircraft size you chose.');
+    expect(body[2]).toBe('A charter request also holds the trip you entered: the airports, the dates, the number of passengers, whether it is one way or a round trip, and the aircraft size.');
     expect(body).toHaveLength(4);
   });
 

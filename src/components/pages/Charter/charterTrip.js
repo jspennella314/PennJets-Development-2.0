@@ -50,11 +50,13 @@ export function shortRunwayFor(index, end, tier, places) {
 
 const ft = (n) => Number(n).toLocaleString('en-US');
 
-// Joseph's words for Midsize, approved 2026-12-16. Do not reword.
+// Joseph's words for Midsize, approved 2026-12-16 (5:00 PM: ends at the operator). Do not reword.
 const MIDSIZE_SENTENCE = ({ airport, nearest }) =>
-  `${airport.name} (${ft(airport.runwayFt)} ft runway) is short for a midsize jet. Nearest airport that fits: ${nearest.name} (${nearest.code}), ${nearest.distanceNm} nm. We will confirm with the operator, or choose Light jet.`;
+  `${airport.name} (${ft(airport.runwayFt)} ft runway) is short for a midsize jet. Nearest airport that fits: ${nearest.name} (${nearest.code}), ${nearest.distanceNm} nm. We will confirm with the operator.`;
 
 // Joseph's words for Light, approved 2026-12-16 (WO-4.70, 4:20 PM). Do not reword.
+// Unreachable while Light is "Coming soon" (4:30 PM): the page always sends
+// Midsize. Kept for the day Light returns.
 export const LIGHT_SHORT_RUNWAY_SENTENCE = ({ airport, nearest }) =>
   `${airport.name} (${ft(airport.runwayFt)} ft runway) is short for a light jet. Nearest airport that fits: ${nearest.name} (${nearest.code}), ${nearest.distanceNm} nm. We will confirm with the operator.`;
 

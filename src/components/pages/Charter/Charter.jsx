@@ -22,8 +22,10 @@ import {
 const BROKER_DISCLOSURE =
   "Penn Jets LLC is an air charter broker, not a direct air carrier or direct foreign air carrier, and does not own, operate, or have operational control of any aircraft. All charter flights arranged by Penn Jets are operated by properly licensed direct air carriers or direct foreign air carriers, which have exclusive operational control of each flight.";
 
+// Light jet is shown but cannot be chosen (WO-4.70, 4:30 PM): Midsize is the
+// only tier a visitor can request, and the trip sent always carries it.
 const TIERS = [
-  { id: "light", label: TIER_LABEL.light, line: "Smaller cabin, shorter trips" },
+  { id: "light", label: `${TIER_LABEL.light} · Coming soon`, line: "Smaller cabin, shorter trips", disabled: true },
   { id: "midsize", label: TIER_LABEL.midsize, line: "More room, more range" },
 ];
 
@@ -191,7 +193,7 @@ function BookingBar() {
 
   const [type, setType] = useState("round_trip");
   const [passengers, setPassengers] = useState(4);
-  const [tier, setTier] = useState("midsize");
+  const tier = "midsize";
   const [from, setFrom] = useState(() => emptyEnd(searchParams.get("from") || ""));
   const [to, setTo] = useState(() => emptyEnd(searchParams.get("to") || ""));
   const [depart, setDepart] = useState("");
@@ -227,7 +229,7 @@ function BookingBar() {
   };
 
   const reset = () => {
-    setType("round_trip"); setPassengers(4); setTier("midsize");
+    setType("round_trip"); setPassengers(4);
     setFrom(emptyEnd()); setTo(emptyEnd()); setDepart(""); setRet("");
     setName(""); setEmail(""); setPhone(""); setNotes("");
     setStep(1);
@@ -239,7 +241,7 @@ function BookingBar() {
     sending.current = true;
     setIsSubmitting(true);
     setStatus(null);
-    const values = { from, to, depart, ret, type, passengers, tier, notes, fromNotice, toNotice };
+    const values = { from, to, depart, ret, type, passengers, tier: "midsize", notes, fromNotice, toNotice };
     try {
       await blogApi.submitLead({
         name, email, phone, service: "charter",
@@ -288,10 +290,10 @@ function BookingBar() {
           <fieldset className="mt-4 grid grid-cols-2 gap-3">
             <legend className="sr-only">Aircraft</legend>
             {TIERS.map((t) => (
-              <label key={t.id} className={`cursor-pointer rounded-xl border p-3 focus-within:ring-2 focus-within:ring-gray-900 ${tier === t.id ? "border-gray-900 bg-gray-50" : "border-gray-300"}`}>
-                <input type="radio" name="tier" value={t.id} checked={tier === t.id} onChange={() => setTier(t.id)} className="sr-only" />
+              <label key={t.id} className={`rounded-xl border p-3 ${t.disabled ? "cursor-not-allowed border-gray-200 bg-gray-50 text-gray-400" : `cursor-pointer focus-within:ring-2 focus-within:ring-gray-900 ${tier === t.id ? "border-gray-900 bg-gray-50" : "border-gray-300"}`}`}>
+                <input type="radio" name="tier" value={t.id} checked={tier === t.id} disabled={t.disabled} aria-disabled={t.disabled ? "true" : undefined} onChange={() => {}} className="sr-only" />
                 <span className="block text-sm font-semibold">{t.label}</span>
-                <span className="block text-xs text-gray-600">{t.line}</span>
+                <span className={`block text-xs ${t.disabled ? "text-gray-400" : "text-gray-600"}`}>{t.line}</span>
               </label>
             ))}
           </fieldset>
@@ -409,11 +411,11 @@ const Charter = () => (
       <Container>
         <div className="max-w-3xl">
           <p className="text-xs font-medium uppercase tracking-wider text-white/70">
-            Private jet charter · New York &amp; New Jersey
+            {"Private jet charter · We'll get you there."}
           </p>
           <h1 className="mt-2 text-3xl font-semibold sm:text-5xl">Where are you flying?</h1>
           <p className="mt-3 text-sm text-white/85 sm:text-base">
-            Penn Jets arranges charter from New York and New Jersey airports, including Teterboro (TEB), Westchester (HPN) and Morristown (MMU).
+            Penn Jets arranges charter nationwide through a network of FAA-certificated operators.
           </p>
         </div>
         <BookingBar />

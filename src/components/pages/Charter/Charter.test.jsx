@@ -134,10 +134,10 @@ describe('the page (Joseph\'s approved copy, 2026-12-16)', () => {
     const el = await render(() => ok(200, { success: true }));
     const text = el.textContent;
     for (const line of [
-      'Private jet charter · New York & New Jersey',
+      "Private jet charter · We'll get you there.",
       'Where are you flying?',
-      'Penn Jets arranges charter from New York and New Jersey airports, including Teterboro (TEB), Westchester (HPN) and Morristown (MMU).',
-      'Light jet', 'Smaller cabin, shorter trips', 'Midsize jet', 'More room, more range',
+      'Penn Jets arranges charter nationwide through a network of FAA-certificated operators.',
+      'Light jet · Coming soon', 'Smaller cabin, shorter trips', 'Midsize jet', 'More room, more range',
       'Request a quote',
       'Have an international request? Reach out directly.',
       '1. Send your trip. Where, when and how many.',
@@ -147,6 +147,11 @@ describe('the page (Joseph\'s approved copy, 2026-12-16)', () => {
     ]) expect(text).toContain(line);
     expect(el.querySelector('h1').textContent).toBe('Where are you flying?');
     expect(el.querySelector('input[name="tier"]:checked').value).toBe('midsize');
+    expect(text).not.toMatch(/New York (&|and) New Jersey/);
+    const light = el.querySelector('input[name="tier"][value="light"]');
+    expect(light.disabled).toBe(true);
+    expect(light.getAttribute('aria-disabled')).toBe('true');
+    expect(el.querySelector('input[name="tier"][value="midsize"]').disabled).toBe(false);
     expect(el.querySelector('input[name="trip-type"]:checked').value).toBe('round_trip');
     expect(dates(el)).toHaveLength(2);
     const intl = [...el.querySelectorAll('a')].find((a) => /international/.test(a.textContent));
@@ -286,14 +291,14 @@ describe('the airport combobox', () => {
 });
 
 describe('the short-runway notice', () => {
-  it('East Hampton on Midsize names Gabreski (FOK), 19 nm; on Light there is none', async () => {
+  it('East Hampton names Gabreski (FOK), 19 nm, in Joseph\'s 5:00 PM words; pressing Light changes nothing', async () => {
     const el = await render(() => ok(200, { success: true }));
     await pick(el, 'To', 'JPX');
-    const notice = 'Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet.';
+    const notice = 'Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator.';
     expect(el.textContent).toContain(notice);
+    expect(el.textContent).not.toContain('or choose Light jet');
     await click(el.querySelector('input[name="tier"][value="light"]'));
-    expect(el.textContent).not.toContain('is short for'); // 4,255 ft fits a light jet
-    await click(el.querySelector('input[name="tier"][value="midsize"]'));
+    expect(el.querySelector('input[name="tier"]:checked').value).toBe('midsize');
     expect(el.textContent).toContain(notice);
   });
 
@@ -324,7 +329,7 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     });
   });
 
-  it('a one-way trip on Light with notes', async () => {
+  it('a one-way trip with notes; pressing Light still sends Midsize', async () => {
     const el = await render(() => ok(200, { success: true }));
     await click(el.querySelector('input[name="tier"][value="light"]'));
     await click(button(el, /Fewer passengers/));
@@ -333,9 +338,9 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     const [p] = posts;
     expect(p.message).toBe([
       'Charter quote request', 'From: HPN (White Plains, NY)', 'To: SDL (Scottsdale, AZ)',
-      'Departure: 2027-01-15', 'Return: one-way', 'Passengers: 3', 'Aircraft: Light jet', 'Notes: Two dogs',
+      'Departure: 2027-01-15', 'Return: one-way', 'Passengers: 3', 'Aircraft: Midsize jet', 'Notes: Two dogs',
     ].join('\n'));
-    expect(p.trip).toMatchObject({ type: 'one_way', tier: 'light', passengers: 3, return: null });
+    expect(p.trip).toMatchObject({ type: 'one_way', tier: 'midsize', passengers: 3, return: null });
   });
 
   it('a typed place with no match is sent as typed, code null', async () => {
@@ -362,19 +367,17 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     expect(p.trip).toMatchObject({ to: { code: 'JPX' }, toSuggested: 'FOK', fromSuggested: null });
   });
 
-  it('Montauk on Light: Joseph\'s light-jet notice names Gabreski, and the request carries it', async () => {
+  it('Montauk names Gabreski (FOK), 35 nm; Light cannot be chosen, and the request carries Midsize and FOK', async () => {
     const el = await render(() => ok(200, { success: true }));
     await click(el.querySelector('input[name="tier"][value="light"]'));
     await pick(el, 'To', 'MTP');
-    expect(el.textContent).toContain('Montauk Airport (3,246 ft runway) is short for a light jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator.');
-    await click(el.querySelector('input[name="tier"][value="midsize"]'));
-    expect(el.textContent).toContain('Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet.');
-    await click(el.querySelector('input[name="tier"][value="light"]'));
+    expect(el.textContent).toContain('Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator.');
+    expect(el.textContent).not.toContain('short for a light jet');
     await stepOne(el, { from: 'TEB', to: 'MTP' });
     await stepTwoSubmit(el);
     const [p] = posts;
-    expect(p.message.split('\n').slice(-2)).toEqual(['Aircraft: Light jet', 'Suggested airport: FOK (Westhampton Beach, NY)']);
-    expect(p.trip).toMatchObject({ tier: 'light', to: { code: 'MTP' }, toSuggested: 'FOK', fromSuggested: null });
+    expect(p.message.split('\n').slice(-2)).toEqual(['Aircraft: Midsize jet', 'Suggested airport: FOK (Westhampton Beach, NY)']);
+    expect(p.trip).toMatchObject({ tier: 'midsize', to: { code: 'MTP' }, toSuggested: 'FOK', fromSuggested: null });
   });
 
   it('?model= puts "Aircraft of interest" first in Notes', async () => {
