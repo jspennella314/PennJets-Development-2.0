@@ -29,7 +29,7 @@
 // rights line ("lets you remove yourself ... in one step").
 // WO-4.67, 2026-12-15: subscribing again after an unsubscribe is confirmed by
 // email (WO-3.74). The sentence is Joseph's, approved 2026-12-15 as written.
-export const LAST_UPDATED = '15 December 2026';
+export const LAST_UPDATED = '16 December 2026';
 
 // Until real aliases exist, every published address on this site is
 // joe@pennjets.com. privacy@, compliance@, info@ and inquiries@ were all dead

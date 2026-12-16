@@ -33,6 +33,6 @@ describe('the privacy policy describes the newsletter opt-out after WO-3.70', ()
   });
 
   it('carries the date of this change', () => {
-    expect(LAST_UPDATED).toBe('15 December 2026');
+    expect(LAST_UPDATED).toBe('16 December 2026');
   });
 });
