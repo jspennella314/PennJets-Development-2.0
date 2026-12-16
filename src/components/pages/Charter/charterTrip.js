@@ -13,6 +13,15 @@ import { meetsTier, nearestFitting } from '../../../services/airportSearch.js';
 
 export const TIER_LABEL = { light: 'Light jet', midsize: 'Midsize jet' };
 
+// Passengers: 1 to 8 (Joseph, 5:30 PM). The counter stops there, and the
+// payload clamps too, whatever state the page is in.
+export const MIN_PASSENGERS = 1;
+export const MAX_PASSENGERS = 8;
+export const clampPassengers = (n) => {
+  const v = Math.round(Number(n));
+  return Number.isFinite(v) ? Math.min(MAX_PASSENGERS, Math.max(MIN_PASSENGERS, v)) : MIN_PASSENGERS;
+};
+
 // TEB, HPN and MMU, for the quick picks: they work before the airport file
 // has arrived. The values are the picker file's (a test holds them to it).
 export const QUICK_PICKS = [
@@ -79,7 +88,7 @@ export function buildMessage({ from, to, depart, ret, type, passengers, tier, no
     `To: ${endForMessage(to)}`,
     `Departure: ${depart}`,
     `Return: ${type === 'round_trip' && ret ? ret : 'one-way'}`,
-    `Passengers: ${passengers}`,
+    `Passengers: ${clampPassengers(passengers)}`,
     `Aircraft: ${TIER_LABEL[tier]}`,
     ...suggested,
     notes && notes.trim() ? `Notes: ${notes.trim()}` : null,
@@ -93,7 +102,7 @@ export function buildTrip({ from, to, depart, ret, type, passengers, tier, fromN
     v: 1,
     type,
     tier,
-    passengers,
+    passengers: clampPassengers(passengers),
     depart,
     return: type === 'round_trip' && ret ? ret : null,
     from: endForTrip(from),

@@ -178,7 +178,7 @@ describe('the page (Joseph\'s approved copy, 2026-12-16)', () => {
     expect(dates(el)).toHaveLength(2);
   });
 
-  it('the passenger counter stays between 1 and 19', async () => {
+  it('the passenger counter stays between 1 and 8 (Joseph, 5:30 PM)', async () => {
     const el = await render(() => ok(200, { success: true }));
     const out = el.querySelector('output');
     expect(out.textContent).toBe('4');
@@ -186,7 +186,12 @@ describe('the page (Joseph\'s approved copy, 2026-12-16)', () => {
     expect(out.textContent).toBe('1');
     expect(button(el, /Fewer passengers/).disabled).toBe(true);
     for (let i = 0; i < 25; i++) await click(button(el, /More passengers/));
-    expect(out.textContent).toBe('19');
+    expect(out.textContent).toBe('8');
+    const plus = button(el, /More passengers/);
+    expect(plus.disabled).toBe(true);
+    expect(plus.getAttribute('aria-label')).toBe('More passengers (8 is the most)');
+    await click(button(el, /Fewer passengers/));
+    expect(button(el, /More passengers/).getAttribute('aria-label')).toBe('More passengers');
   });
 });
 
@@ -382,6 +387,16 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     const [p] = posts;
     expect(p.message.split('\n').slice(-2)).toEqual(['Aircraft: Light jet', 'Suggested airport: FOK (Westhampton Beach, NY)']);
     expect(p.trip).toMatchObject({ tier: 'light', to: { code: 'MTP' }, toSuggested: 'FOK', fromSuggested: null });
+  });
+
+  it('a request at the most passengers carries 8', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    for (let i = 0; i < 25; i++) await click(button(el, /More passengers/));
+    await stepOne(el);
+    await stepTwoSubmit(el);
+    const [p] = posts;
+    expect(p.message).toContain('\nPassengers: 8\n');
+    expect(p.trip.passengers).toBe(8);
   });
 
   it('pressing Large changes nothing, and no request carries Large', async () => {

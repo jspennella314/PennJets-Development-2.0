@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { prepareAirports } from '../../../services/airportSearch.js';
 import {
   QUICK_PICKS, endForMessage, endForTrip, emptyEnd, shortRunwayText, buildMessage,
-  shortRunway, shortRunwayFor, LIGHT_SHORT_RUNWAY_SENTENCE,
+  shortRunway, shortRunwayFor, LIGHT_SHORT_RUNWAY_SENTENCE, buildTrip, MIN_PASSENGERS, MAX_PASSENGERS,
 } from './charterTrip.js';
 
 const shippedPlaces = JSON.parse(fs.readFileSync(
@@ -50,6 +50,15 @@ describe('charterTrip', () => {
     expect(shortRunway(index, mtp, 'light', shippedPlaces)).toMatchObject({ tier: 'light', nearest: { code: 'FOK', distanceNm: 35, suggested: true } });
     expect(shortRunway(index, mtp, 'midsize', shippedPlaces)).toMatchObject({ tier: 'midsize', nearest: { code: 'FOK', distanceNm: 35, suggested: true } });
     expect(shortRunway(index, { text: '', airport: index.byCode.get('JPX') }, 'light', shippedPlaces)).toBeNull();
+  });
+
+  it('the payload clamps passengers to 1 to 8 whatever it is given', () => {
+    const base = { from: emptyEnd('A'), to: emptyEnd('B'), depart: '2027-02-01', ret: '', type: 'one_way', tier: 'midsize', notes: '' };
+    for (const [given, sent] of [[19, 8], [9, 8], [8, 8], [1, 1], [0, 1], [-3, 1], ['12', 8], [NaN, 1], [undefined, 1]]) {
+      expect(buildMessage({ ...base, passengers: given })).toContain(`\nPassengers: ${sent}\n`);
+      expect(buildTrip({ ...base, passengers: given }).passengers).toBe(sent);
+    }
+    expect([MIN_PASSENGERS, MAX_PASSENGERS]).toEqual([1, 8]);
   });
 
   it('drops Notes when empty and keeps Return: one-way for a one-way trip', () => {

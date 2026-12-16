@@ -6,7 +6,7 @@ import useNarrowViewport from "../../../hooks/useNarrowViewport";
 import { searchAirports } from "../../../services/airportSearch";
 import { loadAirports, loadAirportsWhenIdle, places } from "../../../services/airportData";
 import {
-  TIER_LABEL, QUICK_PICKS, emptyEnd, fieldText, shortRunway, shortRunwayText, buildMessage, buildTrip,
+  TIER_LABEL, MIN_PASSENGERS, MAX_PASSENGERS, QUICK_PICKS, emptyEnd, fieldText, shortRunway, shortRunwayText, buildMessage, buildTrip,
 } from "./charterTrip";
 
 // The new /charter, Version B: the booking bar. WO-4.70, launch 2026-12-16.
@@ -37,8 +37,8 @@ const HOW_IT_WORKS = [
   { lead: "You choose.", rest: "No obligation until you confirm." },
 ];
 
-const MIN_PAX = 1;
-const MAX_PAX = 19;
+const MIN_PAX = MIN_PASSENGERS;
+const MAX_PAX = MAX_PASSENGERS;
 
 const Container = ({ children }) => (
   <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">{children}</div>
@@ -285,7 +285,7 @@ function BookingBar() {
               <span id="pax-label" className="text-sm font-medium text-gray-700">Passengers</span>
               <button type="button" aria-label="Fewer passengers" disabled={passengers <= MIN_PAX} onClick={() => setPassengers((n) => Math.max(MIN_PAX, n - 1))} className="h-9 w-9 rounded-full border border-gray-300 text-lg leading-none disabled:opacity-40">−</button>
               <output aria-live="polite" className="w-6 text-center font-semibold">{passengers}</output>
-              <button type="button" aria-label="More passengers" disabled={passengers >= MAX_PAX} onClick={() => setPassengers((n) => Math.min(MAX_PAX, n + 1))} className="h-9 w-9 rounded-full border border-gray-300 text-lg leading-none disabled:opacity-40">+</button>
+              <button type="button" aria-label={passengers >= MAX_PAX ? `More passengers (${MAX_PAX} is the most)` : "More passengers"} disabled={passengers >= MAX_PAX} onClick={() => setPassengers((n) => Math.min(MAX_PAX, n + 1))} className="h-9 w-9 rounded-full border border-gray-300 text-lg leading-none disabled:opacity-40">+</button>
             </div>
           </div>
 
