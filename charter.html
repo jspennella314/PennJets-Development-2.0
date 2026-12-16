@@ -11,21 +11,32 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://www.pennforce.pennjets.com">
 
-    <!-- A reader who dismissed this year's countdown banner never sees the
+    <!-- A reader who dismissed today's banner message never sees the
          prerendered one flash: the class hides it and docks the header at 0
-         (src/index.css) before the app mounts. The key is Header.jsx's.
+         (src/index.css) before the app mounts. The rule is bannerKeys.js's,
+         written out (WO-4.66): on 1 January the greeting, hidden by
+         pj.banner.<year>.newyear; any other day the countdown, hidden by
+         pj.banner.<year>.countdown or the old pj.banner.<year>.dismissed.
+         bannerKeys.test.js runs this script against that module.
          The two chrome heights the prerender measured at desktop width are
          dropped too, so the first paint uses the stylesheet's per-width
          values and a phone does not see the header move when the app
          measures. WO-4.49. -->
     <script>
-      try {
+      (function () { try {
         document.documentElement.style.removeProperty('--pj-banner-h');
         document.documentElement.style.removeProperty('--pj-header-h');
-        if (localStorage.getItem('pj.banner.' + new Date().getFullYear() + '.dismissed') === '1') {
-          document.documentElement.classList.add('pj-banner-dismissed');
+        var d = new Date(), y = d.getFullYear();
+        var keys = d.getMonth() === 0 && d.getDate() === 1
+          ? ['pj.banner.' + y + '.newyear']
+          : ['pj.banner.' + y + '.countdown', 'pj.banner.' + y + '.dismissed'];
+        for (var i = 0; i < keys.length; i++) {
+          if (localStorage.getItem(keys[i]) === '1') {
+            document.documentElement.classList.add('pj-banner-dismissed');
+            break;
+          }
         }
-      } catch (e) {}
+      } catch (e) {} })();
     </script>
 
     <!-- Start Single Page Apps for GitHub Pages -->
@@ -69,7 +80,7 @@
       gtag('js', new Date());
       gtag('config', 'AW-18544502023', { allow_ad_personalization_signals: false });
     </script>
-    <script type="module" crossorigin src="/assets/index-4451573c.js"></script>
+    <script type="module" crossorigin src="/assets/index-3720051f.js"></script>
     <link rel="stylesheet" href="/assets/index-0ebd073f.css">
       <title data-rh="true">Light &amp; Midsize Jet Charter from NY/NJ | Penn Jets</title>
     <meta data-rh="true" name="description" content="Light and midsize jet charter from Teterboro, Westchester and Long Island, arranged by Penn Jets, an air charter broker.">
