@@ -1,0 +1,90 @@
+// What the /charter booking bar sends. WO-4.70.
+//
+// Pure functions, so the payload is tested without a page. The contract is
+// docs/integration/PENNJETS-SITE.md §3 in the CRM repository (2026-12-15):
+// every field sent before stays; `message` keeps its labelled lines in their
+// order, with `Aircraft:` (and, when the notice showed one, `Suggested
+// airport:`) before `Notes:`; `trip` is the new, separate copy of the same
+// values. The lead's launch section of WO-4.70 (2026-12-16) fixes the
+// `From:` / `To:` format: `CODE (City, ST)` for a chosen airport, the text
+// as typed otherwise. The full name goes in trip.from.text, not in message.
+
+import { meetsTier, nearestFitting } from '../../../services/airportSearch.js';
+
+export const TIER_LABEL = { light: 'Light jet', midsize: 'Midsize jet' };
+
+// TEB, HPN and MMU, for the quick picks: they work before the airport file
+// has arrived. The values are the picker file's (a test holds them to it).
+export const QUICK_PICKS = [
+  { code: 'TEB', name: 'Teterboro Airport', city: 'Teterboro', state: 'NJ', runwayFt: 6997, meetsLight: true, meetsMidsize: true },
+  { code: 'HPN', name: 'Westchester County Airport', city: 'White Plains', state: 'NY', runwayFt: 6549, meetsLight: true, meetsMidsize: true },
+  { code: 'MMU', name: 'Morristown Municipal Airport', city: 'Morristown', state: 'NJ', runwayFt: 5998, meetsLight: true, meetsMidsize: true },
+];
+
+// An empty end of the trip: nothing typed, nothing chosen.
+export const emptyEnd = (text = '') => ({ text, airport: null });
+
+// What the field shows once an airport is chosen: its FAA code and name.
+export const fieldText = (a) => `${a.code} · ${a.name}`;
+
+const cityState = (a) => [a.city, a.state].filter(Boolean).join(', ');
+
+// `From:` / `To:` in message.
+export const endForMessage = (end) => (end.airport ? `${end.airport.code} (${cityState(end.airport)})` : end.text.trim());
+
+// trip.from / trip.to.
+export const endForTrip = (end) =>
+  end.airport
+    ? { code: end.airport.code, text: [end.airport.name, end.airport.city, end.airport.state].filter(Boolean).join(', ') }
+    : { code: null, text: end.text.trim() };
+
+// The nearest airport that fits, for a chosen airport that is short for the
+// tier. Joseph's notice is worded for a midsize jet only, so a Light jet
+// shows none (an airport under the Light rule is listed for him in the
+// report). Null when there is nothing to say.
+export function shortRunway(index, end, tier, places) {
+  const a = end.airport;
+  if (!a || tier !== 'midsize' || meetsTier(a, tier) || !index) return null;
+  const nearest = nearestFitting(index, a, tier, places);
+  return nearest ? { airport: a, nearest } : null;
+}
+
+const ft = (n) => Number(n).toLocaleString('en-US');
+
+// Joseph's words, approved 2026-12-16. Do not reword.
+export const shortRunwayText = ({ airport, nearest }) =>
+  `${airport.name} (${ft(airport.runwayFt)} ft runway) is short for a midsize jet. Nearest airport that fits: ${nearest.name} (${nearest.code}), ${nearest.distanceNm} nm. We will confirm with the operator, or choose Light jet.`;
+
+export function buildMessage({ from, to, depart, ret, type, passengers, tier, notes, fromNotice, toNotice }) {
+  const suggested = [fromNotice, toNotice]
+    .filter(Boolean)
+    .map((n) => `Suggested airport: ${n.nearest.code} (${cityState(n.nearest)})`);
+  return [
+    'Charter quote request',
+    `From: ${endForMessage(from)}`,
+    `To: ${endForMessage(to)}`,
+    `Departure: ${depart}`,
+    `Return: ${type === 'round_trip' && ret ? ret : 'one-way'}`,
+    `Passengers: ${passengers}`,
+    `Aircraft: ${TIER_LABEL[tier]}`,
+    ...suggested,
+    notes && notes.trim() ? `Notes: ${notes.trim()}` : null,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+export function buildTrip({ from, to, depart, ret, type, passengers, tier, fromNotice, toNotice }) {
+  return {
+    v: 1,
+    type,
+    tier,
+    passengers,
+    depart,
+    return: type === 'round_trip' && ret ? ret : null,
+    from: endForTrip(from),
+    to: endForTrip(to),
+    fromSuggested: fromNotice ? fromNotice.nearest.code : null,
+    toSuggested: toNotice ? toNotice.nearest.code : null,
+  };
+}

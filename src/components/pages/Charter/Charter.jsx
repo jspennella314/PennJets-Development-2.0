@@ -1,440 +1,453 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { blogApi } from "../../../services/blogApi";
 import { sendConversion, SEND_TO_FORM, SEND_TO_CALL } from "../../../content/googleAds";
 import useNarrowViewport from "../../../hooks/useNarrowViewport";
+import { searchAirports } from "../../../services/airportSearch";
+import { loadAirports, loadAirportsWhenIdle, places } from "../../../services/airportData";
+import {
+  TIER_LABEL, QUICK_PICKS, emptyEnd, fieldText, shortRunway, shortRunwayText, buildMessage, buildTrip,
+} from "./charterTrip";
+
+// The new /charter, Version B: the booking bar. WO-4.70, launch 2026-12-16.
+//
+// Every visible line is Joseph's, from the launch section of WO-4.70
+// (approved 2026-12-16), or a label the live page already had. Labels the
+// new page needed that neither gives are the plainest noun, and are listed
+// for Joseph in the WO-4.70 report. Do not add a line here without him.
+//
+// No price, range or hourly cost anywhere on this page (WO-4.70 item 8).
 
 // 14 CFR 295.23 air charter broker disclosure. Wording approved by Joseph 2026-09-20.
 const BROKER_DISCLOSURE =
   "Penn Jets LLC is an air charter broker, not a direct air carrier or direct foreign air carrier, and does not own, operate, or have operational control of any aircraft. All charter flights arranged by Penn Jets are operated by properly licensed direct air carriers or direct foreign air carriers, which have exclusive operational control of each flight.";
 
-// ---------- Helper UI ----------
+const TIERS = [
+  { id: "light", label: TIER_LABEL.light, line: "Smaller cabin, shorter trips" },
+  { id: "midsize", label: TIER_LABEL.midsize, line: "More room, more range" },
+];
+
+const HOW_IT_WORKS = [
+  { lead: "Send your trip.", rest: "Where, when and how many." },
+  { lead: "We source the options.", rest: "Quotes from FAA-certificated operators. The operator is named before you sign." },
+  { lead: "You choose.", rest: "No obligation until you confirm." },
+];
+
+const MIN_PAX = 1;
+const MAX_PAX = 19;
 
 const Container = ({ children }) => (
   <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">{children}</div>
 );
 
-const Section = ({ id, title, subtitle, children }) => (
-  <section id={id} className="py-16">
-    <Container>
-      {title && (
-        <header className="mb-8">
-          <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
-          {subtitle && (
-            <p className="mt-2 max-w-3xl text-gray-600">{subtitle}</p>
-          )}
-        </header>
-      )}
-      {children}
-    </Container>
-  </section>
-);
+const inputClass =
+  "mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-900";
+const labelClass = "block text-sm font-medium text-gray-700";
 
-// One call to action, repeated. A constant rather than a string typed four
-// times, because the order asks for identical wording every time and typing
-// it again is how "Get a Quote" and "Get a Charter Quote" came to share a
-// page. Approved by Joseph 2026-09-21. WO-4.22 item 7.
-const CTA_LABEL = "Request a charter quote";
+const todayIso = () => {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+};
 
-// ---------- Hero ----------
+// The airport index: fetched once, on first focus of From/To or when the
+// browser is idle, whichever is first. Null until then; the fields still
+// take typing, and typed text is sent.
+function useAirportIndex() {
+  const [index, setIndex] = useState(null);
+  const want = useRef(() => {});
+  useEffect(() => {
+    let live = true;
+    const load = () => loadAirports().then((ix) => { if (live && ix) setIndex(ix); });
+    want.current = load;
+    const cancel = loadAirportsWhenIdle(typeof window === "undefined" ? undefined : window, load);
+    return () => { live = false; cancel(); };
+  }, []);
+  return [index, () => want.current()];
+}
 
-const Hero = () => (
-  <header className="relative">
-    <div className="h-[50vh] w-full bg-gradient-to-br from-gray-950 via-gray-900 to-primary-900 sm:h-[65vh]" aria-hidden />
-    <div className="absolute inset-0 flex items-center pt-28 sm:pt-20">
-      <Container>
-        <div className="max-w-2xl text-white">
-          <h1 className="text-3xl font-semibold sm:text-5xl">Travel, Simplified.</h1>
-          {/*
-            Who charter is for, not what Penn Jets is. It replaced
-            "On-demand private jet charter, arranged by a broker who works for
-            you. Light to midsize jets flown by vetted, licensed operators.",
-            which described the firm to a reader still deciding whether they
-            are on the right page. Approved by Joseph 2026-09-21. Shortened to
-            one sentence pair, and the heading changed from "Charter,
-            Simplified.", both approved by Joseph 2026-09-22 (WO-4.30).
-          */}
-          <p className="mt-3 text-base sm:text-lg">
-            You have somewhere to be. We&#39;ll get you there.
-          </p>
-          {/*
-            Where charter departs, stated plainly: Joseph's decision of
-            2026-10-20 (Round 7). Wording for his approval at the WO-4.50
-            report.
-          */}
-          <p className="mt-2 text-sm text-white/85 sm:text-base">
-            Penn Jets arranges charter from New York and New Jersey airports, including Teterboro (TEB), Westchester (HPN) and Morristown (MMU).
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href="#quote"
-              className="rounded-2xl bg-white px-5 py-3 text-sm font-medium text-gray-900 shadow hover:shadow-md focus:outline-none focus:ring-2 focus:ring-white/80"
-            >
-              {CTA_LABEL}
-            </a>
-            <a
-              href="tel:+12012412749"
-              onClick={() => sendConversion(SEND_TO_CALL)}
-              className="rounded-2xl px-5 py-3 text-sm font-medium text-white ring-1 ring-white/70 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/80"
-            >
-              Call (201) 241‑2749
-            </a>
-          </div>
-        </div>
-      </Container>
-    </div>
-  </header>
-);
+// ---------- The airport field: an ARIA 1.2 combobox ----------
 
-// ---------- Benefits ----------
+function AirportField({ label, value, onChange, index, tier, onWantData, quickPicks }) {
+  const id = useId();
+  const listId = `${id}-list`;
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
 
-// The same call to action after each section, in the same words.
-const SectionCta = () => (
-  <div className="mt-8 flex justify-center">
-    <a
-      href="#quote"
-      className="rounded-2xl bg-gray-900 px-5 py-3 text-sm font-medium text-white hover:bg-black focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900"
-    >
-      {CTA_LABEL}
-    </a>
-  </div>
-);
+  const results = useMemo(
+    () => (value.airport ? [] : searchAirports(index, value.text, { tier, places })),
+    [index, value, tier]
+  );
+  const expanded = open && results.length > 0;
 
+  const choose = (a) => {
+    onChange({ text: fieldText(a), airport: a });
+    setOpen(false);
+    setActive(-1);
+  };
 
-// Three blocks, Joseph's substance, approved 2026-09-21. They replaced four
-// cards headed "Why Charter with PennJets" with the subtitle "Deal-maker
-// expertise, white-glove execution", which was self-description and an
-// unsupported claim on a page that has to be careful about both.
-//
-// Block three restates the footer disclosure in plain language. The two must
-// not drift apart: if BROKER_DISCLOSURE changes, read this again.
-const Benefits = () => {
-  const items = [
-    {
-      title: "You talk to the broker who books your trip",
-      body:
-        "No call center and no ticket queue. The person who answers is the person who sources the aircraft and stays with the trip until you land.",
-    },
-    {
-      title: "We compare operators and show you the numbers",
-      // Joseph left this one unresolved: his note offered "approved as
-      // written" or "We compare certificated operators and tell you why we
-      // recommend the one we do." and both were still in the brackets. This
-      // is the first, the one he marked approved. Swapping is one line.
-      body:
-        "You see what each certificated operator quoted and why one is recommended, not a single price with the reasoning left out.",
-    },
-    {
-      title: "Every flight is operated by a licensed Part 135 carrier",
-      body:
-        "Penn Jets arranges the flight and does not operate it. A properly licensed direct air carrier has operational control of every leg.",
-    },
-  ];
+  const onKeyDown = (e) => {
+    if (e.key === "ArrowDown") {
+      if (!results.length) return;
+      e.preventDefault();
+      setOpen(true);
+      setActive((i) => (i + 1) % results.length);
+    } else if (e.key === "ArrowUp") {
+      if (!results.length) return;
+      e.preventDefault();
+      setOpen(true);
+      setActive((i) => (i <= 0 ? results.length - 1 : i - 1));
+    } else if (e.key === "Enter") {
+      if (expanded && active >= 0) {
+        e.preventDefault();
+        choose(results[active]);
+      }
+    } else if (e.key === "Escape") {
+      if (expanded) {
+        e.preventDefault();
+        setOpen(false);
+        setActive(-1);
+      }
+    }
+  };
 
   return (
-    <Section title="Why charter through a broker">
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {items.map((it) => (
-          <article key={it.title} className="rounded-2xl border p-5 shadow-sm">
-            <h3 className="text-base font-semibold">{it.title}</h3>
-            <p className="mt-2 text-sm text-gray-600">{it.body}</p>
-          </article>
-        ))}
-      </div>
-      <SectionCta />
-    </Section>
-  );
-};
-// ---------- Popular routes ----------
-//
-// City pairs only. The old table published distances, block times and
-// aircraft classes as if they were ours, on a page for a broker that does
-// not operate aircraft. Joseph dropped them. WO-4.22.
-//
-// Codes are what the form expects: free text, shown in the same
-// "CODE / City" shape as its placeholders, so a prefilled field reads the
-// way a typed one does.
-const POPULAR_ROUTES = [
-  { from: "TEB / Teterboro",   to: "PBI / Palm Beach" },
-  { from: "HPN / Westchester", to: "PBI / Palm Beach" },
-  { from: "TEB / Teterboro",   to: "APF / Naples" },
-  { from: "TEB / Teterboro",   to: "CHS / Charleston" },
-  { from: "TEB / Teterboro",   to: "PWK / Chicago Executive" },
-  { from: "HPN / Westchester", to: "ACK / Nantucket" },
-  { from: "ISP / Islip",       to: "MVY / Martha's Vineyard" },
-];
-
-const cityOf = (s) => s.split(" / ")[1];
-
-const PopularRoutes = () => (
-  <Section title="Popular routes from New York and New Jersey">
-    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      {POPULAR_ROUTES.map((r) => (
-        <li key={`${r.from}-${r.to}`}>
-          {/* Same page, so this is a query-parameter link the form reads on
-              mount and on change, rather than shared state. It survives a
-              copied URL and a new tab, which state would not. */}
-          <Link
-            to={`/charter?from=${encodeURIComponent(r.from)}&to=${encodeURIComponent(r.to)}#quote`}
-            className="flex items-center justify-between rounded-2xl border px-4 py-3 text-sm hover:border-gray-400 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-900"
+    <div className="relative">
+      <label htmlFor={id} className={labelClass}>{label}</label>
+      <input
+        id={id}
+        type="text"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded={expanded}
+        aria-controls={listId}
+        aria-activedescendant={expanded && active >= 0 ? `${listId}-${active}` : undefined}
+        autoComplete="off"
+        autoCapitalize="words"
+        spellCheck={false}
+        required
+        placeholder="Airport or city"
+        value={value.text}
+        onFocus={() => { onWantData(); setOpen(true); }}
+        onBlur={() => { setOpen(false); setActive(-1); }}
+        onChange={(e) => { onChange(emptyEnd(e.target.value)); setOpen(true); setActive(-1); }}
+        onKeyDown={onKeyDown}
+        className={inputClass}
+      />
+      <ul
+        id={listId}
+        role="listbox"
+        aria-label={label}
+        hidden={!expanded}
+        className="absolute left-0 right-0 z-30 mt-1 max-h-80 overflow-auto rounded-xl border border-gray-200 bg-white py-1 text-left text-gray-900 shadow-lg"
+      >
+        {expanded && results.map((r, i) => (
+          <li
+            key={r.code}
+            id={`${listId}-${i}`}
+            role="option"
+            aria-selected={i === active}
+            // mousedown, not click: the input's blur would close the list first.
+            onMouseDown={(e) => { e.preventDefault(); choose(r); }}
+            onMouseEnter={() => setActive(i)}
+            className={`cursor-pointer px-3 py-2 ${i === active ? "bg-gray-100" : ""}`}
           >
-            <span className="font-medium">
-              {cityOf(r.from)} <span aria-hidden="true">&rarr;</span>
-              <span className="sr-only">to</span> {cityOf(r.to)}
+            <span className="block text-sm">
+              <span className="font-semibold">{r.code}</span> {r.name}
             </span>
-            <span className="text-gray-500">{CTA_LABEL}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-    <SectionCta />
-  </Section>
-);
-const inputClass =
-  "mt-1 w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-900";
+            <span className="block text-xs text-gray-500">
+              {[r.city, r.state].filter(Boolean).join(", ")}
+              {r.place ? <>{" "}<span className="ml-1 rounded bg-gray-100 px-1.5 py-0.5 text-gray-700">{r.place}</span></> : null}
+              {r.formerly ? <>{" "}<span className="ml-1 text-gray-500">formerly {r.formerly}</span></> : null}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {quickPicks && !value.text && (
+        <div className="mt-2 flex gap-2">
+          {QUICK_PICKS.map((a) => (
+            <button
+              key={a.code}
+              type="button"
+              aria-label={`${a.code} ${a.name}`}
+              onClick={() => choose(a)}
+              className="min-h-[36px] rounded-full border border-gray-300 px-3 text-sm font-medium text-gray-800 hover:bg-gray-50"
+            >
+              {a.code}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
-const QuoteForm = () => {
+// ---------- The booking bar ----------
+
+function BookingBar() {
   const [searchParams] = useSearchParams();
   const prefilledModel = searchParams.get("model");
-  // Set by the route links above. Read on every change, not just on mount,
-  // because clicking a second route does not remount this component.
-  const prefilledFrom = searchParams.get("from") || "";
-  const prefilledTo = searchParams.get("to") || "";
+  const narrow = useNarrowViewport();
+  const [index, wantData] = useAirportIndex();
+
+  const [type, setType] = useState("round_trip");
+  const [passengers, setPassengers] = useState(4);
+  const [tier, setTier] = useState("midsize");
+  const [from, setFrom] = useState(() => emptyEnd(searchParams.get("from") || ""));
+  const [to, setTo] = useState(() => emptyEnd(searchParams.get("to") || ""));
+  const [depart, setDepart] = useState("");
+  const [ret, setRet] = useState("");
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [from, setFrom] = useState(prefilledFrom);
-  const [to, setTo] = useState(prefilledTo);
-  const [date, setDate] = useState("");
-  const [retDate, setRetDate] = useState("");
-  const [pax, setPax] = useState(4);
   const [notes, setNotes] = useState(prefilledModel ? `Aircraft of interest: ${prefilledModel}` : "");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [status, setStatus] = useState(null); // 'success' | 'error' | null
 
-  // Nine fields is too many above a submit button on a phone, so below sm the
-  // form runs in two steps: the trip, then who you are. Both steps show five
-  // fields or fewer. On a wider screen the whole form renders at once and
-  // there is no Continue. WO-4.11.
-  useEffect(() => {
-    if (prefilledFrom) setFrom(prefilledFrom);
-    if (prefilledTo) setTo(prefilledTo);
-  }, [prefilledFrom, prefilledTo]);
-
-  const narrow = useNarrowViewport();
   const [step, setStep] = useState(1);
-  const formRef = useRef(null);
-  const showTrip = !narrow || step === 1;
-  const showContact = !narrow || step === 2;
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const sending = useRef(false);
+  const [status, setStatus] = useState(null); // 'success' | 'error' | null
+  const tripForm = useRef(null);
+  const stepTwoHeading = useRef(null);
 
-  const continueToContact = () => {
-    // Only the trip fields are mounted at this point, so native validation
-    // checks exactly them.
-    if (formRef.current && !formRef.current.reportValidity()) return;
+  const fromNotice = shortRunway(index, from, tier, places);
+  const toNotice = shortRunway(index, to, tier, places);
+
+  useEffect(() => {
+    if (step === 2) stepTwoHeading.current?.focus();
+  }, [step]);
+
+  const swap = () => { setFrom(to); setTo(from); };
+
+  // "Request a quote" only moves to step 2. It never fires the conversion.
+  const toStepTwo = (e) => {
+    e.preventDefault();
+    if (tripForm.current && !tripForm.current.reportValidity()) return;
+    setStatus(null);
     setStep(2);
+  };
+
+  const reset = () => {
+    setType("round_trip"); setPassengers(4); setTier("midsize");
+    setFrom(emptyEnd()); setTo(emptyEnd()); setDepart(""); setRet("");
+    setName(""); setEmail(""); setPhone(""); setNotes("");
+    setStep(1);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (sending.current) return; // a double press sends once
+    sending.current = true;
     setIsSubmitting(true);
     setStatus(null);
-    // Structured fields are packed into `message` as labeled lines so the
-    // webhook payload does not change (see CLAUDE.md, integration facts).
-    const message = [
-      "Charter quote request",
-      `From: ${from}`,
-      `To: ${to}`,
-      `Departure: ${date}`,
-      `Return: ${retDate || "one-way"}`,
-      `Passengers: ${pax}`,
-      notes ? `Notes: ${notes}` : null,
-    ]
-      .filter(Boolean)
-      .join("\n");
+    const values = { from, to, depart, ret, type, passengers, tier, notes, fromNotice, toNotice };
     try {
-      await blogApi.submitLead({ name, email, phone, service: "charter", message });
+      await blogApi.submitLead({
+        name, email, phone, service: "charter",
+        message: buildMessage(values),
+        trip: buildTrip(values),
+      });
       // The Google Ads conversion: only here, once the webhook has accepted
-      // the lead (submitLead throws on anything else). Never on Continue,
-      // the error path or mount. WO-4.56.
+      // the lead (submitLead throws on anything else). Never on "Request a
+      // quote", Edit, the error path or mount. WO-4.56, WO-4.70 item 6.
       sendConversion(SEND_TO_FORM);
       setStatus("success");
-      setName(""); setEmail(""); setPhone(""); setFrom(""); setTo("");
-      setDate(""); setRetDate(""); setPax(4); setNotes("");
-      setStep(1);
+      reset();
     } catch (err) {
       console.error("Charter quote submission failed:", err);
       setStatus("error");
     } finally {
+      sending.current = false;
       setIsSubmitting(false);
     }
   };
 
-  // "Takes under a minute" in the subtitle below is measured, not assumed.
-  // Filling this form and submitting it took 13.6s at 1280 and 16.0s at 390
-  // arriving from a route link, and 20.8s and 23.4s typing From and To as
-  // well. Typing at 180ms per character with a 900ms pause between fields, a
-  // scripted stand-in for a reader rather than a user test. The slowest of the
-  // four is the one the line has to be true of. Recheck when the form changes.
-  // WO-4.22 item 8.
-  //
-  // It replaced "The Premier 1A is available for charter through a licensed
-  // operator Penn Jets works with.", removed by Joseph 2026-09-21.
+  const endLabel = (end) => (end.airport ? end.airport.code : end.text.trim());
+
   return (
-    <Section id="quote" title="Request a Charter Quote" subtitle="Tell us the trip. We'll come back with options and a firm quote. Takes under a minute.">
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-        {/* Form */}
-        <form ref={formRef} onSubmit={handleSubmit} className="rounded-2xl border p-6 shadow-sm lg:col-span-2">
-          {narrow && (
-            <p className="mb-4 text-xs font-medium uppercase tracking-wide text-gray-500">
-              Step {step} of 2 — {step === 1 ? "the trip" : "your details"}
-            </p>
-          )}
-
-          {showTrip && (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <label className="block">
-                <span className="text-base font-medium">From (airport or city) *</span>
-                <input required value={from} onChange={(e) => setFrom(e.target.value)} placeholder="TEB / Teterboro" className={inputClass} />
-              </label>
-              <label className="block">
-                <span className="text-base font-medium">To (airport or city) *</span>
-                <input required value={to} onChange={(e) => setTo(e.target.value)} placeholder="PBI / Palm Beach" className={inputClass} />
-              </label>
-              <label className="block">
-                <span className="text-base font-medium">Departure Date *</span>
-                <input required type="date" value={date} onChange={(e) => setDate(e.target.value)} className={inputClass} />
-              </label>
-              <label className="block">
-                <span className="text-base font-medium">Return Date (optional)</span>
-                <input type="date" value={retDate} onChange={(e) => setRetDate(e.target.value)} className={inputClass} />
-              </label>
-              <label className="block">
-                <span className="text-base font-medium">Passengers *</span>
-                <input required type="number" min={1} max={19} value={pax} onChange={(e) => setPax(parseInt(e.target.value || "0", 10))} className={inputClass} />
-              </label>
+    <div className="mt-8 rounded-2xl bg-white p-4 text-gray-900 shadow-xl sm:p-6">
+      {step === 1 ? (
+        <form ref={tripForm} onSubmit={toStepTwo}>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <fieldset className="flex rounded-full bg-gray-100 p-1">
+              <legend className="sr-only">Trip</legend>
+              {[["round_trip", "Round trip"], ["one_way", "One way"]].map(([v, l]) => (
+                <label key={v} className={`cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium focus-within:ring-2 focus-within:ring-gray-900 ${type === v ? "bg-white shadow-sm" : "text-gray-600"}`}>
+                  <input type="radio" name="trip-type" value={v} checked={type === v} onChange={() => setType(v)} className="sr-only" />
+                  {l}
+                </label>
+              ))}
+            </fieldset>
+            <div className="flex items-center gap-2" role="group" aria-labelledby="pax-label">
+              <span id="pax-label" className="text-sm font-medium text-gray-700">Passengers</span>
+              <button type="button" aria-label="Fewer passengers" disabled={passengers <= MIN_PAX} onClick={() => setPassengers((n) => Math.max(MIN_PAX, n - 1))} className="h-9 w-9 rounded-full border border-gray-300 text-lg leading-none disabled:opacity-40">−</button>
+              <output aria-live="polite" className="w-6 text-center font-semibold">{passengers}</output>
+              <button type="button" aria-label="More passengers" disabled={passengers >= MAX_PAX} onClick={() => setPassengers((n) => Math.min(MAX_PAX, n + 1))} className="h-9 w-9 rounded-full border border-gray-300 text-lg leading-none disabled:opacity-40">+</button>
             </div>
-          )}
-
-          {showContact && (
-            <div className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${showTrip ? "mt-4" : ""}`}>
-              <label className="block">
-                <span className="text-base font-medium">Name *</span>
-                <input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={inputClass} />
-              </label>
-              <label className="block">
-                <span className="text-base font-medium">Email *</span>
-                <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" className={inputClass} />
-              </label>
-              <label className="block sm:col-span-2">
-                <span className="text-base font-medium">Phone *</span>
-                <input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" className={inputClass} />
-              </label>
-              <label className="block sm:col-span-2">
-                <span className="text-base font-medium">Notes (pets, catering, ground, etc.)</span>
-                <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} className={inputClass} />
-              </label>
-            </div>
-          )}
-
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-gray-500">By submitting, you agree to be contacted by Penn Jets about this request.</p>
-            {narrow && step === 1 ? (
-              <button
-                type="button"
-                data-sticky-watch
-                onClick={continueToContact}
-                className="rounded-2xl bg-gray-900 px-5 py-3 text-sm font-medium text-white hover:bg-black"
-              >
-                Continue
-              </button>
-            ) : (
-              <div className="flex items-center gap-3">
-                {narrow && (
-                  <button
-                    type="button"
-                    onClick={() => setStep(1)}
-                    className="rounded-2xl border border-gray-300 px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
-                  >
-                    Back
-                  </button>
-                )}
-                {/* No gate on Send: every field carries `required`, so an
-                    empty one gets the browser's message at the field instead
-                    of a grey button that says nothing. The three other Sends
-                    got this in WO-4.50; the lead approved this one 2026-10-21. */}
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="rounded-2xl bg-gray-900 px-5 py-3 text-sm font-medium text-white enabled:hover:bg-black disabled:opacity-40"
-                >
-                  {isSubmitting ? "Sending..." : "Send Request"}
-                </button>
-              </div>
-            )}
           </div>
+
+          <fieldset className="mt-4 grid grid-cols-2 gap-3">
+            <legend className="sr-only">Aircraft</legend>
+            {TIERS.map((t) => (
+              <label key={t.id} className={`cursor-pointer rounded-xl border p-3 focus-within:ring-2 focus-within:ring-gray-900 ${tier === t.id ? "border-gray-900 bg-gray-50" : "border-gray-300"}`}>
+                <input type="radio" name="tier" value={t.id} checked={tier === t.id} onChange={() => setTier(t.id)} className="sr-only" />
+                <span className="block text-sm font-semibold">{t.label}</span>
+                <span className="block text-xs text-gray-600">{t.line}</span>
+              </label>
+            ))}
+          </fieldset>
+
+          <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-[1fr_auto_1fr_10rem_10rem_auto] lg:items-start">
+            <AirportField label="From" value={from} onChange={setFrom} index={index} tier={tier} onWantData={wantData} quickPicks={narrow} />
+            <button
+              type="button"
+              onClick={swap}
+              aria-label="Swap From and To"
+              className="mx-auto -my-1 flex h-9 w-9 items-center justify-center rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50 lg:mt-7"
+            >
+              <span aria-hidden="true">⇅</span>
+            </button>
+            <AirportField label="To" value={to} onChange={setTo} index={index} tier={tier} onWantData={wantData} quickPicks={false} />
+            <div className={type === "round_trip" ? "grid grid-cols-2 gap-3 lg:contents" : "lg:contents"}>
+              <label className={labelClass}>
+                Depart
+                <input required type="date" min={todayIso()} value={depart} onChange={(e) => setDepart(e.target.value)} className={inputClass} />
+              </label>
+              {type === "round_trip" ? (
+                <label className={labelClass}>
+                  Return
+                  <input required type="date" min={depart || todayIso()} value={ret} onChange={(e) => setRet(e.target.value)} className={inputClass} />
+                </label>
+              ) : <div className="hidden lg:block" aria-hidden="true" />}
+            </div>
+            <button
+              type="submit"
+              data-sticky-watch
+              className="w-full rounded-xl bg-gray-900 px-5 py-3 text-base font-semibold text-white hover:bg-black focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 lg:mt-6 lg:w-auto"
+            >
+              Request a quote
+            </button>
+          </div>
+
+          {[fromNotice, toNotice].filter(Boolean).map((n) => (
+            <p key={n.airport.code} role="status" className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
+              {shortRunwayText(n)}
+            </p>
+          ))}
 
           {status === "success" && (
             <p className="mt-3 text-sm text-green-700" role="status">
-              Thanks. Your request is in. We'll be in touch.
-            </p>
-          )}
-          {status === "error" && (
-            <p className="mt-3 text-sm text-red-700" role="alert">
-              Sorry, that didn't go through. Please try again or call (201) 241‑2749.
+              Thanks. Your request is in. We&apos;ll be in touch.
             </p>
           )}
         </form>
-
-        {/* What happens next */}
-        <aside className="rounded-2xl border p-6 shadow-sm">
-          <h3 className="text-base font-semibold">What happens next</h3>
-          <ol className="mt-4 space-y-3 text-sm text-gray-700">
-            <li className="flex gap-3"><span className="font-semibold">1.</span><span>We confirm the itinerary and passenger count with you.</span></li>
-            <li className="flex gap-3"><span className="font-semibold">2.</span><span>We source options from licensed Part 135 operators and send you a firm quote with the operator named.</span></li>
-            <li className="flex gap-3"><span className="font-semibold">3.</span><span>You approve. The operator flies the trip; we coordinate the details.</span></li>
-          </ol>
-          <p className="mt-4 text-xs text-gray-500">{BROKER_DISCLOSURE}</p>
-          <Link to="/contact" className="mt-4 inline-flex min-h-[44px] items-center text-sm font-medium underline">Prefer to talk? Contact us</Link>
-        </aside>
-      </div>
-    </Section>
-  );
-};
-
-// ---------- Footer CTA ----------
-
-const FooterCta = () => (
-  <Section>
-    <div className="rounded-2xl bg-gray-900 p-8 text-white sm:p-12">
-      <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-        <div>
-          <h3 className="text-xl font-semibold">Ready to go wheels up?</h3>
-          <p className="mt-1 text-sm text-white/80">Call (201) 241‑2749 or send your itinerary.</p>
-        </div>
-        <div className="flex gap-3">
-          <a href="#quote" className="rounded-2xl bg-white px-5 py-3 text-sm font-medium text-gray-900 shadow hover:shadow-md">{CTA_LABEL}</a>
-          <Link to="/buy" className="rounded-2xl px-5 py-3 text-sm font-medium ring-1 ring-white/70 hover:bg-white/10">Buy an Aircraft</Link>
-        </div>
-      </div>
-      <p className="mt-3 text-xs text-white/60">{BROKER_DISCLOSURE}</p>
+      ) : (
+        <form onSubmit={handleSubmit}>
+          <h2 ref={stepTwoHeading} tabIndex={-1} className="text-xl font-semibold tracking-tight focus:outline-none">
+            Where should we send your options?
+          </h2>
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-gray-600">
+            <span>
+              {endLabel(from)} <span aria-hidden="true">→</span><span className="sr-only">to</span> {endLabel(to)}
+              {" · "}{depart}{type === "round_trip" && ret ? ` – ${ret}` : ""}
+              {" · "}{passengers} {passengers === 1 ? "passenger" : "passengers"}
+              {" · "}{TIER_LABEL[tier]}
+            </span>
+            <button type="button" onClick={() => setStep(1)} className="font-medium text-gray-900 underline">
+              Edit
+            </button>
+          </p>
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <label className={labelClass}>
+              Name *
+              <input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={inputClass} />
+            </label>
+            <label className={labelClass}>
+              Email *
+              <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" className={inputClass} />
+            </label>
+            <label className={`${labelClass} sm:col-span-2`}>
+              Phone *
+              <input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" className={inputClass} />
+            </label>
+            <label className={`${labelClass} sm:col-span-2`}>
+              Notes (pets, catering, ground, etc.)
+              <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} className={inputClass} />
+            </label>
+          </div>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-gray-500">
+              By submitting you agree to be contacted about this request.{" "}
+              <Link to="/privacy-policy" className="underline">Privacy Policy</Link>
+            </p>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="rounded-xl bg-gray-900 px-5 py-3 text-base font-semibold text-white enabled:hover:bg-black disabled:opacity-40"
+            >
+              {isSubmitting ? "Sending..." : "Send my request"}
+            </button>
+          </div>
+          {status === "error" && (
+            <p className="mt-3 text-sm text-red-700" role="alert">
+              Sorry, that didn&apos;t go through. Please try again or call (201) 241‑2749.
+            </p>
+          )}
+        </form>
+      )}
     </div>
-  </Section>
-);
+  );
+}
 
 // ---------- Page ----------
 
-const Charter = () => {
-  return (
-    <>
-      <main>
-        <Hero />
-        <Benefits />
-        <PopularRoutes />
-        <QuoteForm />
-        <FooterCta />
-      </main>
-    </>
-  );
-};
+const Charter = () => (
+  <main>
+    {/* #quote is kept: the sticky bar, the home page and the aircraft
+        listing link here. No photo (Joseph, 2026-12-15): the plain dark
+        background from the site's tokens. */}
+    <section id="quote" className="bg-gradient-to-br from-gray-950 via-gray-900 to-primary-900 pb-12 pt-28 text-white sm:pb-16 sm:pt-32">
+      <Container>
+        <div className="max-w-3xl">
+          <p className="text-xs font-medium uppercase tracking-wider text-white/70">
+            Private jet charter · New York &amp; New Jersey
+          </p>
+          <h1 className="mt-2 text-3xl font-semibold sm:text-5xl">Where are you flying?</h1>
+          <p className="mt-3 text-sm text-white/85 sm:text-base">
+            Penn Jets arranges charter from New York and New Jersey airports, including Teterboro (TEB), Westchester (HPN) and Morristown (MMU).
+          </p>
+        </div>
+        <BookingBar />
+        <div className="mt-4 flex flex-col gap-2 text-sm text-white/80 sm:flex-row sm:items-center sm:justify-between">
+          <Link to="/contact" className="underline decoration-white/50 hover:text-white">
+            Have an international request? Reach out directly.
+          </Link>
+          <a
+            href="tel:+12012412749"
+            onClick={() => sendConversion(SEND_TO_CALL)}
+            className="inline-flex min-h-[44px] items-center font-medium text-white hover:underline"
+          >
+            Call (201) 241‑2749
+          </a>
+        </div>
+      </Container>
+    </section>
+
+    <section className="py-14">
+      <Container>
+        <h2 className="text-2xl font-semibold tracking-tight">How it works</h2>
+        <ol className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
+          {HOW_IT_WORKS.map((s, i) => (
+            <li key={s.lead} className="rounded-2xl border p-5 shadow-sm">
+              <p className="text-sm text-gray-700">
+                <span className="font-semibold text-gray-900">{i + 1}. {s.lead}</span> {s.rest}
+              </p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-8 max-w-4xl text-xs text-gray-500">{BROKER_DISCLOSURE}</p>
+      </Container>
+    </section>
+  </main>
+);
 
 export default Charter;

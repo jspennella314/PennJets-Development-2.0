@@ -1,24 +1,38 @@
 // @vitest-environment happy-dom
-// The charter page's two Google Ads conversions (WO-4.56): the quote form
-// counts only when the webhook accepted the lead, never on Continue, an error
-// or mount; the Call button counts a call. The form label is in (Joseph's
-// file, 2026-10-29), so a success reaches gtag; the call label is still empty,
-// so a call is sent as "" and nothing reaches gtag.
+// The new /charter (WO-4.70): the booking bar, the airport combobox, the
+// payload, and the two Google Ads conversions, which stay where WO-4.56 put
+// them: the quote counts only when the webhook accepted the lead (never on
+// "Request a quote", Edit, an error, a double press or mount); the Call link
+// counts a call.
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import * as React from 'react';
 import * as TestUtils from 'react-dom/test-utils';
+import fs from 'node:fs';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
+import { prepareAirports } from '../../../services/airportSearch';
 
-vi.mock('../../../hooks/useNarrowViewport', () => ({ default: () => true }));
+const narrowState = vi.hoisted(() => ({ narrow: true }));
+vi.mock('../../../hooks/useNarrowViewport', () => ({ default: () => narrowState.narrow }));
 vi.mock('../../../content/googleAds', async (importOriginal) => {
   const actual = await importOriginal();
   return { ...actual, sendConversion: vi.fn(actual.sendConversion) };
 });
+// The real picker file, handed over at once (the loader itself is tested in
+// airportData.test.js). `loaded` switches it off to test a field with no file.
+const airports = vi.hoisted(() => ({ index: null, loaded: true, loads: 0 }));
+vi.mock('../../../services/airportData', () => ({
+  places: { places: [], suggest: {} },
+  loadAirports: async () => { airports.loads += 1; return airports.loaded ? airports.index : null; },
+  loadAirportsWhenIdle: () => () => {},
+}));
 
 import Charter from './Charter';
 import { sendConversion, SEND_TO_FORM, SEND_TO_CALL } from '../../../content/googleAds';
+
+// happy-dom gives import.meta.url a non-file scheme; vitest runs from the repo root.
+airports.index = prepareAirports(JSON.parse(fs.readFileSync('src/data/airports/lower48-airports-picker.json', 'utf8')));
 
 const act = React.act || TestUtils.act;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -26,10 +40,15 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const ok = (status, body) => ({ ok: status < 400, status, json: async () => body });
 let roots = [];
 let gtag;
+let posts;
 
-async function render(webhook) {
-  vi.stubGlobal('fetch', vi.fn(async (url) => {
-    if (String(url).includes('/api/webhooks/incoming/')) return webhook();
+async function render(webhook, url = '/charter') {
+  posts = [];
+  vi.stubGlobal('fetch', vi.fn(async (u, init) => {
+    if (String(u).includes('/api/webhooks/incoming/')) {
+      posts.push(JSON.parse(init.body));
+      return webhook();
+    }
     return ok(200, { posts: [], listings: [], pagination: { total: 0, hasMore: false } });
   }));
   const el = document.createElement('div');
@@ -38,7 +57,7 @@ async function render(webhook) {
   roots.push({ root, el });
   await act(async () => {
     root.render(
-      <MemoryRouter initialEntries={['/charter']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <MemoryRouter initialEntries={[url]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Charter />
       </MemoryRouter>
     );
@@ -46,6 +65,7 @@ async function render(webhook) {
   return el;
 }
 
+const flush = async () => { for (let i = 0; i < 3; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); }); };
 const type = async (el, value) => {
   const proto = el.tagName === 'TEXTAREA' ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
   await act(async () => {
@@ -53,28 +73,47 @@ const type = async (el, value) => {
     el.dispatchEvent(new window.Event('input', { bubbles: true }));
   });
 };
-const form = (el) => el.querySelector('section#quote form');
-const visible = 'input:not([aria-hidden="true"]):not([tabindex="-1"])';
+const key = async (el, k) => { await act(async () => { el.dispatchEvent(new window.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); }); };
+const focus = async (el) => { await act(async () => { el.focus(); el.dispatchEvent(new window.FocusEvent('focusin', { bubbles: true })); }); await flush(); };
+const click = async (el) => { await act(async () => { el.click(); }); };
+const button = (el, re) => [...el.querySelectorAll('button')].find((b) => re.test(b.textContent) || re.test(b.getAttribute('aria-label') || ''));
+const combo = (el, name) => [...el.querySelectorAll('input[role="combobox"]')].find((i) => el.querySelector(`label[for="${i.id}"]`).textContent === name);
+const options = (el, input) => [...el.querySelector(`#${CSS.escape(input.getAttribute('aria-controls'))}`).querySelectorAll('[role="option"]')];
+const dates = (el) => [...el.querySelectorAll('input[type="date"]')];
 
-async function stepOne(el) {
-  const f = form(el);
-  await type(f.querySelector(`${visible}[placeholder^="TEB"]`), 'TEB');
-  await type(f.querySelector(`${visible}[placeholder^="PBI"]`), 'PBI');
-  await type(f.querySelector(`${visible}[type="date"][required]`), '2026-11-20');
-  const cont = [...f.querySelectorAll('button[type="button"]')].find((b) => /Continue/.test(b.textContent));
-  await act(async () => { cont.click(); });
+// Pick an airport by typing and choosing the first option with the keyboard.
+async function pick(el, field, query) {
+  const input = combo(el, field);
+  await focus(input);
+  await type(input, query);
+  await key(input, 'ArrowDown');
+  await key(input, 'Enter');
+  return input;
 }
 
-async function stepTwoSubmit(el) {
-  const f = form(el);
+async function stepOne(el, { from = 'TEB', to = 'PBI', depart = '2027-01-15', ret = '2027-01-18', oneWay = false } = {}) {
+  if (oneWay) await click([...el.querySelectorAll('input[name="trip-type"]')].find((r) => r.value === 'one_way'));
+  await pick(el, 'From', from);
+  await pick(el, 'To', to);
+  await type(dates(el)[0], depart);
+  if (!oneWay) await type(dates(el)[1], ret);
+  await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+}
+
+async function stepTwoSubmit(el, { notes } = {}) {
+  const f = el.querySelector('section#quote form');
   await type(f.querySelector('input[autocomplete="name"]'), 'Test Evidence');
   await type(f.querySelector('input[autocomplete="email"]'), 'evidence@example.com');
   await type(f.querySelector('input[autocomplete="tel"]'), '5555550100');
+  if (notes) await type(f.querySelector('textarea'), notes);
   await act(async () => { f.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true })); });
-  for (let i = 0; i < 3; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+  await flush();
 }
 
 beforeEach(() => {
+  narrowState.narrow = true;
+  airports.loaded = true;
+  airports.loads = 0;
   vi.stubEnv('VITE_CONTACT_WEBHOOK_ID', 'test-webhook');
   gtag = vi.fn();
   window.gtag = gtag;
@@ -89,16 +128,267 @@ afterEach(async () => {
   vi.unstubAllEnvs();
 });
 
-describe('the quote form conversion (WO-4.56)', () => {
+describe('the page (Joseph\'s approved copy, 2026-12-16)', () => {
+  it('shows the approved lines, Midsize selected, round trip first', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const text = el.textContent;
+    for (const line of [
+      'Private jet charter · New York & New Jersey',
+      'Where are you flying?',
+      'Penn Jets arranges charter from New York and New Jersey airports, including Teterboro (TEB), Westchester (HPN) and Morristown (MMU).',
+      'Light jet', 'Smaller cabin, shorter trips', 'Midsize jet', 'More room, more range',
+      'Request a quote',
+      'Have an international request? Reach out directly.',
+      '1. Send your trip. Where, when and how many.',
+      '2. We source the options. Quotes from FAA-certificated operators. The operator is named before you sign.',
+      '3. You choose. No obligation until you confirm.',
+      'Penn Jets LLC is an air charter broker, not a direct air carrier',
+    ]) expect(text).toContain(line);
+    expect(el.querySelector('h1').textContent).toBe('Where are you flying?');
+    expect(el.querySelector('input[name="tier"]:checked').value).toBe('midsize');
+    expect(el.querySelector('input[name="trip-type"]:checked').value).toBe('round_trip');
+    expect(dates(el)).toHaveLength(2);
+    const intl = [...el.querySelectorAll('a')].find((a) => /international/.test(a.textContent));
+    expect(intl.getAttribute('href')).toBe('/contact');
+  });
+
+  it('has no price, fleet grid, estimator or route tiles', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    expect(el.textContent).not.toMatch(/\$|per hour|\/hr|estimat|Popular routes|Travel, Simplified/i);
+  });
+
+  it('keeps the #quote anchor', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    expect(el.querySelector('section#quote form')).not.toBeNull();
+  });
+
+  it('One way hides Return; Round trip brings it back', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    await click([...el.querySelectorAll('input[name="trip-type"]')].find((r) => r.value === 'one_way'));
+    expect(dates(el)).toHaveLength(1);
+    await click([...el.querySelectorAll('input[name="trip-type"]')].find((r) => r.value === 'round_trip'));
+    expect(dates(el)).toHaveLength(2);
+  });
+
+  it('the passenger counter stays between 1 and 19', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const out = el.querySelector('output');
+    expect(out.textContent).toBe('4');
+    for (let i = 0; i < 5; i++) await click(button(el, /Fewer passengers/));
+    expect(out.textContent).toBe('1');
+    expect(button(el, /Fewer passengers/).disabled).toBe(true);
+    for (let i = 0; i < 25; i++) await click(button(el, /More passengers/));
+    expect(out.textContent).toBe('19');
+  });
+});
+
+describe('the airport combobox', () => {
+  it('has the combobox roles and asks for the file on first focus', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const from = combo(el, 'From');
+    expect(from.getAttribute('aria-autocomplete')).toBe('list');
+    expect(from.getAttribute('aria-expanded')).toBe('false');
+    expect(el.querySelector(`#${CSS.escape(from.getAttribute('aria-controls'))}`).getAttribute('role')).toBe('listbox');
+    expect(airports.loads).toBe(0);
+    await focus(from);
+    expect(airports.loads).toBeGreaterThan(0); // the loader fetches once however often it is asked (airportData.test.js)
+  });
+
+  it('"Teter" lists Teterboro; arrows move, Enter fills the code and name', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const from = combo(el, 'From');
+    await focus(from);
+    await type(from, 'Teter');
+    expect(from.getAttribute('aria-expanded')).toBe('true');
+    expect(options(el, from)[0].textContent).toMatch(/TEB Teterboro Airport/);
+    await key(from, 'ArrowDown');
+    expect(from.getAttribute('aria-activedescendant')).toBe(options(el, from)[0].id);
+    expect(options(el, from)[0].getAttribute('aria-selected')).toBe('true');
+    await key(from, 'Enter');
+    expect(from.value).toBe('TEB · Teterboro Airport');
+    expect(from.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('Escape closes the list and keeps the text', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const from = combo(el, 'From');
+    await focus(from);
+    await type(from, 'KTEB');
+    await key(from, 'Escape');
+    expect(from.getAttribute('aria-expanded')).toBe('false');
+    expect(from.value).toBe('KTEB');
+  });
+
+  it('"PBI" shows DJT, formerly PBI; "SCF" gives SDL; "Ocean Reef" 07FA', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const to = combo(el, 'To');
+    await focus(to);
+    await type(to, 'PBI');
+    expect(options(el, to)[0].textContent).toMatch(/DJT.*West Palm Beach, FL.*formerly PBI/);
+    await type(to, 'SCF');
+    expect(options(el, to)[0].textContent).toMatch(/^SDL Scottsdale Airport/);
+    await type(to, 'Ocean Reef');
+    expect(options(el, to)[0].textContent).toMatch(/^07FA Ocean Reef Club/);
+  });
+
+  it('a touch on an option chooses it', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const to = combo(el, 'To');
+    await focus(to);
+    await type(to, 'SCF');
+    await act(async () => { options(el, to)[0].dispatchEvent(new window.MouseEvent('mousedown', { bubbles: true, cancelable: true })); });
+    expect(to.value).toBe('SDL · Scottsdale Airport');
+  });
+
+  it('text that matches nothing stays as typed, with no list', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const to = combo(el, 'To');
+    await focus(to);
+    await type(to, 'Lake Como villa strip');
+    expect(to.getAttribute('aria-expanded')).toBe('false');
+    expect(to.value).toBe('Lake Como villa strip');
+  });
+
+  it('takes typing when the file never arrives', async () => {
+    airports.loaded = false;
+    const el = await render(() => ok(200, { success: true }));
+    const from = combo(el, 'From');
+    await focus(from);
+    await type(from, 'Teterboro');
+    expect(from.value).toBe('Teterboro');
+    expect(from.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('quick picks TEB, HPN, MMU on a phone, without the file', async () => {
+    airports.loaded = false;
+    const el = await render(() => ok(200, { success: true }));
+    const chip = button(el, /^HPN Westchester County Airport$/);
+    expect(chip.textContent).toBe('HPN');
+    await click(chip);
+    expect(combo(el, 'From').value).toBe('HPN · Westchester County Airport');
+  });
+
+  it('no quick picks at desktop width', async () => {
+    narrowState.narrow = false;
+    const el = await render(() => ok(200, { success: true }));
+    expect(button(el, /^TEB Teterboro Airport$/)).toBeUndefined();
+  });
+
+  it('the swap button swaps From and To', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    await pick(el, 'From', 'TEB');
+    await pick(el, 'To', 'SCF');
+    await click(button(el, /Swap From and To/));
+    expect(combo(el, 'From').value).toBe('SDL · Scottsdale Airport');
+    expect(combo(el, 'To').value).toBe('TEB · Teterboro Airport');
+  });
+});
+
+describe('the short-runway notice', () => {
+  it('East Hampton on Midsize names Gabreski (FOK), 19 nm; on Light there is none', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    await pick(el, 'To', 'JPX');
+    const notice = 'Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet.';
+    expect(el.textContent).toContain(notice);
+    await click(el.querySelector('input[name="tier"][value="light"]'));
+    expect(el.textContent).not.toContain('is short for');
+    await click(el.querySelector('input[name="tier"][value="midsize"]'));
+    expect(el.textContent).toContain(notice);
+  });
+
+  it('accepts the short airport: the request goes on', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    await stepOne(el, { to: 'JPX' });
+    expect(el.textContent).toContain('Where should we send your options?');
+  });
+});
+
+describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
+  it('a round trip: message lines in order, and trip', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    await stepOne(el, { from: 'TEB', to: 'PBI' });
+    await stepTwoSubmit(el);
+    expect(posts).toHaveLength(1);
+    const [p] = posts;
+    expect(p).toMatchObject({ name: 'Test Evidence', email: 'evidence@example.com', phone: '5555550100', service: 'charter' });
+    expect(p.message).toBe([
+      'Charter quote request', 'From: TEB (Teterboro, NJ)', 'To: DJT (West Palm Beach, FL)',
+      'Departure: 2027-01-15', 'Return: 2027-01-18', 'Passengers: 4', 'Aircraft: Midsize jet',
+    ].join('\n'));
+    expect(p.trip).toEqual({
+      v: 1, type: 'round_trip', tier: 'midsize', passengers: 4, depart: '2027-01-15', return: '2027-01-18',
+      from: { code: 'TEB', text: 'Teterboro Airport, Teterboro, NJ' },
+      to: { code: 'DJT', text: 'President Donald J. Trump International Airport, West Palm Beach, FL' },
+      fromSuggested: null, toSuggested: null,
+    });
+  });
+
+  it('a one-way trip on Light with notes', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    await click(el.querySelector('input[name="tier"][value="light"]'));
+    await click(button(el, /Fewer passengers/));
+    await stepOne(el, { from: 'HPN', to: 'SCF', oneWay: true });
+    await stepTwoSubmit(el, { notes: 'Two dogs' });
+    const [p] = posts;
+    expect(p.message).toBe([
+      'Charter quote request', 'From: HPN (White Plains, NY)', 'To: SDL (Scottsdale, AZ)',
+      'Departure: 2027-01-15', 'Return: one-way', 'Passengers: 3', 'Aircraft: Light jet', 'Notes: Two dogs',
+    ].join('\n'));
+    expect(p.trip).toMatchObject({ type: 'one_way', tier: 'light', passengers: 3, return: null });
+  });
+
+  it('a typed place with no match is sent as typed, code null', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const to = combo(el, 'To');
+    await pick(el, 'From', 'MMU');
+    await focus(to);
+    await type(to, 'Lake Como villa strip');
+    await type(dates(el)[0], '2027-01-15');
+    await type(dates(el)[1], '2027-01-18');
+    await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+    await stepTwoSubmit(el);
+    const [p] = posts;
+    expect(p.message).toContain('To: Lake Como villa strip');
+    expect(p.trip.to).toEqual({ code: null, text: 'Lake Como villa strip' });
+  });
+
+  it('a short airport adds the suggested-airport line and fromSuggested/toSuggested', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    await stepOne(el, { from: 'TEB', to: 'JPX' });
+    await stepTwoSubmit(el);
+    const [p] = posts;
+    expect(p.message.split('\n').slice(-2)).toEqual(['Aircraft: Midsize jet', 'Suggested airport: FOK (Westhampton Beach, NY)']);
+    expect(p.trip).toMatchObject({ to: { code: 'JPX' }, toSuggested: 'FOK', fromSuggested: null });
+  });
+
+  it('?model= puts "Aircraft of interest" first in Notes', async () => {
+    const el = await render(() => ok(200, { success: true }), '/charter?model=Premier%201A#quote');
+    await stepOne(el);
+    await stepTwoSubmit(el);
+    expect(posts[0].message.split('\n').pop()).toBe('Notes: Aircraft of interest: Premier 1A');
+  });
+
+  it('step 2 recaps the trip with Edit, which goes back with the trip kept', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    await stepOne(el);
+    expect(el.textContent).toMatch(/TEB →\s?to DJT · 2027-01-15 – 2027-01-18 · 4 passengers · Midsize jet/);
+    expect([...el.querySelectorAll('a')].find((a) => a.textContent === 'Privacy Policy').getAttribute('href')).toBe('/privacy-policy');
+    await click(button(el, /^Edit$/));
+    expect(combo(el, 'From').value).toBe('TEB · Teterboro Airport');
+    expect(sendConversion).not.toHaveBeenCalled();
+  });
+});
+
+describe('the quote conversion (WO-4.56, unchanged)', () => {
   it('nothing on page load', async () => {
     await render(() => ok(200, { success: true }));
     expect(sendConversion).not.toHaveBeenCalled();
   });
 
-  it('nothing on step 1 (Continue)', async () => {
+  it('nothing on "Request a quote"', async () => {
     const el = await render(() => ok(200, { success: true }));
     await stepOne(el);
-    expect(form(el).querySelector('input[autocomplete="name"]')).not.toBeNull();
+    expect(el.querySelector('input[autocomplete="name"]')).not.toBeNull();
     expect(sendConversion).not.toHaveBeenCalled();
   });
 
@@ -106,7 +396,7 @@ describe('the quote form conversion (WO-4.56)', () => {
     const el = await render(() => ok(200, { success: true }));
     await stepOne(el);
     await stepTwoSubmit(el);
-    expect(el.textContent).toMatch(/Thanks/);
+    expect(el.textContent).toContain("Thanks. Your request is in. We'll be in touch.");
     expect(sendConversion).toHaveBeenCalledTimes(1);
     expect(sendConversion).toHaveBeenCalledWith(SEND_TO_FORM);
     expect(SEND_TO_FORM).toBe('AW-18544502023/HfIdCJrgta4dEIfK2opF');
@@ -118,13 +408,31 @@ describe('the quote form conversion (WO-4.56)', () => {
     const el = await render(() => ok(500, { success: false, error: 'boom' }));
     await stepOne(el);
     await stepTwoSubmit(el);
-    expect(form(el).querySelector('[role="alert"]')).not.toBeNull();
+    expect(el.querySelector('[role="alert"]')).not.toBeNull();
     expect(sendConversion).not.toHaveBeenCalled();
+  });
+
+  it('a double press sends one request and counts once', async () => {
+    let release;
+    const el = await render(() => new Promise((r) => { release = () => r(ok(200, { success: true })); }));
+    await stepOne(el);
+    const f = el.querySelector('section#quote form');
+    await type(f.querySelector('input[autocomplete="name"]'), 'Test Evidence');
+    await type(f.querySelector('input[autocomplete="email"]'), 'evidence@example.com');
+    await type(f.querySelector('input[autocomplete="tel"]'), '5555550100');
+    await act(async () => {
+      f.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+      f.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+    });
+    await act(async () => { release(); });
+    await flush();
+    expect(posts).toHaveLength(1);
+    expect(sendConversion).toHaveBeenCalledTimes(1);
   });
 });
 
-describe('the Call button conversion (WO-4.56)', () => {
-  it('a click on the hero Call counts a call, with the call label', async () => {
+describe('the Call link conversion (WO-4.56)', () => {
+  it('a click on Call counts a call, with the call label', async () => {
     const el = await render(() => ok(200, { success: true }));
     const call = [...el.querySelectorAll('a[href="tel:+12012412749"]')].find((a) => /Call \(201\)/.test(a.textContent));
     call.addEventListener('click', (e) => e.preventDefault());
