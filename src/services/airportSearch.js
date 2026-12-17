@@ -1,34 +1,62 @@
-// The airport search for /charter. WO-4.69.
+// The airport search for /charter. WO-4.69; states, word order, spellings
+// and small typos WO-4.75.
 //
 // Pure functions: no network, no CRM, no storage. The data is Joseph's
-// picker file (src/data/airports/lower48-airports-picker.json) and his
-// place-name list (src/data/airports/places.json); airportData.js loads them.
+// picker file (src/data/airports/lower48-airports-picker.json), his
+// place-name list (src/data/airports/places.json) and the state table
+// (src/data/airports/states.json); airportData.js loads the first two.
 //
-// Order of results (WO-4.69 item 3):
+// Order of results:
 //   1. Joseph's place names, when what was typed starts a place's name or
 //      one of its `also` entries: its airports, in his order, labelled.
 //   2. An exact code: FAA, then airline (IATA), then ICAO (with or without
 //      the K), then a former code (labelled "formerly XXX").
-//   3. Name, city, and any part of a code.
-// Within each group, airports that meet the chosen tier's runway rule come
-// first. The rules are read from the file's `rules`, never typed here.
+//   3. A state, when the whole text is its name or abbreviation: its
+//      airports, best first.
+//   4. Every typed word matches some part of the airport, in any order: a
+//      code, a word of the name or city (start of a word above inside a
+//      word), or a state word ("Teterboro NJ", "Palm Beach FL").
+//   5. Only when 1-4 found nothing: words of five letters or more that
+//      matched nothing, read with one wrong letter (two from eight letters).
+// "Best first": fits the chosen tier, then airport size (large, medium,
+// small: the file's `z`), then the longer runway, then the code. The tier
+// rules are read from the file's `rules`, never typed here.
+
+import STATE_TABLE from '../data/airports/states.json';
 
 export const TIERS = ['light', 'midsize'];
 export const DEFAULT_LIMIT = 6;
 const EARTH_RADIUS_NM = 3440.065;
+const SIZE_RANK = { l: 0, m: 1, s: 2 };
 
-// Case, accents and punctuation do not count: "St. Louis" finds "St Louis".
-export function normalize(s) {
+// Case, accents, apostrophes and punctuation do not count: "St. Louis" finds
+// "St Louis", "Marthas" is "Martha's". Without the word forms below.
+function plain(s) {
   let t = String(s ?? '');
   // Accents only where there are any: most names are plain ASCII, and the
   // decomposition is the slow part on a phone.
   if (/[^ -~]/.test(t)) t = t.normalize('NFD').replace(/[̀-ͯ]/g, '');
   return t
     .toLowerCase()
+    .replace(/['’ʼ`]/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 }
+// One form for common spellings: st and saint, ft and fort, mt and mount.
+const WORD_FORM = { st: 'saint', ft: 'fort', mt: 'mount' };
+export function normalize(s) {
+  const p = plain(s);
+  return p ? p.split(' ').map((w) => WORD_FORM[w] || w).join(' ') : '';
+}
 const codeOf = (s) => String(s ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+const STATES = STATE_TABLE.states.map((s) => ({ abbr: s.abbr, name: plain(s.name), words: plain(s.name).split(' ') }));
+const STATE_BY_ABBR = new Map(STATES.map((s) => [s.abbr.toLowerCase(), s]));
+const STATE_BY_NAME = new Map(STATES.map((s) => [s.name, s]));
+export const STATE_ABBRS = STATES.map((s) => s.abbr);
+// Alaska and Hawaii are outside the picker: their abbreviations alone list
+// no airports (the page shows Joseph's Alaska and Hawaii line instead).
+const OUTSIDE_ABBRS = new Set(['ak', 'hi']);
 
 // The file as it ships, made ready to search once.
 export function prepareAirports(doc) {
@@ -36,24 +64,35 @@ export function prepareAirports(doc) {
   if (!rules || !Number.isFinite(rules.light_jet_min_paved_ft) || !Number.isFinite(rules.midsize_jet_min_paved_ft)) {
     throw new Error('airport file has no runway rules');
   }
-  const list = (doc.airports || []).map((a) => ({
-    code: a.c,
-    iata: a.t || '',
-    icao: a.i || '',
-    former: a.a || [],
-    name: a.n,
-    city: a.m || '',
-    state: a.s,
-    lat: a.la,
-    lon: a.lo,
-    runwayFt: a.r,
-    meetsLight: a.r >= rules.light_jet_min_paved_ft,
-    meetsMidsize: a.r >= rules.midsize_jet_min_paved_ft,
-    text: ` ${normalize(a.n)} | ${normalize(a.m)} `,
-    codes: [a.c, a.t, a.i, ...(a.a || [])].filter(Boolean).join(' '),
-  }));
+  const dict = new Set();
+  const list = (doc.airports || []).map((a) => {
+    const name = normalize(a.n);
+    const city = normalize(a.m);
+    const words = [...new Set(`${name} ${city}`.split(' ').filter(Boolean))];
+    for (const w of words) dict.add(w);
+    const codeList = [a.c, a.t, a.i, ...(a.a || [])].filter(Boolean);
+    return {
+      code: a.c,
+      iata: a.t || '',
+      icao: a.i || '',
+      former: a.a || [],
+      name: a.n,
+      city: a.m || '',
+      state: a.s,
+      lat: a.la,
+      lon: a.lo,
+      runwayFt: a.r,
+      size: SIZE_RANK[a.z] ?? 3,
+      meetsLight: a.r >= rules.light_jet_min_paved_ft,
+      meetsMidsize: a.r >= rules.midsize_jet_min_paved_ft,
+      text: ` ${name} | ${city} `,
+      words,
+      codeList,
+      codes: codeList.join(' '),
+    };
+  });
   const byCode = new Map(list.map((a) => [a.code, a]));
-  return { rules, list, byCode };
+  return { rules, list, byCode, dict };
 }
 
 export function meetsTier(airport, tier) {
@@ -74,17 +113,121 @@ function result(a, extra) {
   };
 }
 
+// The place list, normalized once per list.
+const placeCache = new WeakMap();
+function preparedPlaces(places) {
+  if (!places) return [];
+  let p = placeCache.get(places);
+  if (!p) {
+    p = (places.places || []).map((pl) => {
+      const names = [pl.name, ...(pl.also || [])].map(normalize);
+      return { place: pl, names, words: [...new Set(names.join(' ').split(' ').filter(Boolean))] };
+    });
+    placeCache.set(places, p);
+  }
+  return p;
+}
+
 // The places whose name or `also` entry starts with what was typed.
 function matchingPlaces(places, q) {
   if (!q) return [];
-  return (places?.places || []).filter((p) =>
-    [p.name, ...(p.also || [])].some((w) => normalize(w).startsWith(q)));
+  return preparedPlaces(places).filter((p) => p.names.some((n) => n.startsWith(q))).map((p) => p.place);
 }
+
+// Damerau (optimal string alignment) distance, or limit + 1 once past it.
+export function editDistance(a, b, limit) {
+  if (Math.abs(a.length - b.length) > limit) return limit + 1;
+  let prev2 = null;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let rowMin = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
+      cur.push(v);
+      if (v < rowMin) rowMin = v;
+    }
+    if (rowMin > limit) return limit + 1;
+    prev2 = prev;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+const typoLimit = (w) => (w.length >= 8 ? 2 : w.length >= 5 ? 1 : 0);
+
+// Does one typed word match this airport? 0 at a code or the start of a word,
+// 1 inside a word or part of a code, -1 not at all. `alt` is a typo's set of
+// dictionary words it may stand for.
+function wordClass(a, w, alt) {
+  if (alt) return a.words.some((x) => alt.has(x)) ? 0 : -1;
+  const W = w.toUpperCase();
+  if (a.codeList.includes(W)) return 0;
+  const at = a.text.indexOf(w);
+  if (at >= 0) {
+    if (a.text[at - 1] === ' ') return 0;
+    // a later start of a word counts as a start
+    if (a.text.includes(` ${w}`)) return 0;
+    return 1;
+  }
+  return a.codes.includes(W) ? 1 : -1;
+}
+
+// The typed words, with any state word taken out as a filter.
+function interpretations(rawWords, words) {
+  const out = [];
+  // A two-letter state abbreviation among other words narrows first.
+  if (words.length > 1) {
+    for (let i = words.length - 1; i >= 0; i--) {
+      const s = rawWords[i].length === 2 && STATE_BY_ABBR.get(rawWords[i]);
+      if (s) { out.push({ state: s.abbr, words: words.filter((_, j) => j !== i) }); break; }
+    }
+  }
+  out.push({ state: null, words });
+  // A full state name among other words narrows only when the words alone
+  // find nothing ("Kansas City" is a city, "Portland Maine" a state).
+  if (words.length > 1) {
+    for (const s of STATES) {
+      const n = s.words.length;
+      for (let i = 0; i + n <= rawWords.length; i++) {
+        if (n < rawWords.length && s.words.every((x, k) => rawWords[i + k] === x)) {
+          out.push({ state: s.abbr, words: words.filter((_, j) => j < i || j >= i + n) });
+        }
+      }
+    }
+  }
+  return out;
+}
+
+function wordMatches(index, seen, words, state, tier, alts) {
+  const hits = [];
+  for (const a of index.list) {
+    if (seen.has(a.code) || (state && a.state !== state)) continue;
+    let worst = 0;
+    let ok = true;
+    for (const w of words) {
+      const c = wordClass(a, w, alts && alts.get(w));
+      if (c < 0) { ok = false; break; }
+      if (c > worst) worst = c;
+    }
+    if (ok) hits.push({ a, fit: meetsTier(a, tier) ? 0 : 1, start: worst });
+  }
+  hits.sort((x, y) => x.fit - y.fit || x.start - y.start || x.a.size - y.a.size || y.a.runwayFt - x.a.runwayFt || (x.a.code < y.a.code ? -1 : 1));
+  return hits.map((h) => h.a);
+}
+
+const bestFirst = (arr, tier) => [...arr].sort((x, y) =>
+  (meetsTier(x, tier) ? 0 : 1) - (meetsTier(y, tier) ? 0 : 1) || x.size - y.size || y.runwayFt - x.runwayFt || (x.code < y.code ? -1 : 1));
 
 export function searchAirports(index, query, { tier = 'midsize', places = null, limit = DEFAULT_LIMIT } = {}) {
   const q = normalize(query);
   const qc = codeOf(query);
   if (!index || !q) return [];
+  const raw = plain(query);
+  const rawWords = raw.split(' ');
+  const words = q.split(' ');
+  if (OUTSIDE_ABBRS.has(raw)) return [];
 
   const out = [];
   const seen = new Set();
@@ -120,22 +263,68 @@ export function searchAirports(index, query, { tier = 'midsize', places = null, 
     }
   }
 
-  // 3. Name, city, or any part of a code. A word that starts with what was
-  //    typed ranks above a match inside a word; then the longer runway.
-  if (out.length < limit) {
-    const hits = [];
-    for (const a of index.list) {
-      if (seen.has(a.code)) continue;
-      const at = a.text.indexOf(q);
-      const inCode = qc && a.codes.includes(qc);
-      if (at < 0 && !inCode) continue;
-      const wordStart = at >= 0 && a.text[at - 1] === ' ';
-      hits.push({ a, fit: meetsTier(a, tier) ? 0 : 1, start: wordStart ? 0 : 1 });
-    }
-    hits.sort((x, y) => x.fit - y.fit || x.start - y.start || y.a.runwayFt - x.a.runwayFt || (x.a.code < y.a.code ? -1 : 1));
-    for (const h of hits) add(h.a, { match: 'text' });
+  // 3. A whole state: its name or its two-letter abbreviation.
+  const wholeState = STATE_BY_NAME.get(raw) || (rawWords.length === 1 && raw.length === 2 && STATE_BY_ABBR.get(raw));
+  if (wholeState && out.length < limit) {
+    for (const a of bestFirst(index.list.filter((x) => x.state === wholeState.abbr), tier)) add(a, { match: 'state' });
   }
+
+  // 4. Every word, in any order.
+  if (out.length < limit) {
+    for (const it of interpretations(rawWords, words)) {
+      if (!it.words.length) continue;
+      const hits = wordMatches(index, seen, it.words, it.state, tier, null);
+      if (hits.length) { for (const a of hits) add(a, { match: 'text' }); break; }
+    }
+  }
+
+  // 5. Small typos, only when nothing matched exactly.
+  if (!out.length) typoSearch(index, places, rawWords, words, tier, add);
   return out;
+}
+
+function typoSearch(index, places, rawWords, words, tier, add) {
+  const pw = preparedPlaces(places);
+  const alts = new Map();
+  for (const w of words) {
+    const limit = typoLimit(w);
+    if (!limit) continue;
+    // Only a word that matched nothing exactly.
+    if (index.list.some((a) => a.text.includes(w)) || pw.some((p) => p.words.some((x) => x.startsWith(w)))) continue;
+    const set = new Set();
+    for (const d of index.dict) if (Math.abs(d.length - w.length) <= limit && editDistance(w, d, limit) <= limit) set.add(d);
+    for (const p of pw) for (const d of p.words) if (Math.abs(d.length - w.length) <= limit && editDistance(w, d, limit) <= limit) set.add(d);
+    if (set.size) alts.set(w, set);
+  }
+  if (!alts.size) return;
+  // Places whose words cover every typed word, a typo standing for its near word.
+  for (const p of pw) {
+    const ok = words.every((w) => (alts.has(w) ? p.words.some((x) => alts.get(w).has(x)) : p.words.some((x) => x.startsWith(w))));
+    if (ok) for (const c of p.place.airports || []) add(index.byCode.get(c), { match: 'place', place: p.place.name, typo: true });
+  }
+  const seen = new Set();
+  for (const it of interpretations(rawWords, words)) {
+    if (!it.words.length) continue;
+    const hits = wordMatches(index, seen, it.words, it.state, tier, alts);
+    if (hits.length) { for (const a of hits) add(a, { match: 'typo' }); break; }
+  }
+}
+
+// Places outside the lower 48 (foreign-places.json): 'alaskaHawaii' or
+// 'foreign' when a run of the typed words is one of them, else null.
+const outsideCache = new WeakMap();
+export function outsideLower48(lists, query) {
+  if (!lists) return null;
+  let p = outsideCache.get(lists);
+  if (!p) {
+    p = { alaskaHawaii: (lists.alaskaHawaii || []).map(normalize), foreign: (lists.foreign || []).map(normalize) };
+    outsideCache.set(lists, p);
+  }
+  const q = ` ${normalize(query)} `;
+  if (q.trim() === '') return null;
+  if (p.alaskaHawaii.some((e) => q.includes(` ${e} `))) return 'alaskaHawaii';
+  if (p.foreign.some((e) => q.includes(` ${e} `))) return 'foreign';
+  return null;
 }
 
 export function distanceNm(a, b) {

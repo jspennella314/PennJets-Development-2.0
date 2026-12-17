@@ -1,0 +1,426 @@
+{
+ "note": "WO-4.75 search cases: codes that must appear in the results, the first code where it matters, the line under the field ('foreign', 'alaskaHawaii', 'none' = the empty-state message; absent = no line). Run for both jet sizes by airportSearch.test.js. 'today': worked at 36009e8, results unchanged.",
+ "rows": [
+  {
+   "q": "New Hampshire",
+   "codes": [
+    "MHT",
+    "PSM",
+    "LEB"
+   ],
+   "first": "PSM",
+   "why": "state name (rule 1)"
+  },
+  {
+   "q": "Vermont",
+   "codes": [
+    "BTV",
+    "RUT"
+   ],
+   "first": "BTV",
+   "why": "state name"
+  },
+  {
+   "q": "Maine",
+   "codes": [
+    "PWM",
+    "BGR"
+   ],
+   "first": "PWM",
+   "why": "state name"
+  },
+  {
+   "q": "Texas",
+   "codes": [
+    "DFW",
+    "IAH",
+    "DAL"
+   ],
+   "first": "DFW",
+   "why": "state name"
+  },
+  {
+   "q": "Colorado",
+   "codes": [
+    "DEN",
+    "ASE"
+   ],
+   "first": "DEN",
+   "why": "state name; ASE may fall past six",
+   "limit": 50
+  },
+  {
+   "q": "NH",
+   "codes": [
+    "MHT",
+    "PSM"
+   ],
+   "first": "PSM",
+   "why": "state abbreviation, not code fragments"
+  },
+  {
+   "q": "Teterboro NJ",
+   "codes": [
+    "TEB"
+   ],
+   "first": "TEB",
+   "why": "a state word narrows (rule 1, rule 2)"
+  },
+  {
+   "q": "TEB Teterboro",
+   "codes": [
+    "TEB"
+   ],
+   "first": "TEB",
+   "why": "every word, any order (rule 2)"
+  },
+  {
+   "q": "ft lauderdale",
+   "codes": [
+    "FLL",
+    "FXE"
+   ],
+   "first": "FXE",
+   "why": "ft is fort (rule 3)"
+  },
+  {
+   "q": "Ft. Lauderdale",
+   "codes": [
+    "FLL",
+    "FXE"
+   ],
+   "first": "FXE",
+   "why": "ft is fort (rule 3)"
+  },
+  {
+   "q": "Saint Louis",
+   "codes": [
+    "STL"
+   ],
+   "first": "STL",
+   "why": "saint is st (rule 3)"
+  },
+  {
+   "q": "Marthas Vineyard",
+   "codes": [
+    "MVY"
+   ],
+   "first": "MVY",
+   "why": "apostrophe dropped (rule 3)"
+  },
+  {
+   "q": "teterborro",
+   "codes": [
+    "TEB"
+   ],
+   "first": "TEB",
+   "why": "one wrong letter (rule 4)"
+  },
+  {
+   "q": "Bahamas",
+   "codes": [],
+   "none": true,
+   "line": "foreign",
+   "why": "foreign: the existing international line"
+  },
+  {
+   "q": "Nassau",
+   "codes": [
+    "FRG",
+    "ISP",
+    "FOK"
+   ],
+   "first": "FRG",
+   "line": "foreign",
+   "why": "Long Island place, and on the foreign list: airports and the line (rule 7)"
+  },
+  {
+   "q": "TEB",
+   "codes": [
+    "TEB"
+   ],
+   "first": "TEB",
+   "today": true,
+   "at36009e8": {
+    "light": [
+     "TEB"
+    ],
+    "midsize": [
+     "TEB"
+    ]
+   }
+  },
+  {
+   "q": "KTEB",
+   "codes": [
+    "TEB"
+   ],
+   "first": "TEB",
+   "today": true,
+   "at36009e8": {
+    "light": [
+     "TEB"
+    ],
+    "midsize": [
+     "TEB"
+    ]
+   }
+  },
+  {
+   "q": "PBI",
+   "codes": [
+    "DJT"
+   ],
+   "first": "DJT",
+   "today": true,
+   "at36009e8": {
+    "light": [
+     "DJT"
+    ],
+    "midsize": [
+     "DJT"
+    ]
+   }
+  },
+  {
+   "q": "JFK",
+   "codes": [
+    "JFK"
+   ],
+   "first": "JFK",
+   "today": true,
+   "at36009e8": {
+    "light": [
+     "JFK"
+    ],
+    "midsize": [
+     "JFK"
+    ]
+   }
+  },
+  {
+   "q": "Newark",
+   "codes": [
+    "EWR"
+   ],
+   "first": "EWR",
+   "today": true,
+   "at36009e8": {
+    "light": [
+     "EWR",
+     "VTA"
+    ],
+    "midsize": [
+     "EWR",
+     "VTA"
+    ]
+   }
+  },
+  {
+   "q": "Hamptons",
+   "codes": [
+    "JPX",
+    "FOK"
+   ],
+   "first": "JPX",
+   "today": true,
+   "at36009e8": {
+    "light": [
+     "JPX",
+     "FOK"
+    ],
+    "midsize": [
+     "JPX",
+     "FOK"
+    ]
+   }
+  },
+  {
+   "q": "Aspen",
+   "codes": [
+    "ASE"
+   ],
+   "first": "ASE",
+   "today": true,
+   "at36009e8": {
+    "light": [
+     "ASE",
+     "RIL"
+    ],
+    "midsize": [
+     "ASE",
+     "RIL"
+    ]
+   }
+  },
+  {
+   "q": "Nantucket",
+   "codes": [
+    "ACK"
+   ],
+   "first": "ACK",
+   "today": true,
+   "at36009e8": {
+    "light": [
+     "ACK"
+    ],
+    "midsize": [
+     "ACK"
+    ]
+   }
+  },
+  {
+   "q": "Martha's Vineyard",
+   "codes": [
+    "MVY"
+   ],
+   "first": "MVY",
+   "today": true,
+   "at36009e8": {
+    "light": [
+     "MVY"
+    ],
+    "midsize": [
+     "MVY"
+    ]
+   }
+  },
+  {
+   "q": "fort lauderdale",
+   "codes": [
+    "FXE",
+    "FLL"
+   ],
+   "first": "FXE",
+   "today": true,
+   "at36009e8": {
+    "light": [
+     "FXE",
+     "FLL"
+    ],
+    "midsize": [
+     "FXE",
+     "FLL"
+    ]
+   }
+  },
+  {
+   "q": "nyc",
+   "codes": [
+    "TEB",
+    "HPN",
+    "MMU"
+   ],
+   "first": "TEB",
+   "today": true,
+   "at36009e8": {
+    "light": [
+     "TEB",
+     "HPN",
+     "MMU"
+    ],
+    "midsize": [
+     "TEB",
+     "HPN",
+     "MMU"
+    ]
+   }
+  },
+  {
+   "q": "Lake Tahoe",
+   "codes": [
+    "TRK",
+    "TVL",
+    "RNO"
+   ],
+   "first": "TRK",
+   "today": true,
+   "at36009e8": {
+    "light": [
+     "TRK",
+     "TVL",
+     "RNO"
+    ],
+    "midsize": [
+     "TRK",
+     "TVL",
+     "RNO"
+    ]
+   }
+  },
+  {
+   "q": "Scottsdale",
+   "codes": [
+    "SDL"
+   ],
+   "first": "SDL",
+   "today": true,
+   "at36009e8": {
+    "light": [
+     "SDL",
+     "PHX",
+     "DVT"
+    ],
+    "midsize": [
+     "SDL",
+     "PHX",
+     "DVT"
+    ]
+   }
+  },
+  {
+   "q": "SCF",
+   "codes": [
+    "SDL"
+   ],
+   "first": "SDL",
+   "today": true,
+   "at36009e8": {
+    "light": [
+     "SDL"
+    ],
+    "midsize": [
+     "SDL"
+    ]
+   }
+  },
+  {
+   "q": "Alaska",
+   "codes": [],
+   "none": true,
+   "line": "alaskaHawaii"
+  },
+  {
+   "q": "Hawaii",
+   "codes": [],
+   "none": true,
+   "line": "alaskaHawaii"
+  },
+  {
+   "q": "Anchorage",
+   "codes": [],
+   "none": true,
+   "line": "alaskaHawaii"
+  },
+  {
+   "q": "Honolulu",
+   "codes": [],
+   "none": true,
+   "line": "alaskaHawaii"
+  },
+  {
+   "q": "AK",
+   "codes": [],
+   "none": true,
+   "line": "alaskaHawaii",
+   "why": "AK is not in the state table: no airports"
+  },
+  {
+   "q": "Zzyzx Ranch",
+   "codes": [],
+   "none": true,
+   "line": "none",
+   "why": "the empty-state message; the request still sends what was typed"
+  }
+ ]
+}

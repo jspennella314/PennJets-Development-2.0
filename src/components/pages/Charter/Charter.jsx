@@ -3,7 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { blogApi } from "../../../services/blogApi";
 import { sendConversion, SEND_TO_FORM, SEND_TO_CALL } from "../../../content/googleAds";
 import useNarrowViewport from "../../../hooks/useNarrowViewport";
-import { searchAirports } from "../../../services/airportSearch";
+import { searchAirports, outsideLower48 } from "../../../services/airportSearch";
+import foreignPlaces from "../../../data/airports/foreign-places.json";
 import { loadAirports, loadAirportsWhenIdle, places } from "../../../services/airportData";
 import {
   TIER_LABEL, MIN_PASSENGERS, MAX_PASSENGERS, QUICK_PICKS, emptyEnd, fieldText, shortRunway, shortRunwayText, buildMessage, buildTrip,
@@ -71,6 +72,14 @@ function useAirportIndex() {
 
 // ---------- The airport field: an ARIA 1.2 combobox ----------
 
+// The page's lines for a search outside the lower 48, and for one that
+// matches nothing (WO-4.75; the words are Joseph's, used exactly).
+// The international line is the page's existing one, also used below.
+const INTERNATIONAL_LINE = "Have an international request? Reach out directly.";
+const ALASKA_HAWAII_LINE = "Flying to Alaska or Hawaii? Reach out directly.";
+const NO_AIRPORT_LINE = "No airport found. Try the airport name, its code or the nearest city. We'll still send what you typed.";
+const OUTSIDE_LINE = { foreign: INTERNATIONAL_LINE, alaskaHawaii: ALASKA_HAWAII_LINE };
+
 function AirportField({ label, value, onChange, index, tier, onWantData, quickPicks }) {
   const id = useId();
   const listId = `${id}-list`;
@@ -82,6 +91,10 @@ function AirportField({ label, value, onChange, index, tier, onWantData, quickPi
     [index, value, tier]
   );
   const expanded = open && results.length > 0;
+  // Outside the lower 48: the line, beneath any airports that match too.
+  // Nothing matched: Joseph's words. Neither blocks sending what was typed.
+  const outside = value.airport ? null : outsideLower48(foreignPlaces, value.text);
+  const noMatch = !value.airport && !!index && !!value.text.trim() && !results.length && !outside;
 
   const choose = (a) => {
     onChange({ text: fieldText(a), airport: a });
@@ -166,6 +179,14 @@ function AirportField({ label, value, onChange, index, tier, onWantData, quickPi
           </li>
         ))}
       </ul>
+      {outside && (
+        <p role="status" className="mt-1 text-sm text-gray-700">
+          <Link to="/contact" className="underline decoration-gray-400 hover:text-gray-900">{OUTSIDE_LINE[outside]}</Link>
+        </p>
+      )}
+      {noMatch && (
+        <p role="status" className="mt-1 text-sm text-gray-600">{NO_AIRPORT_LINE}</p>
+      )}
       {quickPicks && !value.text && (
         <div className="mt-2 flex gap-2">
           {QUICK_PICKS.map((a) => (
@@ -423,7 +444,7 @@ const Charter = () => (
         <BookingBar />
         <div className="mt-4 flex flex-col gap-2 text-sm text-white/80 sm:flex-row sm:items-center sm:justify-between">
           <Link to="/contact" className="underline decoration-white/50 hover:text-white">
-            Have an international request? Reach out directly.
+            {INTERNATIONAL_LINE}
           </Link>
           <a
             href="tel:+12012412749"
