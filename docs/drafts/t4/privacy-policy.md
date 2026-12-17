@@ -44,6 +44,8 @@ The site has forms for charter, buying, selling, consulting, fractional shares, 
 
 A lead holds your name and email address, along with whichever of phone, company and message you typed. It also records which service you chose, which Market Note you came from if you came from one, the campaign parameters on your link, and the address of the page you submitted from.
 
+A charter request also holds the trip you entered: the airports, the dates, the number of passengers, whether it is one way or a round trip, and the aircraft size you chose.
+
 We use this to answer you and to do the work you asked about. Nothing more.
 
 ## When you fill in one of our forms on Facebook or Instagram
@@ -62,7 +64,7 @@ Your email address is stored as a contact and added to our Monthly Market Notes 
 
 Newsletter emails include an unsubscribe link, and they carry a tracking pixel that records whether the message was opened and whether a link in it was clicked. This is the one place we measure something against an individual rather than a session. Unsubscribing stops both the messages and the measurement.
 
-The unsubscribe link removes you from all of our mailing lists, not only this one. We keep your address marked as unsubscribed, so that it is never sent a campaign again. If you subscribe again yourself, the mark is cleared.
+The unsubscribe link removes you from all of our mailing lists, not only this one. We keep your address marked as unsubscribed, so that it is never sent a campaign again. If you subscribe again, we email that address a link to confirm, and the mark is cleared only when the link is used.
 
 ## Keeping the site working
 

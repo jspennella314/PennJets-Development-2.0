@@ -253,7 +253,7 @@ export const blogApi = {
    * fields are packed into `message` as labeled lines so the payload does
    * not change (CLAUDE.md, integration facts). Resolves with { success, leadId }.
    */
-  async submitLead({ name, email, phone, company, service, message, blogPostSlug }) {
+  async submitLead({ name, email, phone, company, service, message, blogPostSlug, trip }) {
     const webhookId = import.meta.env.VITE_CONTACT_WEBHOOK_ID;
     if (!webhookId) {
       throw new Error('Webhook not configured. Please contact support.');
@@ -273,6 +273,9 @@ export const blogApi = {
       utm_campaign: params.get('utm_campaign') || undefined,
       utm_term: params.get('utm_term') || undefined,
       utm_content: params.get('utm_content') || undefined,
+      // /charter only: the trip as separate values (PENNJETS-SITE.md §3,
+      // 2026-12-15). Absent for every other form, so their payload is unchanged.
+      trip: trip || undefined,
     };
     const response = await fetch(`${CRM_API_URL}/api/webhooks/incoming/${webhookId}`, {
       method: 'POST',

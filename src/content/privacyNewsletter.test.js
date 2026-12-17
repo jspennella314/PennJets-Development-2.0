@@ -1,6 +1,8 @@
 // The newsletter opt-out wording (WO-4.65): the policy describes the opt-out
 // as it works after WO-3.70. The text is Joseph's, approved 2026-12-15 with
 // his change to the rights line; a change here is a copy change.
+// WO-4.67: subscribing again is confirmed by email (WO-3.74); that sentence
+// was approved by Joseph 2026-12-15 as written.
 
 import { describe, it, expect } from 'vitest';
 import { SECTIONS, LAST_UPDATED } from './privacyPolicy.js';
@@ -18,9 +20,10 @@ describe('the privacy policy describes the newsletter opt-out after WO-3.70', ()
     expect(body('newsletter')[1]).toBe('Newsletter emails include an unsubscribe link, and they carry a tracking pixel that records whether the message was opened and whether a link in it was clicked. This is the one place we measure something against an individual rather than a session. Unsubscribing stops both the messages and the measurement.');
   });
 
-  it('says one link removes you from every list, the mark is kept, and subscribing again clears it', () => {
+  it('says one link removes you from every list, the mark is kept, and only a confirmed resubscribe clears it', () => {
     expect(body('newsletter')).toHaveLength(3);
-    expect(body('newsletter')[2]).toBe('The unsubscribe link removes you from all of our mailing lists, not only this one. We keep your address marked as unsubscribed, so that it is never sent a campaign again. If you subscribe again yourself, the mark is cleared.');
+    expect(body('newsletter')[2]).toBe('The unsubscribe link removes you from all of our mailing lists, not only this one. We keep your address marked as unsubscribed, so that it is never sent a campaign again. If you subscribe again, we email that address a link to confirm, and the mark is cleared only when the link is used.');
+    expect(body('newsletter')[2]).not.toMatch(/If you subscribe again yourself, the mark is cleared\./);
   });
 
   it('keeps the delete route under "Asking for a copy"', () => {

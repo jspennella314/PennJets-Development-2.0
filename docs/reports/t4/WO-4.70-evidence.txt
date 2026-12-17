@@ -1,0 +1,146 @@
+
+===== 390 =====
+picker file requested by load+300ms: false
+horizontal scroll check: {"scrollWidth":390,"innerWidth":390} NO horizontal scroll
+picker file fetched after idle: true /assets/lower48-airports-picker-598469a0.json
+first-load requests to other origins (aborted): ["https://www.googletagmanager.com/gtag/js?id=AW-18544502023"]
+no price on the page: true
+From "Teter": ["TEB Teterboro Airport / Teterboro, NJ"]
+From "TEB": ["TEB Teterboro Airport / Teterboro, NJ"]
+From "KTEB": ["TEB Teterboro Airport / Teterboro, NJ"]
+To "PBI": ["DJT President Donald J. Trump International Airport / West Palm Beach, FL formerly PBI"]
+To "SCF": ["SDL Scottsdale Airport / Scottsdale, AZ"]
+To "Ocean Reef": ["07FA Ocean Reef Club Airport / Key Largo, FL Florida Keys","MTH Florida Keys Marathon International Airport / Marathon, FL Florida Keys","EYW Key West International Airport / Key West, FL Florida Keys"]
+To "Hamptons": ["JPX Town of East Hampton Airport / East Hampton, NY Hamptons","FOK Francis S Gabreski Airport / Westhampton Beach, NY Hamptons"]
+To "Manhattan": ["TEB Teterboro Airport / Teterboro, NJ New York","HPN Westchester County Airport / White Plains, NY New York","MMU Morristown Municipal Airport / Morristown, NJ New York","MHK Manhattan Regional Airport / Manhattan, KS"]
+To "NYC": ["TEB Teterboro Airport / Teterboro, NJ New York","HPN Westchester County Airport / White Plains, NY New York","MMU Morristown Municipal Airport / Morristown, NJ New York"]
+To "Charleston": ["JZI Charleston Executive Airport / Johns Island, SC Charleston","CRW Yeager Airport / Charleston, WV","CHQ Mississippi County Airport / Charleston, MO","09M Charleston Municipal Airport / Charleston, MS"]
+To "Pahute": []
+To "Dover": ["ENV Wendover Airport / Wendover, UT","33N Delaware Airpark / Dover/Cheswold, DE"]
+To "Yuma": ["2V6 Yuma Municipal Airport / Yuma, CO"]
+JPX midsize notice: ["Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet."]
+passengers after 12 presses of +: 8 plus disabled true plus label More passengers (8 is the most)
+tier options: ["Light jet\nSmaller cabin, shorter trips","Midsize jet\nMore room, more range","Large jet · Coming soon"]
+tier row widths fit: {"fieldset":326,"labels":[135,247,358],"scrollWidth":390,"innerWidth":390}
+after pressing Large: checked midsize large disabled true aria-disabled true
+after pressing Light: checked light
+JPX notice on Light (4,255 ft fits; expect none): []
+MTP notice on Light (expect FOK, light-jet sentence): ["Montauk Airport (3,246 ft runway) is short for a light jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator."]
+MTP notice on Midsize (expect FOK, "or choose Light jet"): ["Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet."]
+label and sub-line: ["Private jet charter · We'll get you there.","Penn Jets arranges charter nationwide through a network of FAA-certificated operators."]
+aria snapshot, From open: - group "Trip":
+  - text: Trip
+  - radio "Round trip" [checked]
+  - text: Round trip
+  - radio "One way"
+  - text: One way
+- group "Passengers":
+  - text: Passengers
+  - button "Fewer passengers": −
+  - status: "4"
+  - button "More passengers": +
+- group "Aircraft":
+  - text: Aircraft
+  - radio "Light jet Smaller cabin, shorter trips"
+  - text: Light jet Smaller cabin, shorter trips
+  - radio "Midsize jet More room, more range" [checked]
+  - text: Midsize jet More room, more range
+  - radio "Large jet · Coming soon" [disabled]
+  - text: Large jet · Coming soon
+- text: From
+- combobox "From" [expanded]: Teter
+- listbox "From":
+  - option "TEB Teterboro Airport Teterboro, NJ" [selected]
+- button "Swap From and To"
+- text: To
+- combobox "To": MTP · Montauk Airport
+- text: Depart
+- textbox "Depart"
+- text: Return
+- textbox "Return"
+- button "Request a quote"
+- status: "Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet."
+keyboard: focus after Depart is 
+keyboard: step 2 heading focused: Where should we send your options?
+conversions after "Request a quote": []
+ONE-WAY POST body: {"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter","message":"Charter quote request\nFrom: TEB (Teterboro, NJ)\nTo: SDL (Scottsdale, AZ)\nDeparture: 2027-01-15\nReturn: one-way\nPassengers: 4\nAircraft: Midsize jet","pageUrl":"http://localhost:4174/charter","trip":{"v":1,"type":"one_way","tier":"midsize","passengers":4,"depart":"2027-01-15","return":null,"from":{"code":"TEB","text":"Teterboro Airport, Teterboro, NJ"},"to":{"code":"SDL","text":"Scottsdale Airport, Scottsdale, AZ"},"fromSuggested":null,"toSuggested":null}}
+conversions after accepted one-way: ["AW-18544502023/HfIdCJrgta4dEIfK2opF"]
+ROUND-TRIP POST body: {"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter","message":"Charter quote request\nFrom: HPN (White Plains, NY)\nTo: JPX (East Hampton, NY)\nDeparture: 2027-01-15\nReturn: 2027-01-18\nPassengers: 4\nAircraft: Midsize jet\nSuggested airport: FOK (Westhampton Beach, NY)","pageUrl":"http://localhost:4174/charter","trip":{"v":1,"type":"round_trip","tier":"midsize","passengers":4,"depart":"2027-01-15","return":"2027-01-18","from":{"code":"HPN","text":"Westchester County Airport, White Plains, NY"},"to":{"code":"JPX","text":"Town of East Hampton Airport, East Hampton, NY"},"fromSuggested":null,"toSuggested":"FOK"}}
+TYPED-PLACE POST body: {"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter","message":"Charter quote request\nFrom: MMU (Morristown, NJ)\nTo: Lake Como villa strip\nDeparture: 2027-01-15\nReturn: 2027-01-18\nPassengers: 4\nAircraft: Midsize jet","pageUrl":"http://localhost:4174/charter","trip":{"v":1,"type":"round_trip","tier":"midsize","passengers":4,"depart":"2027-01-15","return":"2027-01-18","from":{"code":"MMU","text":"Morristown Municipal Airport, Morristown, NJ"},"to":{"code":null,"text":"Lake Como villa strip"},"fromSuggested":null,"toSuggested":null}}
+conversions after three accepted requests: ["AW-18544502023/HfIdCJrgta4dEIfK2opF","AW-18544502023/HfIdCJrgta4dEIfK2opF","AW-18544502023/HfIdCJrgta4dEIfK2opF"]
+other-origin requests (all aborted): ["https://www.googletagmanager.com/gtag/js?id=AW-18544502023"]
+refused: posts 1 conversions [] alert: Sorry, that didn't go through. Please try again or call (201) 241‑2749.
+double press: posts 1 conversions ["AW-18544502023/HfIdCJrgta4dEIfK2opF"]
+
+===== 1280 =====
+picker file requested by load+300ms: true
+horizontal scroll check: {"scrollWidth":1280,"innerWidth":1280} NO horizontal scroll
+picker file fetched after idle: true /assets/lower48-airports-picker-598469a0.json
+first-load requests to other origins (aborted): ["https://www.googletagmanager.com/gtag/js?id=AW-18544502023"]
+no price on the page: true
+From "Teter": ["TEB Teterboro Airport / Teterboro, NJ"]
+From "TEB": ["TEB Teterboro Airport / Teterboro, NJ"]
+From "KTEB": ["TEB Teterboro Airport / Teterboro, NJ"]
+To "PBI": ["DJT President Donald J. Trump International Airport / West Palm Beach, FL formerly PBI"]
+To "SCF": ["SDL Scottsdale Airport / Scottsdale, AZ"]
+To "Ocean Reef": ["07FA Ocean Reef Club Airport / Key Largo, FL Florida Keys","MTH Florida Keys Marathon International Airport / Marathon, FL Florida Keys","EYW Key West International Airport / Key West, FL Florida Keys"]
+To "Hamptons": ["JPX Town of East Hampton Airport / East Hampton, NY Hamptons","FOK Francis S Gabreski Airport / Westhampton Beach, NY Hamptons"]
+To "Manhattan": ["TEB Teterboro Airport / Teterboro, NJ New York","HPN Westchester County Airport / White Plains, NY New York","MMU Morristown Municipal Airport / Morristown, NJ New York","MHK Manhattan Regional Airport / Manhattan, KS"]
+To "NYC": ["TEB Teterboro Airport / Teterboro, NJ New York","HPN Westchester County Airport / White Plains, NY New York","MMU Morristown Municipal Airport / Morristown, NJ New York"]
+To "Charleston": ["JZI Charleston Executive Airport / Johns Island, SC Charleston","CRW Yeager Airport / Charleston, WV","CHQ Mississippi County Airport / Charleston, MO","09M Charleston Municipal Airport / Charleston, MS"]
+To "Pahute": []
+To "Dover": ["ENV Wendover Airport / Wendover, UT","33N Delaware Airpark / Dover/Cheswold, DE"]
+To "Yuma": ["2V6 Yuma Municipal Airport / Yuma, CO"]
+JPX midsize notice: ["Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet."]
+passengers after 12 presses of +: 8 plus disabled true plus label More passengers (8 is the most)
+tier options: ["Light jet\nSmaller cabin, shorter trips","Midsize jet\nMore room, more range","Large jet · Coming soon"]
+tier row widths fit: {"fieldset":1040,"labels":[459,809,1160],"scrollWidth":1280,"innerWidth":1280}
+after pressing Large: checked midsize large disabled true aria-disabled true
+after pressing Light: checked light
+JPX notice on Light (4,255 ft fits; expect none): []
+MTP notice on Light (expect FOK, light-jet sentence): ["Montauk Airport (3,246 ft runway) is short for a light jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator."]
+MTP notice on Midsize (expect FOK, "or choose Light jet"): ["Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet."]
+label and sub-line: ["Private jet charter · We'll get you there.","Penn Jets arranges charter nationwide through a network of FAA-certificated operators."]
+aria snapshot, From open: - group "Trip":
+  - text: Trip
+  - radio "Round trip" [checked]
+  - text: Round trip
+  - radio "One way"
+  - text: One way
+- group "Passengers":
+  - text: Passengers
+  - button "Fewer passengers": −
+  - status: "4"
+  - button "More passengers": +
+- group "Aircraft":
+  - text: Aircraft
+  - radio "Light jet Smaller cabin, shorter trips"
+  - text: Light jet Smaller cabin, shorter trips
+  - radio "Midsize jet More room, more range" [checked]
+  - text: Midsize jet More room, more range
+  - radio "Large jet · Coming soon" [disabled]
+  - text: Large jet · Coming soon
+- text: From
+- combobox "From" [expanded]: Teter
+- listbox "From":
+  - option "TEB Teterboro Airport Teterboro, NJ" [selected]
+- button "Swap From and To"
+- text: To
+- combobox "To": MTP · Montauk Airport
+- text: Depart
+- textbox "Depart"
+- text: Return
+- textbox "Return"
+- button "Request a quote"
+- status: "Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet."
+keyboard: focus after Depart is 
+keyboard: step 2 heading focused: Where should we send your options?
+conversions after "Request a quote": []
+ONE-WAY POST body: {"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter","message":"Charter quote request\nFrom: TEB (Teterboro, NJ)\nTo: SDL (Scottsdale, AZ)\nDeparture: 2027-01-15\nReturn: one-way\nPassengers: 4\nAircraft: Midsize jet","pageUrl":"http://localhost:4174/charter","trip":{"v":1,"type":"one_way","tier":"midsize","passengers":4,"depart":"2027-01-15","return":null,"from":{"code":"TEB","text":"Teterboro Airport, Teterboro, NJ"},"to":{"code":"SDL","text":"Scottsdale Airport, Scottsdale, AZ"},"fromSuggested":null,"toSuggested":null}}
+conversions after accepted one-way: ["AW-18544502023/HfIdCJrgta4dEIfK2opF"]
+ROUND-TRIP POST body: {"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter","message":"Charter quote request\nFrom: HPN (White Plains, NY)\nTo: JPX (East Hampton, NY)\nDeparture: 2027-01-15\nReturn: 2027-01-18\nPassengers: 4\nAircraft: Midsize jet\nSuggested airport: FOK (Westhampton Beach, NY)","pageUrl":"http://localhost:4174/charter","trip":{"v":1,"type":"round_trip","tier":"midsize","passengers":4,"depart":"2027-01-15","return":"2027-01-18","from":{"code":"HPN","text":"Westchester County Airport, White Plains, NY"},"to":{"code":"JPX","text":"Town of East Hampton Airport, East Hampton, NY"},"fromSuggested":null,"toSuggested":"FOK"}}
+TYPED-PLACE POST body: {"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter","message":"Charter quote request\nFrom: MMU (Morristown, NJ)\nTo: Lake Como villa strip\nDeparture: 2027-01-15\nReturn: 2027-01-18\nPassengers: 4\nAircraft: Midsize jet","pageUrl":"http://localhost:4174/charter","trip":{"v":1,"type":"round_trip","tier":"midsize","passengers":4,"depart":"2027-01-15","return":"2027-01-18","from":{"code":"MMU","text":"Morristown Municipal Airport, Morristown, NJ"},"to":{"code":null,"text":"Lake Como villa strip"},"fromSuggested":null,"toSuggested":null}}
+conversions after three accepted requests: ["AW-18544502023/HfIdCJrgta4dEIfK2opF","AW-18544502023/HfIdCJrgta4dEIfK2opF","AW-18544502023/HfIdCJrgta4dEIfK2opF"]
+other-origin requests (all aborted): ["https://www.googletagmanager.com/gtag/js?id=AW-18544502023"]
+refused: posts 1 conversions [] alert: Sorry, that didn't go through. Please try again or call (201) 241‑2749.
+double press: posts 1 conversions ["AW-18544502023/HfIdCJrgta4dEIfK2opF"]

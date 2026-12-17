@@ -1,0 +1,173 @@
+decision,how identified,faa,name,city,state,longest_paved_ft,scheduled_service
+REMOVED: shared civil-military,name names a civil airport or has airline service,FHU,Sierra Vista Municipal Airport / Libby Army Air Field,Fort Huachuca / Sierra Vista,AZ,12001,no
+REMOVED: shared civil-military,name names a civil airport or has airline service,NYL,Yuma International Airport / Marine Corps Air Station Yuma,Yuma,AZ,13300,yes
+REMOVED: shared civil-military,name names a civil airport or has airline service,DOV,Dover Civil Air Terminal/Dover Air Force Base,Dover,DE,12903,yes
+REMOVED: shared civil-military,"shared civil-military (named list, FAA owner is military)",VPS,Destin-Fort Walton Beach Airport,Valparaiso,FL,12004,yes
+REMOVED: shared civil-military,name names a civil airport or has airline service,LHW,MidCoast Regional Airport at Wright Army Airfield,Hinesville,GA,6500,no
+REMOVED: shared civil-military,name names a civil airport or has airline service,BLV,Scott AFB/Midamerica Airport,Belleville,IL,10000,yes
+REMOVED: shared civil-military,name names a civil airport or has airline service,ESF,Esler Army Airfield / Esler Regional Airport,Alexandria,LA,5998,no
+REMOVED: shared civil-military,name names a civil airport or has airline service,CEF,Westover Metropolitan Airport / Westover Air Reserve Base,Chicopee,MA,11597,no
+REMOVED: shared civil-military,civil airport named for a base (named list),FME,Fort Meade Executive Airport,Fort Meade(Odenton),MD,3000,no
+REMOVED: shared civil-military,"shared civil-military (named list, FAA owner is military)",TBN,Waynesville-St. Robert Regional Airport-Forney Field,Fort Leonard Wood,MO,6037,yes
+REMOVED: shared civil-military,name names a civil airport or has airline service,ECG,Elizabeth City Regional Airport & Coast Guard Air Station,Elizabeth City,NC,7219,no
+REMOVED: shared civil-military,civil airport named for a base (named list),LAW,Lawton Fort Sill Regional Airport,Lawton,OK,8599,yes
+REMOVED: shared civil-military,"shared civil-military (named list, FAA owner is military)",CHS,Charleston International Airport,Charleston,SC,9001,yes
+REMOVED: shared civil-military,name names a civil airport or has airline service,GRK,Killeen Regional Airport / Robert Gray Army Airfield,Fort Cavazos,TX,9997,yes
+REMOVED: shared civil-military,name names a civil airport or has airline service,SPS,Wichita Falls Municipal Airport / Sheppard Air Force Base,Wichita Falls,TX,13100,yes
+REMOVED: shared civil-military,"shared civil-military (named list, FAA owner is military)",CMY,Sparta Fort McCoy Airport,Sparta,WI,4697,no
+REMOVED: restricted government,restricted government (named list),PMD,Palmdale Regional Airport / USAF Plant 42 Airport,Palmdale,CA,12002,no
+REMOVED: restricted government,restricted government (named list),TTS,Space Florida Launch and Landing Facility,Titusville,FL,15001,no
+REMOVED: restricted government,restricted government (named list),L23,Pahute Mesa Airstrip,Mercury,NV,5712,no
+REMOVED: restricted government,restricted government (named list),WAL,Wallops Flight Facility Airport,Wallops Island,VA,8748,no
+REMOVED: military only,military word in the name or keywords,HUA,Redstone Army Air Field,Redstone Arsnl Huntsville,AL,7300,no
+REMOVED: military only,military word in the name or keywords,KNQB,Silverhill Naval Outlying Landing Field,Daphne,AL,3000,no
+REMOVED: military only,military word in the name or keywords,MXF,Maxwell Air Force Base,Montgomery,AL,8008,no
+REMOVED: military only,military word in the name or keywords,NBJ,Naval Outlying Field Barin,Foley,AL,5000,no
+REMOVED: military only,military word in the name or keywords,NFD,Summerdale Naval Outlying Field,Summerdale,AL,4000,no
+REMOVED: military only,military word in the name or keywords,OZR,Cairns AAF (Fort Rucker) Air Field,Fort Rucker/Ozark,AL,5025,no
+REMOVED: military only,military word in the name or keywords,LRF,Little Rock Air Force Base,Jacksonville,AR,12001,no
+REMOVED: military only,military word in the name or keywords,RBM,Robinson Army Air Field,North Little Rock,AR,5702,no
+REMOVED: military only,military word in the name or keywords,DMA,Davis Monthan Air Force Base,Tucson,AZ,13643,no
+REMOVED: military only,military word in the name or keywords,GXF,Gila Bend Air Force Auxiliary Airport,Gila Bend,AZ,8503,no
+REMOVED: military only,military word in the name or keywords,LGF,Laguna Army Airfield,Yuma Proving Ground(Yuma),AZ,6142,no
+REMOVED: military only,military word in the name or keywords,LUF,Luke Air Force Base,Glendale,AZ,10000,no
+REMOVED: military only,military (named list),9L2,Edwards Af Aux North Base Airport,Edwards,CA,5998,no
+REMOVED: military only,military word in the name or keywords,AHC,Amedee Army Air Field,Herlong,CA,10000,no
+REMOVED: military only,military word in the name or keywords,BAB,Beale Air Force Base,Beale Air Force Base,CA,12001,no
+REMOVED: military only,military word in the name or keywords,EDW,Edwards Air Force Base,Edwards,CA,15024,no
+REMOVED: military only,military word in the name or keywords,NFG,Camp Pendleton MCAS (Munn Field) Airport,Oceanside,CA,6005,no
+REMOVED: military only,military (named list),NID,China Lake Naws (Armitage Field) Airport,China Lake,CA,11199,no
+REMOVED: military only,military word in the name or keywords,NJK,El Centro NAF Airport (Vraciu Field),El Centro,CA,9503,no
+REMOVED: military only,military word in the name or keywords,NKX,Miramar Marine Corps Air Station - Mitscher Field,San Diego,CA,12000,no
+REMOVED: military only,military word in the name or keywords,NLC,Lemoore Naval Air Station (Reeves Field) Airport,Lemoore,CA,13502,no
+REMOVED: military only,military word in the name or keywords,NRS,Naval Outlying Field Imperial Beach (Ream Field),Imperial Beach,CA,4998,no
+REMOVED: military only,military word in the name or keywords,NSI,San Nicolas Island Nolf Airport,San Nicolas Island,CA,10002,no
+REMOVED: military only,military word in the name or keywords,NTD,Point Mugu Naval Air Station (Naval Base Ventura Co),Point Mugu,CA,11102,no
+REMOVED: military only,military word in the name or keywords,NUC,San Clemente Island Naval Auxiliary Landing Field,San Clemente Island,CA,9301,no
+REMOVED: military only,military (named list),NUQ,Moffett Federal Airfield,Mountain View,CA,9197,no
+REMOVED: military only,military (named list),NXP,Twentynine Palms Strategic Expeditionary Landing Field,Twentynine Palms,CA,8015,no
+REMOVED: military only,military word in the name or keywords,NZY,North Island Naval Air Station-Halsey Field,San Diego,CA,8001,no
+REMOVED: military only,military word in the name or keywords,RIV,March Air Reserve Base,Riverside,CA,13302,no
+REMOVED: military only,military word in the name or keywords,SLI,Los Alamitos Army Air Field,Los Alamitos,CA,7999,no
+REMOVED: military only,military word in the name or keywords,SUU,Travis Air Force Base,Fairfield,CA,11001,no
+REMOVED: military only,military word in the name or keywords,VBG,Vandenberg Space Force Base,Lompoc,CA,15000,no
+REMOVED: military only,military (named list),AFF,USAF Academy Airfield,Colorado Springs,CO,4501,no
+REMOVED: military only,military word in the name or keywords,BKF,Buckley Space Force Base,Aurora,CO,11006,no
+REMOVED: military only,military word in the name or keywords,FCS,Butts AAF (Fort Carson) Air Field,Fort Carson,CO,4521,no
+REMOVED: military only,military word in the name or keywords,AGR,MacDill Air Force Base Auxiliary Field,Avon Park,FL,8000,no
+REMOVED: military only,military word in the name or keywords,COF,Patrick Space Force Base,Cocoa Beach,FL,9008,no
+REMOVED: military only,military (named list),EGI,Duke Field,Crestview,FL,8025,no
+REMOVED: military only,military (named list),HRT,Hurlburt Field,Mary Esther,FL,9600,no
+REMOVED: military only,military word in the name or keywords,HST,Homestead Air Reserve Base,Homestead,FL,11201,no
+REMOVED: military only,military word in the name or keywords,MCF,MacDill Air Force Base,Tampa,FL,11421,no
+REMOVED: military only,military word in the name or keywords,NDZ,Whiting Field Naval Air Station South Airport,Milton,FL,6002,no
+REMOVED: military only,military word in the name or keywords,NEN,Whitehouse Naval Outlying Field,Jacksonville,FL,8001,no
+REMOVED: military only,military word in the name or keywords,NFJ,Choctaw Nolf Airport,Milton,FL,8000,no
+REMOVED: military only,military word in the name or keywords,NGS,Santa Rosa Naval Outlying Field Airport,Milton,FL,4500,no
+REMOVED: military only,military word in the name or keywords,NIP,Jacksonville Naval Air Station (Towers Field),Jacksonville,FL,9003,no
+REMOVED: military only,military word in the name or keywords,NPA,Naval Air Station Pensacola Forrest Sherman Field,Pensacola,FL,8001,no
+REMOVED: military only,military word in the name or keywords,NQX,Naval Air Station Key West/Boca Chica Field,Key West,FL,10001,no
+REMOVED: military only,military word in the name or keywords,NRB,Naval Station Mayport / Admiral David L McDonald Field,Jacksonville,FL,8001,no
+REMOVED: military only,military word in the name or keywords,NSE,Whiting Field Naval Air Station - North,Milton,FL,6003,no
+REMOVED: military only,military word in the name or keywords,PAM,Tyndall Air Force Base,Panama City,FL,10107,no
+REMOVED: military only,military (named list),XMR,Cape Canaveral SFS Skid Strip,Cocoa Beach,FL,9999,no
+REMOVED: military only,military word in the name or keywords,LSF,Lawson Army Air Field,Fort Benning,GA,10002,no
+REMOVED: military only,military word in the name or keywords,MGE,Dobbins Air Reserve Base,Marietta,GA,10002,no
+REMOVED: military only,military word in the name or keywords,SVN,Hunter Army Air Field,Savannah,GA,11375,no
+REMOVED: military only,military word in the name or keywords,VAD,Moody Air Force Base,Valdosta,GA,9300,no
+REMOVED: military only,military word in the name or keywords,WRB,Robins Air Force Base,Warner Robins,GA,12001,no
+REMOVED: military only,military word in the name or keywords,MUO,Mountain Home Air Force Base,Mountain Home,ID,13510,no
+REMOVED: military only,military word in the name or keywords,GUS,Grissom Air Reserve Base,Peru,IN,12501,no
+REMOVED: military only,military word in the name or keywords,HBE,Himsel Army Airfield,Nineveh,IN,4039,no
+REMOVED: military only,military word in the name or keywords,FLV,Sherman Army Air Field,Fort Leavenworth,KS,5318,no
+REMOVED: military only,military word in the name or keywords,FRI,Marshall Army Air Field,Fort Riley (Junction City),KS,4503,no
+REMOVED: military only,military word in the name or keywords,IAB,McConnell Air Force Base,Wichita,KS,12007,no
+REMOVED: military only,military word in the name or keywords,FTK,Godman Army Air Field,Fort Knox,KY,5184,no
+REMOVED: military only,military word in the name or keywords,HOP,Campbell Army Airfield (Fort Campbell),Fort Campbell,KY,10926,no
+REMOVED: military only,military word in the name or keywords,BAD,Barksdale Air Force Base,Bossier City,LA,11758,no
+REMOVED: military only,military word in the name or keywords,NBG,New Orleans NAS JRB/Alvin Callender Field,New Orleans,LA,10000,no
+REMOVED: military only,military word in the name or keywords,POE,Polk Army Air Field,Fort Polk,LA,4109,no
+REMOVED: military only,military word in the name or keywords,FMH,Cape Cod Coast Guard Air Station,Falmouth,MA,9501,no
+REMOVED: military only,military word in the name or keywords,ADW,Joint Base Andrews,Camp Springs,MD,11301,no
+REMOVED: military only,military word in the name or keywords,APG,Phillips Army Air Field,Aberdeen,MD,7998,no
+REMOVED: military only,military word in the name or keywords,NHK,Patuxent River Naval Air Station (Trapnell Field),Patuxent River,MD,11799,no
+REMOVED: military only,military word in the name or keywords,NUI,Naval Outlying Landing Field Webster,St Inigoes,MD,5000,no
+REMOVED: military only,military word in the name or keywords,GOV,Grayling Army Air Field,Grayling,MI,5005,no
+REMOVED: military only,military word in the name or keywords,MTC,Selfridge Air National Guard Base Airport,Mount Clemens,MI,10010,no
+REMOVED: military only,military word in the name or keywords,RYM,Ray S Miller Army Air Field,Fort Ripley,MN,6100,no
+REMOVED: military only,military word in the name or keywords,SZL,Whiteman Air Force Base,Knob Noster,MO,12400,no
+REMOVED: military only,military word in the name or keywords,1MS8,Columbus Air Force Base Auxiliary Field (Gunshy),Shuqualak,MS,6302,no
+REMOVED: military only,military word in the name or keywords,BIX,Keesler Air Force Base,Biloxi,MS,7630,no
+REMOVED: military only,military word in the name or keywords,CBM,Columbus Air Force Base,Columbus,MS,12004,no
+REMOVED: military only,military word in the name or keywords,NJW,Joe Williams Naval Outlying Field,Preston,MS,7976,no
+REMOVED: military only,military word in the name or keywords,NMM,Naval Air Station Meridian / McCain Field,Lauderdale,MS,8003,no
+REMOVED: military only,military (named list),SH1,Shelby Auxiliary Field One,Hattiesburg,MS,3500,no
+REMOVED: military only,military word in the name or keywords,12NC,Atlantic Field Marine Corps Outlying Field,Atlantic,NC,3678,no
+REMOVED: military only,military word in the name or keywords,13NC,Oak Grove Marine Corps Outlying Field,Pollocksville,NC,4200,no
+REMOVED: military only,military word in the name or keywords,14NC,Camp Davis Marine Corps Outlying Field,Holly Ridge,NC,5000,no
+REMOVED: military only,military word in the name or keywords,FBG,Simmons Army Air Field,Fort Bragg,NC,4121,no
+REMOVED: military only,military word in the name or keywords,GSB,Seymour Johnson Air Force Base,Goldsboro,NC,11760,no
+REMOVED: military only,military word in the name or keywords,HFF,Mackall Army Air Field,Hoffman,NC,5529,no
+REMOVED: military only,military word in the name or keywords,NCA,MCAS New River / McCutcheon Field,Jacksonville,NC,5125,no
+REMOVED: military only,military word in the name or keywords,NJM,Marine Corps Auxiliary Landing Field Bogue,Bogue,NC,3848,no
+REMOVED: military only,military word in the name or keywords,NKT,Cherry Point MCAS / Cunningham Field/,Cherry Point,NC,8978,no
+REMOVED: military only,military (named list),POB,Pope Field,Fort Bragg,NC,7501,no
+REMOVED: military only,military word in the name or keywords,MIB,Minot Air Force Base,Minot,ND,13197,no
+REMOVED: military only,military word in the name or keywords,RDR,Grand Forks Air Force Base,Grand Forks,ND,12350,no
+REMOVED: military only,military (named list),NEL,Lakehurst Maxfield Field Airport,Lakehurst,NJ,5002,no
+REMOVED: military only,military word in the name or keywords,WRI,Mc Guire Air Force Base,Wrightstown,NJ,11451,no
+REMOVED: military only,military word in the name or keywords,95E,Stallion Army Air Field,Socorro,NM,4000,no
+REMOVED: military only,military word in the name or keywords,CVS,Cannon Air Force Base,Clovis,NM,10003,no
+REMOVED: military only,military word in the name or keywords,HMN,Holloman Air Force Base,Alamogordo,NM,12922,no
+REMOVED: military only,military word in the name or keywords,INS,Creech Air Force Base,Indian Springs,NV,9002,no
+REMOVED: military only,military word in the name or keywords,LSV,Nellis Air Force Base,Las Vegas,NV,10120,no
+REMOVED: military only,military word in the name or keywords,NFL,Fallon Naval Air Station,Fallon,NV,14001,no
+REMOVED: military only,military (named list),TNX,Tonopah Test Range Airport,Tonopah,NV,12001,no
+REMOVED: military only,military word in the name or keywords,GTB,Wheeler Sack Army Air Field,Fort Drum,NY,10000,no
+REMOVED: military only,military word in the name or keywords,FFO,Wright-Patterson Air Force Base,Dayton,OH,12600,no
+REMOVED: military only,military (named list),CKA,Kegelman AF Aux Field,Cherokee,OK,7800,no
+REMOVED: military only,military word in the name or keywords,END,Vance Air Force Base,Enid,OK,9217,no
+REMOVED: military only,military word in the name or keywords,FSI,Henry Post Army Air Field,Fort Sill,OK,5002,no
+REMOVED: military only,military word in the name or keywords,LTS,Altus Air Force Base,Altus,OK,13440,no
+REMOVED: military only,military word in the name or keywords,TIK,Tinker Air Force Base,Oklahoma City,OK,11100,no
+REMOVED: military only,military word in the name or keywords,MUI,Muir Army Air Field (Fort Indiantown Gap) Airport,Fort Indiantown Gap(Annville),PA,3981,no
+REMOVED: military only,military (named list),MMT,Mc Entire Joint National Guard Base,Eastover,SC,9012,no
+REMOVED: military only,military word in the name or keywords,NBC,Beaufort MCAS - Merritt Field,Beaufort,SC,12202,no
+REMOVED: military only,military word in the name or keywords,SSC,Shaw Air Force Base,Sumter,SC,10014,no
+REMOVED: military only,military word in the name or keywords,XNO,North Air Force Auxillary Airfield,North,SC,10003,no
+REMOVED: military only,military word in the name or keywords,RCA,Ellsworth Air Force Base,Rapid City,SD,13497,no
+REMOVED: military only,military word in the name or keywords,AYX,Arnold Air Force Base,Manchester,TN,6000,no
+REMOVED: military only,military word in the name or keywords,BIF,Biggs Army Air Field (Fort Bliss),Fort Bliss/El Paso,TX,13554,no
+REMOVED: military only,military word in the name or keywords,DLF,Laughlin Air Force Base,Del Rio,TX,8852,no
+REMOVED: military only,military word in the name or keywords,DYS,Dyess Air Force Base,Abilene,TX,13500,no
+REMOVED: military only,military word in the name or keywords,NFW,NAS Fort Worth JRB / Carswell Field,Fort Worth,TX,11999,no
+REMOVED: military only,military word in the name or keywords,NGP,Naval Air Station Corpus Christi Truax Field,Corpus Christi,TX,8001,no
+REMOVED: military only,military word in the name or keywords,NGT,Naval Outlying Landing Field Goliad,Goliad,TX,8001,no
+REMOVED: military only,military word in the name or keywords,NGW,Cabaniss Field Naval Outlying Landing Field,Corpus Christi,TX,5000,no
+REMOVED: military only,military word in the name or keywords,NOG,Orange Grove Naval Auxiliary Landing Field,Orange Grove,TX,8001,no
+REMOVED: military only,military word in the name or keywords,NQI,Kingsville Naval Air Station,Kingsville,TX,8000,no
+REMOVED: military only,military word in the name or keywords,NWL,Waldron Field Naval Outlying Landing Field,Corpus Christi,TX,5000,no
+REMOVED: military only,military word in the name or keywords,RND,Randolph Air Force Base,Universal City,TX,8352,no
+REMOVED: military only,military word in the name or keywords,SEQ,Randolph Air Force Base Auxiliary Airport,Seguin,TX,8350,no
+REMOVED: military only,military word in the name or keywords,SKF,Lackland Air Force Base,San Antonio,TX,11550,no
+REMOVED: military only,military word in the name or keywords,DPG,Michael AAF (Dugway Proving Ground) Airport,Dugway Proving Ground,UT,10999,no
+REMOVED: military only,military word in the name or keywords,HIF,Hill Air Force Base,Ogden,UT,13500,no
+REMOVED: military only,military word in the name or keywords,BKT,Allen C Perkinson Blackstone Army Air Field,Blackstone,VA,5333,no
+REMOVED: military only,military word in the name or keywords,DAA,Davison Army Air Field,Fort Belvoir,VA,5421,no
+REMOVED: military only,military word in the name or keywords,FAF,Felker Army Air Field,Newport News (Fort Eustis),VA,3025,no
+REMOVED: military only,military word in the name or keywords,LFI,Langley Air Force Base,Hampton,VA,10002,no
+REMOVED: military only,military word in the name or keywords,NFE,Fentress Naval Auxiliary Landing Field,Fentress,VA,8004,no
+REMOVED: military only,military word in the name or keywords,NGU,Norfolk Naval Station (Chambers Field),Norfolk,VA,8370,no
+REMOVED: military only,military word in the name or keywords,NTU,Oceana Naval Air Station,Virginia Beach,VA,12001,no
+REMOVED: military only,military word in the name or keywords,NYG,Quantico Marine Corps Airfield / Turner Field,Quantico,VA,4250,no
+REMOVED: military only,military (named list),W94,Camp Peary Landing Strip,Williamsburg,VA,5000,no
+REMOVED: military only,military word in the name or keywords,GRF,Gray Army Air Field,Joint Base Lewis McChord,WA,6124,no
+REMOVED: military only,military (named list),NOW,Port Angeles Cgas Airport,Port Angeles,WA,4500,no
+REMOVED: military only,military word in the name or keywords,NRA,Coupeville Nolf Airport,Coupeville,WA,5400,no
+REMOVED: military only,military word in the name or keywords,NUW,Whidbey Island Naval Air Station (Ault Field),Oak Harbor,WA,8001,no
+REMOVED: military only,military word in the name or keywords,SKA,Fairchild Air Force Base,Spokane,WA,13899,no
+REMOVED: military only,military word in the name or keywords,TCM,McChord Air Force Base,Tacoma,WA,10108,no
+REMOVED: military only,military (named list),Z99,Mettie Airstrip,Yakima,WA,4600,no
+REMOVED: military only,military (named list),VOK,Volk Field,Camp Douglas,WI,9000,no
+REMOVED: military only,military word in the name or keywords,3G5,Dawson Army Air Field,Camp Dawson (Kingwood),WV,4500,no
+REMOVED: military only,military (named list),GUR,Camp Guernsey Airport,Guernsey,WY,5060,no
