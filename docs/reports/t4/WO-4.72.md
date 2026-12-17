@@ -2,14 +2,44 @@
 wo: WO-4.72
 terminal: T4
 branch: site/wo-4.72-penny (from site main 21f9e44; site main 36009e8 merged in 3da75d6)
-commit: 5f15777
+commit: ea10b5e
 tested_against: "5f15777: npx eslint . exit 0; npx vitest run 37 files, 460 passed; build with VITE_PENNY=on exit 0, 44 of 44 routes. Clean-profile cookie measurement in Playwright Chromium and Playwright WebKit 26.6 (iPhone 13), the build served at https://www.pennjets.com by routing, PennForce production for /api/public/penny/* only (earlier evidence below: 2c4c4cf)"
 model: claude-opus-5-5
 date: 2026-12-17
-status: up to date with main; crossOrigin fix in; STOP AND REPORT on item 3: jar empty in Chromium, two auth.js cookies in Playwright WebKit (every loading method, fetch with credentials omit included); real Safari not measured; Penny must not go on until the lead decides
+status: item 3 passes after WO-3.84 live: the jar and storage are empty in Chromium and WebKit, every way she loads; the phone-test copy served for Joseph (below); merged only on Joseph's word after his test
 ---
 
 # WO-4.72 report: Penny's loading line and the privacy policy's section
+
+## 2026-12-17, after "WO-3.84 live": the jar is empty in Chromium and WebKit, every way she loads (read first)
+
+**Model:** claude-opus-5-5. **Branch:** `ea10b5e`, site main `3791165` merged (WO-4.73; no conflict).
+
+Same method as below: the built branch (Penny on, the default PennForce
+script address) served at `https://www.pennjets.com` by routing, so
+PennForce is same-site as live; a fresh profile directory each run; open
+her, three real turns (chat 200 each), close. Full log:
+`WO-4.72-cookies-after-3.84.txt`.
+
+| Engine | After `widget.js` loads | After 3 turns and close | Plain `<script src>` (control) |
+|---|---|---|---|
+| Chromium 1280 | 0 cookies | 0 cookies | 0 cookies |
+| WebKit 26.6, iPhone 13 | 0 cookies | 0 cookies | 0 cookies |
+
+Every way she loads, fresh profile each: `<script crossorigin="anonymous">`
+(the site's loader), plain `<script src>`, `fetch` with credentials
+`omit` and `same-origin`: **0 cookies in both engines.** Every PennForce
+response (`widget.js`, three `chat` posts) carried **no Set-Cookie**; no
+request carried a Cookie header. Storage on every step: no localStorage on
+any origin, no sessionStorage, `document.cookie` empty, no IndexedDB.
+
+**Item 3 passes: the cookie policy does not change.** The `crossOrigin`
+line stays. Captures: `wo472-after384-chromium-1280-three-turns.png`,
+`wo472-after384-webkit-390-three-turns.png`.
+
+Checks on `ea10b5e`: `npx eslint .` exit 0; `npx vitest run` 37 files,
+462 passed; build with `VITE_PENNY=on` exit 0, 44 of 44 routes, no Penny
+markup in any prerendered HTML.
 
 ## 2026-12-17: up to date with main, the cookie fix, the clean-profile measurement (read first)
 
