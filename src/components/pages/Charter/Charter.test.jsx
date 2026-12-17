@@ -193,6 +193,35 @@ describe('the page (Joseph\'s approved copy, 2026-12-16)', () => {
     await click(button(el, /Fewer passengers/));
     expect(button(el, /More passengers/).getAttribute('aria-label')).toBe('More passengers');
   });
+  it('the date fields read empty until a date is chosen, and shrink to fit on iOS (WO-4.73)', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const [d, r] = dates(el);
+    for (const i of [d, r]) {
+      expect(i.value).toBe('');
+      expect(i.getAttribute('data-empty')).toBe('true');
+      expect(i.classList.contains('pj-date')).toBe(true);
+      expect(i.closest('label').classList.contains('min-w-0')).toBe(true);
+    }
+    await type(d, '2027-01-15');
+    expect(d.getAttribute('data-empty')).toBe('false');
+    expect(r.getAttribute('data-empty')).toBe('true');
+    const row = d.closest('label').parentElement.className;
+    expect(row).toContain('grid-cols-1');
+    expect(row).toContain('min-[400px]:grid-cols-2');
+  });
+
+  it('the aircraft options: Light and Midsize share a row on a phone, Large beneath; three across from 640 (WO-4.73)', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const set = el.querySelector('input[name="tier"]').closest('fieldset');
+    expect(set.className).toContain('grid-cols-2');
+    expect(set.className).toContain('sm:grid-cols-3');
+    const label = (id) => el.querySelector(`input[name="tier"][value="${id}"]`).closest('label');
+    expect(label('large').className).toContain('col-span-2');
+    expect(label('large').className).toContain('sm:col-span-1');
+    expect(label('light').className).not.toContain('col-span-2');
+    expect(label('midsize').className).not.toContain('col-span-2');
+    expect(el.querySelector('input[name="tier"][value="midsize"]').checked).toBe(true);
+  });
 });
 
 describe('the airport combobox', () => {

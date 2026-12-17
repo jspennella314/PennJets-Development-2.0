@@ -147,6 +147,34 @@
   }
 }
 
+/* The /charter date fields on iOS (WO-4.73, Joseph's iPhone, 2026-12-16).
+   Safari on iOS gives input[type=date] an intrinsic width that w-full in a
+   two-column grid does not shrink, so Return ran past the card: reset the
+   appearance and let it shrink (min-width 0). An empty date field on iOS
+   can draw today's date, which reads as chosen: while it is empty and not
+   focused its text is transparent, so the box reads empty; focus or a
+   chosen date shows it. The height stays that of the other fields. */
+@layer components {
+  .pj-date {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    min-width: 0;
+    min-height: 46px;
+    background-color: #fff;
+    text-align: left;
+  }
+  .pj-date::-webkit-date-and-time-value {
+    margin: 0;
+    text-align: left;
+  }
+  .pj-date[data-empty="true"]:not(:focus),
+  .pj-date[data-empty="true"]:not(:focus)::-webkit-date-and-time-value,
+  .pj-date[data-empty="true"]:not(:focus)::-webkit-datetime-edit {
+    color: transparent;
+  }
+}
+
 @layer utilities {
   .animation-delay-200 {
     animation-delay: 200ms;
