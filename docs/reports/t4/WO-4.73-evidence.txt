@@ -1,0 +1,93 @@
+WO-4.73 evidence, T4 (claude-opus-5-5), 2026-12-17. Playwright WebKit 26.6 (Windows), iPhone 13 profile, viewport width as named; every request off the local copy aborted.
+
+## Before: site main (the build of e56cf9f, tree identical to 36009e8)
+WebKit 26.6 | before | http://localhost:4174
+
+320px at load: card 16-304; dates inside card: true; side-by-side gap: 12px; h-scroll: false (scrollWidth 320)
+  dates: [32-154 w122 h46 font 16px value ""] [166-288 w122 h46 font 16px value ""]
+  tiers: light [32-112 h130, label lines 2] midsize* [120-200 h130, label lines 2] large [208-288 h130, label lines 4]
+320px round trip, dates set: dates inside card: true; side-by-side gap: 12px; h-scroll: false (scrollWidth 320); values 2027-01-15, 2027-01-18
+320px one way: dates inside card: true; side-by-side gap: stacked/single; h-scroll: false (scrollWidth 320); date fields 1
+  dates: [32-288 w256 h46]
+
+375px at load: card 16-359; dates inside card: true; side-by-side gap: 12px; h-scroll: false (scrollWidth 375)
+  dates: [32-182 w150 h46 font 16px value ""] [194-343 w150 h46 font 16px value ""]
+  tiers: light [32-130 h98, label lines 1] midsize* [138-237 h98, label lines 2] large [245-343 h98, label lines 3]
+375px round trip, dates set: dates inside card: true; side-by-side gap: 12px; h-scroll: false (scrollWidth 375); values 2027-01-15, 2027-01-18
+375px one way: dates inside card: true; side-by-side gap: stacked/single; h-scroll: false (scrollWidth 375); date fields 1
+  dates: [32-343 w311 h46]
+
+390px at load: card 16-374; dates inside card: true; side-by-side gap: 12px; h-scroll: false (scrollWidth 390)
+  dates: [32-189 w157 h46 font 16px value ""] [201-358 w157 h46 font 16px value ""]
+  tiers: light [32-135 h94, label lines 1] midsize* [143-247 h94, label lines 1] large [255-358 h94, label lines 3]
+390px round trip, dates set: dates inside card: true; side-by-side gap: 12px; h-scroll: false (scrollWidth 390); values 2027-01-15, 2027-01-18
+390px one way: dates inside card: true; side-by-side gap: stacked/single; h-scroll: false (scrollWidth 390); date fields 1
+  dates: [32-358 w326 h46]
+
+430px at load: card 16-414; dates inside card: true; side-by-side gap: 12px; h-scroll: false (scrollWidth 430)
+  dates: [32-209 w177 h46 font 16px value ""] [221-398 w177 h46 font 16px value ""]
+  tiers: light [32-149 h78, label lines 1] midsize* [157-273 h78, label lines 1] large [281-398 h78, label lines 2]
+430px round trip, dates set: dates inside card: true; side-by-side gap: 12px; h-scroll: false (scrollWidth 430); values 2027-01-15, 2027-01-18
+430px one way: dates inside card: true; side-by-side gap: stacked/single; h-scroll: false (scrollWidth 430); date fields 1
+  dates: [32-398 w366 h46]
+
+## After: 8a8b5fd
+WebKit 26.6 | after | http://localhost:4175
+
+320px at load: card 16-304; dates inside card: true; side-by-side gap: stacked/single; h-scroll: false (scrollWidth 320)
+  dates: [32-288 w256 h46 font 16px value ""] [32-288 w256 h46 font 16px value ""]
+  tiers: light [32-156 h78, label lines 1] midsize* [164-288 h78, label lines 1] large [32-288 h38, label lines 1]
+320px round trip, dates set: dates inside card: true; side-by-side gap: stacked/single; h-scroll: false (scrollWidth 320); values 2027-01-15, 2027-01-18
+320px one way: dates inside card: true; side-by-side gap: stacked/single; h-scroll: false (scrollWidth 320); date fields 1
+  dates: [32-288 w256 h46]
+
+375px at load: card 16-359; dates inside card: true; side-by-side gap: stacked/single; h-scroll: false (scrollWidth 375)
+  dates: [32-343 w311 h46 font 16px value ""] [32-343 w311 h46 font 16px value ""]
+  tiers: light [32-184 h78, label lines 1] midsize* [192-343 h78, label lines 1] large [32-343 h38, label lines 1]
+375px round trip, dates set: dates inside card: true; side-by-side gap: stacked/single; h-scroll: false (scrollWidth 375); values 2027-01-15, 2027-01-18
+375px one way: dates inside card: true; side-by-side gap: stacked/single; h-scroll: false (scrollWidth 375); date fields 1
+  dates: [32-343 w311 h46]
+
+390px at load: card 16-374; dates inside card: true; side-by-side gap: stacked/single; h-scroll: false (scrollWidth 390)
+  dates: [32-358 w326 h46 font 16px value ""] [32-358 w326 h46 font 16px value ""]
+  tiers: light [32-191 h78, label lines 1] midsize* [199-358 h78, label lines 1] large [32-358 h38, label lines 1]
+390px round trip, dates set: dates inside card: true; side-by-side gap: stacked/single; h-scroll: false (scrollWidth 390); values 2027-01-15, 2027-01-18
+390px one way: dates inside card: true; side-by-side gap: stacked/single; h-scroll: false (scrollWidth 390); date fields 1
+  dates: [32-358 w326 h46]
+
+430px at load: card 16-414; dates inside card: true; side-by-side gap: 12px; h-scroll: false (scrollWidth 430)
+  dates: [32-209 w177 h46 font 16px value ""] [221-398 w177 h46 font 16px value ""]
+  tiers: light [32-211 h62, label lines 1] midsize* [219-398 h62, label lines 1] large [32-398 h38, label lines 1]
+430px round trip, dates set: dates inside card: true; side-by-side gap: 12px; h-scroll: false (scrollWidth 430); values 2027-01-15, 2027-01-18
+430px one way: dates inside card: true; side-by-side gap: stacked/single; h-scroll: false (scrollWidth 430); date fields 1
+  dates: [32-398 w366 h46]
+
+## From 640 px up: main vs branch, element boxes (left,top-in-form,WxH)
+chromium 640: IDENTICAL
+  main   light:48,56,173x78 midsize:233,56,173x78 large:419,56,173x78 date:48,378,266x48 date:326,378,266x48 submit:48,438,544x48
+  branch light:48,56,173x78 midsize:233,56,173x78 large:419,56,173x78 date:48,378,266x48 date:326,378,266x48 submit:48,438,544x48
+chromium 768: IDENTICAL
+  main   light:48,56,216x62 midsize:276,56,216x62 large:504,56,216x62 date:48,362,330x48 date:390,362,330x48 submit:48,422,672x48
+  branch light:48,56,216x62 midsize:276,56,216x62 large:504,56,216x62 date:48,362,330x48 date:390,362,330x48 submit:48,422,672x48
+chromium 1024: IDENTICAL
+  main   light:56,56,296x62 midsize:364,56,296x62 large:672,56,296x62 date:459,158,160x48 date:631,158,160x48 submit:803,158,165x48
+  branch light:56,56,296x62 midsize:364,56,296x62 large:672,56,296x62 date:459,158,160x48 date:631,158,160x48 submit:803,158,165x48
+chromium 1280: IDENTICAL
+  main   light:120,56,339x62 midsize:471,56,339x62 large:821,56,339x62 date:651,158,160x48 date:823,158,160x48 submit:995,158,165x48
+  branch light:120,56,339x62 midsize:471,56,339x62 large:821,56,339x62 date:651,158,160x48 date:823,158,160x48 submit:995,158,165x48
+webkit 640: IDENTICAL
+  main   light:48,56,173x78 midsize:233,56,173x78 large:419,56,173x78 text:48,378,266x46 text:326,378,266x46 submit:48,436,544x48
+  branch light:48,56,173x78 midsize:233,56,173x78 large:419,56,173x78 text:48,378,266x46 text:326,378,266x46 submit:48,436,544x48
+webkit 768: IDENTICAL
+  main   light:48,56,216x62 midsize:276,56,216x62 large:504,56,216x62 text:48,362,330x46 text:390,362,330x46 submit:48,420,672x48
+  branch light:48,56,216x62 midsize:276,56,216x62 large:504,56,216x62 text:48,362,330x46 text:390,362,330x46 submit:48,420,672x48
+webkit 1024: IDENTICAL
+  main   light:56,56,296x62 midsize:364,56,296x62 large:672,56,296x62 text:459,158,160x46 text:631,158,160x46 submit:803,158,165x48
+  branch light:56,56,296x62 midsize:364,56,296x62 large:672,56,296x62 text:459,158,160x46 text:631,158,160x46 submit:803,158,165x48
+webkit 1280: IDENTICAL
+  main   light:120,56,339x62 midsize:471,56,339x62 large:821,56,339x62 text:651,158,160x46 text:823,158,160x46 submit:995,158,165x48
+  branch light:120,56,339x62 midsize:471,56,339x62 large:821,56,339x62 text:651,158,160x46 text:823,158,160x46 submit:995,158,165x48
+option (a) 320: captured
+option (a) 375: captured
+option (a) 390: captured
+option (a) 430: captured
