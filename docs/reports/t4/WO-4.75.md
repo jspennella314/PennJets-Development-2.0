@@ -6,21 +6,18 @@ commit: d9951a3
 tested_against: "d9951a3: npx eslint . exit 0; npx vitest run 35 files, 464 passed (airportSearch.cases.json run for both jet sizes; the 3,346-code test); npm run build exit 0, 44 of 44 routes. Playwright WebKit 26.6 (iPhone 13) at 390 and Chromium with 4x CPU slowing on the built page; the order of 2026-12-17 up to the 1:45 PM section"
 model: claude-opus-5-5
 date: 2026-12-17
-status: built and pushed; one item open: the real request from the local copy (1:44 PM) was not sent (below); speed under 16 ms is not met on this machine, for main either (below)
+status: built and pushed; the one real request is Joseph's to send; speed under 16 ms not met on this machine, for main either; three decisions from the lead to come
 ---
 
 # WO-4.75 report: the /charter airport search
 
-## Open: the one real request (1:44 PM)
+## The one real request (1:44 PM): Joseph sends it
 
-The order asks for one request from my local copy with a typed From and a
-chosen To, for the lead to read in PennForce. My script for it (From typed
-"Zzyzx Ranch", To "New Hampshire" then MHT, name "T4 test WO-4.75
-(delete)", Google aborted) was **stopped by the session's safety check
-before it ran**: nothing was sent. If the lead or Joseph confirms it should
-go, I run it once and add the time here. The component tests below prove
-the payload (typed From goes as typed with `code: null`; the chosen To
-carries its code) without a live lead.
+Not sent by T4, and not to be (Joseph, 2026-12-17). **Joseph sends that one
+request himself** from the copy at http://10.101.7.241:4176/charter: a typed
+From that matches no airport and a chosen To. The lead then reads the lead in
+PennForce. The component tests show what it carries: the typed From goes as
+typed with `code: null`, and the chosen To carries its code.
 
 ## What was built
 
