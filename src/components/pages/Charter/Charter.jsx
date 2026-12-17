@@ -323,10 +323,11 @@ function BookingBar() {
             </div>
           </div>
 
-          <fieldset className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
+          {/* Under 640 px: Light and Midsize side by side, Large on its own slimmer row beneath; from 640 the row of three as before (WO-4.73). */}
+          <fieldset className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
             <legend className="sr-only">Aircraft</legend>
             {TIERS.map((t) => (
-              <label key={t.id} className={`rounded-xl border p-3 ${t.disabled ? "cursor-not-allowed border-gray-200 bg-gray-50 text-gray-400" : `cursor-pointer focus-within:ring-2 focus-within:ring-gray-900 ${tier === t.id ? "border-gray-900 bg-gray-50" : "border-gray-300"}`}`}>
+              <label key={t.id} className={`rounded-xl border ${t.disabled ? "col-span-2 px-3 py-2 sm:col-span-1 sm:p-3" : "p-3"} ${t.disabled ? "cursor-not-allowed border-gray-200 bg-gray-50 text-gray-400" : `cursor-pointer focus-within:ring-2 focus-within:ring-gray-900 ${tier === t.id ? "border-gray-900 bg-gray-50" : "border-gray-300"}`}`}>
                 <input type="radio" name="tier" value={t.id} checked={tier === t.id} disabled={t.disabled} aria-disabled={t.disabled ? "true" : undefined} onChange={() => { if (!t.disabled && SELECTABLE_TIERS.includes(t.id)) setTier(t.id); }} className="sr-only" />
                 <span className="block text-sm font-semibold">{t.label}</span>
                 {t.line && <span className="block text-xs text-gray-600">{t.line}</span>}
@@ -345,15 +346,16 @@ function BookingBar() {
               <span aria-hidden="true">⇅</span>
             </button>
             <AirportField label="To" value={to} onChange={setTo} index={index} tier={tier} onWantData={wantData} quickPicks={false} />
-            <div className={type === "round_trip" ? "grid grid-cols-2 gap-3 lg:contents" : "lg:contents"}>
-              <label className={labelClass}>
+            {/* Stacked under 400 px, side by side from 400 (WO-4.73): iOS date fields need the room. */}
+            <div className={type === "round_trip" ? "grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 lg:contents" : "lg:contents"}>
+              <label className={`${labelClass} min-w-0`}>
                 Depart
-                <input required type="date" min={todayIso()} value={depart} onChange={(e) => setDepart(e.target.value)} className={inputClass} />
+                <input required type="date" min={todayIso()} value={depart} data-empty={depart ? "false" : "true"} onChange={(e) => setDepart(e.target.value)} className={`${inputClass} pj-date`} />
               </label>
               {type === "round_trip" ? (
-                <label className={labelClass}>
+                <label className={`${labelClass} min-w-0`}>
                   Return
-                  <input required type="date" min={depart || todayIso()} value={ret} onChange={(e) => setRet(e.target.value)} className={inputClass} />
+                  <input required type="date" min={depart || todayIso()} value={ret} data-empty={ret ? "false" : "true"} onChange={(e) => setRet(e.target.value)} className={`${inputClass} pj-date`} />
                 </label>
               ) : <div className="hidden lg:block" aria-hidden="true" />}
             </div>
