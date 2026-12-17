@@ -10,6 +10,12 @@
 //   no Penny markup and makes no call for her.
 // - Not added when the page opens on /charter.
 // - If the script fails to load, it is removed and nothing else happens.
+// - Fetched without credentials (crossOrigin = "anonymous"): PennForce's
+//   responses carry auth.js Set-Cookie headers, and pennforce.pennjets.com is
+//   same-site with the site, so a plain <script src> would store them in the
+//   visitor's browser. Without credentials the browser stores none.
+//   widget.js answers Access-Control-Allow-Origin: *, so it still loads.
+//   (The lead, WO-4.72, 2026-12-16 5:50 PM ET.)
 
 export const PENNY_DEFAULT_SRC = 'https://www.pennforce.pennjets.com/api/public/penny/widget.js';
 
@@ -29,6 +35,7 @@ export function addPenny(win, doc, cfg) {
   if (isCharterPath(win.location.pathname)) return false;
   if (doc.querySelector('script[data-penny]')) return false;
   const s = doc.createElement('script');
+  s.crossOrigin = 'anonymous';
   s.src = cfg.src;
   s.async = true;
   s.setAttribute('data-penny', '');

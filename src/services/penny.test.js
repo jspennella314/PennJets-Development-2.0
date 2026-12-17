@@ -60,6 +60,11 @@ describe('addPenny', () => {
     expect(s.getAttribute('data-webhook')).toBe('hook-test');
   });
 
+  it('fetches the script without credentials, so no PennForce cookie is stored', () => {
+    addPenny(fakeWin('/'), document, ON);
+    expect(scripts()[0].crossOrigin).toBe('anonymous');
+  });
+
   it('adds nothing on /charter, when off, without a webhook, or during the prerender', () => {
     for (const p of ['/charter', '/charter/', '/charter.html']) expect(addPenny(fakeWin(p), document, ON)).toBe(false);
     expect(addPenny(fakeWin('/'), document, { ...ON, on: false })).toBe(false);
