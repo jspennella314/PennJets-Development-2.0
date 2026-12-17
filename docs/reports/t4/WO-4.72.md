@@ -33,6 +33,13 @@ response (`widget.js`, three `chat` posts) carried **no Set-Cookie**; no
 request carried a Cookie header. Storage on every step: no localStorage on
 any origin, no sessionStorage, `document.cookie` empty, no IndexedDB.
 
+**The copy for Joseph's test, on this laptop:** **http://localhost:4173/**
+(built from `ea10b5e`, Penny on, loaded through the test-only proxy that
+sends PennForce the site's Origin; `/charter` is the merged WO-4.70/4.73
+page). Served from 2026-12-17 after this report; not rebuilt or restarted
+until the lead writes that Joseph's test is over. A request sent from it, by
+`/charter` or by Penny's form, is a real lead.
+
 **Item 3 passes: the cookie policy does not change.** The `crossOrigin`
 line stays. Captures: `wo472-after384-chromium-1280-three-turns.png`,
 `wo472-after384-webkit-390-three-turns.png`.
