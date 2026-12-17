@@ -76,7 +76,7 @@ function useAirportIndex() {
 // matches nothing (WO-4.75; the words are Joseph's, used exactly).
 // The international line is the page's existing one, also used below.
 const INTERNATIONAL_LINE = "Have an international request? Reach out directly.";
-const ALASKA_HAWAII_LINE = "Flying to Alaska or Hawaii? Reach out directly.";
+const ALASKA_HAWAII_LINE = "Alaska or Hawaii? Reach out directly.";
 const NO_AIRPORT_LINE = "No airport found. Try the airport name, its code or the nearest city. We'll still send what you typed.";
 const OUTSIDE_LINE = { foreign: INTERNATIONAL_LINE, alaskaHawaii: ALASKA_HAWAII_LINE };
 

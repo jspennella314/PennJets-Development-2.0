@@ -421,6 +421,69 @@
    "none": true,
    "line": "none",
    "why": "the empty-state message; the request still sends what was typed"
+  },
+  {
+   "q": "Air Force",
+   "codes": [],
+   "none": true,
+   "line": "none",
+   "why": "military word: never typo-corrected (Joseph, 2:32 PM)"
+  },
+  {
+   "q": "Navy",
+   "codes": [],
+   "none": true,
+   "line": "none",
+   "why": "military word"
+  },
+  {
+   "q": "Army",
+   "codes": [],
+   "none": true,
+   "line": "none",
+   "why": "military word"
+  },
+  {
+   "q": "Marine",
+   "codes": [
+    "MNM",
+    "76G"
+   ],
+   "first": "MNM",
+   "why": "military word, never typo-corrected. The order expects no airports \"as on the live page\"; the live page (36009e8) gives MNM Menominee-Marinette and 76G Marine City, civil, by exact match: kept as live, reported to the lead",
+   "at36009e8": {
+    "light": [
+     "MNM",
+     "76G"
+    ],
+    "midsize": [
+     "MNM",
+     "76G"
+    ]
+   }
+  },
+  {
+   "q": "PA",
+   "codes": [
+    "PHL",
+    "PIT"
+   ],
+   "why": "a state code beats places that only start with the letters (Joseph, 2:32 PM)"
+  },
+  {
+   "q": "MA",
+   "codes": [
+    "BOS"
+   ],
+   "first": "BOS",
+   "why": "state code: Massachusetts, not Manhattan"
+  },
+  {
+   "q": "LA",
+   "codes": [
+    "LAX"
+   ],
+   "why": "LA is an also of Los Angeles: the place wins, Louisiana follows"
   }
  ]
 }

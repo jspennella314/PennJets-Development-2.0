@@ -57,6 +57,9 @@ export const STATE_ABBRS = STATES.map((s) => s.abbr);
 // Alaska and Hawaii are outside the picker: their abbreviations alone list
 // no airports (the page shows Joseph's Alaska and Hawaii line instead).
 const OUTSIDE_ABBRS = new Set(['ak', 'hi']);
+// Military words are never typo-corrected (Joseph, 2026-12-17): "Air Force"
+// must not become "Air Forge". The words of build.py's military pattern.
+const MILITARY_WORDS = new Set(['force', 'forces', 'navy', 'naval', 'army', 'marine', 'marines', 'corps', 'guard', 'military', 'reserve', 'airbase']);
 
 // The file as it ships, made ready to search once.
 export function prepareAirports(doc) {
@@ -129,9 +132,14 @@ function preparedPlaces(places) {
 }
 
 // The places whose name or `also` entry starts with what was typed.
-function matchingPlaces(places, q) {
+// A two-letter state code is the state unless it is a place's exact name or
+// `also` entry ("LA"); a place that merely starts with the letters ("PA",
+// Palm Beach) does not win it (Joseph, 2026-12-17).
+function matchingPlaces(places, q, exactOnly = false) {
   if (!q) return [];
-  return preparedPlaces(places).filter((p) => p.names.some((n) => n.startsWith(q))).map((p) => p.place);
+  return preparedPlaces(places)
+    .filter((p) => p.names.some((n) => (exactOnly ? n === q : n.startsWith(q))))
+    .map((p) => p.place);
 }
 
 // Damerau (optimal string alignment) distance, or limit + 1 once past it.
@@ -273,7 +281,8 @@ export function searchAirports(index, query, { tier = 'midsize', places = null, 
   const fitFirst = (arr) => [...arr.filter((a) => meetsTier(a, tier)), ...arr.filter((a) => !meetsTier(a, tier))];
 
   // 1. Place names, in Joseph's order, labelled with the place.
-  const hitPlaces = matchingPlaces(places, q);
+  const stateCode = rawWords.length === 1 && raw.length === 2 && STATE_BY_ABBR.has(raw);
+  const hitPlaces = matchingPlaces(places, q, stateCode);
   for (const p of hitPlaces) {
     for (const c of p.airports || []) add(index.byCode.get(c), { match: 'place', place: p.name });
   }
@@ -330,7 +339,7 @@ function typoSearch(index, places, rawWords, words, tier, add, limit) {
   const pw = preparedPlaces(places);
   const alts = new Map();
   for (const w of words) {
-    const lim = typoLimit(w);
+    const lim = MILITARY_WORDS.has(w) ? 0 : typoLimit(w);
     if (!lim) continue;
     // Only a word that matched nothing exactly.
     if (index.list.some((a) => a.text.includes(w)) || pw.some((p) => p.words.some((x) => x.startsWith(w)))) continue;

@@ -129,9 +129,10 @@ describe('searchAirports: the brief\'s lines', () => {
       const r = codes(q, { limit: 50 });
       expect(r.filter((c) => removed.includes(c)), q).toEqual([]);
     }
-    // "force" matches no word exactly, so rule 4 reads it as "forge" (WO-4.75):
-    // Gatlinburg-Pigeon Forge, a civil field. Still no military field.
-    expect(codes('Air Force')).toEqual(['GKT']);
+    // Military words are never typo-corrected (Joseph, 2026-12-17): "force"
+    // does not become "forge", "corps" not "corpus".
+    expect(codes('Air Force')).toEqual([]);
+    expect(codes('Corps')).toEqual([]);
     expect(codes('Navy')).toEqual([]);
     expect(codes('Dover')).not.toContain('DOV');
     expect(codes('Yuma')).not.toContain('NYL');

@@ -379,7 +379,7 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     await type(to, 'Bahamas');
     const links = [...el.querySelectorAll('[role="status"] a')].map((a) => [a.textContent, a.getAttribute('href')]);
     expect(links).toEqual([
-      ['Flying to Alaska or Hawaii? Reach out directly.', '/contact'],
+      ['Alaska or Hawaii? Reach out directly.', '/contact'],
       ['Have an international request? Reach out directly.', '/contact'],
     ]);
     expect(el.textContent).not.toContain('No airport found');
@@ -392,6 +392,50 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     expect(p.message).toContain('To: Bahamas');
     expect(p.trip.from).toEqual({ code: null, text: 'Anchorage' });
     expect(p.trip.to).toEqual({ code: null, text: 'Bahamas' });
+  });
+
+  it('WO-4.75 finding: Manchester clicked from a "New Hampshire" search reaches the request as MHT', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const from = combo(el, 'From');
+    const to = combo(el, 'To');
+    await focus(from);
+    await type(from, 'Zzyzx Ranch');
+    await focus(to);
+    await type(to, 'New Hampshire');
+    const mht = options(el, to).find((o) => o.textContent.startsWith('MHT'));
+    expect(mht).toBeTruthy();
+    await act(async () => {
+      mht.dispatchEvent(new window.MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+      mht.dispatchEvent(new window.MouseEvent('mouseup', { bubbles: true, cancelable: true }));
+      mht.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
+    });
+    expect(to.value).toBe('MHT · Manchester-Boston Regional Airport');
+    await type(dates(el)[0], '2027-02-12');
+    await type(dates(el)[1], '2027-02-15');
+    await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+    await stepTwoSubmit(el);
+    const [p] = posts;
+    expect(p.message).toContain('From: Zzyzx Ranch');
+    expect(p.message).toContain('To: MHT (Manchester, NH)');
+    expect(p.trip.to.code).toBe('MHT');
+  });
+
+  it('WO-4.75 finding: "New Hampshire" left unpicked (Enter with nothing highlighted) is sent as typed, code null', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    await pick(el, 'From', 'TEB');
+    const to = combo(el, 'To');
+    await focus(to);
+    await type(to, 'New Hampshire');
+    expect(options(el, to).length).toBeGreaterThan(0);
+    await key(to, 'Enter');
+    expect(to.value).toBe('New Hampshire');
+    await type(dates(el)[0], '2027-02-12');
+    await type(dates(el)[1], '2027-02-15');
+    await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+    await stepTwoSubmit(el);
+    const [p] = posts;
+    expect(p.message).toContain('To: New Hampshire');
+    expect(p.trip.to).toEqual({ code: null, text: 'New Hampshire' });
   });
 
   it('WO-4.75: Nassau lists the Long Island airports, with the international line under them in the open list', async () => {

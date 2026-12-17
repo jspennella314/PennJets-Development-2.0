@@ -9,7 +9,7 @@ Joseph's files. The search (`src/services/airportSearch.js`) and the loader
 | `places.json` | Joseph's place names ("Hamptons" → JPX, FOK) and his `suggest` list (an airport → the alternates he prefers to the nearest by distance, e.g. MTP → FOK). His words only. Joseph's 54 places, built from `docs/data/airports/place-names-starter-list.csv` (`place` → `name`, `also_matches` split on `;` → `also`, `airports_in_order` split on `>` → `airports`); `suggest` holds Joseph's one entry, MTP → FOK (2026-12-16, 4:30 PM). |
 | `build.py` | Joseph's build script, as supplied 2026-12-16 (sha256 `3ee49f8c…89df`), with the `z` key added (WO-4.75; sha256 `8d3c07863c3d1de007c6dc5c8c1febdfc0e8cd434d89d4565597bfc41752a495`). The rules and lists live here. |
 | `states.json` | The lower 48 and DC: abbreviation and full name, for state searches (WO-4.75 rule 1). Alaska and Hawaii are not in it. |
-| `foreign-places.json` | Places outside the lower 48 (WO-4.75): `foreign` shows the page's existing international line, `alaskaHawaii` Joseph's "Flying to Alaska or Hawaii? Reach out directly." T4's starter draft; the list is Joseph's to correct. |
+| `foreign-places.json` | Places outside the lower 48 (WO-4.75): `foreign` shows the page's existing international line, `alaskaHawaii` Joseph's "Alaska or Hawaii? Reach out directly." T4's starter draft; the list is Joseph's to correct. |
 
 The four CSVs the build also writes (every row with its decision, and the
 military and private fields for review) are under `docs/data/airports/`,
