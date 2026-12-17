@@ -394,6 +394,18 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     expect(p.trip.to).toEqual({ code: null, text: 'Bahamas' });
   });
 
+  it('WO-4.75: Nassau lists the Long Island airports, with the international line under them in the open list', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const from = combo(el, 'From');
+    await focus(from);
+    await type(from, 'Nassau');
+    expect(options(el, from).map((o) => o.textContent.slice(0, 3))).toEqual(['FRG', 'ISP', 'FOK']);
+    const popup = el.querySelector(`#${CSS.escape(from.getAttribute('aria-controls'))}`).parentElement;
+    expect(popup.hidden).toBe(false);
+    expect(popup.querySelector('[role="status"] a').textContent).toBe('Have an international request? Reach out directly.');
+    expect(el.textContent).not.toContain('No airport found');
+  });
+
   it('WO-4.75: no message while the airport file has not arrived', async () => {
     airports.loaded = false;
     const el = await render(() => ok(200, { success: true }));

@@ -150,12 +150,18 @@ function AirportField({ label, value, onChange, index, tier, onWantData, quickPi
         onKeyDown={onKeyDown}
         className={inputClass}
       />
+      {/* The list, and under it while it is open the outside-the-lower-48
+          line (it would sit under the open list otherwise). WO-4.75. */}
+      <div
+        hidden={!expanded}
+        className="absolute left-0 right-0 z-30 mt-1 overflow-hidden rounded-xl border border-gray-200 bg-white text-left text-gray-900 shadow-lg"
+      >
       <ul
         id={listId}
         role="listbox"
         aria-label={label}
         hidden={!expanded}
-        className="absolute left-0 right-0 z-30 mt-1 max-h-80 overflow-auto rounded-xl border border-gray-200 bg-white py-1 text-left text-gray-900 shadow-lg"
+        className="max-h-80 overflow-auto py-1"
       >
         {expanded && results.map((r, i) => (
           <li
@@ -179,7 +185,14 @@ function AirportField({ label, value, onChange, index, tier, onWantData, quickPi
           </li>
         ))}
       </ul>
-      {outside && (
+      {expanded && outside && (
+        // mousedown kept off the input's blur, so the link's click lands.
+        <p role="status" onMouseDown={(e) => e.preventDefault()} className="border-t border-gray-100 px-3 py-2 text-sm text-gray-700">
+          <Link to="/contact" className="underline decoration-gray-400 hover:text-gray-900">{OUTSIDE_LINE[outside]}</Link>
+        </p>
+      )}
+      </div>
+      {!expanded && outside && (
         <p role="status" className="mt-1 text-sm text-gray-700">
           <Link to="/contact" className="underline decoration-gray-400 hover:text-gray-900">{OUTSIDE_LINE[outside]}</Link>
         </p>
