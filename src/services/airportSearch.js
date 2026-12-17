@@ -135,43 +135,67 @@ function matchingPlaces(places, q) {
 }
 
 // Damerau (optimal string alignment) distance, or limit + 1 once past it.
+// Three reused rows: no allocation per comparison (it runs over thousands of
+// dictionary words on a phone).
+let rowA = new Int32Array(64);
+let rowB = new Int32Array(64);
+let rowC = new Int32Array(64);
 export function editDistance(a, b, limit) {
   if (Math.abs(a.length - b.length) > limit) return limit + 1;
-  let prev2 = null;
-  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  const n = b.length;
+  if (n + 1 > rowA.length) { rowA = new Int32Array(n + 1); rowB = new Int32Array(n + 1); rowC = new Int32Array(n + 1); }
+  let prev2 = rowA;
+  let prev = rowB;
+  let cur = rowC;
+  for (let j = 0; j <= n; j++) prev[j] = j;
   for (let i = 1; i <= a.length; i++) {
-    const cur = [i];
+    cur[0] = i;
     let rowMin = i;
-    for (let j = 1; j <= b.length; j++) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
-      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
-      cur.push(v);
+    const ai = a.charCodeAt(i - 1);
+    for (let j = 1; j <= n; j++) {
+      const bj = b.charCodeAt(j - 1);
+      let v = prev[j - 1] + (ai === bj ? 0 : 1);
+      if (prev[j] + 1 < v) v = prev[j] + 1;
+      if (cur[j - 1] + 1 < v) v = cur[j - 1] + 1;
+      if (i > 1 && j > 1 && ai === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === bj && prev2[j - 2] + 1 < v) v = prev2[j - 2] + 1;
+      cur[j] = v;
       if (v < rowMin) rowMin = v;
     }
     if (rowMin > limit) return limit + 1;
-    prev2 = prev;
-    prev = cur;
+    const t = prev2; prev2 = prev; prev = cur; cur = t;
   }
-  return prev[b.length];
+  return prev[n];
+}
+
+// The dictionary by word length, built once per dictionary.
+const bucketCache = new WeakMap();
+function byLength(words) {
+  let m = bucketCache.get(words);
+  if (!m) {
+    m = new Map();
+    for (const w of words) { if (!m.has(w.length)) m.set(w.length, []); m.get(w.length).push(w); }
+    bucketCache.set(words, m);
+  }
+  return m;
+}
+// Every dictionary word within `limit` of w, compared only at lengths in reach.
+function nearWords(w, limit, words, into) {
+  const m = byLength(words);
+  for (let len = w.length - limit; len <= w.length + limit; len++) {
+    for (const d of m.get(len) || []) if (editDistance(w, d, limit) <= limit) into.add(d);
+  }
 }
 const typoLimit = (w) => (w.length >= 8 ? 2 : w.length >= 5 ? 1 : 0);
 
 // Does one typed word match this airport? 0 at a code or the start of a word,
 // 1 inside a word or part of a code, -1 not at all. `alt` is a typo's set of
 // dictionary words it may stand for.
-function wordClass(a, w, alt) {
-  if (alt) return a.words.some((x) => alt.has(x)) ? 0 : -1;
-  const W = w.toUpperCase();
-  if (a.codeList.includes(W)) return 0;
-  const at = a.text.indexOf(w);
-  if (at >= 0) {
-    if (a.text[at - 1] === ' ') return 0;
-    // a later start of a word counts as a start
-    if (a.text.includes(` ${w}`)) return 0;
-    return 1;
-  }
-  return a.codes.includes(W) ? 1 : -1;
+function wordClass(a, t) {
+  if (t.alt) return a.words.some((x) => t.alt.has(x)) ? 0 : -1;
+  if (a.text.includes(t.start)) return 0;
+  if (a.codeList.includes(t.upper)) return 0;
+  if (a.text.includes(t.w)) return 1;
+  return a.codes.includes(t.upper) ? 1 : -1;
 }
 
 // The typed words, with any state word taken out as a filter.
@@ -200,21 +224,31 @@ function interpretations(rawWords, words) {
   return out;
 }
 
-function wordMatches(index, seen, words, state, tier, alts) {
-  const hits = [];
+const hitOrder = (x, y) => x.fit - y.fit || x.start - y.start || x.a.size - y.a.size || y.a.runwayFt - x.a.runwayFt || (x.a.code < y.a.code ? -1 : 1);
+
+// The best `need` airports that every word matches. Only the best few are
+// kept as it goes: a short prefix ("Cal") matches hundreds.
+function wordMatches(index, seen, words, state, tier, alts, need) {
+  const terms = words.map((w) => ({ w, start: ` ${w}`, upper: w.toUpperCase(), alt: alts && alts.get(w) }));
+  const best = [];
   for (const a of index.list) {
     if (seen.has(a.code) || (state && a.state !== state)) continue;
     let worst = 0;
     let ok = true;
-    for (const w of words) {
-      const c = wordClass(a, w, alts && alts.get(w));
+    for (const t of terms) {
+      const c = wordClass(a, t);
       if (c < 0) { ok = false; break; }
       if (c > worst) worst = c;
     }
-    if (ok) hits.push({ a, fit: meetsTier(a, tier) ? 0 : 1, start: worst });
+    if (!ok) continue;
+    const h = { a, fit: meetsTier(a, tier) ? 0 : 1, start: worst };
+    if (best.length >= need && hitOrder(h, best[best.length - 1]) >= 0) continue;
+    let i = best.length;
+    while (i > 0 && hitOrder(h, best[i - 1]) < 0) i--;
+    best.splice(i, 0, h);
+    if (best.length > need) best.pop();
   }
-  hits.sort((x, y) => x.fit - y.fit || x.start - y.start || x.a.size - y.a.size || y.a.runwayFt - x.a.runwayFt || (x.a.code < y.a.code ? -1 : 1));
-  return hits.map((h) => h.a);
+  return best.map((h) => h.a);
 }
 
 const bestFirst = (arr, tier) => [...arr].sort((x, y) =>
@@ -273,27 +307,36 @@ export function searchAirports(index, query, { tier = 'midsize', places = null, 
   if (out.length < limit) {
     for (const it of interpretations(rawWords, words)) {
       if (!it.words.length) continue;
-      const hits = wordMatches(index, seen, it.words, it.state, tier, null);
+      const hits = wordMatches(index, seen, it.words, it.state, tier, null, limit - out.length);
       if (hits.length) { for (const a of hits) add(a, { match: 'text' }); break; }
     }
   }
 
   // 5. Small typos, only when nothing matched exactly.
-  if (!out.length) typoSearch(index, places, rawWords, words, tier, add);
+  if (!out.length) typoSearch(index, places, rawWords, words, tier, add, limit);
   return out;
 }
 
-function typoSearch(index, places, rawWords, words, tier, add) {
+// The place list's words, one list per place list (the typo dictionary's second half).
+const placeWordCache = new WeakMap();
+function placeWords(places, pw) {
+  if (!places) return [];
+  let w = placeWordCache.get(places);
+  if (!w) { w = [...new Set(pw.flatMap((p) => p.words))]; placeWordCache.set(places, w); }
+  return w;
+}
+
+function typoSearch(index, places, rawWords, words, tier, add, limit) {
   const pw = preparedPlaces(places);
   const alts = new Map();
   for (const w of words) {
-    const limit = typoLimit(w);
-    if (!limit) continue;
+    const lim = typoLimit(w);
+    if (!lim) continue;
     // Only a word that matched nothing exactly.
     if (index.list.some((a) => a.text.includes(w)) || pw.some((p) => p.words.some((x) => x.startsWith(w)))) continue;
     const set = new Set();
-    for (const d of index.dict) if (Math.abs(d.length - w.length) <= limit && editDistance(w, d, limit) <= limit) set.add(d);
-    for (const p of pw) for (const d of p.words) if (Math.abs(d.length - w.length) <= limit && editDistance(w, d, limit) <= limit) set.add(d);
+    nearWords(w, lim, index.dict, set);
+    nearWords(w, lim, placeWords(places, pw), set);
     if (set.size) alts.set(w, set);
   }
   if (!alts.size) return;
@@ -305,7 +348,7 @@ function typoSearch(index, places, rawWords, words, tier, add) {
   const seen = new Set();
   for (const it of interpretations(rawWords, words)) {
     if (!it.words.length) continue;
-    const hits = wordMatches(index, seen, it.words, it.state, tier, alts);
+    const hits = wordMatches(index, seen, it.words, it.state, tier, alts, limit);
     if (hits.length) { for (const a of hits) add(a, { match: 'typo' }); break; }
   }
 }
