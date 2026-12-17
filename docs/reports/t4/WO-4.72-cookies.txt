@@ -1,0 +1,78 @@
+WO-4.72 item 3: clean-profile cookie and storage measurement, T4 (claude-opus-5-5), 2026-12-17
+Build: site/wo-4.72-penny 5f15777 with VITE_PENNY=on and the default script address, served AT https://www.pennjets.com by Playwright routing (same-site with PennForce, as live). Only /api/public/penny/* reached PennForce; beacon, webhooks, blog API and other hosts aborted. No lead sent. Cookie values masked to their length.
+
+## Chromium 1280, then the control
+
+=== chromium-1280: clean profile (empty directory) ===
+  [before any page] cookie jar, all domains: 0 cookie(s)
+    storageState origins: none (no localStorage on any origin)
+  loader tag: crossorigin="anonymous" src=https://www.pennforce.pennjets.com/api/public/penny/widget.js
+  [after widget.js loaded, Penny not opened] cookie jar, all domains: 0 cookie(s)
+    storageState origins: none (no localStorage on any origin)
+    www.pennjets.com page: localStorage [] sessionStorage [] document.cookie "" indexedDB []
+  turn "What is PennShare?" -> chat 200
+  turn "Do you arrange charter flights in the US?" -> chat 200
+  turn "Thanks, that is all for now." -> chat 200
+  [after three turns and close] cookie jar, all domains: 0 cookie(s)
+    storageState origins: none (no localStorage on any origin)
+    www.pennjets.com page: localStorage [] sessionStorage [] document.cookie "" indexedDB []
+  PennForce requests:
+    chromium-1280 GET /api/public/penny/widget.js -> 200 | request Cookie header: none | sec-fetch-mode: - | response Set-Cookie: __Host-authjs.csrf-token, __Secure-authjs.callback-url
+    chromium-1280 POST /api/public/penny/chat -> 200 | request Cookie header: none | sec-fetch-mode: - | response Set-Cookie: __Host-authjs.csrf-token, __Secure-authjs.callback-url
+    chromium-1280 POST /api/public/penny/chat -> 200 | request Cookie header: none | sec-fetch-mode: - | response Set-Cookie: __Host-authjs.csrf-token, __Secure-authjs.callback-url
+    chromium-1280 POST /api/public/penny/chat -> 200 | request Cookie header: none | sec-fetch-mode: - | response Set-Cookie: __Host-authjs.csrf-token, __Secure-authjs.callback-url
+  aborted (never left the machine): 4
+  --- control (chromium-1280): a plain <script src> for widget.js, no crossorigin, on /charter ---
+  [control after plain script load] cookie jar, all domains: 2 cookie(s)
+    www.pennforce.pennjets.com __Host-authjs.csrf-token = <131 chars> (sameSite Lax, secure true)
+    www.pennforce.pennjets.com __Secure-authjs.callback-url = <40 chars> (sameSite Lax, secure true)
+    storageState origins: none (no localStorage on any origin)
+    www.pennjets.com page: localStorage [] sessionStorage [] document.cookie "" indexedDB []
+    chromium-1280-control GET /api/public/penny/widget.js -> 200 | request Cookie header: none | sec-fetch-mode: - | response Set-Cookie: __Host-authjs.csrf-token, __Secure-authjs.callback-url
+
+RESULT [{"name":"chromium-1280","after":0,"control":2}]
+
+## WebKit (Playwright 26.6, Windows), iPhone 13 profile, then the control
+
+=== webkit-iphone-390: clean profile (empty directory) ===
+  [before any page] cookie jar, all domains: 0 cookie(s)
+    storageState origins: none (no localStorage on any origin)
+  loader tag: crossorigin="anonymous" src=https://www.pennforce.pennjets.com/api/public/penny/widget.js
+  [after widget.js loaded, Penny not opened] cookie jar, all domains: 2 cookie(s)
+    www.pennforce.pennjets.com __Host-authjs.csrf-token = <131 chars> (sameSite None, secure true)
+    www.pennforce.pennjets.com __Secure-authjs.callback-url = <40 chars> (sameSite None, secure true)
+    storageState origins: none (no localStorage on any origin)
+    www.pennjets.com page: localStorage [] sessionStorage [] document.cookie "" indexedDB []
+  turn "What is PennShare?" -> chat 200
+  turn "Do you arrange charter flights in the US?" -> chat 200
+  turn "Thanks, that is all for now." -> chat 200
+  [after three turns and close] cookie jar, all domains: 2 cookie(s)
+    www.pennforce.pennjets.com __Host-authjs.csrf-token = <131 chars> (sameSite None, secure true)
+    www.pennforce.pennjets.com __Secure-authjs.callback-url = <40 chars> (sameSite None, secure true)
+    storageState origins: none (no localStorage on any origin)
+    www.pennjets.com page: localStorage [] sessionStorage [] document.cookie "" indexedDB []
+  PennForce requests:
+    webkit-iphone-390 GET /api/public/penny/widget.js -> 200 | request Cookie header: none | sec-fetch-mode: cors | response Set-Cookie: __Host-authjs.csrf-token, __Secure-authjs.callback-url
+    webkit-iphone-390 POST /api/public/penny/chat -> 200 | request Cookie header: none | sec-fetch-mode: cors | response Set-Cookie: none
+    webkit-iphone-390 POST /api/public/penny/chat -> 200 | request Cookie header: none | sec-fetch-mode: cors | response Set-Cookie: none
+    webkit-iphone-390 POST /api/public/penny/chat -> 200 | request Cookie header: none | sec-fetch-mode: cors | response Set-Cookie: none
+  aborted (never left the machine): 4
+  --- control (webkit-iphone-390): a plain <script src> for widget.js, no crossorigin, on /charter ---
+  [control after plain script load] cookie jar, all domains: 2 cookie(s)
+    www.pennforce.pennjets.com __Host-authjs.csrf-token = <131 chars> (sameSite None, secure true)
+    www.pennforce.pennjets.com __Secure-authjs.callback-url = <40 chars> (sameSite None, secure true)
+    storageState origins: none (no localStorage on any origin)
+    www.pennjets.com page: localStorage [] sessionStorage [] document.cookie "" indexedDB []
+    webkit-iphone-390-control GET /api/public/penny/widget.js -> 200 | request Cookie header: none | sec-fetch-mode: no-cors | response Set-Cookie: __Host-authjs.csrf-token, __Secure-authjs.callback-url
+
+RESULT [{"name":"webkit-iphone-390","after":2,"control":2}]
+
+## Probe: which loading methods store the two cookies (clean profile each, blank page at https://www.pennjets.com)
+webkit fetch-omit: 2 cookie(s) __Host-authjs.csrf-token, __Secure-authjs.callback-url
+webkit fetch-same-origin: 2 cookie(s) __Host-authjs.csrf-token, __Secure-authjs.callback-url
+webkit script-anonymous: 2 cookie(s) __Host-authjs.csrf-token, __Secure-authjs.callback-url
+webkit script-plain: 2 cookie(s) __Host-authjs.csrf-token, __Secure-authjs.callback-url
+chromium fetch-omit: 0 cookie(s) 
+chromium fetch-same-origin: 0 cookie(s) 
+chromium script-anonymous: 0 cookie(s) 
+chromium script-plain: 2 cookie(s) __Host-authjs.csrf-token, __Secure-authjs.callback-url

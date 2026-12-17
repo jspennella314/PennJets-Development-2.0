@@ -1,15 +1,114 @@
 ---
 wo: WO-4.72
 terminal: T4
-branch: site/wo-4.72-penny (from site main 21f9e44)
-commit: 2c4c4cf
-tested_against: "2c4c4cf: npx vitest run 34 files, 387 passed; npm run lint exit 0. A test-only local merge of site/wo-4.70-charter (8533451) and this branch (never pushed), built with VITE_PENNY=on and VITE_PENNY_SRC=/api/public/penny/widget.js: 37 files, 456 passed; build exit 0, 44 of 44 routes. Served by vite preview :4173 with a test-only proxy config (not committed). Playwright Chromium at 390x844 (mobile) and 1280x900; every request off localhost aborted; Penny's script once through the real proxy (PennForce: 404, CRM not live) and once stubbed"
+branch: site/wo-4.72-penny (from site main 21f9e44; site main 36009e8 merged in 3da75d6)
+commit: 5f15777
+tested_against: "5f15777: npx eslint . exit 0; npx vitest run 37 files, 460 passed; build with VITE_PENNY=on exit 0, 44 of 44 routes. Clean-profile cookie measurement in Playwright Chromium and Playwright WebKit 26.6 (iPhone 13), the build served at https://www.pennjets.com by routing, PennForce production for /api/public/penny/* only (earlier evidence below: 2c4c4cf)"
 model: claude-opus-5-5
-date: 2026-12-16
-status: built and pushed; Penny is NOT live on PennForce (widget.js 404 at 4:34 PM), so her button, the 390 clearance and the three-turn storage check wait for "CRM live"; one stop-and-report finding (item 3, cookies from PennForce's 404)
+date: 2026-12-17
+status: up to date with main; crossOrigin fix in; STOP AND REPORT on item 3: jar empty in Chromium, two auth.js cookies in Playwright WebKit (every loading method, fetch with credentials omit included); real Safari not measured; Penny must not go on until the lead decides
 ---
 
 # WO-4.72 report: Penny's loading line and the privacy policy's section
+
+## 2026-12-17: up to date with main, the cookie fix, the clean-profile measurement (read first)
+
+**Model:** claude-opus-5-5. **Branch head before this report:** `5f15777`.
+
+### What changed
+
+| Commit | What |
+|---|---|
+| `3da75d6` | Merge of site `main` `36009e8` (/charter). One conflict: the `LAST_UPDATED` comment in `privacyPolicy.js`; main's WO-4.67 lines kept, both sides read 16 December 2026. A merge, not a rebase: this branch is pushed, and a rebase needs a force push, which this terminal does not do. |
+| `50fe830` | The loading line sets `crossOrigin = "anonymous"` before `src` (the lead, 5:50 PM). One new test. |
+| `5f15777` | `CLAUDE.md`: the logo rule in the CRM's wording (5:35 PM): in the site header; Penny's window does not carry it. |
+
+`/charter` source and data: 0 lines of difference from `36009e8`, and
+`36009e8`'s tree is identical to `e56cf9f`, the build the lead audited.
+
+### Item 3, measured: empty in Chromium; NOT empty in Playwright's WebKit
+
+Method: the built branch (`VITE_PENNY=on`, the default script address
+`https://www.pennforce.pennjets.com/...`) served **at
+`https://www.pennjets.com`** by Playwright routing, so PennForce is
+same-site with the page exactly as live (not the same-origin proxy).
+Only `/api/public/penny/*` reached PennForce; the beacon, webhooks,
+blog API and every other host were aborted. A brand-new profile
+directory each run; open her, three turns (real chat, 200 each), close;
+then the jar for every domain and the storage. A control run in a second
+clean profile adds a plain `<script src>` without `crossorigin`. Full
+logs: `WO-4.72-cookies.txt`.
+
+| Engine | After `widget.js` loads | After 3 turns and close | Control: plain `<script src>` |
+|---|---|---|---|
+| Chromium 1280 | **0 cookies** | **0 cookies** | 2 (`__Host-authjs.csrf-token`, `__Secure-authjs.callback-url`) |
+| WebKit 26.6 (Playwright, Windows), iPhone 13 | **2 cookies** | **2 cookies** | 2 |
+
+Storage, both engines, every step: no localStorage on any origin, no
+sessionStorage, `document.cookie` empty, no IndexedDB on
+`www.pennjets.com`. Penny's script reads none of them.
+
+A probe (end of `WO-4.72-cookies.txt`) loads `widget.js` four ways in
+fresh profiles. Chromium stores the two cookies only from a plain
+`<script src>`. Playwright's Windows WebKit stores them **every** way,
+including `fetch(url, {credentials: "omit"})`, which the Fetch standard
+says must store none. So the WebKit result most likely comes from that
+port's own network layer, not from real Safari. **But real iPhone Safari
+is not measured**, and no site-side loading method changes the WebKit
+result.
+
+**Per the order ("Empty, or she does not go on"), this is a stop and
+report.** The site-side fix is in and works in Chromium. The fix that
+holds in every browser is the CRM-side one: the middleware leaves
+`/api/public/*` without auth cookies (the lead's, after launch). Until
+the lead decides, merging this PR turns Penny on (`VITE_PENNY: 'on'` in
+`deploy.yml`). Setting it to anything else keeps the policy section and
+the loader in the build with Penny off; that is one value, if the lead
+wants it.
+
+### The rest of the evidence (the same live-like build; `WO-4.72-pages.txt`)
+
+At 1280 (Chromium), 390 (Chromium, mobile) and 390 (WebKit, iPhone 13):
+
+- Home, `/buy`, a Market Note (`/blog/why-we-publish-market-notes`):
+  one script tag, the button visible, no horizontal scroll. It clears
+  the sticky Call bar: the pill's bottom is 29 px above the bar's top at
+  every width (1280: 709 vs 738; 390 WebKit: 573 vs 602; 390 Chromium:
+  753 vs 782). The banner is at the top of the page, far from the pill.
+  The Call bar's link is still `tel:+12012412749`; its code is
+  untouched.
+- `/charter` opened directly: 0 script tags, 0 requests for Penny.
+- `/charter` reached in-page from home (no reload): the tag stays from
+  home, and the button is hidden (the script's own rule).
+- Captures: `wo472-1280-home.png`, `wo472-390-home.png`,
+  `wo472-390-webkit-home.png`, `wo472-1280-charter-direct.png`,
+  `wo472-390-webkit-charter-in-page.png`, and Penny after three turns,
+  `wo472-chromium-1280-penny-three-turns.png` and
+  `wo472-webkit-iphone-390-penny-three-turns.png`.
+- First load of the home page, against the build of `e56cf9f`
+  (= main): `index.html` 25,565 B both; CSS 45,412 B both; the entry JS
+  385,658 → 387,847 B (+2,189 B raw, +900 B gzip: the loader and the
+  privacy section's text). Not unchanged. `widget.js` (19.5 kB) is not
+  part of the first load: it is added after `load`, when the browser is
+  idle.
+- Prerendered HTML: no Penny markup in any of the 50 HTML files.
+
+### Checks
+
+`npx eslint .` exit 0. `npx vitest run`: 37 files, **460 passed**. Build
+with Penny on: exit 0, 44 of 44 routes (one earlier attempt timed out on
+two routes while the machine was short of memory; re-run clean).
+
+### The phone-test copy
+
+Rebuilt from this branch (it now contains /charter, so no test merge),
+`VITE_PENNY=on`, `VITE_PENNY_SRC=/api/public/penny/widget.js`, served on
+**http://10.101.7.241:4173/** (this computer's address changed) with
+the test-only proxy config. The config now also drops PennForce's
+`Set-Cookie` on the proxied answers (checked: `widget.js` 200, no
+Set-Cookie). This copy proves nothing about cookies: it is same-origin
+by design. A request from it, by `/charter` or Penny's form, is a real
+lead: only Joseph sends one.
 
 ## Update, 5:26 PM ET: the route is up, and still sets the cookies
 
