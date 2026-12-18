@@ -95,6 +95,16 @@ export const SECTIONS = [
       'We use it to answer your request. Meta also holds what you entered under its own privacy policy. You can ask us to delete our copy at any time, as described below.',
     ],
   },
+  // WO-4.72: Penny. Title and paragraph are Joseph's, approved 2026-12-16
+  // (12:30 PM); do not reword. After the two form sections, so the
+  // Facebook and Instagram forms stay directly after the site's forms.
+  {
+    id: 'penny',
+    title: 'When you chat with Penny, our AI assistant',
+    body: [
+      'Penny is an AI assistant on this site. What you type to her is sent to Anthropic, the company whose AI model writes her replies, through our CRM. We do not keep a conversation unless you send a request from it. If you do, the conversation is saved with your request as a lead in our CRM, the same as a form on this site. Penny cannot quote prices or confirm availability, and she can make mistakes.',
+    ],
+  },
   {
     id: 'newsletter',
     title: 'When you subscribe to the newsletter',
@@ -135,6 +145,8 @@ export const SECTIONS = [
       'Resend, which delivers our email.',
       'Pushover, which sends the broker\'s phone a notification when a new lead arrives. The notification carries your name and email address.',
       'Make, which carries a Facebook or Instagram form to our CRM.',
+      // WO-4.72. An item may be { text, link: { href, label } }: the text, then the link.
+      { text: 'Anthropic, whose AI model writes Penny\'s replies from what you type to her. Its terms: ', link: { href: 'https://www.anthropic.com/legal/commercial-terms', label: 'Anthropic\'s commercial terms' } },
       'The social platforms we publish posts to, for the posts themselves.',
     ],
     after: [

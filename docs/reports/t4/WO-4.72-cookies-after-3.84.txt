@@ -1,0 +1,65 @@
+WO-4.72 item 3 re-measured after WO-3.84 live, T4 (claude-opus-5-5), 2026-12-17
+Build: site/wo-4.72-penny ea10b5e (site main 3791165 merged) with VITE_PENNY=on and the default script address, served AT https://www.pennjets.com by Playwright routing (same-site with PennForce, as live). Only /api/public/penny/* reached PennForce. No lead sent. Fresh profile directory each run.
+
+
+=== chromium-1280: clean profile (empty directory) ===
+  [before any page] cookie jar, all domains: 0 cookie(s)
+    storageState origins: none (no localStorage on any origin)
+  loader tag: crossorigin="anonymous" src=https://www.pennforce.pennjets.com/api/public/penny/widget.js
+  [after widget.js loaded, Penny not opened] cookie jar, all domains: 0 cookie(s)
+    storageState origins: none (no localStorage on any origin)
+    www.pennjets.com page: localStorage [] sessionStorage [] document.cookie "" indexedDB []
+  turn "What is PennShare?" -> chat 200
+  turn "Do you arrange charter flights in the US?" -> chat 200
+  turn "Thanks, that is all for now." -> chat 200
+  [after three turns and close] cookie jar, all domains: 0 cookie(s)
+    storageState origins: none (no localStorage on any origin)
+    www.pennjets.com page: localStorage [] sessionStorage [] document.cookie "" indexedDB []
+  PennForce requests:
+    chromium-1280 GET /api/public/penny/widget.js -> 200 | request Cookie header: none | sec-fetch-mode: - | response Set-Cookie: none
+    chromium-1280 POST /api/public/penny/chat -> 200 | request Cookie header: none | sec-fetch-mode: - | response Set-Cookie: none
+    chromium-1280 POST /api/public/penny/chat -> 200 | request Cookie header: none | sec-fetch-mode: - | response Set-Cookie: none
+    chromium-1280 POST /api/public/penny/chat -> 200 | request Cookie header: none | sec-fetch-mode: - | response Set-Cookie: none
+  aborted (never left the machine): 4
+  --- control (chromium-1280): a plain <script src> for widget.js, no crossorigin, on /charter ---
+  [control after plain script load] cookie jar, all domains: 0 cookie(s)
+    storageState origins: none (no localStorage on any origin)
+    www.pennjets.com page: localStorage [] sessionStorage [] document.cookie "" indexedDB []
+    chromium-1280-control GET /api/public/penny/widget.js -> 200 | request Cookie header: none | sec-fetch-mode: - | response Set-Cookie: none
+
+=== webkit-iphone-390: clean profile (empty directory) ===
+  [before any page] cookie jar, all domains: 0 cookie(s)
+    storageState origins: none (no localStorage on any origin)
+  loader tag: crossorigin="anonymous" src=https://www.pennforce.pennjets.com/api/public/penny/widget.js
+  [after widget.js loaded, Penny not opened] cookie jar, all domains: 0 cookie(s)
+    storageState origins: none (no localStorage on any origin)
+    www.pennjets.com page: localStorage [] sessionStorage [] document.cookie "" indexedDB []
+  turn "What is PennShare?" -> chat 200
+  turn "Do you arrange charter flights in the US?" -> chat 200
+  turn "Thanks, that is all for now." -> chat 200
+  [after three turns and close] cookie jar, all domains: 0 cookie(s)
+    storageState origins: none (no localStorage on any origin)
+    www.pennjets.com page: localStorage [] sessionStorage [] document.cookie "" indexedDB []
+  PennForce requests:
+    webkit-iphone-390 GET /api/public/penny/widget.js -> 200 | request Cookie header: none | sec-fetch-mode: cors | response Set-Cookie: none
+    webkit-iphone-390 POST /api/public/penny/chat -> 200 | request Cookie header: none | sec-fetch-mode: cors | response Set-Cookie: none
+    webkit-iphone-390 POST /api/public/penny/chat -> 200 | request Cookie header: none | sec-fetch-mode: cors | response Set-Cookie: none
+    webkit-iphone-390 POST /api/public/penny/chat -> 200 | request Cookie header: none | sec-fetch-mode: cors | response Set-Cookie: none
+  aborted (never left the machine): 4
+  --- control (webkit-iphone-390): a plain <script src> for widget.js, no crossorigin, on /charter ---
+  [control after plain script load] cookie jar, all domains: 0 cookie(s)
+    storageState origins: none (no localStorage on any origin)
+    www.pennjets.com page: localStorage [] sessionStorage [] document.cookie "" indexedDB []
+    webkit-iphone-390-control GET /api/public/penny/widget.js -> 200 | request Cookie header: none | sec-fetch-mode: no-cors | response Set-Cookie: none
+
+RESULT [{"name":"chromium-1280","after":0,"control":0},{"name":"webkit-iphone-390","after":0,"control":0}]
+
+## Every way she loads: clean profile each, blank page at https://www.pennjets.com
+webkit fetch-omit: 0 cookie(s) 
+webkit fetch-same-origin: 0 cookie(s) 
+webkit script-anonymous: 0 cookie(s) 
+webkit script-plain: 0 cookie(s) 
+chromium fetch-omit: 0 cookie(s) 
+chromium fetch-same-origin: 0 cookie(s) 
+chromium script-anonymous: 0 cookie(s) 
+chromium script-plain: 0 cookie(s) 

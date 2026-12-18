@@ -1,0 +1,21 @@
+
+=== 1280 ===
+  /: script tags 1, button visible true, pill {"top":657,"bottom":709,"left":1113,"right":1264}, clears the Call bar (pill bottom 709 <= bar top 738), h-scroll false, tel tel:+12012412749
+  /buy: script tags 1, button visible true, pill {"top":657,"bottom":709,"left":1113,"right":1264}, clears the Call bar (pill bottom 709 <= bar top 738), h-scroll false, tel tel:+12012412749
+  /blog/why-we-publish-market-notes: script tags 1, button visible true, pill {"top":657,"bottom":709,"left":1113,"right":1264}, clears the Call bar (pill bottom 709 <= bar top 738), h-scroll false, tel tel:+12012412749
+  /charter opened directly: script tags 0, button visible false, Penny requests 0
+  /charter reached in-page (no reload: true): script tags 1, button visible false
+
+=== 390-webkit ===
+  /: script tags 1, button visible true, pill {"top":521,"bottom":573,"left":223,"right":374}, clears the Call bar (pill bottom 573 <= bar top 602), h-scroll false, tel tel:+12012412749
+  /buy: script tags 1, button visible true, pill {"top":521,"bottom":573,"left":223,"right":374}, clears the Call bar (pill bottom 573 <= bar top 602), h-scroll false, tel tel:+12012412749
+  /blog/why-we-publish-market-notes: script tags 1, button visible true, pill {"top":521,"bottom":573,"left":223,"right":374}, clears the Call bar (pill bottom 573 <= bar top 602), h-scroll false, tel tel:+12012412749
+  /charter opened directly: script tags 0, button visible false, Penny requests 0
+  /charter reached in-page (no reload: true): script tags 1, button visible false
+
+=== 390 ===
+  /: script tags 1, button visible true, pill {"top":701,"bottom":753,"left":223,"right":374}, clears the Call bar (pill bottom 753 <= bar top 782), h-scroll false, tel tel:+12012412749
+  /buy: script tags 1, button visible true, pill {"top":701,"bottom":753,"left":223,"right":374}, clears the Call bar (pill bottom 753 <= bar top 782), h-scroll false, tel tel:+12012412749
+  /blog/why-we-publish-market-notes: script tags 1, button visible true, pill {"top":701,"bottom":753,"left":223,"right":374}, clears the Call bar (pill bottom 753 <= bar top 782), h-scroll false, tel tel:+12012412749
+  /charter opened directly: script tags 0, button visible false, Penny requests 0
+  /charter reached in-page (no reload: true): script tags 1, button visible false

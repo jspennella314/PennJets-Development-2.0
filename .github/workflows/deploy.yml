@@ -92,6 +92,10 @@ jobs:
       run: npm run build
       env:
         VITE_CRM_API_URL: https://www.pennforce.pennjets.com
+        # Penny, the AI assistant (WO-4.72): 'on' loads her script after the
+        # page loads; any other value removes her. VITE_PENNY_SRC is unset, so
+        # the script comes from PennForce's default address.
+        VITE_PENNY: 'on'
         VITE_CONTACT_WEBHOOK_ID: cmi7ljjn50001vsesrk6f58p6
         VITE_WEBHOOK_JOE_PENNELLA: cmi7ljjow0003vsesltpym6s3
 

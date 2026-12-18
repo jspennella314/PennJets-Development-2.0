@@ -12,10 +12,16 @@ Penn Jets is a **private aviation sales and consulting** business: sole ownershi
 
 ## The Penn Jets signature logo always appears (Joseph, 2026-12-16)
 
-The Penn Jets signature cursive logo always appears. The site header,
-with the real logo file it uses today (`public/images/pennjets-logo-192.png`),
-stays on every page, new pages included. Never redraw it, recolor it or
-substitute a typeface.
+Standing brand rule, every terminal, both repositories. **The user
+interface may change, but the Penn Jets signature cursive logo always
+appears in the site header**, on every page, the new `/charter`
+included. Use the real logo file already in the site repository
+(`public/images/pennjets-logo-192.png`, the header's). **Never redraw
+it, recolor it or substitute a typeface.** A design that leaves the logo
+out of the site header, or shows the name in another face in its place,
+is not built: report it. **Penny's window does not carry the logo**
+(Joseph, 2026-12-16, 5:30 PM ET; it did for a few hours that day): her
+header reads "Penny" and "Penn Jets' AI assistant" only.
 
 ## Ownership
 
