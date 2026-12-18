@@ -118,27 +118,31 @@ describe('the header and menu (WO-4.49)', () => {
   });
 
   // Services left the menu with its page (WO-4.53); Buy and Sell left with
-  // theirs (WO-4.76 B): seven rows, six on desktop.
-  it('the drawer lists the seven rows in Joseph\'s order, Aircraft, Services, Buy and Sell out, Contact once', async () => {
+  // theirs, and Home and Contact left the links (WO-4.76 B, Joseph): five
+  // links, then the "Contact Us" button.
+  it('the drawer lists the five links in Joseph\'s order, then the Contact Us button', async () => {
     const el = await render('/');
     await act(async () => { el.querySelector('header .lg\\:hidden button').click(); });
     const rows = [...el.querySelectorAll('[data-mobile-menu] a')];
     expect(rows.map((a) => a.textContent.trim())).toEqual(
-      ['Home', 'Charter', 'PennShare', 'Consulting', 'About', 'Market Notes', 'Contact']
+      ['Charter', 'PennShare', 'Consulting', 'About', 'Market Notes', 'Contact Us']
     );
     expect(rows.map((a) => a.getAttribute('href'))).toEqual(
-      ['/', '/charter', '/pennshare', '/consulting', '/about', '/blog', '/contact']
+      ['/charter', '/pennshare', '/consulting', '/about', '/blog', '/contact']
     );
-    for (const a of rows) expect(a.className).toMatch(/min-h-\[44px\]/);
-    expect(el.querySelector('[data-mobile-menu] button')).toBeNull();
+    for (const a of rows.slice(0, -1)) expect(a.className).toMatch(/min-h-\[44px\]/);
+    expect(rows.at(-1).querySelector('button').className).toMatch(/min-h-\[44px\]/);
+    expect(el.querySelector('[data-mobile-menu] a[href="/"]')).toBeNull();
   });
 
-  it('the desktop list is the same six, with Contact as the button', async () => {
+  it('the desktop list is the same five, with Contact as the button and no Home link', async () => {
     const el = await render('/');
     const desktop = [...el.querySelectorAll('header .hidden.lg\\:flex')][0];
     expect([...desktop.querySelectorAll('a')].map((a) => a.textContent.trim())).toEqual(
-      ['Home', 'Charter', 'PennShare', 'Consulting', 'About', 'Market Notes']
+      ['Charter', 'PennShare', 'Consulting', 'About', 'Market Notes']
     );
+    expect(desktop.querySelector('a[href="/"]')).toBeNull();
+    expect(el.querySelector('header a[href="/"] img[alt="Penn Jets"]')).not.toBeNull();
     expect(el.querySelector('a[href="/services"]')).toBeNull();
     expect(el.querySelector('a[href="/buy"]')).toBeNull();
     expect(el.querySelector('a[href="/sell"]')).toBeNull();

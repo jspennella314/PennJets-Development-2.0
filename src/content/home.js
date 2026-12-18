@@ -6,6 +6,10 @@
 // approved 2026-10-21; the Charter note is Joseph's approved
 // sentence, verbatim, moved from the hero. WO-4.52.
 
+// The heading over the tiles (Joseph, 2026-12-18, WO-4.76 B). It replaced
+// "Buy, sell, or charter with someone who shows you the numbers."
+export const HOME_HEADING = 'Charter with someone who shows you the numbers.';
+
 export const TILES = [
   { to: '/charter', title: 'Charter', text: "Tell us the trip, and we'll compare vetted operators and show you the quotes." },
 ];

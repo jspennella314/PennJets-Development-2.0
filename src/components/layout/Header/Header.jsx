@@ -49,15 +49,15 @@ const setChromeVar = (name, px) => {
 
 // Joseph's order of 2026-10-20 (Round 7). Aircraft is out of the menu until a
 // listing exists; /aircraft/:id redirects to /consulting (App.jsx). WO-4.49;
-// Buy and Sell removed, WO-4.76 B.
+// Buy and Sell removed, WO-4.76 B. Home and Contact out of the links too
+// (Joseph, 2026-12-18): the logo goes home, and Contact is the "Contact Us"
+// button (on desktop beside the number, on phones the drawer's last row).
 const navigation = [
-  { name: 'Home', href: '/' },
   { name: 'Charter', href: '/charter' },
   { name: 'PennShare', href: '/pennshare' },
   { name: 'Consulting', href: '/consulting' },
   { name: 'About', href: '/about' },
   { name: 'Market Notes', href: '/blog' },
-  { name: 'Contact', href: '/contact' },
 ];
 
 const Header = () => {
@@ -198,9 +198,9 @@ const Header = () => {
           </Link>
 
           {/* Desktop Navigation: the same list as the drawer. Contact is the
-              button at the end rather than a second link to the same page. */}
+              button at the end. */}
           <div className="hidden lg:flex items-center space-x-3 xl:space-x-6">
-            {navigation.filter((item) => item.href !== '/contact').map((item) => (
+            {navigation.map((item) => (
               <Link
                 key={item.name}
                 to={item.href}
@@ -257,7 +257,8 @@ const Header = () => {
           </div>
         </div>
 
-        {/* Mobile Navigation: every row a 44 px target; Contact is the last row. */}
+        {/* Mobile Navigation: every row a 44 px target; the "Contact Us"
+            button is the last row, as on desktop. */}
         {isMobileMenuOpen && (
           <div className="lg:hidden" data-mobile-menu>
             <div className="px-2 pt-2 pb-3 space-y-1 bg-white rounded-lg shadow-lg mt-2">
@@ -275,6 +276,15 @@ const Header = () => {
                   {item.name}
                 </Link>
               ))}
+              <Link
+                to="/contact"
+                className="block pt-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <Button variant="primary" size="md" className="w-full min-h-[44px]">
+                  Contact Us
+                </Button>
+              </Link>
             </div>
           </div>
         )}

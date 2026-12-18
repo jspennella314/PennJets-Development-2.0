@@ -60,7 +60,7 @@ describe('the tiles', () => {
     const el = await render();
     const section = el.querySelector('section[aria-labelledby="paths"]');
     // The heading stays as it reads (the order: report it, do not reword it).
-    expect(section.querySelector('h2').textContent.trim()).toBe('Buy, sell, or charter with someone who shows you the numbers.');
+    expect(section.querySelector('h2').textContent.trim()).toBe('Charter with someone who shows you the numbers.');
     const links = [...section.querySelectorAll('[data-home-tiles] > li > a')];
     expect(links.map((a) => a.getAttribute('href'))).toEqual(['/charter']);
     expect(links[0].textContent).toContain(TILES[0].title);

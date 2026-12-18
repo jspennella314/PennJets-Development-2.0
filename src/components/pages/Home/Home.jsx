@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate } from 'react-router-dom';
 import LatestNote from './LatestNote';
 import FeaturedListing from './FeaturedListing';
-import { TILES, CHARTER_NOTE } from '../../../content/home';
+import { HOME_HEADING, TILES, CHARTER_NOTE } from '../../../content/home';
 
 // The page, Joseph's spec of 2026-10-21 (WO-4.52): hero (slogan, one line,
 // one button) -> Buy / Sell / Charter tiles -> the newest Market Note -> a
@@ -29,7 +29,7 @@ const Home = () => {
   return (
     <>
       <Helmet>
-        <meta name="keywords" content="private aviation, aircraft brokerage, aviation consulting, charter broker, Premier 1A" />
+        <meta name="keywords" content="private aviation, aircraft brokerage, aviation consulting, charter broker" />
 
         {/* Schema.org structured data for better SEO */}
         <script type="application/ld+json">
@@ -142,7 +142,7 @@ const Home = () => {
       <section aria-labelledby="paths" className="py-12 sm:py-16">
         <Container>
           <h2 id="paths" className="max-w-3xl text-2xl font-semibold">
-            Buy, sell, or charter with someone who shows you the numbers.
+            {HOME_HEADING}
           </h2>
           <ul className="mt-8 grid max-w-md grid-cols-1 gap-y-2" data-home-tiles>
             {TILES.map((t) => (

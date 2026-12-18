@@ -9,11 +9,11 @@ import { OFF_MARKET_TYPES, LEAD_LINE, inquiryHref } from '../../../content/recen
 //   1. Inventory: the CRM's LISTED aircraft, under its own "Inventory"
 //      heading, the same component and fetch as before. It renders nothing
 //      while the inventory is empty, in flight, or failed.
-//   2. The five representative types that left the home page: the same WebP
-//      cutouts, no price, no badge, each card a link to the Buy form (the
-//      Premier 1A to the charter form, as on the home page).
+//   2. The representative types that left the home page (four since
+//      WO-4.76 B): the same WebP cutouts, no price, no badge, each card a
+//      link to the Consulting form.
 //
-// The page is reached from the home page and the footer; the menu keeps no
+// The page is reached from the footer ("See recent inquiries"); the menu keeps no
 // Aircraft item (Round 7 decision 2, WO-4.49). /aircraft/:id redirects to
 // /consulting (Buy removed, WO-4.76 B).
 // The filters and the price ceiling of "Aircraft for Sale" (WO-4.43) went
@@ -72,9 +72,12 @@ const AircraftListing = () => (
     {/* Real listings first, under their own heading; nothing while empty. */}
     <Inventory />
 
+    {/* Four cards since the Premier 1A came off (WO-4.76 B): one column on
+        phones, two by two from 640 px, so no card sits alone on a row (four
+        across wrapped the button text at 1280). Was three from 1024 px. */}
     <section aria-label="Recent inquiries" className="mt-10">
       <div className="mx-auto w-full max-w-6xl px-6">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {OFF_MARKET_TYPES.map((t) => (
             <InquiryCard key={t.id} t={t} />
           ))}
