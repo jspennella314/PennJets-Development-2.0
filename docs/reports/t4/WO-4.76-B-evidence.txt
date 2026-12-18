@@ -15,3 +15,31 @@ PennShare buttons: Contact Us | Get Started Today | View Available Shares | View
 1280: the sentence's top at 212px of a 900px window (visible without scrolling: true)
 
 dist: buy.html and sell.html are the redirect stubs (refresh 0 to /consulting, noindex); no dist/buy/ or dist/sell/ page; sitemap.xml: 42 URLs, none /buy or /sell; no built HTML page links to /buy or /sell; the bundle names /buy and /sell only as the two redirect routes.
+390 home: heading "Buy, sell, or charter with someone who shows you the numbers." (a link: false); tiles 1 at 24-366 in a list 24-366; h-scroll false
+390 consulting under the heading: "Buying or selling an aircraft? Penn Jets works with you from the first search or valuation through closing." / "Tell us the mission and the budget, and we'll find the aircraft that fits both." / "We price your aircraft against the current market and run the sale through closing." / "Ownership analysis, fleet planning and pre-purchase strategy, for individuals, corporations, and family offices. Tell us what you need help with."
+1280 home: heading "Buy, sell, or charter with someone who shows you the numbers." (a link: false); tiles 1 at 88-536 in a list 88-536; h-scroll false
+1280 consulting under the heading: "Buying or selling an aircraft? Penn Jets works with you from the first search or valuation through closing." / "Tell us the mission and the budget, and we'll find the aircraft that fits both." / "We price your aircraft against the current market and run the sale through closing." / "Ownership analysis, fleet planning and pre-purchase strategy, for individuals, corporations, and family offices. Tell us what you need help with."
+PennShare, top to bottom (between the header and the footer):
+  h1: PennShareSmart Ownership Solutions
+  p: Experience private aviation through intelligent fractional ownership. Share the costs, not the convenience. Aircraft flown and maintained by licensed Part 135 operators.
+  button: Get Started Today
+  button: Talk to us about PennShare
+  h2: Why Choose PennShare?
+  p: Intelligent fractional ownership that delivers all the benefits of private aviation with optimized economics.
+  h3: Cost-Effective
+  p: Share the acquisition and operating costs while enjoying the benefits of private aviation.
+  h3: Flown by Part 135 Operators
+  p: A licensed Part 135 operator flies and maintains the aircraft. Penn Jets structures the share and stays your point of contact.
+  h3: Scheduled Access
+  p: Defined annual hours and booking priority under the share agreement.
+  h3: Flexible Exit
+  p: Clear buy-sell agreements and structured exit strategies protect your investment.
+  h2: Inquire About PennShare
+  p: Take the first step toward intelligent aircraft ownership.
+  span: Full Name *
+  span: Email Address *
+  span: Phone Number
+  span: Interest Level
+  span: Additional Comments
+  span: I consent to being contacted by Penn Jets regarding fractional ownership opportunities. *
+  button: Send Inquiry

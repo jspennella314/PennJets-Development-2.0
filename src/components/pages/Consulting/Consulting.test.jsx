@@ -48,10 +48,13 @@ afterEach(async () => {
 });
 
 describe('Consulting (WO-4.76 B)', () => {
-  it('shows Joseph\'s sentence right under the heading', async () => {
+  it('shows Joseph\'s sentence right under the heading, then the two former tile sentences word for word', async () => {
     const el = await render('/consulting');
     const h1 = el.querySelector('h1');
-    expect(h1.nextElementSibling.textContent).toBe('Buying or selling an aircraft? Penn Jets works with you from the first search or valuation through closing.');
+    const p1 = h1.nextElementSibling;
+    expect(p1.textContent).toBe('Buying or selling an aircraft? Penn Jets works with you from the first search or valuation through closing.');
+    expect(p1.nextElementSibling.textContent).toBe("Tell us the mission and the budget, and we'll find the aircraft that fits both.");
+    expect(p1.nextElementSibling.nextElementSibling.textContent).toBe('We price your aircraft against the current market and run the sale through closing.');
   });
 
   it('?model= starts the request with "Aircraft of interest", and the lead carries it', async () => {

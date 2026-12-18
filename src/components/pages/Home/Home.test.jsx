@@ -56,26 +56,21 @@ describe('the hero', () => {
 });
 
 describe('the tiles', () => {
-  it('the heading, then Buy, Sell and Charter, each tile a link, the Part 135 line under Charter', async () => {
+  it('the heading, then the Charter tile alone (Buy and Sell off, WO-4.76 B), a link, the Part 135 line under it', async () => {
     const el = await render();
     const section = el.querySelector('section[aria-labelledby="paths"]');
+    // The heading stays as it reads (the order: report it, do not reword it).
     expect(section.querySelector('h2').textContent.trim()).toBe('Buy, sell, or charter with someone who shows you the numbers.');
     const links = [...section.querySelectorAll('[data-home-tiles] > li > a')];
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/consulting', '/consulting', '/charter']); // Buy and Sell tiles go to Consulting (WO-4.76 B)
-    links.forEach((a, i) => {
-      expect(a.textContent).toContain(TILES[i].title);
-      expect(a.textContent).toContain(TILES[i].text);
-      expect(a.className).toContain('min-h-[44px]');
-    });
-    expect(links[2].parentElement.querySelector('p').textContent).toBe(CHARTER_NOTE);
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/charter']);
+    expect(links[0].textContent).toContain(TILES[0].title);
+    expect(links[0].className).toContain('min-h-[44px]');
+    expect(links[0].parentElement.querySelector('p').textContent).toBe(CHARTER_NOTE);
     // The approved wording, pinned (Joseph, 2026-10-21; row 9 reworded).
-    expect(links.map((l) => l.querySelector('span.mt-2').textContent)).toEqual([
-      "Tell us the mission and the budget, and we'll find the aircraft that fits both.",
-      'We price your aircraft against the current market and run the sale through closing.',
-      "Tell us the trip, and we'll compare vetted operators and show you the quotes.",
-    ]);
-    expect(links[0].parentElement.querySelector('p')).toBeNull();
-    expect(links[1].parentElement.querySelector('p')).toBeNull();
+    expect(links[0].querySelector('span.mt-2').textContent).toBe("Tell us the trip, and we'll compare vetted operators and show you the quotes.");
+    // One column, one tile wide: no empty slots beside it.
+    expect(section.querySelector('[data-home-tiles]').className).not.toMatch(/grid-cols-3/);
+    expect(el.textContent).not.toContain("Tell us the mission and the budget");
   });
 });
 

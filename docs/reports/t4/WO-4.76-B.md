@@ -4,10 +4,111 @@ terminal: T4
 branch: site/wo-4.76b-buy-sell (from site main 3791165)
 model: claude-opus-5-5
 date: 2026-12-18
-status: built and pushed; ready for the lead's audit
+status: built with Joseph's 2:07 AM changes and pushed; served at http://localhost:4177/ for his look; does not merge before he approves PennShare
 ---
 
 # WO-4.76 part B report: the Buy and Sell pages come off
+
+## 2026-12-18: Joseph's changes of 2:07 AM (read first; they override the tables below where they differ)
+
+**The copy for Joseph's look, on this laptop: http://localhost:4177/** (also
+http://10.101.7.241:4177/ on the network). The built branch at this
+report's commit, `vite preview`. **A form sent from it is a real lead.**
+Left up.
+
+**Part B does not merge before Joseph approves PennShare as listed below.**
+
+### 1. The home page's Buy and Sell tiles are off
+
+- `content/home.js` holds the Charter tile alone; the list is one column,
+  one tile wide (`max-w-md`), so nothing sits empty beside it: 342 px wide
+  at 390, 448 px at 1280, no horizontal scroll. Captures:
+  `wo476b-390-home-tiles.png`, `wo476b-1280-home-tiles.png`.
+- The heading above it reads, unchanged: **"Buy, sell, or charter with
+  someone who shows you the numbers."** It is a plain heading (`h2`),
+  **not a link**; it links nowhere. Not reworded, as ordered; with Buy and
+  Sell gone from the home page it now names two things the section does not
+  offer. Joseph's.
+- **The two tile sentences are on Consulting, word for word, under
+  Joseph's sentence**, each its own constant:
+  1. "Buying or selling an aircraft? Penn Jets works with you from the
+     first search or valuation through closing."
+  2. "Tell us the mission and the budget, and we'll find the aircraft
+     that fits both."
+  3. "We price your aircraft against the current market and run the sale
+     through closing."
+  Then the page's own paragraph as before. Penny's fact sheet lines 8 and
+  9 still find the last two on the site, exactly. Captures:
+  `wo476b-390-consulting.png`, `wo476b-1280-consulting.png`.
+
+### 2. PennShare: one button, no Premier 1A
+
+- "View Available Shares", "View Aircraft Details" and "View Complete
+  Details" are gone; **one button, "Talk to us about PennShare", to
+  `/consulting`**, where "View Available Shares" stood in the hero, beside
+  "Get Started Today" (to `/contact`, unchanged).
+- **The Premier 1A is off the page:** the hero's "Current Share Offering"
+  card (Aircraft: 2006 Beechcraft Premier 1A; Share Available: 1/4
+  Ownership; Pricing: On request; Annual Hours: 100 Hours; and its "View
+  Aircraft Details" button) and the whole aircraft section (the picture,
+  the heading "2006 Beechcraft Premier 1A", its paragraph, the four figures
+  1,460 nm / 6 passengers / 456 kts / 41K ft, the interior picture, "View
+  Complete Details"). No new copy in their place; the hero is one column
+  now (at 1280 its right half is empty, where the card stood).
+- **The fourth `navigate('/buy')`** the lead counted (`:247`) was the
+  **interior picture**: a clickable image (alt "Premier 1A Interior
+  Details") that opened /buy, then /consulting in this branch's first
+  cut. It came off with the aircraft.
+
+**Everything left on PennShare, top to bottom (for Joseph to approve):**
+
+1. Badge: "FRACTIONAL OWNERSHIP"
+2. Heading: "PennShare" / "Smart Ownership Solutions"
+3. "Experience private aviation through intelligent fractional ownership.
+   Share the costs, not the convenience. Aircraft flown and maintained by
+   licensed Part 135 operators."
+4. Buttons: "Get Started Today" (to /contact), "Talk to us about PennShare" (to /consulting)
+5. "Why Choose PennShare?" / "Intelligent fractional ownership that
+   delivers all the benefits of private aviation with optimized economics."
+6. Four cards: "Cost-Effective" (Share the acquisition and operating costs
+   while enjoying the benefits of private aviation.); "Flown by Part 135
+   Operators" (A licensed Part 135 operator flies and maintains the
+   aircraft. Penn Jets structures the share and stays your point of
+   contact.); "Scheduled Access" (Defined annual hours and booking priority
+   under the share agreement.); "Flexible Exit" (Clear buy-sell agreements
+   and structured exit strategies protect your investment.)
+7. "Inquire About PennShare" / "Take the first step toward intelligent
+   aircraft ownership."
+8. The form: Full Name *, Email Address *, Phone Number, Interest Level
+   (Select option; 1/4 Share Interest; 1/2 Share Interest; Full Ownership;
+   General Information), Additional Comments, the consent line "I consent
+   to being contacted by Penn Jets regarding fractional ownership
+   opportunities. *", "Send Inquiry" (sends `service: fractional`,
+   unchanged).
+
+Captures: `wo476b-390-pennshare.png`, `wo476b-1280-pennshare.png` (whole
+page; the sticky Call bar shows mid-page in a full-page capture).
+
+### 3. What still names the Premier 1A after part B (WO-4.74)
+
+- `content/recentInquiries.js:11`: the Premier 1A card on Recent
+  Inquiries (`/aircraft`), linking to /charter; built page `aircraft.html`.
+- `Home.jsx:32`: the home page's meta keywords ("…, Premier 1A"); built
+  page `index.html`.
+- `AircraftListing.jsx:14`: a code comment.
+- Images: `/images/aircraft/premier-1a.webp` (the Recent Inquiries card)
+  is used; **no longer used by any page**: `/images/PENNSHARE/PREMIER-1A.jpg`,
+  `/images/PREMIER-1A-FEATURED.jpg`, `/images/premier-1a-cabin.jpg`,
+  `/images/premier-1a-exterior.jpg`, `/images/premier-1a-seating.jpg`.
+  Listed for Joseph, not deleted.
+
+### Checks after the change
+
+`npx eslint .` exit 0; `npx vitest run` 37 files, **459 passed** (new
+`PennShare.test.jsx`: no Premier 1A, one button to Consulting; the home
+tile and Consulting tests updated); build exit 0, 42 of 42 routes.
+
+## The first cut (2026-12-18, before 2:07 AM), still standing except as above
 
 Built from the order as it stood at 1:12 AM (Joseph's Consulting sentence on
 it); re-read on `main` before starting.
