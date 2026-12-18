@@ -4,11 +4,11 @@
 // (WebP, one per type). Moved from the home page's Off-Market section to
 // /aircraft, "Recent Inquiries" (Joseph, 2026-10-21). WO-4.52.
 //
-// `inquiry: 'charter'` sends that card to the charter form instead of Buy,
-// as it did on the home page.
+// `inquiry: 'charter'` would send a card to the charter form instead of
+// Consulting. No card uses it since the Premier 1A came off (WO-4.76 B,
+// Joseph, 2026-12-18); the four left go to Consulting.
 export const OFF_MARKET_TYPES = [
   { id: 'falcon-900',  model: 'Falcon 900',   category: 'Large cabin', seats: 12, rangeNm: 4000, image: '/images/aircraft/falcon-900.webp' },
-  { id: 'premier-1a',  model: 'Premier 1A',   category: 'Light jet',   seats: 6,  rangeNm: 1400, image: '/images/aircraft/premier-1a.webp', inquiry: 'charter' },
   { id: 'hawker-800xp', model: 'Hawker 800XP', category: 'Midsize',    seats: 8,  rangeNm: 2500, image: '/images/aircraft/hawker-800xp.webp' },
   { id: 'hawker-400xp', model: 'Hawker 400XP', category: 'Light jet',  seats: 7,  rangeNm: 1500, image: '/images/aircraft/hawker-400xp.webp' },
   { id: 'citation-ii', model: 'Citation II',  category: 'Light jet',   seats: 7,  rangeNm: 1700, image: '/images/aircraft/citation-ii.webp' },
@@ -20,4 +20,4 @@ export const LEAD_LINE =
 
 export const inquiryHref = (t) => (t.inquiry === 'charter'
   ? `/charter?model=${encodeURIComponent(t.model)}#quote`
-  : `/buy?model=${encodeURIComponent(t.model)}`);
+  : `/consulting?model=${encodeURIComponent(t.model)}`);

@@ -1,0 +1,45 @@
+WO-4.76 part A evidence, T4 (claude-opus-5-5), 2026-12-18. Before: site main's build (header unchanged since); after: site/wo-4.76a-logo. Playwright Chromium; every request off localhost aborted.
+The file's drawing is x 16-175, y 64-132 of 192 (160 x 69 px), measured from the PNG.
+
+before 390 home: header 64px, row 64px, logo box 48x48 at top 44, drawn 40x17 (y 60-77), link rows 1, gap to next item 270px, h-scroll false
+before 390 charter: header 64px, row 64px, logo box 48x48 at top 8, drawn 40x17 (y 24-41), link rows 1, gap to next item 270px, h-scroll false
+before 390 note: header 64px, row 64px, logo box 48x48 at top 8, drawn 40x17 (y 24-41), link rows 1, gap to next item 270px, h-scroll false
+before 1024 home: header 80px, row 80px, logo box 64x64 at top 48, drawn 53x23 (y 69-92), link rows 2, gap to next item 81px, h-scroll false
+before 1024 charter: header 80px, row 80px, logo box 64x64 at top 8, drawn 53x23 (y 29-52), link rows 2, gap to next item 81px, h-scroll false
+before 1024 note: header 80px, row 80px, logo box 64x64 at top 8, drawn 53x23 (y 29-52), link rows 2, gap to next item 81px, h-scroll false
+before 1280 home: header 80px, row 80px, logo box 64x64 at top 48, drawn 53x23 (y 69-92), link rows 3, gap to next item 135px, h-scroll false
+before 1280 charter: header 80px, row 80px, logo box 64x64 at top 8, drawn 53x23 (y 29-52), link rows 3, gap to next item 135px, h-scroll false
+before 1280 note: header 80px, row 80px, logo box 64x64 at top 8, drawn 53x23 (y 29-52), link rows 3, gap to next item 135px, h-scroll false
+after 390 home: header 64px, row 64px, logo box 80x80 at top 28, drawn 67x29 (y 55-83), link rows 1, gap to next item 241px, h-scroll false
+after 390 charter: header 64px, row 64px, logo box 80x80 at top -8, drawn 67x29 (y 19-47), link rows 1, gap to next item 241px, h-scroll false
+after 390 note: header 64px, row 64px, logo box 80x80 at top -8, drawn 67x29 (y 19-47), link rows 1, gap to next item 241px, h-scroll false
+after 1024 home: header 80px, row 80px, logo box 96x96 at top 32, drawn 80x35 (y 64-99), link rows 2, gap to next item 68px, h-scroll false
+after 1024 charter: header 80px, row 80px, logo box 96x96 at top -8, drawn 80x35 (y 24-59), link rows 2, gap to next item 68px, h-scroll false
+after 1024 note: header 80px, row 80px, logo box 96x96 at top -8, drawn 80x35 (y 24-59), link rows 2, gap to next item 68px, h-scroll false
+after 1280 home: header 80px, row 80px, logo box 96x96 at top 32, drawn 80x35 (y 64-99), link rows 3, gap to next item 122px, h-scroll false
+after 1280 charter: header 80px, row 80px, logo box 96x96 at top -8, drawn 80x35 (y 24-59), link rows 3, gap to next item 122px, h-scroll false
+after 1280 note: header 80px, row 80px, logo box 96x96 at top -8, drawn 80x35 (y 24-59), link rows 3, gap to next item 122px, h-scroll false
+before 1280 ratio 2: logo 64x64 css px = 128 device px for a 192 px file: sharp (no stretch)
+after 1280 ratio 2: logo 96x96 css px = 192 device px for a 192 px file: sharp (no stretch)
+before 1280 ratio 3: logo 64x64 css px = 192 device px for a 192 px file: sharp (no stretch)
+after 1280 ratio 3: logo 96x96 css px = 288 device px for a 192 px file: stretched 1.50x
+before 390 ratio 2: logo 48x48 css px = 96 device px for a 192 px file: sharp (no stretch)
+after 390 ratio 2: logo 80x80 css px = 160 device px for a 192 px file: sharp (no stretch)
+before 390 ratio 3: logo 48x48 css px = 144 device px for a 192 px file: sharp (no stretch)
+after 390 ratio 3: logo 80x80 css px = 240 device px for a 192 px file: stretched 1.25x
+
+## 2026-12-18, the 1024 px file (384 px resize drawn), served from dist on :4178
+(the 'STRETCHED' word in the ratio lines is a fault of the check: with srcset, naturalWidth reports the density-corrected size, not the file's 384 px; the file chosen is 384 px)
+390 home: header 64px, row 64px (y 36-100), logo box 80px, ink y 55-83, file /images/pennjets-logo-384.png, logo bytes fetched [["/images/pennjets-logo-384.png",26046]], h-scroll false
+390 charter: header 64px, row 64px (y 0-64), logo box 80px, ink y 19-47, file /images/pennjets-logo-384.png, logo bytes fetched [["/images/pennjets-logo-384.png",26046]], h-scroll false
+390 note: header 64px, row 64px (y 0-64), logo box 80px, ink y 19-47, file /images/pennjets-logo-384.png, logo bytes fetched [["/images/pennjets-logo-384.png",26046]], h-scroll false
+1024 home: header 80px, row 80px (y 40-120), logo box 96px, ink y 64-99, file /images/pennjets-logo-384.png, logo bytes fetched [["/images/pennjets-logo-384.png",26046]], h-scroll false
+1024 charter: header 80px, row 80px (y 0-80), logo box 96px, ink y 24-59, file /images/pennjets-logo-384.png, logo bytes fetched [["/images/pennjets-logo-384.png",26046]], h-scroll false
+1024 note: header 80px, row 80px (y 0-80), logo box 96px, ink y 24-59, file /images/pennjets-logo-384.png, logo bytes fetched [["/images/pennjets-logo-384.png",26046]], h-scroll false
+1280 home: header 80px, row 80px (y 40-120), logo box 96px, ink y 64-99, file /images/pennjets-logo-384.png, logo bytes fetched [["/images/pennjets-logo-384.png",26046]], h-scroll false
+1280 charter: header 80px, row 80px (y 0-80), logo box 96px, ink y 24-59, file /images/pennjets-logo-384.png, logo bytes fetched [["/images/pennjets-logo-384.png",26046]], h-scroll false
+1280 note: header 80px, row 80px (y 0-80), logo box 96px, ink y 24-59, file /images/pennjets-logo-384.png, logo bytes fetched [["/images/pennjets-logo-384.png",26046]], h-scroll false
+1280 ratio 2: box 96 css px = 192 device px; file chosen pennjets-logo-384.png (96 px): STRETCHED
+1280 ratio 3: box 96 css px = 288 device px; file chosen pennjets-logo-384.png (96 px): STRETCHED
+390 ratio 2: box 80 css px = 160 device px; file chosen pennjets-logo-384.png (80 px): STRETCHED
+390 ratio 3: box 80 css px = 240 device px; file chosen pennjets-logo-384.png (80 px): STRETCHED

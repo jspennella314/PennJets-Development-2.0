@@ -31,10 +31,8 @@ const Footer = () => {
     {
       title: 'Aircraft',
       links: [
-        { name: 'Buy an Aircraft', href: '/buy' },
         // Recent Inquiries, WO-4.52.
         { name: 'See recent inquiries', href: '/aircraft' },
-        { name: 'Sell Your Aircraft', href: '/sell' },
         // Joseph, 2026-10-28: market commentary is the Market Notes; valuation
         // is part of Consulting's ownership analysis. WO-4.53.
         { name: 'Market Analysis', href: '/blog' },

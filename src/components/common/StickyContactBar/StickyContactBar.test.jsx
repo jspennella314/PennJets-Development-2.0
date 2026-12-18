@@ -19,7 +19,7 @@ const act = React.act || TestUtils.act;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 let roots = [];
-async function render(path = '/buy') {
+async function render(path = '/consulting') {
   const el = document.createElement('div');
   document.body.appendChild(el);
   const root = createRoot(el);

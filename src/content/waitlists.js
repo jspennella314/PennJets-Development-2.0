@@ -37,10 +37,11 @@ export const FIELD_LABELS = {
 };
 export const SELECT_PROMPT = 'Select';
 
-// Proposed options (Joseph's to word). What is chosen goes in the message as
+// The options, approved by Joseph (WO-4.76, 2:32 AM); Turboprop added first,
+// smallest first (Joseph, 2026-12-18). What is chosen goes in the message as
 // shown. "Large jet" may be offered here: a question about what they fly.
 export const HOURS_OPTIONS = ['Under 25', '25 to 50', '50 to 100', 'Over 100'];
-export const SIZE_OPTIONS = ['Light jet', 'Midsize jet', 'Large jet'];
+export const SIZE_OPTIONS = ['Turboprop', 'Light jet', 'Midsize jet', 'Large jet'];
 
 // The routes box: PennForce sets no length limit on `message`; this is our
 // own guard (the order, 1:09 AM).

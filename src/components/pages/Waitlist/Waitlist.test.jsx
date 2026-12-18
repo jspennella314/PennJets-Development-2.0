@@ -119,7 +119,7 @@ describe('/membership', () => {
   it('the hours and aircraft size are choices; Light, Midsize and Large are offered', async () => {
     const el = await render(Membership);
     expect([...control(el, 'Hours you fly').options].map((o) => o.textContent)).toEqual(['Select', 'Under 25', '25 to 50', '50 to 100', 'Over 100']);
-    expect([...control(el, 'Aircraft size').options].map((o) => o.textContent)).toEqual(['Select', 'Light jet', 'Midsize jet', 'Large jet']);
+    expect([...control(el, 'Aircraft size').options].map((o) => o.textContent)).toEqual(['Select', 'Turboprop', 'Light jet', 'Midsize jet', 'Large jet']);
     expect(control(el, 'Hours you fly').required).toBe(true);
     expect(control(el, 'Routes you fly').required).toBe(false);
   });

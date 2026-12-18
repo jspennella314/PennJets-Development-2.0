@@ -16,7 +16,7 @@ import { useListings } from './useListings';
 
 const usd = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
 
-// `to` overrides the card's link (FeaturedListing sends it to /buy, WO-4.52);
+// `to` overrides the card's link (FeaturedListing sends it to /consulting, WO-4.52, WO-4.76 B);
 // without it the card links to the listing's own page as before.
 export function InventoryCard({ a, to }) {
   const name = `${a.year} ${a.make} ${a.model}`;

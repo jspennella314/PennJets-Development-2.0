@@ -48,20 +48,19 @@ const setChromeVar = (name, px) => {
 };
 
 // Joseph's order of 2026-10-20 (Round 7). Aircraft is out of the menu until a
-// listing exists; /aircraft redirects to /buy (App.jsx). WO-4.49.
+// listing exists; /aircraft/:id redirects to /consulting (App.jsx). WO-4.49;
+// Buy and Sell removed, WO-4.76 B. Home and Contact out of the links too
+// (Joseph, 2026-12-18): the logo goes home, and Contact is the "Contact Us"
+// button (on desktop beside the number, on phones the drawer's last row).
 const navigation = [
-  { name: 'Home', href: '/' },
   { name: 'Charter', href: '/charter' },
   // Coming-soon pages with a waitlist (Joseph, WO-4.76 C).
   { name: 'Membership', href: '/membership' },
   { name: 'Empty Legs', href: '/empty-legs' },
-  { name: 'Buy', href: '/buy' },
-  { name: 'Sell', href: '/sell' },
   { name: 'PennShare', href: '/pennshare' },
   { name: 'Consulting', href: '/consulting' },
   { name: 'About', href: '/about' },
   { name: 'Market Notes', href: '/blog' },
-  { name: 'Contact', href: '/contact' },
 ];
 
 const Header = () => {
@@ -192,19 +191,32 @@ const Header = () => {
           {/* Logo */}
           <Link to="/" className="flex shrink-0 items-center h-full">
             <img
-              src="/images/pennjets-logo-192.png"
+              // WO-4.76 A: Joseph's 1024 px export (approved 2026-12-18), drawn
+              // from a 384 px resize of it: 96 px x ratio 3 = 288 px still sits
+              // under 384, so it is sharp on every phone and laptop, at 26 kB in
+              // place of 108 kB. The 1024 file itself is used above ratio 4.
+              src="/images/pennjets-logo-384.png"
+              srcSet="/images/pennjets-logo-384.png 384w, /images/pennjets-logo-1024.png 1024w"
+              sizes="(min-width: 1024px) 96px, 80px"
               alt="Penn Jets"
-              width={192}
-              height={192}
-              className="h-12 lg:h-16 w-auto"
+              width={384}
+              height={384}
+              // WO-4.76 A (Joseph): 1.5x on desktop (64 -> 96 px), and 48 -> 80 px on
+              // phones. The file's drawing fills only its middle third in height, so
+              // the negative margins keep both header rows their height (64 / 80 px)
+              // with no ink outside them. The picture takes no taps
+              // (pointer-events-none): its transparent box reaches 8 px into
+              // the banner above, and a tap there went home. The link's own
+              // box, inside the header row, is the tap area (Joseph, WO-4.76 C).
+              className="pointer-events-none h-20 -my-3 lg:h-24 lg:-my-4 w-auto"
               style={{ filter: 'brightness(0) saturate(100%)' }}
             />
           </Link>
 
           {/* Desktop Navigation: the same list as the drawer. Contact is the
-              button at the end rather than a second link to the same page. */}
+              button at the end. */}
           <div className="hidden lg:flex items-center space-x-3 xl:space-x-6">
-            {navigation.filter((item) => item.href !== '/contact').map((item) => (
+            {navigation.map((item) => (
               <Link
                 key={item.name}
                 to={item.href}
@@ -261,7 +273,8 @@ const Header = () => {
           </div>
         </div>
 
-        {/* Mobile Navigation: every row a 44 px target; Contact is the last row. */}
+        {/* Mobile Navigation: every row a 44 px target; the "Contact Us"
+            button is the last row, as on desktop. */}
         {isMobileMenuOpen && (
           <div className="lg:hidden" data-mobile-menu>
             <div className="px-2 pt-2 pb-3 space-y-1 bg-white rounded-lg shadow-lg mt-2">
@@ -279,6 +292,15 @@ const Header = () => {
                   {item.name}
                 </Link>
               ))}
+              <Link
+                to="/contact"
+                className="block pt-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <Button variant="primary" size="md" className="w-full min-h-[44px]">
+                  Contact Us
+                </Button>
+              </Link>
             </div>
           </div>
         )}

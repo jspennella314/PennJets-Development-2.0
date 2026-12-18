@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Header from './components/layout/Header/Header';
 import Footer from './components/layout/Footer/Footer';
@@ -11,8 +11,6 @@ import BlogArticle from './components/pages/Blog/BlogArticle';
 import PennShare from './components/pages/PennShare/PennShare';
 import Charter from './components/pages/Charter/Charter';
 import { Membership, EmptyLegs } from './components/pages/Waitlist/Waitlist';
-import Buy from './components/pages/Buy/Buy';
-import Sell from './components/pages/Sell/Sell';
 import Consulting from './components/pages/Consulting/Consulting';
 import NotFound from './components/pages/NotFound/NotFound';
 import PrivacyPolicy from './components/pages/Legal/PrivacyPolicy';
@@ -22,6 +20,13 @@ import Compliance from './components/pages/Legal/Compliance';
 import ScrollToTop from './components/common/ScrollToTop/ScrollToTop';
 import PageMeta from './components/common/PageMeta/PageMeta';
 import StickyContactBar from './components/common/StickyContactBar/StickyContactBar';
+
+// /buy and /sell to Consulting with the query string and hash kept, so a
+// /buy?model=... link still fills the request (WO-4.76 B).
+function ToConsulting() {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: '/consulting', search, hash }} replace />;
+}
 
 function App() {
   return (
@@ -42,20 +47,24 @@ function App() {
                   Consulting and Charter (Joseph, 2026-10-21). Old links, anchors
                   included, land on the home tiles. WO-4.53. */}
               <Route path="/services" element={<Navigate to="/#paths" replace />} />
-              {/* /aircraft is "Recent Inquiries", reached from /buy and the
+              {/* /aircraft is "Recent Inquiries", reached from the home page and the
                   footer; the menu keeps no Aircraft item (WO-4.49). WO-4.52.
-                  A listing's own page still sends buyers to Buy until a
+                  A listing's own page sends buyers to Consulting (Buy is gone, WO-4.76 B) until a
                   listing exists (Joseph, 2026-10-20); AircraftDetail stays in
                   src/ for that day. WO-4.49. */}
               <Route path="/aircraft" element={<AircraftListing />} />
-              <Route path="/aircraft/:id" element={<Navigate to="/buy" replace />} />
+              <Route path="/aircraft/:id" element={<Navigate to="/consulting" replace />} />
               <Route path="/pennshare" element={<PennShare />} />
               <Route path="/charter" element={<Charter />} />
               {/* "Coming soon" holding pages with a waitlist (Joseph, WO-4.76 C). */}
               <Route path="/membership" element={<Membership />} />
               <Route path="/empty-legs" element={<EmptyLegs />} />
-              <Route path="/buy" element={<Buy />} />
-              <Route path="/sell" element={<Sell />} />
+              {/* The Buy and Sell pages are removed (Joseph, 2026-12-17): Penn Jets
+                  helps clients buy and sell through Consulting. Old links land
+                  there, the query string kept (?model= fills the request).
+                  WO-4.76 B. */}
+              <Route path="/buy" element={<ToConsulting />} />
+              <Route path="/sell" element={<ToConsulting />} />
               <Route path="/consulting" element={<Consulting />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/blog" element={<BlogList />} />

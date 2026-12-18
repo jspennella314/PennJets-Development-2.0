@@ -12,8 +12,6 @@ export function quoteTargetFor(pathname) {
 
   // Already on an inquiry page: point at its own form.
   if (p === '/charter') return { to: '/charter#quote', label: 'Request a Quote' };
-  if (p === '/buy') return { to: '/buy', label: 'Request a Quote' };
-  if (p === '/sell') return { to: '/sell', label: 'Request a Quote' };
   if (p === '/consulting') return { to: '/consulting', label: 'Request a Quote' };
   if (p === '/pennshare') return { to: '/pennshare#inquire', label: 'Request a Quote' };
   // On /contact, "Request a Quote" pointed at /contact itself and did nothing;

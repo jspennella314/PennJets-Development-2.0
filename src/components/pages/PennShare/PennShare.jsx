@@ -57,7 +57,10 @@ const PennShare = () => {
       {/* Hero Section */}
       <section className="relative bg-white py-20 lg:py-24">
         <div className="max-w-7xl mx-auto container-padding">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* One column: the "Current Share Offering" card (the Premier 1A
+              quarter share, a placeholder) came off with the aircraft
+              (Joseph, WO-4.76 B, 2026-12-18). */}
+          <div className="max-w-3xl">
             <div>
               <div className="inline-block px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold mb-6">
                 FRACTIONAL OWNERSHIP
@@ -78,43 +81,14 @@ const PennShare = () => {
                 >
                   Get Started Today
                 </Button>
+                {/* Joseph's one button in place of View Available Shares, View
+                    Aircraft Details and View Complete Details (WO-4.76 B). */}
                 <Button
                   variant="outline"
                   size="lg"
-                  onClick={() => navigate('/buy')}
+                  onClick={() => navigate('/consulting')}
                 >
-                  View Available Shares
-                </Button>
-              </div>
-            </div>
-
-            <div className="relative">
-              <div className="bg-gradient-to-br from-blue-50 to-primary-50 rounded-2xl p-8">
-                <h3 className="text-2xl font-bold text-gray-900 mb-6">Current Share Offering</h3>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center py-2 border-b border-gray-200">
-                    <span className="text-gray-600 font-medium">Aircraft:</span>
-                    <span className="font-semibold text-gray-900">2006 Beechcraft Premier 1A</span>
-                  </div>
-                  <div className="flex justify-between items-center py-2 border-b border-gray-200">
-                    <span className="text-gray-600 font-medium">Share Available:</span>
-                    <span className="font-semibold text-gray-900">1/4 Ownership</span>
-                  </div>
-                  <div className="flex justify-between items-center py-2 border-b border-gray-200">
-                    <span className="text-gray-600 font-medium">Pricing:</span>
-                    <span className="font-semibold text-gray-900">On request</span>
-                  </div>
-                  <div className="flex justify-between items-center py-2">
-                    <span className="text-gray-600 font-medium">Annual Hours:</span>
-                    <span className="font-semibold text-gray-900">100 Hours</span>
-                  </div>
-                </div>
-                <Button
-                  variant="primary"
-                  className="w-full mt-6"
-                  onClick={() => navigate('/buy')}
-                >
-                  View Aircraft Details
+                  Talk to us about PennShare
                 </Button>
               </div>
             </div>
@@ -190,82 +164,6 @@ const PennShare = () => {
                 Clear buy-sell agreements and structured exit strategies protect your investment.
               </p>
             </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Aircraft Showcase */}
-      <section className="py-16 lg:py-20 bg-white">
-        <div className="max-w-7xl mx-auto container-padding">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="relative">
-              <div className="rounded-2xl overflow-hidden shadow-xl">
-                <img
-                  src="/images/PENNSHARE/PREMIER-1A.jpg"
-                  alt="2006 Beechcraft Premier 1A"
-                  width={1536}
-                  height={1024}
-                  className="w-full h-96 object-cover"
-                  onError={(e) => {
-                    e.target.src = '/api/placeholder/600/400';
-                  }}
-                />
-              </div>
-            </div>
-
-            <div>
-              <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">
-                2006 Beechcraft Premier 1A
-              </h2>
-              <p className="text-xl text-gray-600 mb-8">
-                Experience exceptional performance and luxury in this meticulously maintained light jet.
-                Perfect for business travel with advanced avionics and executive interior.
-              </p>
-
-              <div className="grid grid-cols-2 gap-6 mb-8">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-primary-600">1,460</div>
-                  <div className="text-sm text-gray-600">Nautical Mile Range</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-primary-600">6</div>
-                  <div className="text-sm text-gray-600">Passenger Capacity</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-primary-600">456</div>
-                  <div className="text-sm text-gray-600">Cruise Speed (kts)</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-primary-600">41K</div>
-                  <div className="text-sm text-gray-600">Service Ceiling (ft)</div>
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <div
-                  className="rounded-lg overflow-hidden shadow-md cursor-pointer hover:shadow-lg transition-shadow"
-                  onClick={() => navigate('/buy')}
-                >
-                  <img
-                    src="/images/PENNSHARE/PREMIER-1A.jpg"
-                    alt="Premier 1A Interior Details"
-                    width={1536}
-                    height={1024}
-                    className="w-full h-32 object-cover hover:scale-105 transition-transform"
-                    onError={(e) => {
-                      e.target.src = '/api/placeholder/400/200';
-                    }}
-                  />
-                </div>
-                <Button
-                  variant="primary"
-                  size="lg"
-                  onClick={() => navigate('/buy')}
-                >
-                  View Complete Details
-                </Button>
-              </div>
-            </div>
           </div>
         </div>
       </section>
