@@ -1,0 +1,17 @@
+WO-4.76 part B evidence, T4 (claude-opus-5-5), 2026-12-18. The built dist of site/wo-4.76b-buy-sell served AT https://www.pennjets.com by Playwright routing, paths resolved as GitHub Pages does (x -> x, x.html, x/index.html, else 404.html). Nothing left the machine.
+
+/buy                         lands on /consulting | h1 "Aviation Consulting" | request box "" | documents: /buy -> buy.html (200); /consulting -> consulting.html (200)
+/sell                        lands on /consulting | h1 "Aviation Consulting" | request box "" | documents: /sell -> sell.html (200); /consulting -> consulting.html (200)
+/buy?model=Hawker%20800XP    lands on /consulting?model=Hawker%20800XP | h1 "Aviation Consulting" | request box "Aircraft of interest: Hawker 800XP" | documents: /buy?model=Hawker%20800XP -> buy.html (200); /consulting?model=Hawker%20800XP -> consulting.html (200)
+/sell?note=some-note         lands on /consulting?note=some-note | h1 "Aviation Consulting" | request box "" | documents: /sell?note=some-note -> sell.html (200); /consulting?note=some-note -> consulting.html (200)
+/buy/                        lands on /consulting | h1 "Aviation Consulting" | request box "" | documents: /buy/ -> buy.html (200); /consulting -> consulting.html (200)
+/aircraft/123                lands on /consulting | h1 "Aviation Consulting" | request box "" | documents: /aircraft/123 -> 404.html (404); /spa.html?/aircraft/123 -> spa.html (200)
+home Buy tile on /: href /consulting
+home Sell tile on /: href /consulting
+recent inquiries card Falcon 900 on /aircraft: href /consulting?model=Falcon%20900
+About buttons: Contact Us | Contact Penn Jets | Tell Us What You're Looking For
+PennShare buttons: Contact Us | Get Started Today | View Available Shares | View Aircraft Details | View Complete Details | ›Add phone and share size | Send Inquiry
+390: the sentence's top at 192px of a 800px window (visible without scrolling: true)
+1280: the sentence's top at 212px of a 900px window (visible without scrolling: true)
+
+dist: buy.html and sell.html are the redirect stubs (refresh 0 to /consulting, noindex); no dist/buy/ or dist/sell/ page; sitemap.xml: 42 URLs, none /buy or /sell; no built HTML page links to /buy or /sell; the bundle names /buy and /sell only as the two redirect routes.
