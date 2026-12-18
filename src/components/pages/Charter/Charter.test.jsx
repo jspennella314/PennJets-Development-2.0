@@ -379,6 +379,115 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     expect(p.trip).toMatchObject({ type: 'one_way', tier: 'light', passengers: 3, return: null });
   });
 
+  it('WO-4.75: From typed and matching nothing shows Joseph\'s message, blocks nothing, and is sent as typed', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const from = combo(el, 'From');
+    await focus(from);
+    await type(from, 'Zzyzx Ranch');
+    const note = [...el.querySelectorAll('[role="status"]')].map((n) => n.textContent);
+    expect(note).toContain("No airport found. Try the airport name, its code or the nearest city. We'll still send what you typed.");
+    expect(from.getAttribute('aria-invalid')).toBe(null);
+    await pick(el, 'To', 'PBI');
+    await type(dates(el)[0], '2027-01-15');
+    await type(dates(el)[1], '2027-01-18');
+    await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+    await stepTwoSubmit(el);
+    const [p] = posts;
+    expect(p.message).toContain('From: Zzyzx Ranch');
+    expect(p.trip.from).toEqual({ code: null, text: 'Zzyzx Ranch' });
+    expect(p.trip.to.code).toBe('DJT');
+  });
+
+  it('WO-4.75: both ends typed, one with the Alaska and Hawaii line, one with the international line: still sent', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const from = combo(el, 'From');
+    const to = combo(el, 'To');
+    await focus(from);
+    await type(from, 'Anchorage');
+    await focus(to);
+    await type(to, 'Bahamas');
+    const links = [...el.querySelectorAll('[role="status"] a')].map((a) => [a.textContent, a.getAttribute('href')]);
+    expect(links).toEqual([
+      ['Alaska or Hawaii? Reach out directly.', '/contact'],
+      ['Have an international request? Reach out directly.', '/contact'],
+    ]);
+    expect(el.textContent).not.toContain('No airport found');
+    await type(dates(el)[0], '2027-01-15');
+    await type(dates(el)[1], '2027-01-18');
+    await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+    await stepTwoSubmit(el);
+    const [p] = posts;
+    expect(p.message).toContain('From: Anchorage');
+    expect(p.message).toContain('To: Bahamas');
+    expect(p.trip.from).toEqual({ code: null, text: 'Anchorage' });
+    expect(p.trip.to).toEqual({ code: null, text: 'Bahamas' });
+  });
+
+  it('WO-4.75 finding: Manchester clicked from a "New Hampshire" search reaches the request as MHT', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const from = combo(el, 'From');
+    const to = combo(el, 'To');
+    await focus(from);
+    await type(from, 'Zzyzx Ranch');
+    await focus(to);
+    await type(to, 'New Hampshire');
+    const mht = options(el, to).find((o) => o.textContent.startsWith('MHT'));
+    expect(mht).toBeTruthy();
+    await act(async () => {
+      mht.dispatchEvent(new window.MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+      mht.dispatchEvent(new window.MouseEvent('mouseup', { bubbles: true, cancelable: true }));
+      mht.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
+    });
+    expect(to.value).toBe('MHT · Manchester-Boston Regional Airport');
+    await type(dates(el)[0], '2027-02-12');
+    await type(dates(el)[1], '2027-02-15');
+    await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+    await stepTwoSubmit(el);
+    const [p] = posts;
+    expect(p.message).toContain('From: Zzyzx Ranch');
+    expect(p.message).toContain('To: MHT (Manchester, NH)');
+    expect(p.trip.to.code).toBe('MHT');
+  });
+
+  it('WO-4.75 finding: "New Hampshire" left unpicked (Enter with nothing highlighted) is sent as typed, code null', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    await pick(el, 'From', 'TEB');
+    const to = combo(el, 'To');
+    await focus(to);
+    await type(to, 'New Hampshire');
+    expect(options(el, to).length).toBeGreaterThan(0);
+    await key(to, 'Enter');
+    expect(to.value).toBe('New Hampshire');
+    await type(dates(el)[0], '2027-02-12');
+    await type(dates(el)[1], '2027-02-15');
+    await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+    await stepTwoSubmit(el);
+    const [p] = posts;
+    expect(p.message).toContain('To: New Hampshire');
+    expect(p.trip.to).toEqual({ code: null, text: 'New Hampshire' });
+  });
+
+  it('WO-4.75: Nassau lists the Long Island airports, with the international line under them in the open list', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const from = combo(el, 'From');
+    await focus(from);
+    await type(from, 'Nassau');
+    expect(options(el, from).map((o) => o.textContent.slice(0, 3))).toEqual(['FRG', 'ISP', 'FOK']);
+    const popup = el.querySelector(`#${CSS.escape(from.getAttribute('aria-controls'))}`).parentElement;
+    expect(popup.hidden).toBe(false);
+    expect(popup.querySelector('[role="status"] a').textContent).toBe('Have an international request? Reach out directly.');
+    expect(el.textContent).not.toContain('No airport found');
+  });
+
+  it('WO-4.75: no message while the airport file has not arrived', async () => {
+    airports.loaded = false;
+    const el = await render(() => ok(200, { success: true }));
+    const from = combo(el, 'From');
+    await focus(from);
+    await type(from, 'Zzyzx Ranch');
+    expect(el.textContent).not.toContain('No airport found');
+  });
+
   it('a typed place with no match is sent as typed, code null', async () => {
     const el = await render(() => ok(200, { success: true }));
     const to = combo(el, 'To');

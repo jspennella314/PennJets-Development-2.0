@@ -5,9 +5,11 @@ Joseph's files. The search (`src/services/airportSearch.js`) and the loader
 
 | File | What it is |
 |---|---|
-| `lower48-airports-picker.json` | The airports the search offers: 3,346, lower 48 + DC (Joseph's rebuild of 2026-12-16). Committed byte for byte as Joseph supplied it (394,885 bytes, sha256 `598469a09a240175ac9d8534189f65e08dfe7e8fab072743adb75bd0418c6a29`). Not in the page's first load: fetched once, on first focus of From/To or when the browser is idle. |
+| `lower48-airports-picker.json` | The airports the search offers: 3,346, lower 48 + DC (Joseph's rebuild of 2026-12-16). Committed byte for byte as `build.py` writes it: Joseph's 2026-12-16 file (394,885 bytes, sha256 `598469a0…c6a29`) plus one key per airport, `z`, its size from OurAirports `type` (`l` large, `m` medium, `s` small), for "best first" in the search (WO-4.75, 2026-12-17). Now 421,714 bytes, sha256 `e806fabf341713d7917eed3293b2cb214317185aa37b9e26eb6c5a35434b6bb0`. Rebuilt from the same OurAirports files: the same 3,346 codes in the same order, every other key unchanged (89 large, 605 medium, 2,652 small). Not in the page's first load: fetched once, on first focus of From/To or when the browser is idle. |
 | `places.json` | Joseph's place names ("Hamptons" → JPX, FOK) and his `suggest` list (an airport → the alternates he prefers to the nearest by distance, e.g. MTP → FOK). His words only. Joseph's 54 places, built from `docs/data/airports/place-names-starter-list.csv` (`place` → `name`, `also_matches` split on `;` → `also`, `airports_in_order` split on `>` → `airports`); `suggest` holds Joseph's one entry, MTP → FOK (2026-12-16, 4:30 PM). |
-| `build.py` | Joseph's build script, as supplied 2026-12-16 (sha256 `3ee49f8cb87f4115323ba121bd6b4c93f77d12bb56e7a8e20354407b80ce89df`). The rules and lists live here. |
+| `build.py` | Joseph's build script, as supplied 2026-12-16 (sha256 `3ee49f8c…89df`), with the `z` key added (WO-4.75; sha256 `8d3c07863c3d1de007c6dc5c8c1febdfc0e8cd434d89d4565597bfc41752a495`). The rules and lists live here. |
+| `states.json` | The lower 48 and DC: abbreviation and full name, for state searches (WO-4.75 rule 1). Alaska and Hawaii are not in it. |
+| `foreign-places.json` | Places outside the lower 48 (WO-4.75): `foreign` shows the page's existing international line, `alaskaHawaii` Joseph's "Alaska or Hawaii? Reach out directly." T4's starter draft; the list is Joseph's to correct. |
 
 The four CSVs the build also writes (every row with its decision, and the
 military and private fields for review) are under `docs/data/airports/`,

@@ -37,10 +37,21 @@ const removed = fs.readFileSync(file('../../docs/data/airports/military-fields-f
   .split(/\r?\n/).slice(1).filter(Boolean).map((l) => l.split(',')[2]);
 
 describe('the shipped file', () => {
-  it('is Joseph\'s file, byte for byte', () => {
-    expect(raw.length).toBe(394885);
+  it('is build.py\'s output, byte for byte: Joseph\'s 2026-12-16 file with the size key z (WO-4.75)', () => {
+    expect(raw.length).toBe(421714);
     expect(crypto.createHash('sha256').update(raw).digest('hex'))
-      .toBe('598469a09a240175ac9d8534189f65e08dfe7e8fab072743adb75bd0418c6a29');
+      .toBe('e806fabf341713d7917eed3293b2cb214317185aa37b9e26eb6c5a35434b6bb0');
+  });
+
+  it('the size key changed no airport: the same 3,346 codes, in order, as the picker CSV of Joseph\'s build (WO-4.75)', () => {
+    const csvCodes = fs.readFileSync(file('../../docs/data/airports/lower48-airports-picker.csv'), 'utf8')
+      .split(/\r?\n/).slice(1).filter(Boolean).map((l) => l.split(',')[0]);
+    expect(csvCodes).toHaveLength(3346);
+    expect(doc.airports.map((a) => a.c)).toEqual(csvCodes);
+    expect(new Set(doc.airports.map((a) => a.z))).toEqual(new Set(['l', 'm', 's']));
+    expect(doc.airports.filter((a) => a.z === 'l')).toHaveLength(89);
+    expect(doc.airports.filter((a) => a.z === 'm')).toHaveLength(605);
+    expect(doc.airports.filter((a) => a.z === 's')).toHaveLength(2652);
   });
 
   it('holds 3,346 airports with unique FAA codes; 2,841 meet Light and 1,720 Midsize (2026-12-16 file)', () => {
@@ -118,7 +129,10 @@ describe('searchAirports: the brief\'s lines', () => {
       const r = codes(q, { limit: 50 });
       expect(r.filter((c) => removed.includes(c)), q).toEqual([]);
     }
+    // Military words are never typo-corrected (Joseph, 2026-12-17): "force"
+    // does not become "forge", "corps" not "corpus".
     expect(codes('Air Force')).toEqual([]);
+    expect(codes('Corps')).toEqual([]);
     expect(codes('Navy')).toEqual([]);
     expect(codes('Dover')).not.toContain('DOV');
     expect(codes('Yuma')).not.toContain('NYL');
@@ -148,7 +162,7 @@ describe('searchAirports: the brief\'s lines', () => {
   });
 
   it('ignores case, accents and punctuation', () => {
-    expect(normalize('  St. Louis–Lambert ')).toBe('st louis lambert');
+    expect(normalize('  St. Louis–Lambert ')).toBe('saint louis lambert');
     expect(codes('st louis lambert')).toEqual(codes('St. Louis Lambert'));
   });
 });
@@ -231,5 +245,97 @@ describe('nearestFitting', () => {
     expect(nearestFitting(index, searchAirports(index, 'JPX')[0], 'midsize').code).toBe('FOK');
     expect(nearestFitting(index, 'ZZZ', 'midsize')).toBeNull();
     expect(nearestFitting(index, 'TEB', 'midsize')).toBeNull();
+  });
+});
+
+// ---------- WO-4.75: states, word order, spellings, typos; the case file ----------
+import cases from './airportSearch.cases.json';
+import foreignPlaces from '../data/airports/foreign-places.json';
+import states from '../data/airports/states.json';
+import { outsideLower48, editDistance } from './airportSearch.js';
+
+// What the page shows under the field: the outside line, or the empty-state
+// message when nothing matched (Charter.jsx does the same).
+const lineFor = (q, results) => outsideLower48(foreignPlaces, q) || (results.length ? undefined : 'none');
+
+describe('the search case file (WO-4.75)', () => {
+  for (const tier of TIERS_UNDER_TEST()) {
+    it(`every row, ${tier}`, () => {
+      for (const row of cases.rows) {
+        const r = searchAirports(index, row.q, { tier, places: shippedPlaces, limit: row.limit || 6 }).map((x) => x.code);
+        for (const c of row.codes) expect(r, `${row.q} (${tier}) has ${c}`).toContain(c);
+        if (row.first) expect(r[0], `${row.q} (${tier}) first`).toBe(row.first);
+        if (row.none) expect(r, `${row.q} (${tier}) lists nothing`).toEqual([]);
+        expect(lineFor(row.q, r), `${row.q} line`).toBe(row.line);
+        if (row.at36009e8) expect(r, `${row.q} (${tier}) as at 36009e8`).toEqual(row.at36009e8[tier]);
+      }
+    });
+  }
+  it('holds every row the order names', () => {
+    const qs = cases.rows.map((r) => r.q);
+    for (const q of ['New Hampshire', 'NH', 'Teterboro NJ', 'TEB Teterboro', 'ft lauderdale', 'Ft. Lauderdale', 'Saint Louis', 'Marthas Vineyard',
+      'teterborro', 'Bahamas', 'Nassau', 'TEB', 'KTEB', 'PBI', 'JFK', 'Newark', 'Hamptons', 'Aspen', 'Nantucket', "Martha's Vineyard",
+      'fort lauderdale', 'nyc', 'Lake Tahoe', 'Scottsdale', 'SCF', 'Alaska', 'Hawaii', 'Anchorage', 'Honolulu', 'AK', 'Zzyzx Ranch']) {
+      expect(qs, q).toContain(q);
+    }
+  });
+});
+function TIERS_UNDER_TEST() { return ['light', 'midsize']; }
+
+describe('WO-4.75 rules', () => {
+  it('the state table is the lower 48 and DC, the picker\'s states exactly', () => {
+    expect(states.states).toHaveLength(49);
+    expect(new Set(states.states.map((s) => s.abbr))).toEqual(new Set(doc.airports.map((a) => a.s)));
+    expect(states.states.map((s) => s.abbr)).not.toContain('AK');
+    expect(states.states.map((s) => s.abbr)).not.toContain('HI');
+  });
+
+  it('one form for st/saint, ft/fort, mt/mount; an apostrophe is dropped', () => {
+    expect(normalize('Ft. Myers')).toBe('fort myers');
+    expect(normalize('Mt Pleasant')).toBe(normalize('Mount Pleasant'));
+    expect(normalize("Martha's")).toBe('marthas');
+    expect(normalize('Martha’s')).toBe('marthas');
+  });
+
+  it('a state among other words narrows; Bozeman MT is Montana, not "mount"', () => {
+    expect(codes('Bozeman MT')).toEqual(['BZN']);
+    expect(codes('Portland ME')[0]).toBe('PWM');
+    expect(codes('Portland OR')[0]).toBe('PDX');
+    expect(codes('Portland ME')).not.toContain('PDX');
+    expect(codes('Kansas City').slice(0, 2)).toEqual(['MCI', 'MKC']);
+    expect(codes('Washington Dulles')).toEqual(['IAD']);
+  });
+
+  it('every word in any order; a single word as before', () => {
+    expect(codes('Lauderdale Fort')).toEqual(codes('Fort Lauderdale'));
+    expect(codes('Teterboro TEB')).toEqual(['TEB']);
+  });
+
+  it('typos: five to seven letters one, eight or more two; never four or fewer; never codes; below exact matches', () => {
+    expect(editDistance('teterborro', 'teterboro', 2)).toBe(1);
+    expect(editDistance('nantucekt', 'nantucket', 2)).toBe(1); // a swap is one
+    expect(editDistance('abcdefgh', 'zzzzzzzz', 2)).toBe(3); // stops past the limit
+    expect(codes('nantuckt')).toEqual(['ACK']);
+    expect(codes('scotsdale')[0]).toBe('SDL');
+    expect(codes('aspn')).toEqual([]); // four letters: no typo
+    expect(searchAirports(index, 'teterborro')[0].match).toBe('typo');
+    // the typo dictionary is words of names and cities only, never codes
+    expect(index.dict.has('teb')).toBe(false);
+    expect(index.dict.has('teterboro')).toBe(true);
+  });
+
+  it('AK and HI list no airports and show the Alaska and Hawaii line', () => {
+    for (const q of ['AK', 'HI', 'ak', 'Alaska', 'Hawaii', 'Maui', 'Kauai']) {
+      expect(codes(q), q).toEqual([]);
+      expect(outsideLower48(foreignPlaces, q), q).toBe('alaskaHawaii');
+    }
+    expect(outsideLower48(foreignPlaces, 'Anchorage AK')).toBe('alaskaHawaii');
+  });
+
+  it('a foreign word that is also a US city shows the airports and the international line', () => {
+    expect(codes('Paris').length).toBeGreaterThan(0);
+    expect(outsideLower48(foreignPlaces, 'Paris')).toBe('foreign');
+    expect(outsideLower48(foreignPlaces, 'Teterboro')).toBe(null);
+    expect(outsideLower48(foreignPlaces, '')).toBe(null);
   });
 });
