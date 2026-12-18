@@ -208,7 +208,9 @@ def main(raw, out):
     compact = []
     for x in pick:
         e = {"c": x["faa"], "n": x["name"], "m": x["city"], "s": x["state"],
-             "la": x["latitude"], "lo": x["longitude"], "r": x["longest_paved_ft"]}
+             "la": x["latitude"], "lo": x["longitude"], "r": x["longest_paved_ft"],
+             # airport size from OurAirports type, for "best first" in the search (WO-4.75 rule 5)
+             "z": {"large": "l", "medium": "m", "small": "s"}[x["type"]]}
         if x["iata"] and x["iata"] != x["faa"]:
             e["t"] = x["iata"]
         if x["icao"]:
@@ -226,7 +228,7 @@ def main(raw, out):
         "keys": {"c": "FAA identifier: shown and stored", "t": "IATA code if different (searchable)",
                  "i": "ICAO code (searchable)", "a": "former codes (searchable, never equal to a live code)",
                  "n": "name", "m": "city", "s": "state", "la": "latitude", "lo": "longitude",
-                 "r": "longest paved open runway, ft", "j": "shared civil-military airport on the allow-list", "p": "private-use field on the allow-list"},
+                 "r": "longest paved open runway, ft", "z": "size from OurAirports type: l large, m medium, s small", "j": "shared civil-military airport on the allow-list", "p": "private-use field on the allow-list"},
         "match_order": ["c", "t", "i", "a", "name or city"],
         "airports": compact,
     }

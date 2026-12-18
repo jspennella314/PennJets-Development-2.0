@@ -3,7 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { blogApi } from "../../../services/blogApi";
 import { sendConversion, SEND_TO_FORM, SEND_TO_CALL } from "../../../content/googleAds";
 import useNarrowViewport from "../../../hooks/useNarrowViewport";
-import { searchAirports } from "../../../services/airportSearch";
+import { searchAirports, outsideLower48 } from "../../../services/airportSearch";
+import foreignPlaces from "../../../data/airports/foreign-places.json";
 import { loadAirports, loadAirportsWhenIdle, places } from "../../../services/airportData";
 import {
   TIER_LABEL, MIN_PASSENGERS, MAX_PASSENGERS, QUICK_PICKS, emptyEnd, fieldText, shortRunway, shortRunwayText, buildMessage, buildTrip,
@@ -71,6 +72,14 @@ function useAirportIndex() {
 
 // ---------- The airport field: an ARIA 1.2 combobox ----------
 
+// The page's lines for a search outside the lower 48, and for one that
+// matches nothing (WO-4.75; the words are Joseph's, used exactly).
+// The international line is the page's existing one, also used below.
+const INTERNATIONAL_LINE = "Have an international request? Reach out directly.";
+const ALASKA_HAWAII_LINE = "Alaska or Hawaii? Reach out directly.";
+const NO_AIRPORT_LINE = "No airport found. Try the airport name, its code or the nearest city. We'll still send what you typed.";
+const OUTSIDE_LINE = { foreign: INTERNATIONAL_LINE, alaskaHawaii: ALASKA_HAWAII_LINE };
+
 function AirportField({ label, value, onChange, index, tier, onWantData, quickPicks }) {
   const id = useId();
   const listId = `${id}-list`;
@@ -82,6 +91,10 @@ function AirportField({ label, value, onChange, index, tier, onWantData, quickPi
     [index, value, tier]
   );
   const expanded = open && results.length > 0;
+  // Outside the lower 48: the line, beneath any airports that match too.
+  // Nothing matched: Joseph's words. Neither blocks sending what was typed.
+  const outside = value.airport ? null : outsideLower48(foreignPlaces, value.text);
+  const noMatch = !value.airport && !!index && !!value.text.trim() && !results.length && !outside;
 
   const choose = (a) => {
     onChange({ text: fieldText(a), airport: a });
@@ -137,12 +150,18 @@ function AirportField({ label, value, onChange, index, tier, onWantData, quickPi
         onKeyDown={onKeyDown}
         className={inputClass}
       />
+      {/* The list, and under it while it is open the outside-the-lower-48
+          line (it would sit under the open list otherwise). WO-4.75. */}
+      <div
+        hidden={!expanded}
+        className="absolute left-0 right-0 z-30 mt-1 overflow-hidden rounded-xl border border-gray-200 bg-white text-left text-gray-900 shadow-lg"
+      >
       <ul
         id={listId}
         role="listbox"
         aria-label={label}
         hidden={!expanded}
-        className="absolute left-0 right-0 z-30 mt-1 max-h-80 overflow-auto rounded-xl border border-gray-200 bg-white py-1 text-left text-gray-900 shadow-lg"
+        className="max-h-80 overflow-auto py-1"
       >
         {expanded && results.map((r, i) => (
           <li
@@ -166,6 +185,21 @@ function AirportField({ label, value, onChange, index, tier, onWantData, quickPi
           </li>
         ))}
       </ul>
+      {expanded && outside && (
+        // mousedown kept off the input's blur, so the link's click lands.
+        <p role="status" onMouseDown={(e) => e.preventDefault()} className="border-t border-gray-100 px-3 py-2 text-sm text-gray-700">
+          <Link to="/contact" className="underline decoration-gray-400 hover:text-gray-900">{OUTSIDE_LINE[outside]}</Link>
+        </p>
+      )}
+      </div>
+      {!expanded && outside && (
+        <p role="status" className="mt-1 text-sm text-gray-700">
+          <Link to="/contact" className="underline decoration-gray-400 hover:text-gray-900">{OUTSIDE_LINE[outside]}</Link>
+        </p>
+      )}
+      {noMatch && (
+        <p role="status" className="mt-1 text-sm text-gray-600">{NO_AIRPORT_LINE}</p>
+      )}
       {quickPicks && !value.text && (
         <div className="mt-2 flex gap-2">
           {QUICK_PICKS.map((a) => (
@@ -425,7 +459,7 @@ const Charter = () => (
         <BookingBar />
         <div className="mt-4 flex flex-col gap-2 text-sm text-white/80 sm:flex-row sm:items-center sm:justify-between">
           <Link to="/contact" className="underline decoration-white/50 hover:text-white">
-            Have an international request? Reach out directly.
+            {INTERNATIONAL_LINE}
           </Link>
           <a
             href="tel:+12012412749"
