@@ -189,11 +189,21 @@ const Header = () => {
           {/* Logo */}
           <Link to="/" className="flex shrink-0 items-center h-full">
             <img
-              src="/images/pennjets-logo-192.png"
+              // WO-4.76 A: Joseph's 1024 px export (approved 2026-12-18), drawn
+              // from a 384 px resize of it: 96 px x ratio 3 = 288 px still sits
+              // under 384, so it is sharp on every phone and laptop, at 26 kB in
+              // place of 108 kB. The 1024 file itself is used above ratio 4.
+              src="/images/pennjets-logo-384.png"
+              srcSet="/images/pennjets-logo-384.png 384w, /images/pennjets-logo-1024.png 1024w"
+              sizes="(min-width: 1024px) 96px, 80px"
               alt="Penn Jets"
-              width={192}
-              height={192}
-              className="h-12 lg:h-16 w-auto"
+              width={384}
+              height={384}
+              // WO-4.76 A (Joseph): 1.5x on desktop (64 -> 96 px), and 48 -> 80 px on
+              // phones. The file's drawing fills only its middle third in height, so
+              // the negative margins keep both header rows their height (64 / 80 px)
+              // with no ink outside them.
+              className="h-20 -my-3 lg:h-24 lg:-my-4 w-auto"
               style={{ filter: 'brightness(0) saturate(100%)' }}
             />
           </Link>
