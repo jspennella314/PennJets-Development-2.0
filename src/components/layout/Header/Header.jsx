@@ -193,7 +193,11 @@ const Header = () => {
               alt="Penn Jets"
               width={192}
               height={192}
-              className="h-12 lg:h-16 w-auto"
+              // WO-4.76 A (Joseph): 1.5x on desktop (64 -> 96 px), and 48 -> 80 px on
+              // phones. The file's drawing fills only its middle third in height, so
+              // the negative margins keep both header rows their height (64 / 80 px)
+              // with no ink outside them.
+              className="h-20 -my-3 lg:h-24 lg:-my-4 w-auto"
               style={{ filter: 'brightness(0) saturate(100%)' }}
             />
           </Link>
