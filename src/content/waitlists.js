@@ -1,7 +1,7 @@
 // The Membership and Empty Legs "Coming soon" pages and their waitlists
 // (WO-4.76 part C). Every page line is Joseph's (the order, 2026-12-18
 // 1:12 AM), used exactly. The field labels and the hours and aircraft-size
-// options are T4's proposal, one constant each, for Joseph to replace.
+// options are T4's proposal, one constant each, approved by Joseph.
 // No price, no benefits, no legs, no dates.
 
 import { endForMessage } from '../components/pages/Charter/charterTrip';
@@ -24,7 +24,7 @@ export const EMPTY_LEGS = {
   thanks: "Thanks. You are on the list. We'll be in touch.",
 };
 
-// Proposed labels (Joseph's to word).
+// The labels, T4's proposal, approved by Joseph as proposed (2026-12-18).
 export const FIELD_LABELS = {
   name: 'Name',
   email: 'Email',
