@@ -1,13 +1,125 @@
 ---
 wo: WO-4.76 part B
 terminal: T4
-branch: site/wo-4.76b-buy-sell (from site main 3791165)
+branch: site/wo-4.76b-buy-sell (site main 4e41a89, with part A, merged in)
 model: claude-opus-5-5
 date: 2026-12-18
-status: built with Joseph's 2:07 AM changes and pushed; served at http://localhost:4177/ for his look; does not merge before he approves PennShare
+status: Joseph's 2:32 AM changes built and pushed; ready for the lead's audit; PennShare approved by Joseph; served at http://localhost:4177/
 ---
 
 # WO-4.76 part B report: the Buy and Sell pages come off
+
+## 2026-12-18: Joseph's answers of 2:32 AM (read first)
+
+Commit `31f7bfa`, then site `main` `4e41a89` (part A, PR #37) merged in
+as `6c0973d`, with no conflict. PennShare stays as approved, with no change.
+
+### 1. The home heading
+
+The heading over the tiles now reads **"Charter with someone who shows you the
+numbers."** It is one constant, `HOME_HEADING` in `content/home.js`, and is
+read from the built `dist/index.html`. Captures: `wo476b-home-heading-390.png` and
+`wo476b-home-heading-1280.png`.
+
+The old line is also used in two places that are not the visible heading. Per the order,
+**I left both alone, for Joseph:**
+
+| Where | Reads |
+|---|---|
+| `src/seo/siteMeta.js:14` `DEFAULT_DESCRIPTION`: the home page's meta description, its `og:description` and `twitter:description` (the social card's text), and the fallback description of a Market Note with no excerpt | "Independent aircraft brokerage and consulting from Teterboro and the New York metro area. Buy, sell, or charter with someone who shows you the numbers." |
+| `index.html:6`: the shell's description before the page's own replaces it | the same sentence |
+
+Not the same line, but close to it, for Joseph to know: the page title "Penn
+Jets | Private Jet Brokerage & Aviation Consulting" does not carry it. The
+social card picture (`og-card.png`) is the logo alone, with no text. The footer's
+line (`Footer.jsx:91`) reads "Private aviation sales and consulting. We help
+clients buy, sell, and charter…". The home page's structured-data description
+reads "Private aviation brokerage and consulting firm specializing in
+aircraft sales, acquisitions, and charter brokerage".
+
+### 2. The Premier 1A off Recent Inquiries and the keywords; the image files
+
+- `content/recentInquiries.js`: the `premier-1a` entry is removed. It was the
+  only card with `inquiry: 'charter'`, so the other four go to
+  `/consulting?model=…`. The helper keeps the charter branch, and the comment says
+  no card uses it now.
+- `Home.jsx:32` keywords: "private aviation, aircraft brokerage, aviation
+  consulting, charter broker". ", Premier 1A" is removed.
+- **Deleted: the five files listed, plus a sixth.** The five are
+  `public/images/PENNSHARE/PREMIER-1A.jpg`, `public/images/PREMIER-1A-FEATURED.jpg`,
+  `public/images/premier-1a-cabin.jpg`, `public/images/premier-1a-exterior.jpg` and
+  `public/images/premier-1a-seating.jpg`. The sixth is `public/images/aircraft/premier-1a.webp`, the
+  Recent Inquiries cutout, which nothing used once the card was gone. It is the
+  only file I deleted beyond the five, so that nothing served names the Premier 1A. Say if
+  it should come back. Nothing in the site's source, scripts or CRM `main`
+  referred to any of the six. The only mention in the CRM is an example URL in a code comment,
+  `lib/email/trackedLink.ts:8`, `https://pennjets.com/aircraft/premier-1a`, and
+  that address redirects to /consulting.
+
+**What the Recent Inquiries card shows now** (`/aircraft`): the lead line,
+then four cards in this order. Each is a link to `/consulting?model=…` with the button "Tell
+us what you're looking for".
+
+| Card | Category | Seats | Range |
+|---|---|---|---|
+| Falcon 900 | Large cabin | 12 | ~4,000 nm |
+| Hawker 800XP | Midsize | 8 | ~2,500 nm |
+| Hawker 400XP | Light jet | 7 | ~1,500 nm |
+| Citation II | Light jet | 7 | ~1,700 nm |
+
+- **Layout:** at 390 it is one column of four. From 640 px it is **two by two**, at 1024 (476 px
+  cards) and at 1280 (540 px cards). The grid was three columns from 1024 px, which
+  left Citation II alone on a second row. I tried four across from 1280 px; it
+  wrapped each button's text onto two lines (258 px cards), so it is two by two.
+  Captures: `wo476b-recent-inquiries-390.png`, `…-1024.png`, `…-1280.png`.
+- **Where it is reachable from:** only the footer's "See recent inquiries"
+  (`Footer.jsx:35`). The header has no Aircraft link (Round 7), the home page does not
+  link it, and `/aircraft` stays in the sitemap. Before part B, the Buy page
+  was another way there; that is gone.
+
+**What still names the Premier 1A on the site: nothing.** `grep -ri premier
+dist` on the built branch finds no file (pages, scripts, sitemap, data,
+images). In the source, it is named only by tests, which never ship:
+`Charter.test.jsx:553-556` (uses "Premier 1A" as sample `?model=` text),
+and `Home.test.jsx:80` and `PennShare.test.jsx:39-43` (both assert it is *absent*).
+The old reports under `docs/reports` mention it as history. **WO-4.74 can
+close on this.**
+
+### 3. Header: Home and Contact out of the links
+
+- Desktop links: **Charter, PennShare, Consulting, About, Market Notes**, then
+  the number and the **"Contact Us" button**. The logo is the only link home (a test checks
+  this). It fits one row at 1024 and 1280, with the header still 80 px and no sideways
+  scroll. Captures: `wo476b-header-1024.png`, `wo476b-header-1280.png`.
+- **Phone drawer:** the same five rows (44 px each), then a full-width **"Contact Us" button**
+  (56 px) as the last row, in place of the "Contact" row. This is my reading
+  of "the Contact Us button stays": on phones the button was not in the drawer,
+  and dropping the row with nothing in its place would have left no way to Contact
+  in the menu. Say if the drawer should have no Contact entry at all.
+  Capture: `wo476b-phone-menu-390.png`.
+- **The order I propose for seven, with part C:** **Charter, Membership, Empty
+  Legs, PennShare, Consulting, About, Market Notes**. That puts the flying first, together, and is the
+  order part C is built with. Part C shows it at 1024, 1280 and the phone menu
+  once it is rebased on this.
+- **Footer, as it stands (unchanged):** Services column: Charter Services,
+  Consulting, See recent inquiries, Market Analysis (`/blog`), Valuation
+  Services (`/consulting`). Company column: About Us, Who You'll Work With,
+  Market Notes, **Contact**. There is **no Home link** in the footer; there
+  was none before this part either. Legal: Privacy Policy, Terms of Service,
+  Cookie Policy, Compliance.
+
+### Checks on `6c0973d` (merged with site main 4e41a89)
+
+`npx eslint src` exit 0; `npx vitest run`: 37 files, 476 passed; `npm run
+build` exit 0, 42 of 42 routes (Buy and Sell no longer prerendered as pages;
+`dist/buy.html` and `dist/sell.html` still send to
+`https://www.pennjets.com/consulting`). The built header uses part A's 384 px
+logo. Measurements: `WO-4.76-B-evidence.txt` (the end). Captures: the scratchpad
+folder `b2-captures`.
+
+**Served at http://localhost:4177/** (also http://192.168.1.94:4177/ on the
+laptop's current network): the same port as before, now this build. **A form sent from
+it is a real lead.**
 
 ## 2026-12-18: Joseph's changes of 2:07 AM (read first; they override the tables below where they differ)
 

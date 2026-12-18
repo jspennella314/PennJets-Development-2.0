@@ -43,3 +43,14 @@ PennShare, top to bottom (between the header and the footer):
   span: Additional Comments
   span: I consent to being contacted by Penn Jets regarding fractional ownership opportunities. *
   button: Send Inquiry
+
+## 2026-12-18, Joseph's 2:32 AM changes, read from dist on :4177
+header 1024: {"links":["Charter","PennShare","Consulting","About","Market Notes","(201) 241-2749","Contact Us"],"rows":2,"height":80,"hs":false}
+header 1280: {"links":["Charter","PennShare","Consulting","About","Market Notes","(201) 241-2749","Contact Us"],"rows":3,"height":80,"hs":false}
+phone menu 390: Charter -> /charter (44px) | PennShare -> /pennshare (44px) | Consulting -> /consulting (44px) | About -> /about (44px) | Market Notes -> /blog (44px) | Contact Us -> /contact (56px)
+home 390 heading: Charter with someone who shows you the numbers.
+home 1280 heading: Charter with someone who shows you the numbers.
+aircraft 390: Falcon 900 @(24,328) 342x436 -> /consulting?model=Falcon%20900 | Hawker 800XP @(24,788) 342x435 -> /consulting?model=Hawker%20800XP | Hawker 400XP @(24,1248) 342x457 -> /consulting?model=Hawker%20400XP | Citation II @(24,1728) 342x425 -> /consulting?model=Citation%20II
+aircraft 1024: Falcon 900 @(24,300) 476x526 -> /consulting?model=Falcon%20900 | Hawker 800XP @(524,300) 476x526 -> /consulting?model=Hawker%20800XP | Hawker 400XP @(24,850) 476x555 -> /consulting?model=Hawker%20400XP | Citation II @(524,850) 476x555 -> /consulting?model=Citation%20II
+aircraft 1280: Falcon 900 @(88,300) 540x569 -> /consulting?model=Falcon%20900 | Hawker 800XP @(652,300) 540x569 -> /consulting?model=Hawker%20800XP | Hawker 400XP @(88,893) 540x602 -> /consulting?model=Hawker%20400XP | Citation II @(652,893) 540x602 -> /consulting?model=Citation%20II
+(the 'rows' count above counts distinct tops of every link including the phone number and the button, which sit at different heights; the five links share one top: see the captures)
