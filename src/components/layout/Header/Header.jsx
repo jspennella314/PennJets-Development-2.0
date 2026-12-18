@@ -54,6 +54,9 @@ const setChromeVar = (name, px) => {
 // button (on desktop beside the number, on phones the drawer's last row).
 const navigation = [
   { name: 'Charter', href: '/charter' },
+  // Coming-soon pages with a waitlist (Joseph, WO-4.76 C).
+  { name: 'Membership', href: '/membership' },
+  { name: 'Empty Legs', href: '/empty-legs' },
   { name: 'PennShare', href: '/pennshare' },
   { name: 'Consulting', href: '/consulting' },
   { name: 'About', href: '/about' },
@@ -201,8 +204,11 @@ const Header = () => {
               // WO-4.76 A (Joseph): 1.5x on desktop (64 -> 96 px), and 48 -> 80 px on
               // phones. The file's drawing fills only its middle third in height, so
               // the negative margins keep both header rows their height (64 / 80 px)
-              // with no ink outside them.
-              className="h-20 -my-3 lg:h-24 lg:-my-4 w-auto"
+              // with no ink outside them. The picture takes no taps
+              // (pointer-events-none): its transparent box reaches 8 px into
+              // the banner above, and a tap there went home. The link's own
+              // box, inside the header row, is the tap area (Joseph, WO-4.76 C).
+              className="pointer-events-none h-20 -my-3 lg:h-24 lg:-my-4 w-auto"
               style={{ filter: 'brightness(0) saturate(100%)' }}
             />
           </Link>

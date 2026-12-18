@@ -29,7 +29,7 @@
 // rights line ("lets you remove yourself ... in one step").
 // WO-4.67, 2026-12-15: subscribing again after an unsubscribe is confirmed by
 // email (WO-3.74). The sentence is Joseph's, approved 2026-12-15 as written.
-export const LAST_UPDATED = '16 December 2026';
+export const LAST_UPDATED = '18 December 2026';
 
 // Until real aliases exist, every published address on this site is
 // joe@pennjets.com. privacy@, compliance@, info@ and inquiries@ were all dead
@@ -51,6 +51,9 @@ export const SHORT_VERSION = [
 
 // WO-4.70: the sentence on the trip a /charter request holds. Joseph's words,
 // approved 2026-12-16 (4:20 PM). Do not reword.
+// WO-4.76 C, 2026-12-18: the waitlists' sentence, Joseph's, used exactly.
+export const WAITLIST_SENTENCE =
+  'A waitlist sign-up holds what you entered: your name, your email, your phone number if you gave one, and the routes you fly. A Membership sign-up also holds your home airport, the hours you fly in a year and the aircraft size you chose.';
 export const CHARTER_TRIP_SENTENCE =
   'A charter request also holds the trip you entered: the airports, the dates, the number of passengers, whether it is one way or a round trip, and the aircraft size you chose.';
 
@@ -84,6 +87,7 @@ export const SECTIONS = [
       'The site has forms for charter, buying, selling, consulting, fractional shares, general contact, and a message form on each Market Note. Sending one creates a lead in our CRM and notifies a broker, who will reply to you.',
       'A lead holds your name and email address, along with whichever of phone, company and message you typed. It also records which service you chose, which Market Note you came from if you came from one, the campaign parameters on your link, and the address of the page you submitted from.',
       ...(CHARTER_TRIP_SENTENCE ? [CHARTER_TRIP_SENTENCE] : []),
+      WAITLIST_SENTENCE,
       'We use this to answer you and to do the work you asked about. Nothing more.',
     ],
   },

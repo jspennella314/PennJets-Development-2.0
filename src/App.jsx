@@ -10,6 +10,7 @@ import BlogList from './components/pages/Blog/BlogList';
 import BlogArticle from './components/pages/Blog/BlogArticle';
 import PennShare from './components/pages/PennShare/PennShare';
 import Charter from './components/pages/Charter/Charter';
+import { Membership, EmptyLegs } from './components/pages/Waitlist/Waitlist';
 import Consulting from './components/pages/Consulting/Consulting';
 import NotFound from './components/pages/NotFound/NotFound';
 import PrivacyPolicy from './components/pages/Legal/PrivacyPolicy';
@@ -55,6 +56,9 @@ function App() {
               <Route path="/aircraft/:id" element={<Navigate to="/consulting" replace />} />
               <Route path="/pennshare" element={<PennShare />} />
               <Route path="/charter" element={<Charter />} />
+              {/* "Coming soon" holding pages with a waitlist (Joseph, WO-4.76 C). */}
+              <Route path="/membership" element={<Membership />} />
+              <Route path="/empty-legs" element={<EmptyLegs />} />
               {/* The Buy and Sell pages are removed (Joseph, 2026-12-17): Penn Jets
                   helps clients buy and sell through Consulting. Old links land
                   there, the query string kept (?model= fills the request).
