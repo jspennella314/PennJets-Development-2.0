@@ -1,13 +1,14 @@
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { blogApi } from "../../../services/blogApi";
 import { sendConversion, SEND_TO_FORM, SEND_TO_CALL } from "../../../content/googleAds";
 import useNarrowViewport from "../../../hooks/useNarrowViewport";
-import { searchAirports, outsideLower48 } from "../../../services/airportSearch";
-import foreignPlaces from "../../../data/airports/foreign-places.json";
-import { loadAirports, loadAirportsWhenIdle, places } from "../../../services/airportData";
+import AirportField from "../../common/AirportField/AirportField";
+import { INTERNATIONAL_LINE, inputClass, labelClass } from "../../common/AirportField/airportFieldText";
+import useAirportIndex from "../../../hooks/useAirportIndex";
+import { places } from "../../../services/airportData";
 import {
-  TIER_LABEL, MIN_PASSENGERS, MAX_PASSENGERS, QUICK_PICKS, emptyEnd, fieldText, shortRunway, shortRunwayText, buildMessage, buildTrip,
+  TIER_LABEL, MIN_PASSENGERS, MAX_PASSENGERS, emptyEnd, shortRunway, shortRunwayText, buildMessage, buildTrip,
 } from "./charterTrip";
 
 // The new /charter, Version B: the booking bar. WO-4.70, launch 2026-12-16.
@@ -45,179 +46,11 @@ const Container = ({ children }) => (
   <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">{children}</div>
 );
 
-const inputClass =
-  "mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-900";
-const labelClass = "block text-sm font-medium text-gray-700";
 
 const todayIso = () => {
   const d = new Date();
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 };
-
-// The airport index: fetched once, on first focus of From/To or when the
-// browser is idle, whichever is first. Null until then; the fields still
-// take typing, and typed text is sent.
-function useAirportIndex() {
-  const [index, setIndex] = useState(null);
-  const want = useRef(() => {});
-  useEffect(() => {
-    let live = true;
-    const load = () => loadAirports().then((ix) => { if (live && ix) setIndex(ix); });
-    want.current = load;
-    const cancel = loadAirportsWhenIdle(typeof window === "undefined" ? undefined : window, load);
-    return () => { live = false; cancel(); };
-  }, []);
-  return [index, () => want.current()];
-}
-
-// ---------- The airport field: an ARIA 1.2 combobox ----------
-
-// The page's lines for a search outside the lower 48, and for one that
-// matches nothing (WO-4.75; the words are Joseph's, used exactly).
-// The international line is the page's existing one, also used below.
-const INTERNATIONAL_LINE = "Have an international request? Reach out directly.";
-const ALASKA_HAWAII_LINE = "Alaska or Hawaii? Reach out directly.";
-const NO_AIRPORT_LINE = "No airport found. Try the airport name, its code or the nearest city. We'll still send what you typed.";
-const OUTSIDE_LINE = { foreign: INTERNATIONAL_LINE, alaskaHawaii: ALASKA_HAWAII_LINE };
-
-function AirportField({ label, value, onChange, index, tier, onWantData, quickPicks }) {
-  const id = useId();
-  const listId = `${id}-list`;
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(-1);
-
-  const results = useMemo(
-    () => (value.airport ? [] : searchAirports(index, value.text, { tier, places })),
-    [index, value, tier]
-  );
-  const expanded = open && results.length > 0;
-  // Outside the lower 48: the line, beneath any airports that match too.
-  // Nothing matched: Joseph's words. Neither blocks sending what was typed.
-  const outside = value.airport ? null : outsideLower48(foreignPlaces, value.text);
-  const noMatch = !value.airport && !!index && !!value.text.trim() && !results.length && !outside;
-
-  const choose = (a) => {
-    onChange({ text: fieldText(a), airport: a });
-    setOpen(false);
-    setActive(-1);
-  };
-
-  const onKeyDown = (e) => {
-    if (e.key === "ArrowDown") {
-      if (!results.length) return;
-      e.preventDefault();
-      setOpen(true);
-      setActive((i) => (i + 1) % results.length);
-    } else if (e.key === "ArrowUp") {
-      if (!results.length) return;
-      e.preventDefault();
-      setOpen(true);
-      setActive((i) => (i <= 0 ? results.length - 1 : i - 1));
-    } else if (e.key === "Enter") {
-      if (expanded && active >= 0) {
-        e.preventDefault();
-        choose(results[active]);
-      }
-    } else if (e.key === "Escape") {
-      if (expanded) {
-        e.preventDefault();
-        setOpen(false);
-        setActive(-1);
-      }
-    }
-  };
-
-  return (
-    <div className="relative">
-      <label htmlFor={id} className={labelClass}>{label}</label>
-      <input
-        id={id}
-        type="text"
-        role="combobox"
-        aria-autocomplete="list"
-        aria-expanded={expanded}
-        aria-controls={listId}
-        aria-activedescendant={expanded && active >= 0 ? `${listId}-${active}` : undefined}
-        autoComplete="off"
-        autoCapitalize="words"
-        spellCheck={false}
-        required
-        placeholder="Airport or city"
-        value={value.text}
-        onFocus={() => { onWantData(); setOpen(true); }}
-        onBlur={() => { setOpen(false); setActive(-1); }}
-        onChange={(e) => { onChange(emptyEnd(e.target.value)); setOpen(true); setActive(-1); }}
-        onKeyDown={onKeyDown}
-        className={inputClass}
-      />
-      {/* The list, and under it while it is open the outside-the-lower-48
-          line (it would sit under the open list otherwise). WO-4.75. */}
-      <div
-        hidden={!expanded}
-        className="absolute left-0 right-0 z-30 mt-1 overflow-hidden rounded-xl border border-gray-200 bg-white text-left text-gray-900 shadow-lg"
-      >
-      <ul
-        id={listId}
-        role="listbox"
-        aria-label={label}
-        hidden={!expanded}
-        className="max-h-80 overflow-auto py-1"
-      >
-        {expanded && results.map((r, i) => (
-          <li
-            key={r.code}
-            id={`${listId}-${i}`}
-            role="option"
-            aria-selected={i === active}
-            // mousedown, not click: the input's blur would close the list first.
-            onMouseDown={(e) => { e.preventDefault(); choose(r); }}
-            onMouseEnter={() => setActive(i)}
-            className={`cursor-pointer px-3 py-2 ${i === active ? "bg-gray-100" : ""}`}
-          >
-            <span className="block text-sm">
-              <span className="font-semibold">{r.code}</span> {r.name}
-            </span>
-            <span className="block text-xs text-gray-500">
-              {[r.city, r.state].filter(Boolean).join(", ")}
-              {r.place ? <>{" "}<span className="ml-1 rounded bg-gray-100 px-1.5 py-0.5 text-gray-700">{r.place}</span></> : null}
-              {r.formerly ? <>{" "}<span className="ml-1 text-gray-500">formerly {r.formerly}</span></> : null}
-            </span>
-          </li>
-        ))}
-      </ul>
-      {expanded && outside && (
-        // mousedown kept off the input's blur, so the link's click lands.
-        <p role="status" onMouseDown={(e) => e.preventDefault()} className="border-t border-gray-100 px-3 py-2 text-sm text-gray-700">
-          <Link to="/contact" className="underline decoration-gray-400 hover:text-gray-900">{OUTSIDE_LINE[outside]}</Link>
-        </p>
-      )}
-      </div>
-      {!expanded && outside && (
-        <p role="status" className="mt-1 text-sm text-gray-700">
-          <Link to="/contact" className="underline decoration-gray-400 hover:text-gray-900">{OUTSIDE_LINE[outside]}</Link>
-        </p>
-      )}
-      {noMatch && (
-        <p role="status" className="mt-1 text-sm text-gray-600">{NO_AIRPORT_LINE}</p>
-      )}
-      {quickPicks && !value.text && (
-        <div className="mt-2 flex gap-2">
-          {QUICK_PICKS.map((a) => (
-            <button
-              key={a.code}
-              type="button"
-              aria-label={`${a.code} ${a.name}`}
-              onClick={() => choose(a)}
-              className="min-h-[36px] rounded-full border border-gray-300 px-3 text-sm font-medium text-gray-800 hover:bg-gray-50"
-            >
-              {a.code}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
 
 // ---------- The booking bar ----------
 
