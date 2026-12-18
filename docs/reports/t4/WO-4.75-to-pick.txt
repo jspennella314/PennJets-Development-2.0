@@ -1,0 +1,13 @@
+WO-4.75 finding (To stored as typed text): the built branch 9753261 on vite preview :4176, webhook STUBBED (no lead sent). Playwright Chromium and WebKit 26.6.
+Chromium 1280 click: field after pick "MHT · Manchester-Boston Regional Airport" | step 2: Where should we send your options? |  | Zzyzx Ranch → | to | POST To: MHT (Manchester, NH) | trip.to {"code":"MHT","text":"Manchester-Boston Regional Airport, Manchester, NH"}
+Chromium 390 tap: field after pick "MHT · Manchester-Boston Regional Airport" | step 2: Where should we send your options? |  | Zzyzx Ranch → | to | POST To: MHT (Manchester, NH) | trip.to {"code":"MHT","text":"Manchester-Boston Regional Airport, Manchester, NH"}
+WebKit 1280 click: field after pick "MHT · Manchester-Boston Regional Airport" | step 2: Where should we send your options? |  | Zzyzx Ranch →to MHT · 2027-02-12 – 2027-02-15 · 4 passengers · Midsize jet | Edit | POST To: MHT (Manchester, NH) | trip.to {"code":"MHT","text":"Manchester-Boston Regional Airport, Manchester, NH"}
+WebKit iPhone 13 tap: field after pick "MHT · Manchester-Boston Regional Airport" | step 2: Where should we send your options? |  | Zzyzx Ranch →to MHT · 2027-02-12 – 2027-02-15 · 4 passengers · Midsize jet | Edit | POST To: MHT (Manchester, NH) | trip.to {"code":"MHT","text":"Manchester-Boston Regional Airport, Manchester, NH"}
+RESULT ["To: MHT (Manchester, NH)","To: MHT (Manchester, NH)","To: MHT (Manchester, NH)","To: MHT (Manchester, NH)"]
+
+Chromium, ArrowDown x2 then Enter (MHT highlighted): To: MHT (Manchester, NH) | trip.to.code MHT
+Chromium, Enter with nothing highlighted: To: New Hampshire | trip.to.code null
+Chromium, Tab away, then Request a quote: To: New Hampshire | trip.to.code null
+WebKit, ArrowDown x2 then Enter (MHT highlighted): To: MHT (Manchester, NH) | trip.to.code MHT
+WebKit, Enter with nothing highlighted: To: New Hampshire | trip.to.code null
+WebKit, Tab away, then Request a quote: To: New Hampshire | trip.to.code null

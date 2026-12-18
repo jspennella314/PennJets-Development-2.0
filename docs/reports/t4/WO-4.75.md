@@ -2,14 +2,70 @@
 wo: WO-4.75
 terminal: T4
 branch: site/wo-4.75-airport-search (from site main 36009e8)
-commit: d9951a3
-tested_against: "d9951a3: npx eslint . exit 0; npx vitest run 35 files, 464 passed (airportSearch.cases.json run for both jet sizes; the 3,346-code test); npm run build exit 0, 44 of 44 routes. Playwright WebKit 26.6 (iPhone 13) at 390 and Chromium with 4x CPU slowing on the built page; the order of 2026-12-17 up to the 1:45 PM section"
+commit: 9753261
+tested_against: "9753261: npx eslint . exit 0; npx vitest run 35 files, 468 passed; npm run build exit 0, 44 of 44 routes; the To-pick check in Chromium and WebKit (click, tap, keyboard) on the built copy at :4176 with the webhook stubbed"
 model: claude-opus-5-5
-date: 2026-12-17
-status: built and pushed; the one real request is Joseph's to send; speed under 16 ms not met on this machine, for main either; three decisions from the lead to come
+date: 2026-12-18
+status: the To-pick finding answered (no pick is lost; typed text is sent only when nothing is picked); Joseph's decisions of 2:32 PM and 1:01 AM built; site main 3791165 merged; ready for the lead's audit
 ---
 
 # WO-4.75 report: the /charter airport search
+
+## 2026-12-18: the To-pick finding, and Joseph's decisions of 2:32 PM and 1:01 AM (read first)
+
+**Model:** claude-opus-5-5. **Branch:** `9753261` (site main `3791165`, WO-4.73, merged in; no conflict).
+
+### The finding: the pick arrives; "New Hampshire" is sent only when nothing is picked
+
+Reproduced on the built branch (`9753261`, served at :4176), webhook stubbed,
+From typed "Zzyzx Ranch", To "New Hampshire" then Manchester
+(`WO-4.75-to-pick.txt`):
+
+| How | Chromium | WebKit |
+|---|---|---|
+| Real mouse click on MHT (1280) | To: MHT (Manchester, NH), code MHT | the same |
+| Touch tap on MHT (390 / iPhone 13) | To: MHT (Manchester, NH), code MHT | the same |
+| ArrowDown to MHT, Enter | To: MHT (Manchester, NH) | the same |
+| Enter with nothing highlighted | **To: New Hampshire**, code null | the same |
+| Tab away, then "Request a quote" | **To: New Hampshire**, code null | the same |
+
+The same five, run on `d9951a3` (the build Joseph used at 2:27 PM), gave the
+same results. **No pick is lost.** A stored `To: New Hampshire` means the field
+still held exactly what was typed when the form went on: the list was left
+without choosing (Enter with nothing highlighted, Tab, or a click outside
+it). Step 2's recap then reads "Zzyzx Ranch → New Hampshire" before sending.
+Whether Enter on an open list with nothing highlighted should take the first
+airport is a question for Joseph and the lead; this branch does not change
+it.
+
+Component tests (`Charter.test.jsx`): Manchester clicked from a "New
+Hampshire" search is sent as `To: MHT (Manchester, NH)`, `trip.to.code`
+MHT; left unpicked with Enter it is sent as `To: New Hampshire`, code null.
+
+### Joseph's decisions
+
+1. The Alaska and Hawaii line reads **"Alaska or Hawaii? Reach out
+   directly."** everywhere (the constant, the tests, the data README).
+2. **A two-letter state code beats a place that only starts with it:** "PA"
+   gives Pennsylvania (PHL, PIT…), "MA" gives Massachusetts (BOS first); a
+   place wins only by its exact name or `also`: "LA" is Los Angeles, then
+   Louisiana.
+3. **Military words are never typo-corrected:** "Air Force", "Navy", "Army"
+   find nothing (and "Corps" no longer becomes Corpus Christi). **"Marine"**,
+   as amended at 1:01 AM: never typo-corrected, and its exact match keeps
+   **MNM and 76G**, as on the live page. The case file expects exactly those
+   two.
+
+The case file now has 42 rows (Air Force, Navy, Army, Marine, PA, MA, LA
+added), run for both jet sizes.
+
+### Checks on `9753261`
+
+`npx eslint .` exit 0; `npx vitest run` 35 files, **468 passed**; build
+exit 0, 44 of 44 routes (one earlier attempt lost a route while the
+computer slept). The built copy is served at **http://10.101.7.241:4176/charter**
+(and http://localhost:4176/charter on this laptop). A request sent from it is
+a real lead.
 
 ## The one real request (1:44 PM): Joseph sends it
 
