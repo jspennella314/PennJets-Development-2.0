@@ -1,16 +1,97 @@
 ---
 wo: WO-4.76 part C
 terminal: T4
-branch: site/wo-4.76c-waitlists (from site/wo-4.75-airport-search 6f6f560, which is site main 3791165 plus WO-4.75)
+branch: site/wo-4.76c-waitlists (site main c01ffb9, with parts A and B, merged in as 07592d6)
 model: claude-opus-5-5
 date: 2026-12-18
-status: built and pushed; ready for the lead's audit; LAST_UPDATED waits for the merge date; labels and options are proposals for Joseph
+status: brought up onto parts A and B, Turboprop in, the banner tap fixed; pushed for the lead's audit; field labels still Joseph's to answer; LAST_UPDATED waits for the merge date
 ---
 
 # WO-4.76 part C report: Membership and Empty Legs, "Coming soon" with a waitlist
 
 Built from the order as it stands after the 2:07 AM section ("Part C: go"),
 re-read on `main` before starting.
+
+## 2026-12-18: onto parts A and B; Turboprop; the banner tap (read first)
+
+**The merge.** Site `main` `c01ffb9` (part A, PR #37; part B, PR #38) is
+merged into this branch as `07592d6`. There were four conflicts, all expected:
+- `App.jsx`: the two waitlist routes sit beside B's `/buy` and `/sell` redirects to
+  Consulting. The Buy and Sell page imports are gone.
+- `Header.jsx` and its test: the seven links.
+- `siteMeta.js`: B's removal of the Buy and Sell titles, plus C's two waitlist titles.
+
+The sitemap has `/membership` and `/empty-legs` and no `/buy` or `/sell`. `dist/buy.html` and
+`dist/sell.html` are still B's redirect pages to Consulting.
+
+**The header, seven links:** Charter, Membership, Empty Legs, PennShare,
+Consulting, About, Market Notes, then the number and the "Contact Us" button.
+This is the order proposed in part B's report. It is one row at 1024 and 1280 (all seven links share one
+top), the header is 80 px, and there is no sideways scroll.
+- At 1024 it is tight: 37 px from the logo's ink to "Charter", and 29 px from "Market
+  Notes" to the number.
+- At 1280 those gaps are 92 px and 84 px.
+- The phone menu has the seven rows (44 px each), then the full-width "Contact Us" button.
+
+Captures: `wo476c-header-1024.png`,
+`wo476c-header-1280.png`, `wo476c-phone-menu-390.png`. As the README says, WO-4.80
+regroups this header afterwards.
+
+**Turboprop.** `SIZE_OPTIONS` is now Turboprop, Light jet, Midsize jet, Large jet,
+smallest first. The built Membership page's select reads "Select, Turboprop, Light
+jet, Midsize jet, Large jet" at 390 and 1280 (`wo476c-membership-390.png`,
+`…-1280.png`). The message line, `Aircraft size: <the option chosen>`, and the
+privacy sentence are unchanged. The hours options are unchanged and approved.
+
+**The field labels are not yet approved on the order.** Joseph's 2:32 AM
+answer says "The field labels are with Joseph in one list; do not merge
+before he answers", and no answer is written on WO-4.76 yet. They stay as
+proposed, one constant (`FIELD_LABELS`) in `content/waitlists.js`, so his
+words drop in as one change:
+
+| Key | Proposed label |
+|---|---|
+| name | Name |
+| email | Email |
+| phone | Phone (optional) |
+| homeAirport | Home airport |
+| hours | Hours you fly in a year |
+| size | Aircraft size you usually need |
+| routesOptional | Routes you fly (optional), on Membership |
+| routes | Routes you fly, on Empty Legs |
+
+**The banner tap (Joseph's follow-up, moved to part C).** The logo picture's
+transparent box reached 8 px into the banner, so a tap on the banner's bottom
+edge went home. The picture is now `pointer-events-none`. The tap area is
+the home link's own box, which sits inside the header row. No ink moved, the class list is
+otherwise unchanged, and the rows are still 64 and 80 px. Read on the built copy:
+
+| | 390 (home) | 1280 (home) |
+|---|---|---|
+| Banner | y 0 to 36 | y 0 to 40 |
+| Header row | y 36 to 100 | y 40 to 120 |
+| Logo picture box | y 28 to 108 | y 32 to 128 |
+| Home link tap area | **y 44 to 92** | **y 48 to 112** |
+| What a tap 1 px above the header row hits | the banner ("Days left to close a 2026 acquisition: 13") | the banner |
+| A real tap on the banner's bottom edge over the logo | stays on `/`, goes nowhere | stays on `/` |
+| A tap on the logo from `/membership` | goes to `/` | goes to `/` |
+
+Captures: `wo476c-banner-edge-390.png`, `wo476c-banner-edge-1280.png`. The
+header test now checks the picture takes no taps.
+
+**`LAST_UPDATED`** in the privacy policy is still '16 December 2026'. The
+order sets it to the PR's merge date, which isn't known yet. It is one line to change
+at merge, or the lead can name the date and I'll set it before the merge.
+
+**Checks on `07592d6`:** `npx eslint src` exit 0; `npx vitest run`: 38
+files, 484 passed; `npm run build` exit 0, 44 of 44 routes. Measurements are in
+`WO-4.76-C-evidence.txt`. Captures are in the scratchpad
+folder `c2-captures`.
+
+**Running:** only **http://localhost:4177/**, serving this build (also at
+http://192.168.1.94:4177/ on the laptop's network). **A form sent from it is
+a real lead**, and that includes the two waitlist forms. I stopped part A's preview on 4178 and part
+B's old preview on 4177.
 
 ## Read first: two things the order assumed
 

@@ -1,0 +1,13 @@
+WO-4.76 C, 2026-12-18, read from the built branch (07592d6) on http://localhost:4177/ with Playwright Chromium
+
+header 1024: {"links":["Charter","Membership","Empty Legs","PennShare","Consulting","About","Market Notes"],"linkTops":[30],"gapLogoInkToFirst":37,"gapLastToNumber":29,"height":80,"hs":false}
+header 1280: {"links":["Charter","Membership","Empty Legs","PennShare","Consulting","About","Market Notes"],"linkTops":[28],"gapLogoInkToFirst":92,"gapLastToNumber":84,"height":80,"hs":false}
+phone menu 390: Charter -> /charter (44px) | Membership -> /membership (44px) | Empty Legs -> /empty-legs (44px) | PennShare -> /pennshare (44px) | Consulting -> /consulting (44px) | About -> /about (44px) | Market Notes -> /blog (44px) | Contact Us -> /contact (56px)
+banner tap 390: {"x":56,"imgTop":28,"imgBottom":108,"headerTop":36,"headerBottom":100,"linkBox":[44,92],"at":{"29":"div","35":"div","37":"div (in header)","68":"a (in header) (home link)","99":"div (in header)"}}
+  tap at (56,34) on the banner's bottom edge: url unchanged (/)
+  tap on the logo from /membership: url /
+banner tap 1280: {"x":80,"imgTop":32,"imgBottom":128,"headerTop":40,"headerBottom":120,"linkBox":[48,112],"at":{"33":"div","39":"div","41":"div (in header)","80":"a (in header) (home link)","119":"div (in header)"}}
+  tap at (80,38) on the banner's bottom edge: url unchanged (/)
+  tap on the logo from /membership: url /
+membership 390 selects: [["Select","Under 25","25 to 50","50 to 100","Over 100"],["Select","Turboprop","Light jet","Midsize jet","Large jet"]]
+membership 1280 selects: [["Select","Under 25","25 to 50","50 to 100","Over 100"],["Select","Turboprop","Light jet","Midsize jet","Large jet"]]
