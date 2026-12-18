@@ -190,7 +190,7 @@ const About = () => {
               <Button 
                 variant="outline" 
                 size="lg"
-                onClick={() => navigate('/buy')}
+                onClick={() => navigate('/consulting')}
               >
                 Tell Us What You're Looking For
               </Button>

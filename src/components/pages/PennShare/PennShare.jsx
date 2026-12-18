@@ -81,7 +81,7 @@ const PennShare = () => {
                 <Button
                   variant="outline"
                   size="lg"
-                  onClick={() => navigate('/buy')}
+                  onClick={() => navigate('/consulting')}
                 >
                   View Available Shares
                 </Button>
@@ -112,7 +112,7 @@ const PennShare = () => {
                 <Button
                   variant="primary"
                   className="w-full mt-6"
-                  onClick={() => navigate('/buy')}
+                  onClick={() => navigate('/consulting')}
                 >
                   View Aircraft Details
                 </Button>
@@ -244,7 +244,7 @@ const PennShare = () => {
               <div className="space-y-4">
                 <div
                   className="rounded-lg overflow-hidden shadow-md cursor-pointer hover:shadow-lg transition-shadow"
-                  onClick={() => navigate('/buy')}
+                  onClick={() => navigate('/consulting')}
                 >
                   <img
                     src="/images/PENNSHARE/PREMIER-1A.jpg"
@@ -260,7 +260,7 @@ const PennShare = () => {
                 <Button
                   variant="primary"
                   size="lg"
-                  onClick={() => navigate('/buy')}
+                  onClick={() => navigate('/consulting')}
                 >
                   View Complete Details
                 </Button>

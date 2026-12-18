@@ -20,4 +20,4 @@ export const LEAD_LINE =
 
 export const inquiryHref = (t) => (t.inquiry === 'charter'
   ? `/charter?model=${encodeURIComponent(t.model)}#quote`
-  : `/buy?model=${encodeURIComponent(t.model)}`);
+  : `/consulting?model=${encodeURIComponent(t.model)}`);

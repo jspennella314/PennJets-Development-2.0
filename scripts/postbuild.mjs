@@ -26,7 +26,7 @@ import {
   canonicalFor, absoluteImage, articleMeta, isAllowedImage,
 } from '../src/seo/siteMeta.js';
 import { fetchAllPosts } from '../src/services/blogPaging.js';
-import { redirectStubs, servicesStubHtml, galleryStubHtml } from '../src/seo/redirectStub.js';
+import { redirectStubs, servicesStubHtml, galleryStubHtml, consultingStubHtml } from '../src/seo/redirectStub.js';
 
 const DIST = path.resolve('dist');
 const CRM = (process.env.VITE_CRM_API_URL || 'https://www.pennforce.pennjets.com').replace(/\/$/, '');
@@ -352,6 +352,10 @@ for (const post of posts) {
   // The removed /gallery page (WO-4.63) to the home page, noindex.
   writeFile('gallery.html', galleryStubHtml());
   console.log('[postbuild] wrote the /gallery stub -> /');
+  // The removed /buy and /sell pages (WO-4.76 B) to Consulting, noindex.
+  writeFile('buy.html', consultingStubHtml());
+  writeFile('sell.html', consultingStubHtml());
+  console.log('[postbuild] wrote the /buy and /sell stubs -> /consulting');
 }
 
 // ---- sitemap ---------------------------------------------------------------

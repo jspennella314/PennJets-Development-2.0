@@ -48,12 +48,11 @@ const setChromeVar = (name, px) => {
 };
 
 // Joseph's order of 2026-10-20 (Round 7). Aircraft is out of the menu until a
-// listing exists; /aircraft redirects to /buy (App.jsx). WO-4.49.
+// listing exists; /aircraft/:id redirects to /consulting (App.jsx). WO-4.49;
+// Buy and Sell removed, WO-4.76 B.
 const navigation = [
   { name: 'Home', href: '/' },
   { name: 'Charter', href: '/charter' },
-  { name: 'Buy', href: '/buy' },
-  { name: 'Sell', href: '/sell' },
   { name: 'PennShare', href: '/pennshare' },
   { name: 'Consulting', href: '/consulting' },
   { name: 'About', href: '/about' },

@@ -13,8 +13,9 @@ import { OFF_MARKET_TYPES, LEAD_LINE, inquiryHref } from '../../../content/recen
 //      cutouts, no price, no badge, each card a link to the Buy form (the
 //      Premier 1A to the charter form, as on the home page).
 //
-// The page is reached from /buy and the footer; the menu keeps no Aircraft
-// item (Round 7 decision 2, WO-4.49). /aircraft/:id still redirects to /buy.
+// The page is reached from the home page and the footer; the menu keeps no
+// Aircraft item (Round 7 decision 2, WO-4.49). /aircraft/:id redirects to
+// /consulting (Buy removed, WO-4.76 B).
 // The filters and the price ceiling of "Aircraft for Sale" (WO-4.43) went
 // with that page.
 

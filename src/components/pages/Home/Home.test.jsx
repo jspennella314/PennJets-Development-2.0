@@ -61,7 +61,7 @@ describe('the tiles', () => {
     const section = el.querySelector('section[aria-labelledby="paths"]');
     expect(section.querySelector('h2').textContent.trim()).toBe('Buy, sell, or charter with someone who shows you the numbers.');
     const links = [...section.querySelectorAll('[data-home-tiles] > li > a')];
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/buy', '/sell', '/charter']);
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/consulting', '/consulting', '/charter']); // Buy and Sell tiles go to Consulting (WO-4.76 B)
     links.forEach((a, i) => {
       expect(a.textContent).toContain(TILES[i].title);
       expect(a.textContent).toContain(TILES[i].text);

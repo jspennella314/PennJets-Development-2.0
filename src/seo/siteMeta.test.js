@@ -99,7 +99,10 @@ describe('the title suffix: "Penn Jets", once', () => {
     expect(articleMeta(withTitle('x', 'Hawker 800XP Market Update | PennJets')).title)
       .toBe('Hawker 800XP Market Update | PennJets'));
   it('the page titles say "Penn Jets"', () => {
-    expect(ROUTES['/buy'].title).toBe('Buy an Aircraft | Penn Jets');
+    expect(ROUTES['/consulting'].title).toBe('Aviation Consulting | Penn Jets');
+    // Buy and Sell are removed (WO-4.76 B): no title, no sitemap entry.
+    expect(ROUTES['/buy']).toBeUndefined();
+    expect(ROUTES['/sell']).toBeUndefined();
     expect(DEFAULT_TITLE).toBe('Penn Jets | Private Jet Brokerage & Aviation Consulting');
     for (const [path, r] of Object.entries(ROUTES)) expect(r.title, path).not.toMatch(/PennJets/);
   });

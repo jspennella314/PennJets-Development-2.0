@@ -62,11 +62,11 @@ describe('empty inventory', () => {
     expect(cards.map((c) => c.querySelector('img').getAttribute('src'))).toEqual(OFF_MARKET_TYPES.map((t) => t.image));
     for (const c of cards) expect(c.textContent).not.toMatch(/\$|featured|price/i);
     expect(cards.map((c) => c.querySelector('a').getAttribute('href'))).toEqual([
-      '/buy?model=Falcon%20900',
+      '/consulting?model=Falcon%20900',
       '/charter?model=Premier%201A#quote',
-      '/buy?model=Hawker%20800XP',
-      '/buy?model=Hawker%20400XP',
-      '/buy?model=Citation%20II',
+      '/consulting?model=Hawker%20800XP',
+      '/consulting?model=Hawker%20400XP',
+      '/consulting?model=Citation%20II',
     ]);
   });
 });
