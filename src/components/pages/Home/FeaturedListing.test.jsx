@@ -62,7 +62,7 @@ describe('nothing to feature: no markup at all', () => {
 });
 
 describe('one or more listings', () => {
-  it('one card, the first by the API order, under "Featured Listing", linking to /buy?model=', async () => {
+  it('one card, the first by the API order, under "Featured Listing", linking to /consulting?model= (WO-4.76 B)', async () => {
     const el = await render(async () => ok({ listings: [HAWKER, CJ3] }));
     const section = el.querySelector('section[aria-labelledby="featured-listing"]');
     expect(section.querySelector('h2').textContent).toBe('Featured Listing');
@@ -70,7 +70,7 @@ describe('one or more listings', () => {
     expect(cards.length).toBe(1);
     expect(cards[0].querySelector('h3').textContent).toBe('2004 Hawker 800XP');
     const hrefs = [...cards[0].querySelectorAll('a')].map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(['/buy?model=Hawker%20800XP', '/buy?model=Hawker%20800XP']);
+    expect(hrefs).toEqual(['/consulting?model=Hawker%20800XP', '/consulting?model=Hawker%20800XP']);
     expect(el.textContent).not.toContain('Citation CJ3');
   });
 
@@ -79,6 +79,6 @@ describe('one or more listings', () => {
     const items = [...el.querySelectorAll('li')].map((li) => li.textContent);
     expect(items).toEqual(['Serial 525B0200', '3,100 hours total time', '7 passengers, belted lav']);
     expect(el.querySelector('img')).toBeNull();
-    expect(el.querySelector('a').getAttribute('href')).toBe('/buy?model=Cessna%20Citation%20CJ3');
+    expect(el.querySelector('a').getAttribute('href')).toBe('/consulting?model=Cessna%20Citation%20CJ3');
   });
 });

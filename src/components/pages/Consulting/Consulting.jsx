@@ -1,6 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { blogApi } from '../../../services/blogApi';
+
+// Joseph's sentence (WO-4.76 B, 2026-12-18), used exactly: the Buy and Sell
+// pages are gone and their visitors land here.
+const BUY_SELL_LINE = 'Buying or selling an aircraft? Penn Jets works with you from the first search or valuation through closing.';
+// The home page's Buy and Sell tile sentences, moved here word for word
+// (Joseph, WO-4.76 B, 2026-12-18). Penny's fact sheet lines 8 and 9 quote them.
+const BUY_LINE = "Tell us the mission and the budget, and we'll find the aircraft that fits both.";
+const SELL_LINE = 'We price your aircraft against the current market and run the sale through closing.';
 
 const inputClass =
   'mt-1 w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-900';
@@ -10,11 +18,19 @@ const Consulting = () => {
   // A Market Note can link here with ?note=<slug>; the slug is sent as
   // blogPostSlug so the CRM attributes the lead to that note.
   const noteSlug = searchParams.get('note') || undefined;
+  // A listing card or an old /buy?model=... link names the aircraft: it starts
+  // the request, in /charter's words, as the Buy form did (WO-4.76 B).
+  const prefilledModel = searchParams.get('model') || '';
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [need, setNeed] = useState('');
+  // Filled after mount, not as the starting state: this page is prerendered
+  // with an empty box, and hydration keeps the server's empty textarea.
+  useEffect(() => {
+    if (prefilledModel) setNeed((n) => n || `Aircraft of interest: ${prefilledModel}`);
+  }, [prefilledModel]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState(null);
 
@@ -40,6 +56,9 @@ const Consulting = () => {
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <header className="mb-8 max-w-3xl">
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Aviation Consulting</h1>
+          <p className="mt-3 text-lg font-medium text-gray-900">{BUY_SELL_LINE}</p>
+          <p className="mt-2 text-gray-700">{BUY_LINE}</p>
+          <p className="mt-1 text-gray-700">{SELL_LINE}</p>
           <p className="mt-3 text-gray-600">
             Ownership analysis, fleet planning and pre-purchase strategy, for
             individuals, corporations, and family offices. Tell us what you

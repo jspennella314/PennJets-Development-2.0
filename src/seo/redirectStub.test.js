@@ -1,7 +1,7 @@
 // The redirect stubs postbuild writes at former Market Note URLs. WO-4.54.
 
 import { describe, it, expect } from 'vitest';
-import { redirectStubHtml, redirectStubs, servicesStubHtml, galleryStubHtml } from './redirectStub.js';
+import { redirectStubHtml, redirectStubs, servicesStubHtml, galleryStubHtml, consultingStubHtml } from './redirectStub.js';
 
 const NEW = 'https://www.pennjets.com/blog/dassault-falcon-900b-for-sale-2026-market-study';
 const FALCON = {
@@ -52,6 +52,19 @@ describe('galleryStubHtml (the removed /gallery page, WO-4.63)', () => {
   });
   it('carries the query string and hash across', () => {
     expect(html).toContain('<script>location.replace("https://www.pennjets.com/" + location.search + location.hash);</script>');
+  });
+});
+
+describe('consultingStubHtml (the removed /buy and /sell pages, WO-4.76 B)', () => {
+  const html = consultingStubHtml();
+  it('refresh 0 to /consulting, canonical /consulting, noindex, the plain link', () => {
+    expect(html).toContain('<meta http-equiv="refresh" content="0; url=https://www.pennjets.com/consulting">');
+    expect(html).toContain('<link rel="canonical" href="https://www.pennjets.com/consulting">');
+    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(html).toContain('<p>This page has moved: <a href="https://www.pennjets.com/consulting">https://www.pennjets.com/consulting</a></p>');
+  });
+  it('carries the query string (?model=) and hash across', () => {
+    expect(html).toContain('<script>location.replace("https://www.pennjets.com/consulting" + location.search + location.hash);</script>');
   });
 });
 

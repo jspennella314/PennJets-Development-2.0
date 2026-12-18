@@ -51,9 +51,7 @@ describe('the footer columns (WO-4.53)', () => {
   it('the Aircraft column: Market Analysis to the notes, Valuation to Consulting', async () => {
     const el = await render();
     expect(column(el, 'Aircraft')).toEqual([
-      'Buy an Aircraft -> /buy',
       'See recent inquiries -> /aircraft',
-      'Sell Your Aircraft -> /sell',
       'Market Analysis -> /blog',
       'Valuation Services -> /consulting',
     ]);

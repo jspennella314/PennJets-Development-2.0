@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate } from 'react-router-dom';
 import LatestNote from './LatestNote';
 import FeaturedListing from './FeaturedListing';
-import { TILES, CHARTER_NOTE } from '../../../content/home';
+import { HOME_HEADING, TILES, CHARTER_NOTE } from '../../../content/home';
 
 // The page, Joseph's spec of 2026-10-21 (WO-4.52): hero (slogan, one line,
 // one button) -> Buy / Sell / Charter tiles -> the newest Market Note -> a
@@ -29,7 +29,7 @@ const Home = () => {
   return (
     <>
       <Helmet>
-        <meta name="keywords" content="private aviation, aircraft brokerage, aviation consulting, charter broker, Premier 1A" />
+        <meta name="keywords" content="private aviation, aircraft brokerage, aviation consulting, charter broker" />
 
         {/* Schema.org structured data for better SEO */}
         <script type="application/ld+json">
@@ -133,17 +133,18 @@ const Home = () => {
         </div>
       </header>
 
-      {/* Buy / Sell / Charter: each tile is the link, 44 px or more, stacked
-          at 390 and one row from sm. The Part 135 line sits under Charter.
+      {/* The tiles: each tile is the link, 44 px or more. Charter alone since
+          Buy and Sell came off (WO-4.76 B): one column, one tile wide, so no
+          empty slots beside it. Was stacked at 390 and one row from sm. The Part 135 line sits under Charter.
           Each item spans two rows of the list's grid (tile, note) through
           subgrid, so the three tiles share one height in the row while the
           note hangs under Charter alone. WO-4.52. */}
       <section aria-labelledby="paths" className="py-12 sm:py-16">
         <Container>
           <h2 id="paths" className="max-w-3xl text-2xl font-semibold">
-            Buy, sell, or charter with someone who shows you the numbers.
+            {HOME_HEADING}
           </h2>
-          <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-3" data-home-tiles>
+          <ul className="mt-8 grid max-w-md grid-cols-1 gap-y-2" data-home-tiles>
             {TILES.map((t) => (
               <li key={t.to} className="row-span-2 grid grid-rows-subgrid">
                 <Link

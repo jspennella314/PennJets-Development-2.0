@@ -47,7 +47,7 @@ afterEach(async () => {
 const inquiryCards = (el) => [...el.querySelectorAll('section[aria-label="Recent inquiries"] article')];
 
 describe('empty inventory', () => {
-  it('the heading, the lead line and the five cards; no Inventory block, no filters', async () => {
+  it('the heading, the lead line and the four cards (the Premier 1A off, WO-4.76 B); no Inventory block, no filters', async () => {
     const el = await render(ok({ listings: [] }));
     expect(el.querySelector('h1').textContent).toBe('Recent Inquiries');
     expect(el.textContent).toContain(LEAD_LINE);
@@ -62,17 +62,16 @@ describe('empty inventory', () => {
     expect(cards.map((c) => c.querySelector('img').getAttribute('src'))).toEqual(OFF_MARKET_TYPES.map((t) => t.image));
     for (const c of cards) expect(c.textContent).not.toMatch(/\$|featured|price/i);
     expect(cards.map((c) => c.querySelector('a').getAttribute('href'))).toEqual([
-      '/buy?model=Falcon%20900',
-      '/charter?model=Premier%201A#quote',
-      '/buy?model=Hawker%20800XP',
-      '/buy?model=Hawker%20400XP',
-      '/buy?model=Citation%20II',
+      '/consulting?model=Falcon%20900',
+      '/consulting?model=Hawker%20800XP',
+      '/consulting?model=Hawker%20400XP',
+      '/consulting?model=Citation%20II',
     ]);
   });
 });
 
 describe('a real listing', () => {
-  it('renders above the five under its own "Inventory" heading, never mixed with them', async () => {
+  it('renders above the four under its own "Inventory" heading, never mixed with them', async () => {
     const el = await render(ok({ listings: [HAWKER] }));
     const inv = el.querySelector('section[aria-labelledby="inventory"]');
     expect(inv.querySelector('h2').textContent).toBe('Inventory');
@@ -80,6 +79,6 @@ describe('a real listing', () => {
     const recent = el.querySelector('section[aria-label="Recent inquiries"]');
     expect(inv.compareDocumentPosition(recent) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(recent.textContent).not.toContain('2004 Hawker 800XP');
-    expect(inquiryCards(el).length).toBe(5);
+    expect(inquiryCards(el).length).toBe(4);
   });
 });

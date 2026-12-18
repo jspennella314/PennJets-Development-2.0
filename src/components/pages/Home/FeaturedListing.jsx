@@ -8,9 +8,10 @@ import { useListings } from './useListings';
 // While the list is empty, in flight or failed it renders nothing at all:
 // no heading, no placeholder, no wrapper with padding, so the prerender
 // bakes nothing into dist/index.html while the inventory is empty. The
-// card links to /buy?model=<make model>, which Buy prefills. WO-4.52.
+// card links to /consulting?model=<make model>, which Consulting prefills
+// (WO-4.52; Buy removed, WO-4.76 B).
 
-const featuredHref = (a) => `/buy?model=${encodeURIComponent(`${a.make} ${a.model}`)}`;
+const featuredHref = (a) => `/consulting?model=${encodeURIComponent(`${a.make} ${a.model}`)}`;
 
 export default function FeaturedListing({ initialListings }) {
   const listings = useListings(initialListings);
