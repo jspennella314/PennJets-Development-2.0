@@ -10,6 +10,7 @@ import BlogList from './components/pages/Blog/BlogList';
 import BlogArticle from './components/pages/Blog/BlogArticle';
 import PennShare from './components/pages/PennShare/PennShare';
 import Charter from './components/pages/Charter/Charter';
+import { Membership, EmptyLegs } from './components/pages/Waitlist/Waitlist';
 import Buy from './components/pages/Buy/Buy';
 import Sell from './components/pages/Sell/Sell';
 import Consulting from './components/pages/Consulting/Consulting';
@@ -50,6 +51,9 @@ function App() {
               <Route path="/aircraft/:id" element={<Navigate to="/buy" replace />} />
               <Route path="/pennshare" element={<PennShare />} />
               <Route path="/charter" element={<Charter />} />
+              {/* "Coming soon" holding pages with a waitlist (Joseph, WO-4.76 C). */}
+              <Route path="/membership" element={<Membership />} />
+              <Route path="/empty-legs" element={<EmptyLegs />} />
               <Route path="/buy" element={<Buy />} />
               <Route path="/sell" element={<Sell />} />
               <Route path="/consulting" element={<Consulting />} />

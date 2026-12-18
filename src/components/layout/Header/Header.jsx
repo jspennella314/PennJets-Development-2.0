@@ -52,6 +52,9 @@ const setChromeVar = (name, px) => {
 const navigation = [
   { name: 'Home', href: '/' },
   { name: 'Charter', href: '/charter' },
+  // Coming-soon pages with a waitlist (Joseph, WO-4.76 C).
+  { name: 'Membership', href: '/membership' },
+  { name: 'Empty Legs', href: '/empty-legs' },
   { name: 'Buy', href: '/buy' },
   { name: 'Sell', href: '/sell' },
   { name: 'PennShare', href: '/pennshare' },

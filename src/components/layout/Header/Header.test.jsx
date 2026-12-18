@@ -123,10 +123,11 @@ describe('the header and menu (WO-4.49)', () => {
     await act(async () => { el.querySelector('header .lg\\:hidden button').click(); });
     const rows = [...el.querySelectorAll('[data-mobile-menu] a')];
     expect(rows.map((a) => a.textContent.trim())).toEqual(
-      ['Home', 'Charter', 'Buy', 'Sell', 'PennShare', 'Consulting', 'About', 'Market Notes', 'Contact']
+      // Membership and Empty Legs after Charter (WO-4.76 C); Buy and Sell leave in part B.
+      ['Home', 'Charter', 'Membership', 'Empty Legs', 'Buy', 'Sell', 'PennShare', 'Consulting', 'About', 'Market Notes', 'Contact']
     );
     expect(rows.map((a) => a.getAttribute('href'))).toEqual(
-      ['/', '/charter', '/buy', '/sell', '/pennshare', '/consulting', '/about', '/blog', '/contact']
+      ['/', '/charter', '/membership', '/empty-legs', '/buy', '/sell', '/pennshare', '/consulting', '/about', '/blog', '/contact']
     );
     for (const a of rows) expect(a.className).toMatch(/min-h-\[44px\]/);
     expect(el.querySelector('[data-mobile-menu] button')).toBeNull();
@@ -136,7 +137,7 @@ describe('the header and menu (WO-4.49)', () => {
     const el = await render('/');
     const desktop = [...el.querySelectorAll('header .hidden.lg\\:flex')][0];
     expect([...desktop.querySelectorAll('a')].map((a) => a.textContent.trim())).toEqual(
-      ['Home', 'Charter', 'Buy', 'Sell', 'PennShare', 'Consulting', 'About', 'Market Notes']
+      ['Home', 'Charter', 'Membership', 'Empty Legs', 'Buy', 'Sell', 'PennShare', 'Consulting', 'About', 'Market Notes']
     );
     expect(el.querySelector('a[href="/services"]')).toBeNull();
     expect(el.querySelector('a[href="/aircraft"]')).toBeNull();

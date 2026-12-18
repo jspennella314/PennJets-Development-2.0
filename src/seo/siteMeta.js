@@ -39,6 +39,17 @@ export const ROUTES = {
     description:
       "Tell us what you have and we'll come back with where it sits in the current market and what a realistic timeline looks like.",
   },
+  // WO-4.76 C: titles and descriptions from Joseph's page wording.
+  '/membership': {
+    title: 'Penn Jets Membership · Coming soon | Penn Jets',
+    description:
+      'A membership for people who charter often. We are building it now. Join the list and we will tell you when it opens.',
+  },
+  '/empty-legs': {
+    title: 'Empty Legs · Coming soon | Penn Jets',
+    description:
+      'One-way flights on aircraft that would otherwise fly empty. Tell us the routes you fly, and we will let you know when empty legs open on Penn Jets.',
+  },
   '/consulting': {
     title: 'Aviation Consulting | Penn Jets',
     description:
