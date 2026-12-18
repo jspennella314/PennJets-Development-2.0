@@ -1,0 +1,480 @@
+{
+ "commit": "36009e8",
+ "search": "unchanged",
+ "results": {
+  "New Hampshire": {
+   "light": [],
+   "midsize": []
+  },
+  "Vermont": {
+   "light": [
+    "RUT"
+   ],
+   "midsize": [
+    "RUT"
+   ]
+  },
+  "Maine": {
+   "light": [
+    "OWK"
+   ],
+   "midsize": [
+    "OWK"
+   ]
+  },
+  "Texas": {
+   "light": [
+    "GGG",
+    "GYI",
+    "LBX",
+    "TPL",
+    "HDO",
+    "EBG"
+   ],
+   "midsize": [
+    "GGG",
+    "GYI",
+    "LBX",
+    "TPL",
+    "HDO",
+    "EBG"
+   ]
+  },
+  "Colorado": {
+   "light": [
+    "COS",
+    "FNL",
+    "AEJ",
+    "CFO",
+    "AKO",
+    "LAA"
+   ],
+   "midsize": [
+    "COS",
+    "FNL",
+    "AEJ",
+    "CFO",
+    "AKO",
+    "LAA"
+   ]
+  },
+  "Florida": {
+   "light": [
+    "07FA",
+    "MTH",
+    "EYW",
+    "RSW",
+    "ECP",
+    "SGJ"
+   ],
+   "midsize": [
+    "07FA",
+    "MTH",
+    "EYW",
+    "RSW",
+    "ECP",
+    "SGJ"
+   ]
+  },
+  "California": {
+   "light": [
+    "VCV",
+    "ACV",
+    "L71",
+    "2W6",
+    "A24"
+   ],
+   "midsize": [
+    "VCV",
+    "ACV",
+    "L71",
+    "2W6",
+    "A24"
+   ]
+  },
+  "New York": {
+   "light": [
+    "TEB",
+    "HPN",
+    "MMU",
+    "JFK",
+    "SWF",
+    "LGA"
+   ],
+   "midsize": [
+    "TEB",
+    "HPN",
+    "MMU",
+    "JFK",
+    "SWF",
+    "LGA"
+   ]
+  },
+  "NH": {
+   "light": [
+    "ICT",
+    "BXM",
+    "MHK",
+    "11R",
+    "RNH",
+    "SNH"
+   ],
+   "midsize": [
+    "ICT",
+    "BXM",
+    "MHK",
+    "11R",
+    "RNH",
+    "SNH"
+   ]
+  },
+  "VT": {
+   "light": [
+    "DVT",
+    "GVT",
+    "VTN",
+    "VTA",
+    "VTI"
+   ],
+   "midsize": [
+    "DVT",
+    "GVT",
+    "VTN",
+    "VTA",
+    "VTI"
+   ]
+  },
+  "ME": {
+   "light": [
+    "DTW",
+    "MER",
+    "MEM",
+    "BFL",
+    "PUB",
+    "IWA"
+   ],
+   "midsize": [
+    "DTW",
+    "MER",
+    "MEM",
+    "BFL",
+    "PUB",
+    "IWA"
+   ]
+  },
+  "Teterboro NJ": {
+   "light": [],
+   "midsize": []
+  },
+  "TEB Teterboro": {
+   "light": [],
+   "midsize": []
+  },
+  "ft lauderdale": {
+   "light": [],
+   "midsize": []
+  },
+  "Ft. Lauderdale": {
+   "light": [],
+   "midsize": []
+  },
+  "fort lauderdale": {
+   "light": [
+    "FXE",
+    "FLL"
+   ],
+   "midsize": [
+    "FXE",
+    "FLL"
+   ]
+  },
+  "Saint Louis": {
+   "light": [],
+   "midsize": []
+  },
+  "St Louis": {
+   "light": [
+    "STL",
+    "HSA",
+    "ALN",
+    "SUS",
+    "CPS",
+    "1H0"
+   ],
+   "midsize": [
+    "STL",
+    "HSA",
+    "ALN",
+    "SUS",
+    "CPS",
+    "1H0"
+   ]
+  },
+  "Marthas Vineyard": {
+   "light": [],
+   "midsize": []
+  },
+  "Martha's Vineyard": {
+   "light": [
+    "MVY"
+   ],
+   "midsize": [
+    "MVY"
+   ]
+  },
+  "teterborro": {
+   "light": [],
+   "midsize": []
+  },
+  "Bahamas": {
+   "light": [],
+   "midsize": []
+  },
+  "Nassau": {
+   "light": [
+    "FRG",
+    "ISP",
+    "FOK"
+   ],
+   "midsize": [
+    "FRG",
+    "ISP",
+    "FOK"
+   ]
+  },
+  "TEB": {
+   "light": [
+    "TEB"
+   ],
+   "midsize": [
+    "TEB"
+   ]
+  },
+  "KTEB": {
+   "light": [
+    "TEB"
+   ],
+   "midsize": [
+    "TEB"
+   ]
+  },
+  "PBI": {
+   "light": [
+    "DJT"
+   ],
+   "midsize": [
+    "DJT"
+   ]
+  },
+  "JFK": {
+   "light": [
+    "JFK"
+   ],
+   "midsize": [
+    "JFK"
+   ]
+  },
+  "Newark": {
+   "light": [
+    "EWR",
+    "VTA"
+   ],
+   "midsize": [
+    "EWR",
+    "VTA"
+   ]
+  },
+  "Hamptons": {
+   "light": [
+    "JPX",
+    "FOK"
+   ],
+   "midsize": [
+    "JPX",
+    "FOK"
+   ]
+  },
+  "Aspen": {
+   "light": [
+    "ASE",
+    "RIL"
+   ],
+   "midsize": [
+    "ASE",
+    "RIL"
+   ]
+  },
+  "Nantucket": {
+   "light": [
+    "ACK"
+   ],
+   "midsize": [
+    "ACK"
+   ]
+  },
+  "nyc": {
+   "light": [
+    "TEB",
+    "HPN",
+    "MMU"
+   ],
+   "midsize": [
+    "TEB",
+    "HPN",
+    "MMU"
+   ]
+  },
+  "Lake Tahoe": {
+   "light": [
+    "TRK",
+    "TVL",
+    "RNO"
+   ],
+   "midsize": [
+    "TRK",
+    "TVL",
+    "RNO"
+   ]
+  },
+  "Scottsdale": {
+   "light": [
+    "SDL",
+    "PHX",
+    "DVT"
+   ],
+   "midsize": [
+    "SDL",
+    "PHX",
+    "DVT"
+   ]
+  },
+  "SCF": {
+   "light": [
+    "SDL"
+   ],
+   "midsize": [
+    "SDL"
+   ]
+  },
+  "Alaska": {
+   "light": [],
+   "midsize": []
+  },
+  "Hawaii": {
+   "light": [],
+   "midsize": []
+  },
+  "Anchorage": {
+   "light": [],
+   "midsize": []
+  },
+  "Honolulu": {
+   "light": [],
+   "midsize": []
+  },
+  "AK": {
+   "light": [
+    "CAK",
+    "AKO",
+    "AKR",
+    "A39",
+    "MWH",
+    "SLC"
+   ],
+   "midsize": [
+    "CAK",
+    "AKO",
+    "AKR",
+    "MWH",
+    "SLC",
+    "BFL"
+   ]
+  },
+  "Zzyzx Ranch": {
+   "light": [],
+   "midsize": []
+  },
+  "Palm Beach FL": {
+   "light": [],
+   "midsize": []
+  },
+  "Washington": {
+   "light": [
+    "IAD",
+    "HEF",
+    "BWI",
+    "DCA",
+    "I23",
+    "IIY"
+   ],
+   "midsize": [
+    "IAD",
+    "HEF",
+    "BWI",
+    "DCA",
+    "I23",
+    "IIY"
+   ]
+  },
+  "Kansas City": {
+   "light": [
+    "MCI",
+    "MKC",
+    "3GV",
+    "WLD"
+   ],
+   "midsize": [
+    "MCI",
+    "MKC",
+    "WLD",
+    "3GV"
+   ]
+  },
+  "Rhode Island": {
+   "light": [
+    "OQU",
+    "PVD"
+   ],
+   "midsize": [
+    "OQU",
+    "PVD"
+   ]
+  },
+  "LA": {
+   "light": [
+    "ORL",
+    "MCO",
+    "SFB",
+    "ISM",
+    "TRK",
+    "TVL"
+   ],
+   "midsize": [
+    "ORL",
+    "MCO",
+    "SFB",
+    "ISM",
+    "TRK",
+    "TVL"
+   ]
+  },
+  "DC": {
+   "light": [
+    "IAD",
+    "HEF",
+    "CDC",
+    "GYH",
+    "DCA",
+    "DDC"
+   ],
+   "midsize": [
+    "IAD",
+    "HEF",
+    "CDC",
+    "GYH",
+    "DCA",
+    "DDC"
+   ]
+  }
+ }
+}

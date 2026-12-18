@@ -1,0 +1,116 @@
+WO-4.75 evidence, T4 (claude-opus-5-5), 2026-12-17
+
+## 390 captures (WebKit, iPhone 13; built branch d9951a3 on vite preview; every request off localhost aborted)
+390 "New Hampshire": 6 option(s)
+  PSM Portsmouth International Airport at PeasePortsmouth, NH
+  MHT Manchester-Boston Regional AirportManchester, NH
+  EEN Dillant Hopkins AirportKeene, NH
+  CON Concord Municipal AirportConcord, NH
+  LEB Lebanon Municipal AirportLebanon, NH
+  ASH Nashua Airport / Boire FieldNashua, NH
+
+390 "NH": 6 option(s)
+  PSM Portsmouth International Airport at PeasePortsmouth, NH
+  MHT Manchester-Boston Regional AirportManchester, NH
+  EEN Dillant Hopkins AirportKeene, NH
+  CON Concord Municipal AirportConcord, NH
+  LEB Lebanon Municipal AirportLebanon, NH
+  ASH Nashua Airport / Boire FieldNashua, NH
+
+390 "Teterboro NJ": 1 option(s)
+  TEB Teterboro AirportTeterboro, NJ
+
+390 "teterborro": 1 option(s)
+  TEB Teterboro AirportTeterboro, NJ
+
+390 "Ft. Lauderdale": 2 option(s)
+  FXE Fort Lauderdale Executive AirportFort Lauderdale, FL Fort Lauderdale
+  FLL Fort Lauderdale Hollywood International AirportFort Lauderdale, FL Fort Lauderdale
+
+390 "Zzyzx Ranch": 0 option(s)
+  line: No airport found. Try the airport name, its code or the nearest city. We'll still send what you typed.
+
+390 "Bahamas": 0 option(s)
+  line: Have an international request? Reach out directly.
+
+390 "Nassau": 3 option(s)
+  FRG Republic AirportEast Farmingdale, NY Long Island
+  ISP Long Island MacArthur AirportIslip, NY Long Island
+  FOK Francis S Gabreski AirportWesthampton Beach, NY Long Island
+  line: Have an international request? Reach out directly.
+
+390 "Alaska": 0 option(s)
+  line: Flying to Alaska or Hawaii? Reach out directly.
+
+## Keystroke speed
+Every case query plus 12 more (374 keystrokes) typed one key at a time into
+From on the built page; the time to handle each input event (React renders
+it synchronously). Chromium with the CPU slowed 4x (DevTools protocol), and
+WebKit (no CPU slowing in Playwright's WebKit). The machine was short of
+memory: the same build varies 2-3x from run to run.
+
+| Build | Chromium 1280, 4x | Chromium 390, 4x | WebKit iPhone 13 |
+|---|---|---|---|
+| main (36009e8), run 1 | slowest 137.3 ms ("TE"), median 24.6 | 154.0 ("Ne"), median 30.2 | 20.0 ("Anch"), median 3.0 |
+| main (36009e8), run 2 | 142.0 ("Te"), median 28.5 | 146.6 ("Ne"), median 9.9 | 10.0 ("Martha's Vine"), median 1.0 |
+| branch b481657 (first cut) | 192.8 ("Bahama"), median 45.2 | 152.3 ("Por"), median 4.3 | 9.0 ("scotsdal"), median 1.0 |
+| branch da263fb, run 1 | 178.9 ("scotsdal"), median 37.5 | 194.7 ("New Hamps"), median 31.9 | 54.0 ("Kansas Cit"), median 4.0 |
+| branch da263fb, run 2 | 87.6 ("teterborr"), median 6.1 | 169.4 ("Saint "), median 6.2 | 4.0 ("New Hamps"), median 1.0 |
+
+The search alone, in Node, unthrottled, all 374 keystrokes (da263fb):
+slowest 4.6 ms ("Anchorag", the typo stage), total 395 ms; main's search
+total 221 ms, slowest 2.1 ms ("K") in the same run.
+
+## Big states and NH, VT, ME (Midsize; Light where different)
+- Texas: DFW Dallas Fort Worth International Airport (state); AUS Austin Bergstrom International Airport (state); ELP El Paso International Airport (state); IAH George Bush Intercontinental Airport (state); DAL Dallas Love Field (state); SAT San Antonio International Airport (state)
+- Florida: 07FA Ocean Reef Club Airport [Florida Keys] (place); MTH Florida Keys Marathon International Airport [Florida Keys] (place); EYW Key West International Airport [Florida Keys] (place); MIA Miami International Airport (state); MCO Orlando International Airport (state); RSW Southwest Florida International Airport (state)
+- California: LAX Los Angeles International Airport (state); ONT Ontario International Airport (state); SFO San Francisco International Airport (state); SJC Mineta San Jose International Airport (state); OAK Oakland San Francisco Bay Airport (state); LGB Long Beach International Airport (state)
+- New York: TEB Teterboro Airport [New York] (place); HPN Westchester County Airport [New York] (place); MMU Morristown Municipal Airport [New York] (place); JFK John F. Kennedy International Airport (state); SYR Syracuse Hancock International Airport (state); BUF Buffalo Niagara International Airport (state)
+- NH: PSM Portsmouth International Airport at Pease (state); MHT Manchester-Boston Regional Airport (state); EEN Dillant Hopkins Airport (state); CON Concord Municipal Airport (state); LEB Lebanon Municipal Airport (state); ASH Nashua Airport / Boire Field (state)
+- VT: BTV Patrick Leahy Burlington International Airport (state); RUT Rutland - Southern Vermont Regional Airport (state); MPV Edward F Knapp State Airport (state); VSF Hartness State Airport (state); EFK Northeast Kingdom International Airport (state); MVL Morrisville-Stowe State Airport (state)
+- ME: PWM Portland International Jetport (state); BGR Bangor International Airport (state); BXM Brunswick Executive Airport (state); PQI Presque Isle International Airport (state); RKD Knox County Regional Airport (state); BHB Hancock County-Bar Harbor Airport (state)
+
+## Collisions: a state name or abbreviation that is also a place (or its also) or a picker city/name word
+- "Alabama": returns BHM HSV BFM MGM MOB DHN
+- "California": a picker city; returns LAX ONT SFO SJC OAK LGB
+- "CA": place Boston, Cape Cod; returns BED* BOS* OWD* HYA* CQX* LAX
+- "Colorado": returns DEN COS PUB APA HDN MTJ
+- "CO": place Miami, Palm Springs; returns OPF* TMB* MIA* PSP* TRM* DEN
+- "Delaware": a picker city; returns ILG GED EVY 33N D74 MIE~
+- "DE": place Boca Raton, Denver, Park City; returns BCT* FXE* APA* BJC* DEN* SLC*
+- "DC": place Washington DC; returns IAD* HEF* DCA CDC~ DDC~ EDC~
+- "Florida": place Florida Keys; returns 07FA* MTH* EYW* MIA MCO RSW
+- "FL": place Florida Keys; returns 07FA* MTH* EYW* MIA MCO RSW
+- "Georgia": returns ATL SAV VLD AGS BQK MCN
+- "GA": place Boca Grande; returns FA54* PGD* VNC* ATL SAV VLD
+- "Idaho": returns BOI PIH IDA TWF SUN COE
+- "Indiana": a picker city; returns IND FWA HUF GYY SBN EVV
+- "IN": place Lake Tahoe, Palm Springs; returns TRK* TVL* RNO* PSP* TRM* IND
+- "Iowa": returns DSM SUX CID ALO FOD DBQ
+- "Kansas": returns FOE SLN ICT MHK GCK LBL
+- "LA": place Orlando, Lake Tahoe, Los Angeles, Palm Springs, Las Vegas; returns ORL* MCO* SFB* ISM* TRK* TVL*
+- "Maine": returns PWM BGR BXM PQI RKD BHB
+- "MA": place New York, Philadelphia, Martha's Vineyard, Palm Beach, Marco Island, Los Angeles; returns TEB* HPN* MMU* PNE* PHL* ILG*
+- "MI": place Miami; returns OPF* TMB* MIA* DTW GRR BTL
+- "MO": place Montauk, Jersey Shore; returns MTP* JPX* FOK* BLM* ACY* STL
+- "Montana": returns BIL GTF MSO GPI BTM HLN
+- "NE": place New York, Newport; returns TEB* HPN* MMU* OQU* PVD* OMA
+- "Nevada": a picker city; returns LAS RNO EKO TPH WMC CXP
+- "New York": place New York; a picker city; returns TEB* HPN* MMU* JFK SYR BUF
+- "NY": place New York; returns TEB* HPN* MMU* JFK SYR BUF
+- "Ohio": returns CMH CLE LCK DAY ILN TOL
+- "Oregon": returns PDX LMT MFR EUG RDM HIO
+- "OR": place Orlando; returns ORL* MCO* SFB* ISM* PDX LMT
+- "PA": place Palm Beach, Hilton Head, Park City, Palm Springs, Scottsdale, San Francisco; returns DJT* F45* BCT* HXD* SAV* SLC*
+- "Rhode Island": place Newport; returns OQU* PVD* SFZ WST
+- "SC": place Scottsdale; returns SDL* PHX* DVT* MYR GSP CAE
+- "Texas": returns DFW AUS ELP IAH DAL SAT
+- "Vermont": returns BTV RUT MPV VSF EFK MVL
+- "Virginia": returns IAD RIC ORF PHF LYH CHO
+- "VA": place Vail; returns EGE* IAD RIC ORF PHF LYH
+- "Washington": place Washington DC; a picker city; returns IAD* HEF* SEA GEG MWH BFI
+- "WA": place Washington DC; returns IAD* HEF* SEA GEG MWH BFI
+- "WI": place Orlando, Napa; returns ORL* MCO* SFB* ISM* APC* STS*
+- "Wyoming": returns CPR RKS CYS PNA LAR SHR
+
+(* place, ~ name/city/code match, plain = state airport)
