@@ -1,7 +1,8 @@
 // The one switch for the Membership and Empty Legs links (WO-4.82, Joseph,
 // 2026-12-19: "Neither offer is defined yet, and I don't want visitors landing
 // on two 'coming soon' pages from the main menu"). Off: no link to either page
-// anywhere on the site and neither page in the sitemap; both pages still open
+// anywhere on the site, neither page in the sitemap, and both carry noindex
+// (Joseph, 2026-12-20; src/seo/siteMeta.js routesFor); both pages still open
 // by their address, with their forms. To bring the links back, set this one
 // line to true and nothing else.
 //

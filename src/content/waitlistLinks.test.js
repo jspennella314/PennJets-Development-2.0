@@ -1,10 +1,10 @@
 // WO-4.82: one switch for the Membership and Empty Legs links. Off (as
-// shipped): no link and no sitemap entry, the routes and their files still
-// there. On: the links and the entries back.
+// shipped): no link, no sitemap entry and noindex on both pages, the routes
+// and their files still there. On: the links, the entries back, no noindex.
 
 import { describe, it, expect } from 'vitest';
 import { SHOW_WAITLIST_LINKS, WAITLIST_PATHS, withWaitlistLinks } from './waitlistLinks';
-import { ROUTES, STATIC_ROUTES, SITEMAP_ROUTES, sitemapRoutes } from '../seo/siteMeta';
+import { ROUTES, STATIC_ROUTES, sitemapRoutes, routesFor } from '../seo/siteMeta';
 
 const links = [
   { name: 'Charter', href: '/charter' },
@@ -25,19 +25,29 @@ describe('the waitlist links switch (WO-4.82)', () => {
     expect(withWaitlistLinks(links).map((l) => l.name)).toEqual(['Charter', 'PennShare']);
   });
 
-  it('off: neither page is in the sitemap, and both routes keep their title (so their files are still written)', () => {
+  it('off: both pages carry noindex and leave the sitemap, and both are still routes with a title (so their files are still written)', () => {
     for (const p of WAITLIST_PATHS) {
-      expect(SITEMAP_ROUTES).not.toContain(p);
-      expect(sitemapRoutes(false)).not.toContain(p);
-      expect(STATIC_ROUTES).toContain(p);
+      expect(ROUTES[p].noindex).toBe(true);
       expect(ROUTES[p].title).toMatch(/Coming soon/);
-      expect(ROUTES[p].noindex).toBeUndefined();
+      expect(STATIC_ROUTES).not.toContain(p);
+      expect(sitemapRoutes(false)).not.toContain(p);
     }
-    expect(SITEMAP_ROUTES).toEqual(STATIC_ROUTES.filter((r) => !WAITLIST_PATHS.includes(r)));
   });
 
-  it('on: both pages are back in the sitemap', () => {
-    expect(sitemapRoutes(true)).toEqual(STATIC_ROUTES);
-    for (const p of WAITLIST_PATHS) expect(sitemapRoutes(true)).toContain(p);
+  it('off: no other page gains noindex', () => {
+    const on = routesFor(true);
+    for (const r of Object.keys(ROUTES)) {
+      if (WAITLIST_PATHS.includes(r)) continue;
+      expect(!!ROUTES[r].noindex).toBe(!!on[r].noindex);
+    }
+    expect(STATIC_ROUTES).toEqual(sitemapRoutes(true).filter((r) => !WAITLIST_PATHS.includes(r)));
+  });
+
+  it('on: noindex is gone and both pages are back in the sitemap', () => {
+    const on = routesFor(true);
+    for (const p of WAITLIST_PATHS) {
+      expect(on[p].noindex).toBeUndefined();
+      expect(sitemapRoutes(true)).toContain(p);
+    }
   });
 });

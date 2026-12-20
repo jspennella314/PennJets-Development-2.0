@@ -25,3 +25,8 @@ rendered pages checked: 42; pages with a link to either: 0
    "pageUrl": "http://localhost:4177/membership"
   }
   thanks line shown: true
+/membership after hydrate: robots ["noindex"]
+/empty-legs after hydrate: robots ["noindex"]
+/charter after hydrate: robots []
+/ after hydrate: robots []
+/charter -> /empty-legs in the app: robots ["noindex"]

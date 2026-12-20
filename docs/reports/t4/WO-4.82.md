@@ -3,9 +3,9 @@ wo: WO-4.82
 terminal: T4
 branch: site/wo-4.82-waitlist-switch (from site main c072f65)
 model: claude-opus-5-5
-tested_against: "the built branch at ec2bc2a, served with vite preview on http://localhost:4177/ (dist from npm run build), Chromium via Playwright, 2026-12-20; every request off localhost aborted, the webhook POST stubbed (nothing sent)"
+tested_against: "the built branch at ec2bc2a, and at the noindex commit (switch off, and once with the switch set on, then back), served with vite preview on http://localhost:4177/ (dist from npm run build), Chromium via Playwright, 2026-12-20; every request off localhost aborted, the webhook POST stubbed (nothing sent)"
 date: 2026-12-20
-status: built and pushed; waits for the lead's audit and Joseph's word
+status: built and pushed, noindex added on the same switch (2026-12-20); waits for the lead's audit and Joseph's word
 ---
 
 # WO-4.82 report: Membership and Empty Legs out of sight, the pages still there
@@ -19,7 +19,7 @@ export const SHOW_WAITLIST_LINKS = false;
 ```
 
 **To bring the links back: change that line to `true`. Nothing else.** The header row, the
-phone drawer and the sitemap all follow it.
+phone drawer, the sitemap and the two pages' `noindex` all follow it.
 
 The switch has its own file rather than sitting in `waitlists.js`, as the order suggested,
 because `scripts/postbuild.mjs` reads it through `src/seo/siteMeta.js` in Node, and Node cannot
@@ -34,12 +34,16 @@ compares an address.
 - **Header** (`Header.jsx`): the `navigation` list is passed through `withWaitlistLinks`. With
   the switch off, the desktop row and the drawer show five links (Charter, PennShare,
   Consulting, About, Market Notes), and the Contact Us button stays.
-- **Sitemap**: `siteMeta.js` gains `sitemapRoutes(show)` and `SITEMAP_ROUTES`, which are
-  `STATIC_ROUTES` minus the two pages while the switch is off. `postbuild.mjs` builds the sitemap
-  from `SITEMAP_ROUTES`.
-- **Each page keeps its file.** Postbuild writes a file for every key of `ROUTES`, and both
-  routes keep their entries. `STATIC_ROUTES` still means "routes without noindex", unchanged.
-  The sitemap and the files are now decided separately, as the order asks.
+- **noindex and the sitemap** (amended 2026-12-20, Joseph's yes): in `siteMeta.js` the route
+  list is now `routesFor(show)`. With the switch off it gives both pages `noindex: true`; with it
+  on it returns the list as written. `ROUTES = routesFor()`.
+  - The existing code does the rest: `PageMeta` and postbuild write
+    `<meta name="robots" content="noindex">`, and `STATIC_ROUTES` (the sitemap, now
+    `sitemapRoutes()`) leaves out noindex routes.
+  - `postbuild.mjs` is unchanged from `main`. The first version's `SITEMAP_ROUTES` is gone.
+- **Each page keeps its file.** Postbuild writes a file for every key of `ROUTES`, noindex or
+  not, and both routes keep their entries. So leaving the sitemap never takes a file away: the
+  files and the sitemap are decided separately, as the order asks.
 - **Unchanged:** `App.jsx` (both routes), the two pages' wording, the forms, the payloads, the
   privacy policy and its date, and Turboprop in the Membership sizes. The diff touches none of
   them.
@@ -64,11 +68,13 @@ compares an address.
 - **Drawer 390:** Charter, PennShare, Consulting, About, Market Notes, Contact Us.
 - **Sitemap:** 42 URLs, without `/membership` or `/empty-legs`. Before this change the build
   listed 44.
-- **`/empty-legs` typed in, fresh load:** HTTP 200, its title and heading, no robots meta. The
+- **Robots tag:** both pages carry noindex in the file and after the app loads (see below).
+- **`/empty-legs` typed in, fresh load** (first build, before noindex): HTTP 200, its title and
+  heading. The
   sign-up was sent with the request blocked. Body:
   `{"name":"Test Person","email":"test@example.com","service":"empty-legs-waitlist","message":"Empty legs waitlist request\nRoutes: TEB to PBI","pageUrl":"http://localhost:4177/empty-legs"}`.
   The thanks line was shown.
-- **`/membership` typed in, fresh load:** HTTP 200, its title and heading, no robots meta. The
+- **`/membership` typed in, fresh load** (first build): HTTP 200, its title and heading. The
   sign-up was sent with the request blocked. Body:
   `{"name":"Test Person","email":"test@example.com","service":"membership-waitlist","message":"Membership waitlist request\nHome airport: TEB (Teterboro, NJ)\nHours a year: Under 25\nAircraft size: Turboprop\nRoutes: TEB to PBI","pageUrl":"http://localhost:4177/membership"}`.
   The thanks line was shown.
@@ -89,20 +95,29 @@ compares an address.
 - `Header.waitlistOn.test.jsx`: with the switch mocked on, the row and the drawer hold the seven
   links in WO-4.76 C's order.
 
-## noindex, if Joseph says yes
+## noindex on the switch (added 2026-12-20, the order's last section)
 
-Not added, as the order says. If he says yes, add `WAITLIST_PATHS` to the existing
-`waitlistLinks.js` import at the top of `siteMeta.js`. Then add this one line after `ROUTES`:
-`for (const p of WAITLIST_PATHS) if (!SHOW_WAITLIST_LINKS) ROUTES[p].noindex = true;`
-
-With that line, `PageMeta` and postbuild write the robots meta for both pages, and the files are
-still written.
+- **Switch off, the built files:** `membership.html` and `empty-legs.html` each carry exactly one
+  `<meta data-rh="true" name="robots" content="noindex">`.
+- **Switch off, other pages:** the only other files with noindex are the ones that already had
+  it: `buy.html`, `sell.html`, `gallery.html`, `services.html` (the redirect stubs) and
+  `spa.html`.
+- **Switch off, after the app loads:** both pages keep the tag, `/` and `/charter` have none, and
+  moving in the app from `/charter` to `/empty-legs` sets it.
+- **Switch on** (one build with the line set to `true`, then set back and rebuilt off): both
+  pages have no robots tag, the sitemap has 44 URLs including both, the home page's HTML links
+  both again, and the other noindex files are the same five.
+- **Tests:**
+  - with the switch off, both pages have `noindex` and stay routes with a title;
+  - no other page gains `noindex`;
+  - with the switch on, `noindex` is gone and both are in the sitemap.
 
 ## Checks
 
 - Lint: 0 problems.
-- vitest: 40 files, 497 tests passed.
-- `npm run build`: 44 HTML files, sitemap 42 URLs, prerender 44 of 44. The `ERR_FAILED` lines are
+- vitest: 40 files, 498 tests passed (after the noindex commit).
+- `npm run build`: 44 HTML files, sitemap 42 URLs, prerender 44 of 44 (switch off). With the
+  switch on: 44 files, sitemap 44, prerender 44 of 44. The `ERR_FAILED` lines are
   the blocked Google tag, as always.
 - `scripts/*.cache.json` restored.
 
