@@ -47,7 +47,7 @@ export const endForTrip = (end) =>
     ? { code: end.airport.code, text: [end.airport.name, end.airport.city, end.airport.state].filter(Boolean).join(', ') }
     : { code: null, text: end.text.trim() };
 
-// The nearest airport that fits, for a chosen airport that is short for the
+// An airport that fits near a chosen airport that is short for the
 // tier: Midsize below the midsize rule, Light below the light rule (Joseph,
 // 2026-12-16). Null when the airport fits or nothing nearer fits.
 export function shortRunwayFor(index, end, tier, places) {
@@ -64,16 +64,20 @@ const ft = (n) => Number(n).toLocaleString('en-US');
 export const ENDING_CHOOSE_LIGHT = 'We will confirm with the operator, or choose Light jet.';
 export const ENDING_CHOOSE_TURBOPROP = 'We will confirm with the operator, or choose Turboprop.';
 
+// Both sentences say "A nearby airport that fits", not "Nearest" (Joseph,
+// WO-4.81, 2026-12-19): the airport named is the place list's suggestion when
+// it has one, which is not always the nearest that fits.
+//
 // Joseph's words for Midsize, approved 2026-12-16; do not reword. The ending
 // names the tier that fits: Light jet when the airport fits a light jet
 // (3,500 to 4,999 ft), Turboprop when it is short for a light jet too.
 const MIDSIZE_SENTENCE = ({ airport, nearest }) =>
-  `${airport.name} (${ft(airport.runwayFt)} ft runway) is short for a midsize jet. Nearest airport that fits: ${nearest.name} (${nearest.code}), ${nearest.distanceNm} nm. ${airport.meetsLight ? ENDING_CHOOSE_LIGHT : ENDING_CHOOSE_TURBOPROP}`;
+  `${airport.name} (${ft(airport.runwayFt)} ft runway) is short for a midsize jet. A nearby airport that fits: ${nearest.name} (${nearest.code}), ${nearest.distanceNm} nm. ${airport.meetsLight ? ENDING_CHOOSE_LIGHT : ENDING_CHOOSE_TURBOPROP}`;
 
 // Joseph's words for Light, approved 2026-12-16 (WO-4.70, 4:20 PM); the
 // ending gains "or choose Turboprop" (WO-4.78). Do not reword.
 export const LIGHT_SHORT_RUNWAY_SENTENCE = ({ airport, nearest }) =>
-  `${airport.name} (${ft(airport.runwayFt)} ft runway) is short for a light jet. Nearest airport that fits: ${nearest.name} (${nearest.code}), ${nearest.distanceNm} nm. ${ENDING_CHOOSE_TURBOPROP}`;
+  `${airport.name} (${ft(airport.runwayFt)} ft runway) is short for a light jet. A nearby airport that fits: ${nearest.name} (${nearest.code}), ${nearest.distanceNm} nm. ${ENDING_CHOOSE_TURBOPROP}`;
 
 const SENTENCE = { midsize: MIDSIZE_SENTENCE, light: LIGHT_SHORT_RUNWAY_SENTENCE };
 
