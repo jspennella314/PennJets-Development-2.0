@@ -1,0 +1,61 @@
+WO-4.80, read from the built branch on http://localhost:4177/ (Playwright Chromium)
+
+desktop 1024 Programs open: PennShare(44px), Membership(44px), Empty Legs(44px); h-scroll false
+  outside click closes: false
+desktop 1024 Consulting open: Consulting(44px), Buy(44px), Sell(44px), Management(44px), Aircraft(44px); h-scroll false
+  outside click closes: false
+desktop 1024 About open: About(44px), Market Notes(44px), Contact(44px); h-scroll false
+  outside click closes: false
+desktop 1280 Programs open: PennShare(44px), Membership(44px), Empty Legs(44px); h-scroll false
+  outside click closes: false
+desktop 1280 Consulting open: Consulting(44px), Buy(44px), Sell(44px), Management(44px), Aircraft(44px); h-scroll false
+  outside click closes: false
+desktop 1280 About open: About(44px), Market Notes(44px), Contact(44px); h-scroll false
+  outside click closes: false
+keyboard walk 1280:
+  focus Consulting: Consulting [button aria-expanded=false]
+  Enter -> Consulting [button aria-expanded=true] (url /charter)
+  Tab -> Consulting [a] (url /charter)
+  ArrowDown -> Buy [a] (url /charter)
+  ArrowDown -> Sell [a] (url /charter)
+  End -> Aircraft [a] (url /charter)
+  Home -> Consulting [a] (url /charter)
+  ArrowUp -> Aircraft [a] (url /charter)
+  Escape -> Consulting [button aria-expanded=false] (url /charter)
+  ArrowDown -> Consulting [a] (url /charter)
+  Escape -> Consulting [button aria-expanded=false] (url /charter)
+  Space -> Consulting [button aria-expanded=true] (url /charter)
+  Escape -> Consulting [button aria-expanded=false] (url /charter)
+  Tab -> About [button aria-expanded=false] (url /charter)
+  ArrowDown -> About [a] (url /charter)
+  Enter -> HomeCharterProgramsConsultingAbout(201) 241-2749Contact UsAbout Penn JetsFounded in 2025, Penn Jets is a private aviation sales and consulting firm. We connect clients with the right aircraft through straightforward advice and personal service.Our StoryJoseph Pennella founded Penn Jets LLC in 2025. He brokers whole-aircraft and fractional transactions, arranges charter through certificated operators, and advises owners on acquisition strategy. He publishes market studies on specific models and segments: how many airframes exist, how many are actually available, and what that means for a buyer's timeline.Whether you're buying your first light jet, looking at fractional ownership, or selling a legacy aircraft, Penn Jets provides the expertise and negotiation power to get the deal done and protect your interests.Who You'll Work WithJPJoseph PennellaFounder and Principal BrokerAircraft BrokerageDeal StructuringFractional OwnershipPhone: (201) 241-2749Email: joe@pennjets.comProfessional ServicesAircraft BrokerageExpert guidance through buying and selling processes with market insights and negotiation expertise.Fractional OwnershipFractional shares structured by Penn Jets and flown by a licensed Part 135 operator.Charter BrokerageAccess to vetted Part 135 certified operators with experienced pilots and well-maintained aircraft through our trusted partner network.Ready to Work With Us?Whether you're buying, selling, or connecting with charter operators, Penn Jets is ready to provide the expertise and personalized service you deserve.Contact Penn JetsTell Us What You're Looking ForPPenn JetsThe Access, You DeservePrivate aviation sales and consulting. We help clients buy, sell, and charter aircraft with straightforward advice and personal service.What We DoCharter ServicesConsultingAircraftSee recent inquiriesMarket AnalysisValuation ServicesCompanyAbout UsWho You'll Work WithMarket NotesContactSocialInstagramFacebookLinkedInXLegalPrivacy PolicyTerms of ServiceCookie PolicyCompliancePenn Jets LLC is an air charter broker, not a direct air carrier or direct foreign air carrier, and does not own, operate, or have operational control of any aircraft. All charter flights arranged by Penn Jets are operated by properly licensed direct air carriers or direct foreign air carriers, which have exclusive operational control of each flight.© 2026 Penn Jets. All rights reserved.Call: (201) 241-2749Email: joe@pennjets.comCallRequest a Quote [body] (url /about)
+drawer 390 Programs open: PennShare(44px), Membership(44px), Empty Legs(44px)
+drawer 390 Consulting open: Consulting(44px), Buy(44px), Sell(44px), Management(44px), Aircraft(44px)
+drawer 390 About open: About(44px), Market Notes(44px), Contact(44px)
+390 drawer -> Sell: url /consulting#sell; drawer open false; {"headingTop":101,"headerBottom":64,"clear":true}; h-scroll false
+fresh load 390 /consulting#buy: {"headingTop":101,"headerBottom":64,"clear":true}; h-scroll false
+fresh load 390 /consulting#sell: {"headingTop":101,"headerBottom":64,"clear":true}; h-scroll false
+fresh load 390 /consulting#management: {"headingTop":101,"headerBottom":64,"clear":true}; h-scroll false
+fresh load 1024 /consulting#buy: {"headingTop":117,"headerBottom":80,"clear":true}; h-scroll false
+fresh load 1024 /consulting#sell: {"headingTop":117,"headerBottom":80,"clear":true}; h-scroll false
+fresh load 1024 /consulting#management: {"headingTop":117,"headerBottom":80,"clear":true}; h-scroll false
+fresh load 1280 /consulting#buy: {"headingTop":117,"headerBottom":80,"clear":true}; h-scroll false
+fresh load 1280 /consulting#sell: {"headingTop":117,"headerBottom":80,"clear":true}; h-scroll false
+fresh load 1280 /consulting#management: {"headingTop":117,"headerBottom":80,"clear":true}; h-scroll false
+from /about via the menu -> Management: {"headingTop":117,"headerBottom":80,"clear":true}
+same page, scrolled away, Management again: {"headingTop":117,"headerBottom":80,"clear":true}
+same page -> Buy: {"headingTop":117,"headerBottom":80,"clear":true}
+in-app /buy?model=Citation XLS: url /consulting?model=Citation%20XLS#buy; box "Aircraft of interest: Citation XLS"; {"headingTop":117,"headerBottom":80,"clear":true}
+aircraft 390: h1 Aircraft; h2 ["Recent Inquiries","Penn Jets Picks"]; picks ["Citation XLS 24,2389 342x290","Citation Sovereign 24,2703 342x290","Citation Latitude 24,3017 342x290"]; h-scroll false
+aircraft 1280: h1 Aircraft; h2 ["Recent Inquiries","Penn Jets Picks"]; picks ["Citation XLS 88,1707 352x290","Citation Sovereign 464,1707 352x290","Citation Latitude 840,1707 352x290"]; h-scroll false
+home 390: Charter x24 y716 342x158 | PennShare x24 y890 342x178 | Membership x24 y1084 342x158 | Empty Legs x24 y1258 342x158 | Consulting x24 y1432 342x178; per-row width left after cards and gaps [0,0,0,0,0]; h-scroll false
+home 768: Charter x24 y880 352x178 | PennShare x392 y880 352x178 | Membership x24 y1074 352x158 | Empty Legs x392 y1074 352x158 | Consulting x24 y1248 720x158; per-row width left after cards and gaps [16,16,0]; h-scroll false
+home 1024: Charter x24 y880 315x178 | PennShare x355 y880 315x178 | Membership x685 y880 315x178 | Empty Legs x24 y1074 480x178 | Consulting x520 y1074 480x178; per-row width left after cards and gaps [32,16]; h-scroll false
+home 1280: Charter x88 y880 357x178 | PennShare x461 y880 357x178 | Membership x835 y880 357x178 | Empty Legs x88 y1074 544x158 | Consulting x648 y1074 544x158; per-row width left after cards and gaps [32,16]; h-scroll false
+banner 390: {"link":[0,346,0,36],"close":[346,390],"logoLink":[44,92],"overlapCloseLink":false,"logoOverlapsBanner":false}
+  tap on the banner text: url /consulting#buy; {"headingTop":101,"headerBottom":64,"clear":true}
+  tap on close: url /; banner gone true
+banner 1280: {"link":[0,1236,0,40],"close":[1236,1280],"logoLink":[48,112],"overlapCloseLink":false,"logoOverlapsBanner":false}
+  tap on the banner text: url /consulting#buy; {"headingTop":117,"headerBottom":80,"clear":true}
+  tap on close: url /; banner gone true
+h-scroll sweep 320/375/390/430/768/1024/1280 on / /consulting /aircraft /charter: none
