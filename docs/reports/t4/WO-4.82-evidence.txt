@@ -1,0 +1,27 @@
+header 1024: Charter -> /charter | PennShare -> /pennshare | Consulting -> /consulting | About -> /about | Market Notes -> /blog | (201) 241-2749 -> tel:+12012412749 | Contact Us -> /contact
+header 1280: Charter -> /charter | PennShare -> /pennshare | Consulting -> /consulting | About -> /about | Market Notes -> /blog | (201) 241-2749 -> tel:+12012412749 | Contact Us -> /contact
+drawer 390: Charter -> /charter | PennShare -> /pennshare | Consulting -> /consulting | About -> /about | Market Notes -> /blog | Contact Us -> /contact
+sitemap: 42 URLs; membership false, empty-legs false
+rendered pages checked: 42; pages with a link to either: 0
+/empty-legs: fresh load HTTP 200, title "Empty Legs · Coming soon | Penn Jets", h1 "One-way flights on aircraft that would otherwise fly empty.", robots meta: none
+  sent (blocked, stubbed): 1 request(s)
+  https://www.pennforce.pennjets.com/api/webhooks/incoming/<id>
+  {
+   "name": "Test Person",
+   "email": "test@example.com",
+   "service": "empty-legs-waitlist",
+   "message": "Empty legs waitlist request\nRoutes: TEB to PBI",
+   "pageUrl": "http://localhost:4177/empty-legs"
+  }
+  thanks line shown: true
+/membership: fresh load HTTP 200, title "Penn Jets Membership · Coming soon | Penn Jets", h1 "Penn Jets Membership", robots meta: none
+  sent (blocked, stubbed): 1 request(s)
+  https://www.pennforce.pennjets.com/api/webhooks/incoming/<id>
+  {
+   "name": "Test Person",
+   "email": "test@example.com",
+   "service": "membership-waitlist",
+   "message": "Membership waitlist request\nHome airport: TEB (Teterboro, NJ)\nHours a year: Under 25\nAircraft size: Turboprop\nRoutes: TEB to PBI",
+   "pageUrl": "http://localhost:4177/membership"
+  }
+  thanks line shown: true
