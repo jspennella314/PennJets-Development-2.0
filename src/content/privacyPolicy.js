@@ -29,6 +29,9 @@
 // rights line ("lets you remove yourself ... in one step").
 // WO-4.67, 2026-12-15: subscribing again after an unsubscribe is confirmed by
 // email (WO-3.74). The sentence is Joseph's, approved 2026-12-15 as written.
+// WO-4.79, 2026-12-19: the Pushover item says what the phone notification
+// carries (Joseph's wording, 2026-12-18). LAST_UPDATED takes the merge date
+// the lead gives.
 export const LAST_UPDATED = '18 December 2026';
 
 // Until real aliases exist, every published address on this site is
@@ -137,7 +140,9 @@ export const SECTIONS = [
       'Neon, which holds the database.',
       'Upstash, which holds the short-lived rate limiting counters.',
       'Resend, which delivers our email.',
-      'Pushover, which sends the broker\'s phone a notification when a new lead arrives. The notification carries your name and email address.',
+      // WO-4.79: what the notification carries, Joseph's wording of 2026-12-18,
+      // both sentences replaced. It ships with the CRM's WO-3.95 (the text alert).
+      'Pushover, which sends the broker\'s phone a notification when a new lead arrives or when a lead replies by text. The notification carries your name and a short summary of your request, such as the route and date of a charter trip.',
       'Make, which carries a Facebook or Instagram form to our CRM.',
       'The social platforms we publish posts to, for the posts themselves.',
     ],
