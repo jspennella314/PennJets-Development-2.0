@@ -8,7 +8,7 @@ import * as TestUtils from 'react-dom/test-utils';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import AircraftListing from './AircraftListing';
-import { OFF_MARKET_TYPES, LEAD_LINE } from '../../../content/recentInquiries';
+import { OFF_MARKET_TYPES, LEAD_LINE, PICKS, PICKS_LEAD_LINE } from '../../../content/recentInquiries';
 
 const act = React.act || TestUtils.act;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -49,8 +49,10 @@ const inquiryCards = (el) => [...el.querySelectorAll('section[aria-label="Recent
 describe('empty inventory', () => {
   it('the heading, the lead line and the four cards (the Premier 1A off, WO-4.76 B); no Inventory block, no filters', async () => {
     const el = await render(ok({ listings: [] }));
-    expect(el.querySelector('h1').textContent).toBe('Recent Inquiries');
-    expect(el.textContent).toContain(LEAD_LINE);
+    expect(el.querySelector('h1').textContent).toBe('Aircraft');
+    const recent = el.querySelector('section[aria-label="Recent inquiries"]');
+    expect(recent.querySelector('h2').textContent).toBe('Recent Inquiries');
+    expect(recent.textContent).toContain(LEAD_LINE);
     expect(el.querySelector('section[aria-labelledby="inventory"]')).toBeNull();
     expect(el.querySelector('select')).toBeNull();
     expect(inquiryCards(el).map((c) => c.querySelector('h3').textContent)).toEqual(OFF_MARKET_TYPES.map((t) => t.model));
@@ -80,5 +82,28 @@ describe('a real listing', () => {
     expect(inv.compareDocumentPosition(recent) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(recent.textContent).not.toContain('2004 Hawker 800XP');
     expect(inquiryCards(el).length).toBe(4);
+  });
+});
+
+describe('Penn Jets Picks (WO-4.80)', () => {
+  it('its own heading and lead line, three cards without a picture, each with Joseph\'s line and a button to Consulting', async () => {
+    const el = await render(ok({ listings: [] }));
+    const picks = el.querySelector('section[aria-labelledby="picks"]');
+    expect(picks.querySelector('h2').textContent).toBe('Penn Jets Picks');
+    expect(picks.textContent).toContain(PICKS_LEAD_LINE);
+    // The inquiry group's sentence sits in its own section, never over the Picks.
+    expect(picks.textContent).not.toContain(LEAD_LINE);
+    expect(picks.textContent).not.toMatch(/availability|pricing|\$/i);
+    const cards = [...picks.querySelectorAll('article')];
+    expect(cards.map((c) => c.querySelector('h3').textContent)).toEqual(['Citation XLS', 'Citation Sovereign', 'Citation Latitude']);
+    expect(picks.querySelector('img')).toBeNull();
+    expect(cards.map((c) => c.querySelector('a').getAttribute('href'))).toEqual([
+      '/consulting?model=Citation%20XLS', '/consulting?model=Citation%20Sovereign', '/consulting?model=Citation%20Latitude',
+    ]);
+    for (const [i, c] of cards.entries()) {
+      expect(c.textContent).toContain(PICKS[i].line);
+      expect(c.querySelector('a').textContent).toBe("Tell us what you're looking for");
+    }
+    expect(PICKS_LEAD_LINE).toBe('Aircraft types we recommend looking at. These are suggestions, not listings. Tell us the mission and we will say whether one fits.');
   });
 });

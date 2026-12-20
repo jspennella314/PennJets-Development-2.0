@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate } from 'react-router-dom';
 import LatestNote from './LatestNote';
 import FeaturedListing from './FeaturedListing';
-import { HOME_HEADING, TILES, CHARTER_NOTE } from '../../../content/home';
+import { HOME_HEADING, CARDS, CHARTER_NOTE } from '../../../content/home';
 
 // The page, Joseph's spec of 2026-10-21 (WO-4.52): hero (slogan, one line,
 // one button) -> Buy / Sell / Charter tiles -> the newest Market Note -> a
@@ -133,36 +133,35 @@ const Home = () => {
         </div>
       </header>
 
-      {/* The tiles: each tile is the link, 44 px or more. Charter alone since
-          Buy and Sell came off (WO-4.76 B): one column, one tile wide, so no
-          empty slots beside it. Was stacked at 390 and one row from sm. The Part 135 line sits under Charter.
-          Each item spans two rows of the list's grid (tile, note) through
-          subgrid, so the three tiles share one height in the row while the
-          note hangs under Charter alone. WO-4.52. */}
+      {/* The cards (Joseph, WO-4.80): five, each a title, one line and one
+          button. No empty space in any row: one column under 640 px; two
+          columns to 1023 px with Consulting across the last row; from 1024
+          px three then two (a six-column grid, spans of 2 and 3). The Part
+          135 line, Penny's fact 4, sits under the cards. The section keeps
+          the id "paths" that /services lands on. */}
       <section aria-labelledby="paths" className="py-12 sm:py-16">
         <Container>
           <h2 id="paths" className="max-w-3xl text-2xl font-semibold">
             {HOME_HEADING}
           </h2>
-          <ul className="mt-8 grid max-w-md grid-cols-1 gap-y-2" data-home-tiles>
-            {TILES.map((t) => (
-              <li key={t.to} className="row-span-2 grid grid-rows-subgrid">
+          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6" data-home-cards>
+            {CARDS.map((c, i) => (
+              <li
+                key={c.to}
+                className={`flex flex-col rounded-2xl border bg-white p-5 shadow-sm ${i === 4 ? 'sm:col-span-2 lg:col-span-3' : i === 3 ? 'lg:col-span-3' : 'lg:col-span-2'}`}
+              >
+                <h3 className="text-lg font-semibold text-gray-900">{c.title}</h3>
+                <p className="mt-2 flex-1 text-sm text-gray-600">{c.line}</p>
                 <Link
-                  to={t.to}
-                  className="group flex min-h-[44px] flex-col rounded-2xl border bg-white p-5 shadow-sm transition hover:shadow-md focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
+                  to={c.to}
+                  className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-black focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900"
                 >
-                  <span className="flex items-center justify-between text-lg font-semibold text-gray-900">
-                    {t.title}
-                    <span aria-hidden="true" className="text-gray-400 transition group-hover:translate-x-0.5 group-hover:text-gray-900">→</span>
-                  </span>
-                  <span className="mt-2 text-sm text-gray-600">{t.text}</span>
+                  {c.button}
                 </Link>
-                {t.to === '/charter' && (
-                  <p className="px-1 text-xs text-gray-500">{CHARTER_NOTE}</p>
-                )}
               </li>
             ))}
           </ul>
+          <p className="mt-4 px-1 text-xs text-gray-500">{CHARTER_NOTE}</p>
         </Container>
       </section>
 

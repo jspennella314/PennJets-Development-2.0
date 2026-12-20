@@ -353,8 +353,8 @@ for (const post of posts) {
   writeFile('gallery.html', galleryStubHtml());
   console.log('[postbuild] wrote the /gallery stub -> /');
   // The removed /buy and /sell pages (WO-4.76 B) to Consulting, noindex.
-  writeFile('buy.html', consultingStubHtml());
-  writeFile('sell.html', consultingStubHtml());
+  writeFile('buy.html', consultingStubHtml('#buy'));
+  writeFile('sell.html', consultingStubHtml('#sell'));
   console.log('[postbuild] wrote the /buy and /sell stubs -> /consulting');
 }
 

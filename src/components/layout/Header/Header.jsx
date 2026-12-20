@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useId } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Button from '../../common/Button/Button';
 import { sendConversion, SEND_TO_CALL } from '../../../content/googleAds';
@@ -47,27 +47,153 @@ const setChromeVar = (name, px) => {
   if (typeof document !== 'undefined') document.documentElement.style.setProperty(name, `${px}px`);
 };
 
-// Joseph's order of 2026-10-20 (Round 7). Aircraft is out of the menu until a
-// listing exists; /aircraft/:id redirects to /consulting (App.jsx). WO-4.49;
-// Buy and Sell removed, WO-4.76 B. Home and Contact out of the links too
-// (Joseph, 2026-12-18): the logo goes home, and Contact is the "Contact Us"
-// button (on desktop beside the number, on phones the drawer's last row).
-const navigation = [
+// The menu in groups (Joseph, WO-4.80, 2026-12-18): five top-level items.
+// Home is back; Programs, Consulting and About are groups. A group's name
+// only opens it; Consulting's page is its group's first row (Joseph: yes).
+// Buy, Sell and Management are sections of the Consulting page, not pages.
+// The number and the "Contact Us" button stay where they were. History:
+// Round 7 (WO-4.49), Buy and Sell out (WO-4.76 B), Home and Contact out and
+// Membership and Empty Legs in (WO-4.76 B and C).
+export const NAVIGATION = [
+  { name: 'Home', href: '/' },
   { name: 'Charter', href: '/charter' },
-  // Coming-soon pages with a waitlist (Joseph, WO-4.76 C).
-  { name: 'Membership', href: '/membership' },
-  { name: 'Empty Legs', href: '/empty-legs' },
-  { name: 'PennShare', href: '/pennshare' },
-  { name: 'Consulting', href: '/consulting' },
-  { name: 'About', href: '/about' },
-  { name: 'Market Notes', href: '/blog' },
+  { name: 'Programs', items: [
+    { name: 'PennShare', href: '/pennshare' },
+    { name: 'Membership', href: '/membership' },
+    { name: 'Empty Legs', href: '/empty-legs' },
+  ] },
+  { name: 'Consulting', items: [
+    { name: 'Consulting', href: '/consulting' },
+    { name: 'Buy', href: '/consulting#buy' },
+    { name: 'Sell', href: '/consulting#sell' },
+    { name: 'Management', href: '/consulting#management' },
+    { name: 'Aircraft', href: '/aircraft' },
+  ] },
+  { name: 'About', items: [
+    { name: 'About', href: '/about' },
+    { name: 'Market Notes', href: '/blog' },
+    { name: 'Contact', href: '/contact' },
+  ] },
 ];
+
+const splitHref = (href) => {
+  const i = href.indexOf('#');
+  return i < 0 ? [href, ''] : [href.slice(0, i), href.slice(i)];
+};
+
+// A link to a section of the page already open (the same path and hash)
+// changes no location, so nothing would scroll: scroll it here.
+const scrollIfSame = (href, location) => {
+  const [path, hash] = splitHref(href);
+  if (hash && path === location.pathname && hash === location.hash) {
+    const el = document.querySelector(hash);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+};
+
+const Chevron = ({ open }) => (
+  <svg className={`ml-1 h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+  </svg>
+);
+
+// One desktop group: a button that opens a list of links under it, on click
+// and on the keyboard (Enter or Space toggles; Down or Up opens on the first
+// or last row; in the list, Down, Up, Home and End move; Escape closes and
+// puts focus back on the button; Tab out closes). Never on hover alone.
+function DesktopGroup({ group, open, onOpen, onClose, active, location }) {
+  const id = useId();
+  const buttonRef = useRef(null);
+  const listRef = useRef(null);
+  const links = () => [...(listRef.current?.querySelectorAll('a') || [])];
+  const focusAt = (i) => { const l = links(); if (l.length) l[(i + l.length) % l.length].focus(); };
+  const [pending, setPending] = useState(null);
+
+  useEffect(() => {
+    if (open && pending !== null) { focusAt(pending === 'last' ? -1 : 0); setPending(null); }
+  }, [open, pending]);
+
+  const onButtonKey = (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      setPending(e.key === 'ArrowUp' ? 'last' : 'first');
+      onOpen();
+    } else if (e.key === 'Escape' && open) {
+      onClose();
+    }
+  };
+  const onListKey = (e) => {
+    const l = links();
+    const i = l.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); focusAt(i + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); focusAt(i - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); focusAt(0); }
+    else if (e.key === 'End') { e.preventDefault(); focusAt(-1); }
+    else if (e.key === 'Escape') { e.preventDefault(); onClose(); buttonRef.current?.focus(); }
+  };
+  const onBlur = (e) => {
+    if (open && !e.currentTarget.contains(e.relatedTarget)) onClose();
+  };
+
+  return (
+    <div className="relative" onBlur={onBlur} data-nav-group={group.name}>
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => (open ? onClose() : onOpen())}
+        onKeyDown={onButtonKey}
+        className={`flex items-center whitespace-nowrap text-sm xl:text-base font-medium transition-colors duration-200 ${
+          active ? 'text-primary-600' : 'text-gray-700 hover:text-primary-600'
+        }`}
+      >
+        {group.name}
+        <Chevron open={open} />
+      </button>
+      {open && (
+        <div
+          id={id}
+          ref={listRef}
+          onKeyDown={onListKey}
+          className="absolute left-0 top-full z-50 mt-3 min-w-[13rem] rounded-xl border border-gray-100 bg-white py-2 shadow-lg"
+        >
+          {group.items.map((item) => (
+            <Link
+              key={item.href}
+              to={item.href}
+              onClick={() => { scrollIfSame(item.href, location); onClose(); }}
+              className="flex min-h-[44px] items-center whitespace-nowrap px-4 text-sm xl:text-base text-gray-700 hover:bg-primary-50 hover:text-primary-600 focus:bg-primary-50 focus:text-primary-600 focus:outline-none"
+            >
+              {item.name}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  // The desktop group that is open (one at a time), and the drawer's groups
+  // that are open in place.
+  const [openGroup, setOpenGroup] = useState(null);
+  const [drawerOpen, setDrawerOpen] = useState([]);
   const location = useLocation();
   const bannerRef = useRef(null);
   const barRef = useRef(null);
+  const groupsRef = useRef(null);
+
+  // A group closes on navigation and on a click or tap outside it.
+  useEffect(() => { setOpenGroup(null); }, [location.pathname, location.hash, location.search]);
+  useEffect(() => {
+    if (!openGroup) return undefined;
+    const outside = (e) => { if (groupsRef.current && !groupsRef.current.contains(e.target)) setOpenGroup(null); };
+    document.addEventListener('mousedown', outside);
+    document.addEventListener('touchstart', outside);
+    return () => { document.removeEventListener('mousedown', outside); document.removeEventListener('touchstart', outside); };
+  }, [openGroup]);
 
   // The banner and its count. The count is whole days only, so nothing in the
   // chrome changes every second (the review's layout-shift row 17); a minute
@@ -147,6 +273,9 @@ const Header = () => {
   };
 
   const isActive = (href) => location.pathname === href;
+  const groupActive = (g) => g.items.some((i) => splitHref(i.href)[0] === location.pathname);
+  const toggleDrawerGroup = (name) => setDrawerOpen((o) => (o.includes(name) ? o.filter((n) => n !== name) : [...o, name]));
+  const closeDrawer = () => { setIsMobileMenuOpen(false); setDrawerOpen([]); };
 
   return (
     <>
@@ -156,7 +285,11 @@ const Header = () => {
           data-pj-banner
           className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-primary-600 to-primary-800 text-white"
         >
-          <div className="max-w-7xl mx-auto flex items-center justify-center py-2 pl-4 pr-12 text-sm lg:text-base">
+          {/* The banner is a link to Consulting's Buy section (Joseph, WO-4.80).
+              The link stops 44 px short of the right edge, so the close
+              button is neither inside it nor over it. */}
+          <div className="pr-11">
+          <Link to="/consulting#buy" onClick={() => scrollIfSame('/consulting#buy', location)} data-pj-banner-link className="max-w-7xl mx-auto flex items-center justify-center py-2 pl-4 pr-1 text-sm lg:text-base hover:underline focus:outline-none focus-visible:underline">
             <span className="font-semibold">
               {bannerDate.isNewYearsDay
                 ? 'Happy New Year!'
@@ -164,6 +297,7 @@ const Header = () => {
                   ? `Last day to close a ${bannerDate.year} acquisition`
                   : `Days left to close a ${bannerDate.year} acquisition: ${daysLeft}`}
             </span>
+          </Link>
           </div>
           <button
             type="button"
@@ -213,10 +347,20 @@ const Header = () => {
             />
           </Link>
 
-          {/* Desktop Navigation: the same list as the drawer. Contact is the
-              button at the end. */}
-          <div className="hidden lg:flex items-center space-x-3 xl:space-x-6">
-            {navigation.map((item) => (
+          {/* Desktop Navigation: the same items as the drawer. Contact is
+              also the button at the end. */}
+          <div ref={groupsRef} className="hidden lg:flex items-center space-x-5 xl:space-x-8">
+            {NAVIGATION.map((item) => (item.items ? (
+              <DesktopGroup
+                key={item.name}
+                group={item}
+                open={openGroup === item.name}
+                onOpen={() => setOpenGroup(item.name)}
+                onClose={() => setOpenGroup((g) => (g === item.name ? null : g))}
+                active={groupActive(item)}
+                location={location}
+              />
+            ) : (
               <Link
                 key={item.name}
                 to={item.href}
@@ -226,7 +370,7 @@ const Header = () => {
               >
                 {item.name}
               </Link>
-            ))}
+            )))}
           </div>
 
           {/* CTA Button */}
@@ -257,7 +401,7 @@ const Header = () => {
           <div className="lg:hidden">
             <button
               type="button"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              onClick={() => (isMobileMenuOpen ? closeDrawer() : setIsMobileMenuOpen(true))}
               aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isMobileMenuOpen}
               className="flex w-11 h-11 items-center justify-center rounded-lg text-gray-700 transition-colors"
@@ -273,12 +417,45 @@ const Header = () => {
           </div>
         </div>
 
-        {/* Mobile Navigation: every row a 44 px target; the "Contact Us"
-            button is the last row, as on desktop. */}
+        {/* Mobile Navigation: every row a 44 px target; a group opens in
+            place under its name; the "Contact Us" button is the last row, as
+            on desktop. The drawer scrolls within the screen when groups are
+            open. */}
         {isMobileMenuOpen && (
           <div className="lg:hidden" data-mobile-menu>
-            <div className="px-2 pt-2 pb-3 space-y-1 bg-white rounded-lg shadow-lg mt-2">
-              {navigation.map((item) => (
+            <div className="px-2 pt-2 pb-3 space-y-1 bg-white rounded-lg shadow-lg mt-2 max-h-[calc(100dvh-7rem)] overflow-y-auto">
+              {NAVIGATION.map((item) => (item.items ? (
+                <div key={item.name} data-drawer-group={item.name}>
+                  <button
+                    type="button"
+                    aria-expanded={drawerOpen.includes(item.name)}
+                    aria-controls={`drawer-${item.name}`}
+                    onClick={() => toggleDrawerGroup(item.name)}
+                    className={`flex w-full min-h-[44px] items-center justify-between px-3 rounded-md text-base font-medium transition-colors ${
+                      groupActive(item) ? 'text-primary-600' : 'text-gray-700 hover:text-primary-600 hover:bg-primary-50'
+                    }`}
+                  >
+                    {item.name}
+                    <Chevron open={drawerOpen.includes(item.name)} />
+                  </button>
+                  {drawerOpen.includes(item.name) && (
+                    <div id={`drawer-${item.name}`} className="space-y-1 pl-4">
+                      {item.items.map((sub) => (
+                        <Link
+                          key={sub.href}
+                          to={sub.href}
+                          className={`flex min-h-[44px] items-center px-3 rounded-md text-base transition-colors ${
+                            isActive(sub.href) ? 'text-primary-600 bg-primary-50' : 'text-gray-700 hover:text-primary-600 hover:bg-primary-50'
+                          }`}
+                          onClick={() => { scrollIfSame(sub.href, location); closeDrawer(); }}
+                        >
+                          {sub.name}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
                 <Link
                   key={item.name}
                   to={item.href}
@@ -287,15 +464,15 @@ const Header = () => {
                       ? 'text-primary-600 bg-primary-50'
                       : 'text-gray-700 hover:text-primary-600 hover:bg-primary-50'
                   }`}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={closeDrawer}
                 >
                   {item.name}
                 </Link>
-              ))}
+              )))}
               <Link
                 to="/contact"
                 className="block pt-2"
-                onClick={() => setIsMobileMenuOpen(false)}
+                onClick={closeDrawer}
               >
                 <Button variant="primary" size="md" className="w-full min-h-[44px]">
                   Contact Us

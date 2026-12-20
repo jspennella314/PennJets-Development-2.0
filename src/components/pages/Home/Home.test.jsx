@@ -10,7 +10,7 @@ import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Home from './Home';
-import { TILES, CHARTER_NOTE } from '../../../content/home';
+import { CARDS, CHARTER_NOTE } from '../../../content/home';
 
 const act = React.act || TestUtils.act;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -56,21 +56,22 @@ describe('the hero', () => {
 });
 
 describe('the tiles', () => {
-  it('the heading, then the Charter tile alone (Buy and Sell off, WO-4.76 B), a link, the Part 135 line under it', async () => {
+  it('the heading, then five cards in Joseph\'s order, each a title, one line and one button; the Part 135 line under them (WO-4.80)', async () => {
     const el = await render();
     const section = el.querySelector('section[aria-labelledby="paths"]');
-    // The heading stays as it reads (the order: report it, do not reword it).
-    expect(section.querySelector('h2').textContent.trim()).toBe('Charter with someone who shows you the numbers.');
-    const links = [...section.querySelectorAll('[data-home-tiles] > li > a')];
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/charter']);
-    expect(links[0].textContent).toContain(TILES[0].title);
-    expect(links[0].className).toContain('min-h-[44px]');
-    expect(links[0].parentElement.querySelector('p').textContent).toBe(CHARTER_NOTE);
-    // The approved wording, pinned (Joseph, 2026-10-21; row 9 reworded).
-    expect(links[0].querySelector('span.mt-2').textContent).toBe("Tell us the trip, and we'll compare vetted operators and show you the quotes.");
-    // One column, one tile wide: no empty slots beside it.
-    expect(section.querySelector('[data-home-tiles]').className).not.toMatch(/grid-cols-3/);
-    expect(el.textContent).not.toContain("Tell us the mission and the budget");
+    expect(section.querySelector('h2').textContent.trim()).toBe('Charter, share or own, with someone who shows you the numbers.');
+    const cards = [...section.querySelectorAll('[data-home-cards] > li')];
+    expect(cards.map((li) => [li.querySelector('h3').textContent, li.querySelector('p').textContent, li.querySelector('a').getAttribute('href')])).toEqual([
+      ['Charter', 'Best for one trip at a time.', '/charter'],
+      ['PennShare', 'Best for flying often without owning the whole aircraft.', '/pennshare'],
+      ['Membership', 'Coming soon', '/membership'],
+      ['Empty Legs', 'Coming soon', '/empty-legs'],
+      ['Consulting', 'Best for buying, selling or managing an aircraft with someone on your side.', '/consulting'],
+    ]);
+    for (const li of cards) { expect(li.querySelectorAll('a')).toHaveLength(1); expect(li.querySelector('a').className).toContain('min-h-[44px]'); }
+    expect(section.querySelector('[data-home-cards] + p').textContent).toBe(CHARTER_NOTE);
+    expect(CARDS).toHaveLength(5);
+    expect(el.textContent).not.toContain('Tell us the mission and the budget');
   });
 });
 

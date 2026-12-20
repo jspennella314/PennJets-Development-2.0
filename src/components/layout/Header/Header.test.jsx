@@ -47,6 +47,15 @@ afterEach(async () => {
 });
 
 describe('the countdown banner (WO-4.49)', () => {
+  it('is a link to Consulting\'s Buy section; the close button is not inside it (WO-4.80)', async () => {
+    const el = await render('/');
+    const link = el.querySelector('[data-pj-banner] a[data-pj-banner-link]');
+    expect(link.getAttribute('href')).toBe('/consulting#buy');
+    const x = el.querySelector('[data-pj-banner] button[aria-label="Dismiss"]');
+    expect(link.contains(x)).toBe(false);
+    expect(x.closest('a')).toBeNull();
+  });
+
   it('is on the home page as one line with the day count only', async () => {
     const el = await render('/');
     const banner = el.querySelector('[data-pj-banner]');
@@ -117,41 +126,81 @@ describe('the header and menu (WO-4.49)', () => {
     expect(btn.getAttribute('aria-expanded')).toBe('true');
   });
 
-  // Services left the menu with its page (WO-4.53); Buy and Sell left with
-  // theirs, and Home and Contact left the links (WO-4.76 B, Joseph); Membership
-  // and Empty Legs came in (WO-4.76 C): seven links, then the "Contact Us" button.
-  it('the drawer lists the seven links in Joseph\'s order, then the Contact Us button', async () => {
-    const el = await render('/');
+  // The menu in groups (Joseph, WO-4.80): Home, Charter, then Programs,
+  // Consulting and About, each a button that opens its rows.
+  it('the drawer: Home, Charter, three groups that open in place, then the Contact Us button', async () => {
+    const el = await render('/charter');
     await act(async () => { el.querySelector('header .lg\\:hidden button').click(); });
-    const rows = [...el.querySelectorAll('[data-mobile-menu] a')];
-    expect(rows.map((a) => a.textContent.trim())).toEqual(
-      // Membership and Empty Legs after Charter (WO-4.76 C).
-      ['Charter', 'Membership', 'Empty Legs', 'PennShare', 'Consulting', 'About', 'Market Notes', 'Contact Us']
-    );
-    expect(rows.map((a) => a.getAttribute('href'))).toEqual(
-      ['/charter', '/membership', '/empty-legs', '/pennshare', '/consulting', '/about', '/blog', '/contact']
-    );
-    for (const a of rows.slice(0, -1)) expect(a.className).toMatch(/min-h-\[44px\]/);
-    expect(rows.at(-1).querySelector('button').className).toMatch(/min-h-\[44px\]/);
-    expect(el.querySelector('[data-mobile-menu] a[href="/"]')).toBeNull();
+    const menu = el.querySelector('[data-mobile-menu]');
+    const top = [...menu.querySelectorAll(':scope > div > a, :scope > div > div > button')];
+    expect(top.map((n) => n.textContent.trim())).toEqual(['Home', 'Charter', 'Programs', 'Consulting', 'About', 'Contact Us']);
+    expect(menu.querySelectorAll('[data-drawer-group] a')).toHaveLength(0);
+    const groups = {};
+    for (const b of menu.querySelectorAll('[data-drawer-group] > button')) {
+      expect(b.getAttribute('aria-expanded')).toBe('false');
+      expect(b.className).toMatch(/min-h-\[44px\]/);
+      await act(async () => { b.click(); });
+      expect(b.getAttribute('aria-expanded')).toBe('true');
+      groups[b.textContent.trim()] = [...b.parentElement.querySelectorAll('a')].map((a) => [a.textContent.trim(), a.getAttribute('href')]);
+      for (const a of b.parentElement.querySelectorAll('a')) expect(a.className).toMatch(/min-h-\[44px\]/);
+    }
+    expect(groups).toEqual({
+      Programs: [['PennShare', '/pennshare'], ['Membership', '/membership'], ['Empty Legs', '/empty-legs']],
+      Consulting: [['Consulting', '/consulting'], ['Buy', '/consulting#buy'], ['Sell', '/consulting#sell'], ['Management', '/consulting#management'], ['Aircraft', '/aircraft']],
+      About: [['About', '/about'], ['Market Notes', '/blog'], ['Contact', '/contact']],
+    });
+    expect([...menu.querySelectorAll('a')].at(-1).querySelector('button').className).toMatch(/min-h-\[44px\]/);
   });
 
-  it('the desktop list is the same seven, with Contact as the button and no Home link', async () => {
-    const el = await render('/');
+  it('desktop: Home and Charter are links; each group opens on click with aria-expanded, closes on an outside click', async () => {
+    const el = await render('/charter');
     const desktop = [...el.querySelectorAll('header .hidden.lg\\:flex')][0];
-    expect([...desktop.querySelectorAll('a')].map((a) => a.textContent.trim())).toEqual(
-      ['Charter', 'Membership', 'Empty Legs', 'PennShare', 'Consulting', 'About', 'Market Notes']
-    );
-    expect(desktop.querySelector('a[href="/"]')).toBeNull();
-    expect(el.querySelector('header a[href="/"] img[alt="Penn Jets"]')).not.toBeNull();
-    // The banner tap (WO-4.76 C): the picture overhangs the row and takes no
-    // taps; the link's own box is the tap area.
-    expect(el.querySelector('header a[href="/"] img[alt="Penn Jets"]').className).toMatch(/\bpointer-events-none\b/);
-    expect(el.querySelector('a[href="/services"]')).toBeNull();
-    expect(el.querySelector('a[href="/buy"]')).toBeNull();
-    expect(el.querySelector('a[href="/sell"]')).toBeNull();
-    expect(el.querySelector('a[href="/aircraft"]')).toBeNull();
+    expect([...desktop.querySelectorAll(':scope > a')].map((a) => [a.textContent.trim(), a.getAttribute('href')])).toEqual([['Home', '/'], ['Charter', '/charter']]);
+    const buttons = [...desktop.querySelectorAll('[data-nav-group] > button')];
+    expect(buttons.map((b) => b.textContent.trim())).toEqual(['Programs', 'Consulting', 'About']);
+    expect(desktop.querySelectorAll('[data-nav-group] a')).toHaveLength(0);
+    await act(async () => { buttons[1].click(); });
+    expect(buttons[1].getAttribute('aria-expanded')).toBe('true');
+    const list = el.querySelector(`#${CSS.escape(buttons[1].getAttribute('aria-controls'))}`);
+    expect([...list.querySelectorAll('a')].map((a) => a.textContent.trim())).toEqual(['Consulting', 'Buy', 'Sell', 'Management', 'Aircraft']);
+    // One group at a time.
+    await act(async () => { buttons[0].click(); });
+    expect(buttons[1].getAttribute('aria-expanded')).toBe('false');
+    expect(buttons[0].getAttribute('aria-expanded')).toBe('true');
+    await act(async () => { document.body.dispatchEvent(new window.MouseEvent('mousedown', { bubbles: true })); });
+    expect(buttons[0].getAttribute('aria-expanded')).toBe('false');
     expect(el.querySelector('a[href="/contact"] button').textContent.trim()).toBe('Contact Us');
+    expect(el.querySelector('header a[href="/"] img[alt="Penn Jets"]').className).toMatch(/\bpointer-events-none\b/);
+  });
+
+  it('desktop keyboard: Down opens on the first row, Down and Up move, End goes last, Escape closes and returns focus', async () => {
+    const el = await render('/charter');
+    const btn = [...el.querySelectorAll('[data-nav-group="Consulting"] > button')][0];
+    const key = async (target, k) => { await act(async () => { target.dispatchEvent(new window.KeyboardEvent('keydown', { key: k, bubbles: true })); }); };
+    btn.focus();
+    await key(btn, 'ArrowDown');
+    expect(btn.getAttribute('aria-expanded')).toBe('true');
+    expect(document.activeElement.textContent).toBe('Consulting');
+    await key(document.activeElement, 'ArrowDown');
+    expect(document.activeElement.textContent).toBe('Buy');
+    await key(document.activeElement, 'ArrowUp');
+    expect(document.activeElement.textContent).toBe('Consulting');
+    await key(document.activeElement, 'End');
+    expect(document.activeElement.textContent).toBe('Aircraft');
+    await key(document.activeElement, 'Escape');
+    expect(btn.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(btn);
+    await key(btn, 'ArrowUp');
+    expect(document.activeElement.textContent).toBe('Aircraft');
+  });
+
+  it('a group closes when a row is chosen (navigation)', async () => {
+    const el = await render('/charter');
+    const btn = el.querySelector('[data-nav-group="About"] > button');
+    await act(async () => { btn.click(); });
+    const row = [...el.querySelectorAll('[data-nav-group="About"] a')].find((a) => a.textContent === 'Market Notes');
+    await act(async () => { row.click(); });
+    expect(btn.getAttribute('aria-expanded')).toBe('false');
   });
 });
 

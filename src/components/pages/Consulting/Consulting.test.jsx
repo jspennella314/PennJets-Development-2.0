@@ -48,13 +48,16 @@ afterEach(async () => {
 });
 
 describe('Consulting (WO-4.76 B)', () => {
-  it('shows Joseph\'s sentence right under the heading, then the two former tile sentences word for word', async () => {
+  it('shows Joseph\'s sentence right under the heading, then the Buy, Sell and Management sections (WO-4.80)', async () => {
     const el = await render('/consulting');
     const h1 = el.querySelector('h1');
-    const p1 = h1.nextElementSibling;
-    expect(p1.textContent).toBe('Buying or selling an aircraft? Penn Jets works with you from the first search or valuation through closing.');
-    expect(p1.nextElementSibling.textContent).toBe("Tell us the mission and the budget, and we'll find the aircraft that fits both.");
-    expect(p1.nextElementSibling.nextElementSibling.textContent).toBe('We price your aircraft against the current market and run the sale through closing.');
+    expect(h1.nextElementSibling.textContent).toBe('Buying or selling an aircraft? Penn Jets works with you from the first search or valuation through closing.');
+    const sections = [...el.querySelectorAll('section[id]')];
+    expect(sections.map((s) => [s.id, s.querySelector('h2').textContent])).toEqual([['buy', 'Buy'], ['sell', 'Sell'], ['management', 'Management']]);
+    // The two former tile sentences, word for word (Penny's facts 8 and 9).
+    expect(sections[0].querySelector('p').textContent).toBe("Tell us the mission and the budget, and we'll find the aircraft that fits both.");
+    expect(sections[1].querySelector('p').textContent).toBe('We price your aircraft against the current market and run the sale through closing.');
+    expect(sections[2].querySelector('p').textContent).toBe('Choosing a management company or operator for your aircraft: we compare the proposals and negotiate the agreement with you. The aircraft is managed and operated by a certificated operator, not by Penn Jets.');
   });
 
   it('?model= starts the request with "Aircraft of interest", and the lead carries it', async () => {

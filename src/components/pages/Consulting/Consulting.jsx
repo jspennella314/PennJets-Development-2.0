@@ -9,6 +9,19 @@ const BUY_SELL_LINE = 'Buying or selling an aircraft? Penn Jets works with you f
 // (Joseph, WO-4.76 B, 2026-12-18). Penny's fact sheet lines 8 and 9 quote them.
 const BUY_LINE = "Tell us the mission and the budget, and we'll find the aircraft that fits both.";
 const SELL_LINE = 'We price your aircraft against the current market and run the sale through closing.';
+// Management (Joseph, WO-4.80, approved as drafted 2026-12-18). Penn Jets is a
+// broker and consultant: it does not manage or operate aircraft.
+const MANAGEMENT_LINE = 'Choosing a management company or operator for your aircraft: we compare the proposals and negotiate the agreement with you. The aircraft is managed and operated by a certificated operator, not by Penn Jets.';
+
+// The three sections the menu jumps to (/consulting#buy, #sell, #management),
+// each a heading and its line (WO-4.80). Buy and Sell keep their lines word
+// for word. html's scroll-padding-top (index.css) clears the fixed header on
+// a jump from the menu, a fresh load or the same page.
+const SECTIONS = [
+  { id: 'buy', title: 'Buy', line: BUY_LINE },
+  { id: 'sell', title: 'Sell', line: SELL_LINE },
+  { id: 'management', title: 'Management', line: MANAGEMENT_LINE },
+];
 
 const inputClass =
   'mt-1 w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-900';
@@ -57,14 +70,26 @@ const Consulting = () => {
         <header className="mb-8 max-w-3xl">
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Aviation Consulting</h1>
           <p className="mt-3 text-lg font-medium text-gray-900">{BUY_SELL_LINE}</p>
-          <p className="mt-2 text-gray-700">{BUY_LINE}</p>
-          <p className="mt-1 text-gray-700">{SELL_LINE}</p>
           <p className="mt-3 text-gray-600">
             Ownership analysis, fleet planning and pre-purchase strategy, for
             individuals, corporations, and family offices. Tell us what you
             need help with.
           </p>
         </header>
+
+        <div className="mb-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {SECTIONS.map((s) => (
+            <section
+              key={s.id}
+              id={s.id}
+              aria-labelledby={`${s.id}-title`}
+              className="rounded-2xl border p-6"
+            >
+              <h2 id={`${s.id}-title`} className="text-xl font-semibold">{s.title}</h2>
+              <p className="mt-2 text-gray-700">{s.line}</p>
+            </section>
+          ))}
+        </div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <form onSubmit={handleSubmit} className="rounded-2xl border p-6 shadow-sm lg:col-span-2">

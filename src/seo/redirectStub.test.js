@@ -66,6 +66,13 @@ describe('consultingStubHtml (the removed /buy and /sell pages, WO-4.76 B)', () 
   it('carries the query string (?model=) and hash across', () => {
     expect(html).toContain('<script>location.replace("https://www.pennjets.com/consulting" + location.search + location.hash);</script>');
   });
+  it('each lands on its own section, #buy or #sell, unless the visitor\'s address has a hash (WO-4.80)', () => {
+    const buy = consultingStubHtml('#buy');
+    expect(buy).toContain('<meta http-equiv="refresh" content="0; url=https://www.pennjets.com/consulting#buy">');
+    expect(buy).toContain('<script>location.replace("https://www.pennjets.com/consulting" + location.search + (location.hash || "#buy"));</script>');
+    expect(buy).toContain('<link rel="canonical" href="https://www.pennjets.com/consulting">');
+    expect(consultingStubHtml('#sell')).toContain('url=https://www.pennjets.com/consulting#sell');
+  });
 });
 
 describe('redirectStubs', () => {

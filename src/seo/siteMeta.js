@@ -68,9 +68,10 @@ export const ROUTES = {
   },
   // Copy for Joseph's approval at the WO-4.52 report.
   '/aircraft': {
-    title: 'Recent Inquiries | Penn Jets',
+    // Joseph's words (WO-4.80, 2026-12-18): the page holds both groups.
+    title: 'Aircraft | Penn Jets',
     description:
-      'Aircraft Penn Jets has recently sourced, evaluated or been asked about. Not exclusive listings; availability and pricing confirmed at inquiry.',
+      'Aircraft Penn Jets has recently been asked about, and aircraft types we recommend. Not listings: tell us what you are looking for.',
   },
   '/privacy-policy': { title: 'Privacy Policy | Penn Jets', description: 'How Penn Jets collects, uses, and protects your information.' },
   '/terms-of-service': { title: 'Terms of Service | Penn Jets', description: 'Terms governing use of the Penn Jets website and services.' },

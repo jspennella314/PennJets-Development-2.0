@@ -22,10 +22,11 @@ import PageMeta from './components/common/PageMeta/PageMeta';
 import StickyContactBar from './components/common/StickyContactBar/StickyContactBar';
 
 // /buy and /sell to Consulting with the query string and hash kept, so a
-// /buy?model=... link still fills the request (WO-4.76 B).
-function ToConsulting() {
+// /buy?model=... link still fills the request (WO-4.76 B). Each lands on its
+// own section unless the address has its own hash (WO-4.80).
+function ToConsulting({ section = '' }) {
   const { search, hash } = useLocation();
-  return <Navigate to={{ pathname: '/consulting', search, hash }} replace />;
+  return <Navigate to={{ pathname: '/consulting', search, hash: hash || section }} replace />;
 }
 
 function App() {
@@ -47,8 +48,8 @@ function App() {
                   Consulting and Charter (Joseph, 2026-10-21). Old links, anchors
                   included, land on the home tiles. WO-4.53. */}
               <Route path="/services" element={<Navigate to="/#paths" replace />} />
-              {/* /aircraft is "Recent Inquiries", reached from the home page and the
-                  footer; the menu keeps no Aircraft item (WO-4.49). WO-4.52.
+              {/* /aircraft: Recent Inquiries and Penn Jets Picks, in the menu
+                  under Consulting since WO-4.80 (was footer only). WO-4.52.
                   A listing's own page sends buyers to Consulting (Buy is gone, WO-4.76 B) until a
                   listing exists (Joseph, 2026-10-20); AircraftDetail stays in
                   src/ for that day. WO-4.49. */}
@@ -63,8 +64,8 @@ function App() {
                   helps clients buy and sell through Consulting. Old links land
                   there, the query string kept (?model= fills the request).
                   WO-4.76 B. */}
-              <Route path="/buy" element={<ToConsulting />} />
-              <Route path="/sell" element={<ToConsulting />} />
+              <Route path="/buy" element={<ToConsulting section="#buy" />} />
+              <Route path="/sell" element={<ToConsulting section="#sell" />} />
               <Route path="/consulting" element={<Consulting />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/blog" element={<BlogList />} />
