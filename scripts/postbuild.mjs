@@ -22,7 +22,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  SITE_URL, SITE_NAME, DEFAULT_IMAGE, DEFAULT_TITLE, DEFAULT_DESCRIPTION, STATIC_ROUTES, ROUTES,
+  SITE_URL, SITE_NAME, DEFAULT_IMAGE, DEFAULT_TITLE, DEFAULT_DESCRIPTION, SITEMAP_ROUTES, ROUTES,
   canonicalFor, absoluteImage, articleMeta, isAllowedImage,
 } from '../src/seo/siteMeta.js';
 import { fetchAllPosts } from '../src/services/blogPaging.js';
@@ -361,7 +361,7 @@ for (const post of posts) {
 // ---- sitemap ---------------------------------------------------------------
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
-  ...STATIC_ROUTES.map((r) => ({ loc: canonicalFor(r), lastmod: today, priority: r === '/' ? '1.0' : r.startsWith('/blog') ? '0.8' : '0.7' })),
+  ...SITEMAP_ROUTES.map((r) => ({ loc: canonicalFor(r), lastmod: today, priority: r === '/' ? '1.0' : r.startsWith('/blog') ? '0.8' : '0.7' })),
   ...posts.filter((p) => p.slug).map((p) => ({ loc: `${SITE_URL}/blog/${p.slug}`, lastmod: String(p.updatedAt || p.publishedAt || today).slice(0, 10), priority: '0.8' })),
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

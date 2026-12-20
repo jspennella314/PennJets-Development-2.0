@@ -6,6 +6,9 @@
 
 import { endForMessage } from '../components/pages/Charter/charterTrip';
 
+// The links switch lives in its own file so Node can read it (WO-4.82).
+export { SHOW_WAITLIST_LINKS, WAITLIST_PATHS, withWaitlistLinks } from './waitlistLinks.js';
+
 export const MEMBERSHIP = {
   service: 'membership-waitlist',
   label: 'Membership · Coming soon',

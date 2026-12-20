@@ -3,6 +3,8 @@
 // per route so social previews and search snippets work without JavaScript.
 // Plain ESM, no JSX, no import.meta: it must load in Node as well as the browser.
 
+import { SHOW_WAITLIST_LINKS, withWaitlistLinks } from '../content/waitlistLinks.js';
+
 export const SITE_URL = 'https://www.pennjets.com';
 export const SITE_NAME = 'Penn Jets';
 // The branded link-preview card: the mark in white on primary.600, 1200x630.
@@ -78,8 +80,16 @@ export const ROUTES = {
   '/compliance': { title: 'Compliance Statement | Penn Jets', description: 'Penn Jets compliance statement and air charter broker disclosure.' },
 };
 
-// Routes that get a static HTML file at build time and a sitemap entry.
+// Routes without noindex. Every key of ROUTES gets its static HTML file at
+// build time (scripts/postbuild.mjs), whatever these lists say.
 export const STATIC_ROUTES = Object.keys(ROUTES).filter((r) => !ROUTES[r].noindex);
+
+// The sitemap: STATIC_ROUTES less the waitlist pages while their links are
+// off (WO-4.82). Leaving the sitemap does not take a page's file away.
+export function sitemapRoutes(show = SHOW_WAITLIST_LINKS) {
+  return withWaitlistLinks(STATIC_ROUTES, show, (r) => r);
+}
+export const SITEMAP_ROUTES = sitemapRoutes();
 
 export function canonicalFor(pathname) {
   const clean = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
