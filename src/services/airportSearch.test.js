@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import {
-  prepareAirports, searchAirports, nearestFitting, checkPlaces, normalize, meetsTier,
+  prepareAirports, searchAirports, nearestFitting, checkPlaces, normalize, meetsTier, TIERS,
 } from './airportSearch.js';
 import shippedPlaces from '../data/airports/places.json';
 
@@ -37,10 +37,21 @@ const removed = fs.readFileSync(file('../../docs/data/airports/military-fields-f
   .split(/\r?\n/).slice(1).filter(Boolean).map((l) => l.split(',')[2]);
 
 describe('the shipped file', () => {
-  it('is build.py\'s output, byte for byte: Joseph\'s 2026-12-16 file with the size key z (WO-4.75)', () => {
-    expect(raw.length).toBe(421714);
+  it('is build.py\'s output, byte for byte: Joseph\'s 2026-12-16 file with the size key z (WO-4.75) and the turboprop rule (WO-4.78)', () => {
+    expect(raw.length).toBe(421744);
     expect(crypto.createHash('sha256').update(raw).digest('hex'))
-      .toBe('e806fabf341713d7917eed3293b2cb214317185aa37b9e26eb6c5a35434b6bb0');
+      .toBe('84cadef7483a1c2d62f2ec87f197cc1af6a6f026e16f4e78ecff3701464650b1');
+    expect(JSON.parse(raw).rules).toEqual({
+      turboprop_min_paved_ft: 3000, light_jet_min_paved_ft: 3500, midsize_jet_min_paved_ft: 5000, floor_ft: 3000,
+    });
+  });
+
+  it('the turboprop rule changed no airport row: the airports, byte for byte, as in the WO-4.75 file (WO-4.78)', () => {
+    // The WO-4.75 file differed only in its rules line: the same 421,714
+    // bytes less the 30 of the new key, and the same airports text.
+    const text = raw.toString('utf8');
+    expect(text.replace('"turboprop_min_paved_ft":3000,', '').length).toBe(421714);
+    expect(JSON.parse(raw).airports).toHaveLength(3346);
   });
 
   it('the size key changed no airport: the same 3,346 codes, in order, as the picker CSV of Joseph\'s build (WO-4.75)', () => {
@@ -146,10 +157,10 @@ describe('searchAirports: the brief\'s lines', () => {
     expect(searchAirports(null, 'TEB')).toEqual([]);
   });
 
-  it('gives each result its code, name, city, state, runway and both tier answers', () => {
+  it('gives each result its code, name, city, state, runway and its three tier answers', () => {
     expect(searchAirports(index, 'JPX')[0]).toEqual({
       code: 'JPX', name: 'Town of East Hampton Airport', city: 'East Hampton', state: 'NY',
-      runwayFt: 4255, meetsLight: true, meetsMidsize: false, match: 'faa',
+      runwayFt: 4255, meetsTurboprop: true, meetsLight: true, meetsMidsize: false, match: 'faa',
     });
   });
 
@@ -337,5 +348,51 @@ describe('WO-4.75 rules', () => {
     expect(outsideLower48(foreignPlaces, 'Paris')).toBe('foreign');
     expect(outsideLower48(foreignPlaces, 'Teterboro')).toBe(null);
     expect(outsideLower48(foreignPlaces, '')).toBe(null);
+  });
+});
+
+describe('WO-4.78: Turboprop', () => {
+  const short = index.byCode.get('MTP'); // 3,246 ft
+  const mid = index.byCode.get('JPX'); // 4,255 ft
+  const long = index.byCode.get('TEB'); // 6,997 ft
+
+  it('meetsTier knows three tiers by name; an unknown tier fits nothing (no longer midsize)', () => {
+    expect([short, mid, long].map((a) => meetsTier(a, 'turboprop'))).toEqual([true, true, true]);
+    expect([short, mid, long].map((a) => meetsTier(a, 'light'))).toEqual([false, true, true]);
+    expect([short, mid, long].map((a) => meetsTier(a, 'midsize'))).toEqual([false, false, true]);
+    for (const t of ['large', '', undefined, 'jet']) expect([short, mid, long].map((a) => meetsTier(a, t))).toEqual([false, false, false]);
+    expect(TIERS).toEqual(['turboprop', 'light', 'midsize']);
+  });
+
+  it('every airport in the file fits Turboprop', () => {
+    expect(index.list.every((a) => a.meetsTurboprop)).toBe(true);
+    expect(index.list.filter((a) => a.runwayFt < 3500)).toHaveLength(505);
+  });
+
+  it('a file without the key (a cached older copy) falls back to floor_ft, then to 0; it never throws', () => {
+    const older = { ...doc.rules };
+    delete older.turboprop_min_paved_ft;
+    const a = prepareAirports({ ...doc, rules: older });
+    expect(a.list.every((x) => x.meetsTurboprop)).toBe(true);
+    const raised = prepareAirports({ ...doc, rules: { ...older, floor_ft: 3300 } });
+    expect(raised.byCode.get('MTP').meetsTurboprop).toBe(false);
+    const bare = { ...older };
+    delete bare.floor_ft;
+    expect(prepareAirports({ ...doc, rules: bare }).list.every((x) => x.meetsTurboprop)).toBe(true);
+  });
+
+  it('best first on Turboprop: everything fits, so airport size, then the longer runway, then the code', () => {
+    for (const q of ['montauk', 'princeton', 'NJ', 'teterboro']) {
+      const r = searchAirports(index, q, { tier: 'turboprop', places: shippedPlaces, limit: 6 });
+      expect(r.length, q).toBeGreaterThan(0);
+      for (const x of r) expect(meetsTier(x, 'turboprop')).toBe(true);
+    }
+    // The state's own airports (the list after them is the text matches, ranked on their own).
+    const nj = searchAirports(index, 'NJ', { tier: 'turboprop', limit: 40 }).filter((x) => x.match === 'state').map((x) => index.byCode.get(x.code));
+    expect(nj.length).toBeGreaterThan(20);
+    for (let i = 1; i < nj.length; i++) {
+      const [p, c] = [nj[i - 1], nj[i]];
+      expect(p.size < c.size || (p.size === c.size && (p.runwayFt > c.runwayFt || (p.runwayFt === c.runwayFt && p.code < c.code)))).toBe(true);
+    }
   });
 });

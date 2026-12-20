@@ -24,10 +24,11 @@ export const ROUTES = {
     // result shows. Joseph wrote this description himself on 2026-09-21,
     // rejecting all three options I costed: it carries the geography and the
     // broker status, and leaves the full 14 CFR 295.23 disclosure to the page
-    // and the footer, where it appears in full. WO-4.22.
-    title: 'Light & Midsize Jet Charter from NY/NJ | Penn Jets',
+    // and the footer, where it appears in full. WO-4.22. Turboprop added to
+    // both (Joseph, WO-4.78, 2026-12-18): title 56 characters, description 124.
+    title: 'Private Jet and Turboprop Charter from NY/NJ | Penn Jets',
     description:
-      'Light and midsize jet charter from Teterboro, Westchester and Long Island, arranged by Penn Jets, an air charter broker.',
+      'Private jet and turboprop charter from Teterboro, Westchester and Long Island, arranged by Penn Jets, an air charter broker.',
   },
   // WO-4.76 C: titles and descriptions from Joseph's page wording.
   '/membership': {

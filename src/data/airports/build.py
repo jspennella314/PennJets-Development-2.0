@@ -47,6 +47,7 @@ import csv, json, re, sys
 from collections import Counter
 
 LIGHT_MIN, MIDSIZE_MIN, FLOOR = 3500, 5000, 3000  # feet, longest paved open runway
+TURBOPROP_MIN = 3000  # feet: the floor, so every airport in the file fits (Joseph, WO-4.78)
 EXCLUDE_REGIONS = {"US-AK", "US-HI"}
 KEEP_TYPES = {"small_airport", "medium_airport", "large_airport"}
 # PER (permanent) is a paved surface in OurAirports (Cedar Rapids CID; FAA check, 2026-12-16).
@@ -224,7 +225,7 @@ def main(raw, out):
         compact.append(e)
     doc = {
         "source": "OurAirports (public domain), airports.csv and runways.csv",
-        "rules": {"light_jet_min_paved_ft": LIGHT_MIN, "midsize_jet_min_paved_ft": MIDSIZE_MIN, "floor_ft": FLOOR},
+        "rules": {"turboprop_min_paved_ft": TURBOPROP_MIN, "light_jet_min_paved_ft": LIGHT_MIN, "midsize_jet_min_paved_ft": MIDSIZE_MIN, "floor_ft": FLOOR},
         "keys": {"c": "FAA identifier: shown and stored", "t": "IATA code if different (searchable)",
                  "i": "ICAO code (searchable)", "a": "former codes (searchable, never equal to a live code)",
                  "n": "name", "m": "city", "s": "state", "la": "latitude", "lo": "longitude",

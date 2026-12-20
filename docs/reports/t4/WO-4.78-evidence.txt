@@ -1,0 +1,53 @@
+WO-4.78, read from the built pages on http://localhost:4177/ (Playwright Chromium, ratio 2)
+
+main 320: form top to Depart 492px; checked midsize; h-scroll false; tiles light@32,104 124x78 | midsize@164,104 124x78 | large@32,190 256x38
+main 375: form top to Depart 492px; checked midsize; h-scroll false; tiles light@32,104 152x78 | midsize@192,104 152x78 | large@32,190 311x38
+main 390: form top to Depart 492px; checked midsize; h-scroll false; tiles light@32,104 159x78 | midsize@199,104 159x78 | large@32,190 326x38
+main 430: form top to Depart 476px; checked midsize; h-scroll false; tiles light@32,104 179x62 | midsize@219,104 179x62 | large@32,174 366x38
+main 1280: form top to Depart 134px; checked midsize; h-scroll false; tiles light@120,56 339x62 | midsize@471,56 339x62 | large@821,56 339x62
+main title: Light & Midsize Jet Charter from NY/NJ | Penn Jets
+main description: Light and midsize jet charter from Teterboro, Westchester and Long Island, arranged by Penn Jets, an air charter broker.
+branch 320: form top to Depart 532px; checked midsize; h-scroll false; tiles turboprop@32,104 124x78 | light@164,104 124x78 | midsize@32,190 124x78 | large@164,190 124x78
+branch 375: form top to Depart 532px; checked midsize; h-scroll false; tiles turboprop@32,104 152x78 | light@192,104 152x78 | midsize@32,190 152x78 | large@192,190 152x78
+branch 390: form top to Depart 532px; checked midsize; h-scroll false; tiles turboprop@32,104 159x78 | light@199,104 159x78 | midsize@32,190 159x78 | large@199,190 159x78
+branch 430: form top to Depart 520px; checked midsize; h-scroll false; tiles turboprop@32,104 179x78 | light@219,104 179x78 | midsize@32,190 179x66 | large@219,190 179x66
+branch 1280: form top to Depart 134px; checked midsize; h-scroll false; tiles turboprop@120,56 251x62 | light@383,56 251x62 | midsize@646,56 251x62 | large@909,56 251x62
+branch title: Private Jet and Turboprop Charter from NY/NJ | Penn Jets
+branch description: Private jet and turboprop charter from Teterboro, Westchester and Long Island, arranged by Penn Jets, an air charter broker.
+
+Montauk (MTP) on turboprop: (no notice)
+Montauk (MTP) on light: Montauk Airport (3,246 ft runway) is short for a light jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Turboprop.
+Montauk (MTP) on midsize: Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Turboprop.
+Turboprop request (stubbed; it never left the laptop): message and trip: {
+  "message": "Charter quote request\nFrom: TEB (Teterboro, NJ)\nTo: MTP (Montauk, NY)\nDeparture: 2027-01-15\nReturn: 2027-01-18\nPassengers: 4\nAircraft: Turboprop",
+  "trip": {
+    "v": 1,
+    "type": "round_trip",
+    "tier": "turboprop",
+    "passengers": 4,
+    "depart": "2027-01-15",
+    "return": "2027-01-18",
+    "from": {
+      "code": "TEB",
+      "text": "Teterboro Airport, Teterboro, NJ"
+    },
+    "to": {
+      "code": "MTP",
+      "text": "Montauk Airport, Montauk, NY"
+    },
+    "fromSuggested": null,
+    "toSuggested": null
+  }
+}
+other keys in the body: name, email, phone, service, message, pageUrl, trip
+dollar sign anywhere on the page: false | external requests aborted: 1
+
+Top results (vitest, shipped file and places):
+montauk    turboprop MTP (3,246 ft, small, place) | JPX (4,255 ft, small, place) | FOK (9,002 ft, small, place)
+montauk    midsize   MTP (3,246 ft, small, place) | JPX (4,255 ft, small, place) | FOK (9,002 ft, small, place)
+princeton  turboprop 2M0 (4,099 ft, small, text) | PNN (4,007 ft, small, text) | PNM (3,900 ft, small, text) | 39N (3,499 ft, small, text)
+princeton  midsize   2M0 (4,099 ft, small, text) | PNN (4,007 ft, small, text) | PNM (3,900 ft, small, text) | 39N (3,499 ft, small, text)
+NJ         turboprop EWR (11,000 ft, large, state) | ACY (10,001 ft, medium, state) | TEB (6,997 ft, medium, state) | TTN (6,006 ft, medium, state) | MIV (6,003 ft, medium, state) | MMU (5,998 ft, medium, state)
+NJ         midsize   EWR (11,000 ft, large, state) | ACY (10,001 ft, medium, state) | TEB (6,997 ft, medium, state) | TTN (6,006 ft, medium, state) | MIV (6,003 ft, medium, state) | MMU (5,998 ft, medium, state)
+teterboro  turboprop TEB (6,997 ft, medium, text)
+teterboro  midsize   TEB (6,997 ft, medium, text)

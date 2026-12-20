@@ -25,9 +25,11 @@ const BROKER_DISCLOSURE =
   "Penn Jets LLC is an air charter broker, not a direct air carrier or direct foreign air carrier, and does not own, operate, or have operational control of any aircraft. All charter flights arranged by Penn Jets are operated by properly licensed direct air carriers or direct foreign air carriers, which have exclusive operational control of each flight.";
 
 // Large jet is shown last but cannot be chosen (WO-4.70, 5:20 PM): no request
-// carries it; the tier sent is light or midsize only. No description line.
-const SELECTABLE_TIERS = ["light", "midsize"];
+// carries it. No description line. Turboprop first, smallest to largest
+// (Joseph, WO-4.78); Midsize stays the one selected at load and on reset.
+const SELECTABLE_TIERS = ["turboprop", "light", "midsize"];
 const TIERS = [
+  { id: "turboprop", label: TIER_LABEL.turboprop, line: "Shorter runways, shorter trips" },
   { id: "light", label: TIER_LABEL.light, line: "Smaller cabin, shorter trips" },
   { id: "midsize", label: TIER_LABEL.midsize, line: "More room, more range" },
   { id: "large", label: "Large jet · Coming soon", line: null, disabled: true },
@@ -156,11 +158,11 @@ function BookingBar() {
             </div>
           </div>
 
-          {/* Under 640 px: Light and Midsize side by side, Large on its own slimmer row beneath; from 640 the row of three as before (WO-4.73). */}
-          <fieldset className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+          {/* Four tiles (WO-4.78): under 640 px two by two (Turboprop, Light jet / Midsize jet, Large jet · Coming soon), Large an ordinary cell; from 640 one row of four. */}
+          <fieldset className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
             <legend className="sr-only">Aircraft</legend>
             {TIERS.map((t) => (
-              <label key={t.id} className={`rounded-xl border ${t.disabled ? "col-span-2 px-3 py-2 sm:col-span-1 sm:p-3" : "p-3"} ${t.disabled ? "cursor-not-allowed border-gray-200 bg-gray-50 text-gray-400" : `cursor-pointer focus-within:ring-2 focus-within:ring-gray-900 ${tier === t.id ? "border-gray-900 bg-gray-50" : "border-gray-300"}`}`}>
+              <label key={t.id} className={`rounded-xl border p-3 ${t.disabled ? "cursor-not-allowed border-gray-200 bg-gray-50 text-gray-400" : `cursor-pointer focus-within:ring-2 focus-within:ring-gray-900 ${tier === t.id ? "border-gray-900 bg-gray-50" : "border-gray-300"}`}`}>
                 <input type="radio" name="tier" value={t.id} checked={tier === t.id} disabled={t.disabled} aria-disabled={t.disabled ? "true" : undefined} onChange={() => { if (!t.disabled && SELECTABLE_TIERS.includes(t.id)) setTier(t.id); }} className="sr-only" />
                 <span className="block text-sm font-semibold">{t.label}</span>
                 {t.line && <span className="block text-xs text-gray-600">{t.line}</span>}
