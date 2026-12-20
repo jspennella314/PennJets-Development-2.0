@@ -16,7 +16,10 @@ import {
   ROUTES_MAX, CONSENT_LINE, ERROR_LINE, membershipMessage, emptyLegsMessage,
 } from '../../../content/waitlists';
 
-const tierFor = (size) => (size === 'Light jet' ? 'light' : 'midsize');
+// The home airport's search ranks by the size chosen: Turboprop ranks by the
+// turboprop rule (the lead, WO-4.78), Light jet by the light rule, anything
+// else (Midsize, Large, nothing chosen) by the midsize rule.
+const tierFor = (size) => (size === 'Turboprop' ? 'turboprop' : size === 'Light jet' ? 'light' : 'midsize');
 
 function WaitlistForm({ page, membership }) {
   const [name, setName] = useState('');

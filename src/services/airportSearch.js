@@ -24,7 +24,7 @@
 
 import STATE_TABLE from '../data/airports/states.json';
 
-export const TIERS = ['light', 'midsize'];
+export const TIERS = ['turboprop', 'light', 'midsize'];
 export const DEFAULT_LIMIT = 6;
 const EARTH_RADIUS_NM = 3440.065;
 const SIZE_RANK = { l: 0, m: 1, s: 2 };
@@ -67,6 +67,12 @@ export function prepareAirports(doc) {
   if (!rules || !Number.isFinite(rules.light_jet_min_paved_ft) || !Number.isFinite(rules.midsize_jet_min_paved_ft)) {
     throw new Error('airport file has no runway rules');
   }
+  // Turboprop's rule (WO-4.78). A cached older file without the key falls
+  // back to the floor, and without that to 0: every airport fits, nothing
+  // throws, and the option is never hidden.
+  const turbopropMin = Number.isFinite(rules.turboprop_min_paved_ft)
+    ? rules.turboprop_min_paved_ft
+    : Number.isFinite(rules.floor_ft) ? rules.floor_ft : 0;
   const dict = new Set();
   const list = (doc.airports || []).map((a) => {
     const name = normalize(a.n);
@@ -86,6 +92,7 @@ export function prepareAirports(doc) {
       lon: a.lo,
       runwayFt: a.r,
       size: SIZE_RANK[a.z] ?? 3,
+      meetsTurboprop: a.r >= turbopropMin,
       meetsLight: a.r >= rules.light_jet_min_paved_ft,
       meetsMidsize: a.r >= rules.midsize_jet_min_paved_ft,
       text: ` ${name} | ${city} `,
@@ -98,8 +105,14 @@ export function prepareAirports(doc) {
   return { rules, list, byCode, dict };
 }
 
+// Three tiers by name (WO-4.78). An unknown tier fits no airport: it is no
+// longer judged as midsize. (The page sends an unknown tier as midsize,
+// Charter.jsx, before it gets here.)
 export function meetsTier(airport, tier) {
-  return tier === 'light' ? airport.meetsLight : airport.meetsMidsize;
+  if (tier === 'turboprop') return airport.meetsTurboprop !== false;
+  if (tier === 'light') return !!airport.meetsLight;
+  if (tier === 'midsize') return !!airport.meetsMidsize;
+  return false;
 }
 
 // What the page shows and stores for one airport.
@@ -110,6 +123,7 @@ function result(a, extra) {
     city: a.city,
     state: a.state,
     runwayFt: a.runwayFt,
+    meetsTurboprop: a.meetsTurboprop,
     meetsLight: a.meetsLight,
     meetsMidsize: a.meetsMidsize,
     ...extra,

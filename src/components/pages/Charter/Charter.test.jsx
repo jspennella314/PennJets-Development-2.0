@@ -137,6 +137,7 @@ describe('the page (Joseph\'s approved copy, 2026-12-16)', () => {
       "Private jet charter · We'll get you there.",
       'Where are you flying?',
       'Penn Jets arranges charter nationwide through a network of FAA-certificated operators.',
+      'Turboprop', 'Shorter runways, shorter trips',
       'Light jet', 'Smaller cabin, shorter trips', 'Midsize jet', 'More room, more range', 'Large jet · Coming soon',
       'Request a quote',
       'Have an international request? Reach out directly.',
@@ -149,11 +150,12 @@ describe('the page (Joseph\'s approved copy, 2026-12-16)', () => {
     expect(el.querySelector('input[name="tier"]:checked').value).toBe('midsize');
     expect(text).not.toMatch(/New York (&|and) New Jersey/);
     const tiers = [...el.querySelectorAll('input[name="tier"]')];
-    expect(tiers.map((r) => r.value)).toEqual(['light', 'midsize', 'large']);
-    expect(tiers.map((r) => r.disabled)).toEqual([false, false, true]);
-    expect(tiers[2].getAttribute('aria-disabled')).toBe('true');
+    expect(tiers.map((r) => r.value)).toEqual(['turboprop', 'light', 'midsize', 'large']);
+    expect(tiers.map((r) => r.disabled)).toEqual([false, false, false, true]);
+    expect(tiers[3].getAttribute('aria-disabled')).toBe('true');
     expect(tiers[0].getAttribute('aria-disabled')).toBeNull();
-    expect(tiers[2].closest('label').textContent).toBe('Large jet · Coming soon');
+    expect(tiers[3].closest('label').textContent).toBe('Large jet · Coming soon');
+    expect(tiers[0].closest('label').textContent).toBe('TurbopropShorter runways, shorter trips');
     expect(el.querySelector('input[name="trip-type"]:checked').value).toBe('round_trip');
     expect(dates(el)).toHaveLength(2);
     const intl = [...el.querySelectorAll('a')].find((a) => /international/.test(a.textContent));
@@ -210,16 +212,13 @@ describe('the page (Joseph\'s approved copy, 2026-12-16)', () => {
     expect(row).toContain('min-[400px]:grid-cols-2');
   });
 
-  it('the aircraft options: Light and Midsize share a row on a phone, Large beneath; three across from 640 (WO-4.73)', async () => {
+  it('the aircraft options: two by two on a phone, Large an ordinary cell; four across from 640 (WO-4.78)', async () => {
     const el = await render(() => ok(200, { success: true }));
     const set = el.querySelector('input[name="tier"]').closest('fieldset');
     expect(set.className).toContain('grid-cols-2');
-    expect(set.className).toContain('sm:grid-cols-3');
+    expect(set.className).toContain('sm:grid-cols-4');
     const label = (id) => el.querySelector(`input[name="tier"][value="${id}"]`).closest('label');
-    expect(label('large').className).toContain('col-span-2');
-    expect(label('large').className).toContain('sm:col-span-1');
-    expect(label('light').className).not.toContain('col-span-2');
-    expect(label('midsize').className).not.toContain('col-span-2');
+    for (const id of ['turboprop', 'light', 'midsize', 'large']) expect(label(id).className).not.toContain('col-span');
     expect(el.querySelector('input[name="tier"][value="midsize"]').checked).toBe(true);
   });
 });
@@ -516,15 +515,30 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     const el = await render(() => ok(200, { success: true }));
     await click(el.querySelector('input[name="tier"][value="light"]'));
     await pick(el, 'To', 'MTP');
-    expect(el.textContent).toContain('Montauk Airport (3,246 ft runway) is short for a light jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator.');
+    expect(el.textContent).toContain('Montauk Airport (3,246 ft runway) is short for a light jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Turboprop.');
     await click(el.querySelector('input[name="tier"][value="midsize"]'));
-    expect(el.textContent).toContain('Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Light jet.');
+    expect(el.textContent).toContain('Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Turboprop.');
+    await click(el.querySelector('input[name="tier"][value="turboprop"]'));
+    expect(el.textContent).not.toMatch(/is short for/);
     await click(el.querySelector('input[name="tier"][value="light"]'));
     await stepOne(el, { from: 'TEB', to: 'MTP' });
     await stepTwoSubmit(el);
     const [p] = posts;
     expect(p.message.split('\n').slice(-2)).toEqual(['Aircraft: Light jet', 'Suggested airport: FOK (Westhampton Beach, NY)']);
     expect(p.trip).toMatchObject({ tier: 'light', to: { code: 'MTP' }, toSuggested: 'FOK', fromSuggested: null });
+  });
+
+  it('Montauk on Turboprop: no notice, and the request says Aircraft: Turboprop with no suggested airport (WO-4.78)', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    await click(el.querySelector('input[name="tier"][value="turboprop"]'));
+    await stepOne(el, { from: 'TEB', to: 'MTP' });
+    expect(el.textContent).not.toMatch(/is short for/);
+    await stepTwoSubmit(el);
+    const [p] = posts;
+    expect(p.message).toContain('\nAircraft: Turboprop');
+    expect(p.message).not.toMatch(/Suggested airport/);
+    expect(p.trip).toMatchObject({ tier: 'turboprop', to: { code: 'MTP' }, toSuggested: null, fromSuggested: null });
+    console.log('WO-4.78 Turboprop request body:', JSON.stringify({ message: p.message, trip: p.trip }, null, 2));
   });
 
   it('a request at the most passengers carries 8', async () => {

@@ -11,7 +11,7 @@
 
 import { meetsTier, nearestFitting } from '../../../services/airportSearch.js';
 
-export const TIER_LABEL = { light: 'Light jet', midsize: 'Midsize jet' };
+export const TIER_LABEL = { turboprop: 'Turboprop', light: 'Light jet', midsize: 'Midsize jet' };
 
 // Passengers: 1 to 8 (Joseph, 5:30 PM). The counter stops there, and the
 // payload clamps too, whatever state the page is in.
@@ -25,9 +25,9 @@ export const clampPassengers = (n) => {
 // TEB, HPN and MMU, for the quick picks: they work before the airport file
 // has arrived. The values are the picker file's (a test holds them to it).
 export const QUICK_PICKS = [
-  { code: 'TEB', name: 'Teterboro Airport', city: 'Teterboro', state: 'NJ', runwayFt: 6997, meetsLight: true, meetsMidsize: true },
-  { code: 'HPN', name: 'Westchester County Airport', city: 'White Plains', state: 'NY', runwayFt: 6549, meetsLight: true, meetsMidsize: true },
-  { code: 'MMU', name: 'Morristown Municipal Airport', city: 'Morristown', state: 'NJ', runwayFt: 5998, meetsLight: true, meetsMidsize: true },
+  { code: 'TEB', name: 'Teterboro Airport', city: 'Teterboro', state: 'NJ', runwayFt: 6997, meetsTurboprop: true, meetsLight: true, meetsMidsize: true },
+  { code: 'HPN', name: 'Westchester County Airport', city: 'White Plains', state: 'NY', runwayFt: 6549, meetsTurboprop: true, meetsLight: true, meetsMidsize: true },
+  { code: 'MMU', name: 'Morristown Municipal Airport', city: 'Morristown', state: 'NJ', runwayFt: 5998, meetsTurboprop: true, meetsLight: true, meetsMidsize: true },
 ];
 
 // An empty end of the trip: nothing typed, nothing chosen.
@@ -59,18 +59,27 @@ export function shortRunwayFor(index, end, tier, places) {
 
 const ft = (n) => Number(n).toLocaleString('en-US');
 
-// Joseph's words for Midsize, approved 2026-12-16. Do not reword.
-const MIDSIZE_SENTENCE = ({ airport, nearest }) =>
-  `${airport.name} (${ft(airport.runwayFt)} ft runway) is short for a midsize jet. Nearest airport that fits: ${nearest.name} (${nearest.code}), ${nearest.distanceNm} nm. We will confirm with the operator, or choose Light jet.`;
+// The endings, one constant each (Joseph, WO-4.78, approved 2026-12-18): a
+// wording change is one line.
+export const ENDING_CHOOSE_LIGHT = 'We will confirm with the operator, or choose Light jet.';
+export const ENDING_CHOOSE_TURBOPROP = 'We will confirm with the operator, or choose Turboprop.';
 
-// Joseph's words for Light, approved 2026-12-16 (WO-4.70, 4:20 PM). Do not reword.
+// Joseph's words for Midsize, approved 2026-12-16; do not reword. The ending
+// names the tier that fits: Light jet when the airport fits a light jet
+// (3,500 to 4,999 ft), Turboprop when it is short for a light jet too.
+const MIDSIZE_SENTENCE = ({ airport, nearest }) =>
+  `${airport.name} (${ft(airport.runwayFt)} ft runway) is short for a midsize jet. Nearest airport that fits: ${nearest.name} (${nearest.code}), ${nearest.distanceNm} nm. ${airport.meetsLight ? ENDING_CHOOSE_LIGHT : ENDING_CHOOSE_TURBOPROP}`;
+
+// Joseph's words for Light, approved 2026-12-16 (WO-4.70, 4:20 PM); the
+// ending gains "or choose Turboprop" (WO-4.78). Do not reword.
 export const LIGHT_SHORT_RUNWAY_SENTENCE = ({ airport, nearest }) =>
-  `${airport.name} (${ft(airport.runwayFt)} ft runway) is short for a light jet. Nearest airport that fits: ${nearest.name} (${nearest.code}), ${nearest.distanceNm} nm. We will confirm with the operator.`;
+  `${airport.name} (${ft(airport.runwayFt)} ft runway) is short for a light jet. Nearest airport that fits: ${nearest.name} (${nearest.code}), ${nearest.distanceNm} nm. ${ENDING_CHOOSE_TURBOPROP}`;
 
 const SENTENCE = { midsize: MIDSIZE_SENTENCE, light: LIGHT_SHORT_RUNWAY_SENTENCE };
 
 // The notice the page shows (and the payload records): only for a tier that
-// has approved words.
+// has approved words. Turboprop has none: every airport in the file fits it,
+// so a Turboprop request never carries a suggested airport (WO-4.78).
 export function shortRunway(index, end, tier, places) {
   if (!SENTENCE[tier]) return null;
   return shortRunwayFor(index, end, tier, places);
