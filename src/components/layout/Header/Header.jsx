@@ -5,6 +5,7 @@ import { sendConversion, SEND_TO_CALL } from '../../../content/googleAds';
 import usePrerenderedState from '../../../hooks/usePrerenderedState';
 import { isHydrating } from '../../../services/pageData';
 import { NEW_YEAR, COUNTDOWN, dismissKey, isDismissed } from './bannerKeys';
+import { withWaitlistLinks } from '../../../content/waitlistLinks';
 
 // What the banner says on a given local date. Joseph's wording (2026-09-22);
 // the year is read from the date, never typed. On 1 January, for that day
@@ -52,7 +53,9 @@ const setChromeVar = (name, px) => {
 // Buy and Sell removed, WO-4.76 B. Home and Contact out of the links too
 // (Joseph, 2026-12-18): the logo goes home, and Contact is the "Contact Us"
 // button (on desktop beside the number, on phones the drawer's last row).
-const navigation = [
+// Membership and Empty Legs show only while SHOW_WAITLIST_LINKS is on
+// (WO-4.82, Joseph 2026-12-19): off, the row and the drawer leave them out.
+const navigation = withWaitlistLinks([
   { name: 'Charter', href: '/charter' },
   // Coming-soon pages with a waitlist (Joseph, WO-4.76 C).
   { name: 'Membership', href: '/membership' },
@@ -61,7 +64,7 @@ const navigation = [
   { name: 'Consulting', href: '/consulting' },
   { name: 'About', href: '/about' },
   { name: 'Market Notes', href: '/blog' },
-];
+]);
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
