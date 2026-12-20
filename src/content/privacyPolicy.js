@@ -32,7 +32,7 @@
 // WO-4.79, 2026-12-19: the Pushover item says what the phone notification
 // carries (Joseph's wording, 2026-12-18). LAST_UPDATED takes the merge date
 // the lead gives.
-export const LAST_UPDATED = '18 December 2026';
+export const LAST_UPDATED = '19 December 2026';
 
 // Until real aliases exist, every published address on this site is
 // joe@pennjets.com. privacy@, compliance@, info@ and inquiries@ were all dead
