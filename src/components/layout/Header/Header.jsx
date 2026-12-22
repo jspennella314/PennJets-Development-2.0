@@ -83,8 +83,13 @@ function DesktopGroup({ group, open, onOpen, onClose, active, location }) {
   const focusAt = (i) => { const l = links(); if (l.length) l[(i + l.length) % l.length].focus(); };
   const [pending, setPending] = useState(null);
 
+  // Opening from the keyboard focuses the first or last row once the list is
+  // drawn. It reads the list through its ref, so it needs nothing else.
   useEffect(() => {
-    if (open && pending !== null) { focusAt(pending === 'last' ? -1 : 0); setPending(null); }
+    if (!open || pending === null) return;
+    const l = [...(listRef.current?.querySelectorAll('a') || [])];
+    if (l.length) l[pending === 'last' ? l.length - 1 : 0].focus();
+    setPending(null);
   }, [open, pending]);
 
   const onButtonKey = (e) => {

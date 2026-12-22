@@ -89,7 +89,11 @@ The tests for the switch-on state:
 Nothing else in the code is a placeholder.
 
 **Checks on `b291049`:**
-- Lint: 0 problems.
+- Lint: **corrected.** I had run `npx eslint .`, which skips `.jsx` files, and reported "0 problems". The project's own `npm run lint` (`eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0`) exited 1 on two findings:
+  - `Header.jsx` 88:6, a warning (react-hooks/exhaustive-deps: missing `focusAt`), new on this branch. Fixed: the effect now reads the list through its ref and needs no other dependency.
+  - `Waitlist.test.jsx` 71:32, an error (unused `pageUrl`), already on site main. Fixed: the copy drops the key with `delete`.
+
+  No rule was disabled. `npm run lint` now exits 0, and the Header and Waitlist tests pass (5 files, 89 tests). Every later report names `npm run lint` and its exit code.
 - vitest: 40 files, 505 tests passed.
 - `npm run build`: 44 HTML files, sitemap 42, prerender 44 of 44.
 - `scripts/*.cache.json` restored.
