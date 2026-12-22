@@ -10,7 +10,7 @@ import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Home from './Home';
-import { CARDS, CHARTER_NOTE } from '../../../content/home';
+import { CARDS, CHARTER_NOTE, cardsFor, cardSpans } from '../../../content/home';
 
 const act = React.act || TestUtils.act;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -56,7 +56,8 @@ describe('the hero', () => {
 });
 
 describe('the tiles', () => {
-  it('the heading, then five cards in Joseph\'s order, each a title, one line and one button; the Part 135 line under them (WO-4.80)', async () => {
+  // The waitlist switch is off (WO-4.82): three cards. The five are held below.
+  it('the heading, then three cards in Joseph\'s order, each a title, one line and one button; the Part 135 line under them (WO-4.80)', async () => {
     const el = await render();
     const section = el.querySelector('section[aria-labelledby="paths"]');
     expect(section.querySelector('h2').textContent.trim()).toBe('Charter, share or own, with someone who shows you the numbers.');
@@ -64,14 +65,45 @@ describe('the tiles', () => {
     expect(cards.map((li) => [li.querySelector('h3').textContent, li.querySelector('p').textContent, li.querySelector('a').getAttribute('href')])).toEqual([
       ['Charter', 'Best for one trip at a time.', '/charter'],
       ['PennShare', 'Best for flying often without owning the whole aircraft.', '/pennshare'],
-      ['Membership', 'Coming soon', '/membership'],
-      ['Empty Legs', 'Coming soon', '/empty-legs'],
       ['Consulting', 'Best for buying, selling or managing an aircraft with someone on your side.', '/consulting'],
     ]);
     for (const li of cards) { expect(li.querySelectorAll('a')).toHaveLength(1); expect(li.querySelector('a').className).toContain('min-h-[44px]'); }
     expect(section.querySelector('[data-home-cards] + p').textContent).toBe(CHARTER_NOTE);
-    expect(CARDS).toHaveLength(5);
+    expect(CARDS).toHaveLength(3);
+    expect(cards.map((li) => li.className.match(/(sm|lg):col-span-\d/g) || [])).toEqual([['lg:col-span-2'], ['lg:col-span-2'], ['sm:col-span-2', 'lg:col-span-2']]);
     expect(el.textContent).not.toContain('Tell us the mission and the budget');
+  });
+
+  it('with the switch on, the five cards as first built, Membership and Empty Legs "Coming soon" to their waitlist pages', () => {
+    const five = cardsFor(true);
+    expect(five.map((c) => [c.title, c.line, c.to])).toEqual([
+      ['Charter', 'Best for one trip at a time.', '/charter'],
+      ['PennShare', 'Best for flying often without owning the whole aircraft.', '/pennshare'],
+      ['Membership', 'Coming soon', '/membership'],
+      ['Empty Legs', 'Coming soon', '/empty-legs'],
+      ['Consulting', 'Best for buying, selling or managing an aircraft with someone on your side.', '/consulting'],
+    ]);
+    expect(cardsFor(false).map((c) => c.title)).toEqual(['Charter', 'PennShare', 'Consulting']);
+  });
+
+  it('the spans fill every row: two columns from 640 px, six tracks from 1024 px', () => {
+    const fill = (spans, cols, prefix) => {
+      // Lay the cards out and check that every row is full.
+      let used = 0;
+      for (const s of spans) {
+        const m = s.match(new RegExp(prefix + ':col-span-(\\d)'));
+        const w = Math.min(cols, m ? Number(m[1]) : 1);
+        if (used + w > cols) { if (used !== cols) return false; used = 0; }
+        used += w; if (used === cols) used = 0;
+      }
+      return used === 0;
+    };
+    for (const n of [3, 5]) {
+      const spans = cardSpans(n);
+      expect(spans).toHaveLength(n);
+      expect(fill(spans, 2, 'sm')).toBe(true);
+      expect(fill(spans, 6, 'lg')).toBe(true);
+    }
   });
 });
 

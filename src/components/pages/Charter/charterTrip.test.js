@@ -38,10 +38,10 @@ describe('charterTrip', () => {
     const mtp = index.byCode.get('MTP');
     expect(mtp.runwayFt).toBe(3246);
     expect(shortRunwayText({ airport: mtp, nearest: { name: 'Francis S Gabreski Airport', code: 'FOK', distanceNm: 35 } }))
-      .toBe('Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Turboprop.');
+      .toBe('Montauk Airport (3,246 ft runway) is short for a midsize jet. A nearby airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Turboprop.');
     const jpx = index.byCode.get('JPX');
     expect(shortRunwayText({ tier: 'midsize', airport: jpx, nearest: { name: 'Francis S Gabreski Airport', code: 'FOK', distanceNm: 20 } }))
-      .toBe('Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 20 nm. We will confirm with the operator, or choose Light jet.');
+      .toBe('Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. A nearby airport that fits: Francis S Gabreski Airport (FOK), 20 nm. We will confirm with the operator, or choose Light jet.');
     expect(ENDING_CHOOSE_LIGHT).toBe('We will confirm with the operator, or choose Light jet.');
     expect(ENDING_CHOOSE_TURBOPROP).toBe('We will confirm with the operator, or choose Turboprop.');
   });
@@ -65,7 +65,7 @@ describe('charterTrip', () => {
 
   it('Light: the notice is Joseph\'s light-jet sentence (approved 4:20 PM), ending "or choose Turboprop" (WO-4.78)', () => {
     expect(shortRunwayText({ tier: 'light', airport: { name: 'Montauk Airport', runwayFt: 3246 }, nearest: { name: 'Francis S Gabreski Airport', code: 'FOK', distanceNm: 35 } }))
-      .toBe('Montauk Airport (3,246 ft runway) is short for a light jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Turboprop.');
+      .toBe('Montauk Airport (3,246 ft runway) is short for a light jet. A nearby airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Turboprop.');
     expect(typeof LIGHT_SHORT_RUNWAY_SENTENCE).toBe('function');
   });
 

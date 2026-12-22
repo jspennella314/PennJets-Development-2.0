@@ -10,7 +10,7 @@
 
 > Decisions still outstanding are in `for-joseph-WO-4.10.md` beside this file.
 
-**Penn Jets LLC. Last updated 18 December 2026.**
+**Penn Jets LLC. Last updated 19 December 2026.**
 
 This page describes what happens to information when you use pennjets.com. It is written from what this site and the system behind it actually do, not from a template. If anything here is unclear, ask us and we will answer plainly.
 
@@ -87,7 +87,7 @@ The companies that run our infrastructure and measure our advertising process it
 - Neon, which holds the database.
 - Upstash, which holds the short-lived rate limiting counters.
 - Resend, which delivers our email.
-- Pushover, which sends the broker's phone a notification when a new lead arrives. The notification carries your name and email address.
+- Pushover, which sends the broker's phone a notification when a new lead arrives or when a lead replies by text. The notification carries your name and a short summary of your request, such as the route and date of a charter trip.
 - Make, which carries a Facebook or Instagram form to our CRM.
 - The social platforms we publish posts to, for the posts themselves.
 

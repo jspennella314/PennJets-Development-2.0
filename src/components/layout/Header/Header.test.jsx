@@ -126,14 +126,16 @@ describe('the header and menu (WO-4.49)', () => {
     expect(btn.getAttribute('aria-expanded')).toBe('true');
   });
 
-  // The menu in groups (Joseph, WO-4.80): Home, Charter, then Programs,
-  // Consulting and About, each a button that opens its rows.
-  it('the drawer: Home, Charter, three groups that open in place, then the Contact Us button', async () => {
+  // The menu in groups (Joseph, WO-4.80), with the waitlist switch off
+  // (WO-4.82): Home, Charter, PennShare as a plain link (a group of one is not
+  // a group), then Consulting and About, each a button that opens its rows.
+  // The switch-on menu (Programs) is held in Header.waitlistOn.test.jsx.
+  it('the drawer: Home, Charter, PennShare, two groups that open in place, then the Contact Us button', async () => {
     const el = await render('/charter');
     await act(async () => { el.querySelector('header .lg\\:hidden button').click(); });
     const menu = el.querySelector('[data-mobile-menu]');
     const top = [...menu.querySelectorAll(':scope > div > a, :scope > div > div > button')];
-    expect(top.map((n) => n.textContent.trim())).toEqual(['Home', 'Charter', 'Programs', 'Consulting', 'About', 'Contact Us']);
+    expect(top.map((n) => n.textContent.trim())).toEqual(['Home', 'Charter', 'PennShare', 'Consulting', 'About', 'Contact Us']);
     expect(menu.querySelectorAll('[data-drawer-group] a')).toHaveLength(0);
     const groups = {};
     for (const b of menu.querySelectorAll('[data-drawer-group] > button')) {
@@ -145,30 +147,30 @@ describe('the header and menu (WO-4.49)', () => {
       for (const a of b.parentElement.querySelectorAll('a')) expect(a.className).toMatch(/min-h-\[44px\]/);
     }
     expect(groups).toEqual({
-      Programs: [['PennShare', '/pennshare'], ['Membership', '/membership'], ['Empty Legs', '/empty-legs']],
       Consulting: [['Consulting', '/consulting'], ['Buy', '/consulting#buy'], ['Sell', '/consulting#sell'], ['Management', '/consulting#management'], ['Aircraft', '/aircraft']],
       About: [['About', '/about'], ['Market Notes', '/blog'], ['Contact', '/contact']],
     });
     expect([...menu.querySelectorAll('a')].at(-1).querySelector('button').className).toMatch(/min-h-\[44px\]/);
   });
 
-  it('desktop: Home and Charter are links; each group opens on click with aria-expanded, closes on an outside click', async () => {
+  it('desktop: Home, Charter and PennShare are links; each group opens on click with aria-expanded, closes on an outside click', async () => {
     const el = await render('/charter');
     const desktop = [...el.querySelectorAll('header .hidden.lg\\:flex')][0];
-    expect([...desktop.querySelectorAll(':scope > a')].map((a) => [a.textContent.trim(), a.getAttribute('href')])).toEqual([['Home', '/'], ['Charter', '/charter']]);
+    expect([...desktop.querySelectorAll(':scope > a')].map((a) => [a.textContent.trim(), a.getAttribute('href')])).toEqual([['Home', '/'], ['Charter', '/charter'], ['PennShare', '/pennshare']]);
+    expect(el.querySelector('a[href="/membership"], a[href="/empty-legs"]')).toBeNull();
     const buttons = [...desktop.querySelectorAll('[data-nav-group] > button')];
-    expect(buttons.map((b) => b.textContent.trim())).toEqual(['Programs', 'Consulting', 'About']);
+    expect(buttons.map((b) => b.textContent.trim())).toEqual(['Consulting', 'About']);
     expect(desktop.querySelectorAll('[data-nav-group] a')).toHaveLength(0);
-    await act(async () => { buttons[1].click(); });
-    expect(buttons[1].getAttribute('aria-expanded')).toBe('true');
-    const list = el.querySelector(`#${CSS.escape(buttons[1].getAttribute('aria-controls'))}`);
+    await act(async () => { buttons[0].click(); });
+    expect(buttons[0].getAttribute('aria-expanded')).toBe('true');
+    const list = el.querySelector(`#${CSS.escape(buttons[0].getAttribute('aria-controls'))}`);
     expect([...list.querySelectorAll('a')].map((a) => a.textContent.trim())).toEqual(['Consulting', 'Buy', 'Sell', 'Management', 'Aircraft']);
     // One group at a time.
-    await act(async () => { buttons[0].click(); });
-    expect(buttons[1].getAttribute('aria-expanded')).toBe('false');
-    expect(buttons[0].getAttribute('aria-expanded')).toBe('true');
-    await act(async () => { document.body.dispatchEvent(new window.MouseEvent('mousedown', { bubbles: true })); });
+    await act(async () => { buttons[1].click(); });
     expect(buttons[0].getAttribute('aria-expanded')).toBe('false');
+    expect(buttons[1].getAttribute('aria-expanded')).toBe('true');
+    await act(async () => { document.body.dispatchEvent(new window.MouseEvent('mousedown', { bubbles: true })); });
+    expect(buttons[1].getAttribute('aria-expanded')).toBe('false');
     expect(el.querySelector('a[href="/contact"] button').textContent.trim()).toBe('Contact Us');
     expect(el.querySelector('header a[href="/"] img[alt="Penn Jets"]').className).toMatch(/\bpointer-events-none\b/);
   });

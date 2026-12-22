@@ -5,6 +5,7 @@ import { sendConversion, SEND_TO_CALL } from '../../../content/googleAds';
 import usePrerenderedState from '../../../hooks/usePrerenderedState';
 import { isHydrating } from '../../../services/pageData';
 import { NEW_YEAR, COUNTDOWN, dismissKey, isDismissed } from './bannerKeys';
+import { NAVIGATION } from './navigation';
 
 // What the banner says on a given local date. Joseph's wording (2026-09-22);
 // the year is read from the date, never typed. On 1 January, for that day
@@ -47,34 +48,7 @@ const setChromeVar = (name, px) => {
   if (typeof document !== 'undefined') document.documentElement.style.setProperty(name, `${px}px`);
 };
 
-// The menu in groups (Joseph, WO-4.80, 2026-12-18): five top-level items.
-// Home is back; Programs, Consulting and About are groups. A group's name
-// only opens it; Consulting's page is its group's first row (Joseph: yes).
-// Buy, Sell and Management are sections of the Consulting page, not pages.
-// The number and the "Contact Us" button stay where they were. History:
-// Round 7 (WO-4.49), Buy and Sell out (WO-4.76 B), Home and Contact out and
-// Membership and Empty Legs in (WO-4.76 B and C).
-export const NAVIGATION = [
-  { name: 'Home', href: '/' },
-  { name: 'Charter', href: '/charter' },
-  { name: 'Programs', items: [
-    { name: 'PennShare', href: '/pennshare' },
-    { name: 'Membership', href: '/membership' },
-    { name: 'Empty Legs', href: '/empty-legs' },
-  ] },
-  { name: 'Consulting', items: [
-    { name: 'Consulting', href: '/consulting' },
-    { name: 'Buy', href: '/consulting#buy' },
-    { name: 'Sell', href: '/consulting#sell' },
-    { name: 'Management', href: '/consulting#management' },
-    { name: 'Aircraft', href: '/aircraft' },
-  ] },
-  { name: 'About', items: [
-    { name: 'About', href: '/about' },
-    { name: 'Market Notes', href: '/blog' },
-    { name: 'Contact', href: '/contact' },
-  ] },
-];
+// The menu's items, with the waitlist switch applied: ./navigation.js.
 
 const splitHref = (href) => {
   const i = href.indexOf('#');

@@ -6,6 +6,8 @@
 // approved 2026-10-21; the Charter note is Joseph's approved
 // sentence, verbatim, moved from the hero. WO-4.52.
 
+import { SHOW_WAITLIST_LINKS, withWaitlistLinks } from './waitlistLinks.js';
+
 // The heading over the cards (Joseph, WO-4.80, 2026-12-18). It replaced
 // "Charter with someone who shows you the numbers." (WO-4.76 B), which had
 // replaced "Buy, sell, or charter with someone who shows you the numbers."
@@ -18,11 +20,28 @@ export const HOME_HEADING = 'Charter, share or own, with someone who shows you t
 // button, the aircraft cards' button): for Joseph to confirm, WO-4.80 report.
 // Charter's old tile sentence ("Tell us the trip, and we'll compare vetted
 // operators and show you the quotes.") came off with the lone tile.
-export const CARDS = [
+const ALL_CARDS = [
   { to: '/charter', title: 'Charter', line: 'Best for one trip at a time.', button: 'Request a quote' },
   { to: '/pennshare', title: 'PennShare', line: 'Best for flying often without owning the whole aircraft.', button: 'Talk to us about PennShare' },
   { to: '/membership', title: 'Membership', line: 'Coming soon', button: 'Join the list' },
   { to: '/empty-legs', title: 'Empty Legs', line: 'Coming soon', button: 'Join the list' },
   { to: '/consulting', title: 'Consulting', line: 'Best for buying, selling or managing an aircraft with someone on your side.', button: "Tell us what you're looking for" },
 ];
+// The waitlist switch (WO-4.82; WO-4.80's last section, Joseph agreed
+// 2026-12-20): off, the two "Coming soon" cards leave and three remain
+// (Charter, PennShare, Consulting); on, the five as first built.
+export function cardsFor(show = SHOW_WAITLIST_LINKS) {
+  return withWaitlistLinks(ALL_CARDS, show, (c) => c.to);
+}
+export const CARDS = cardsFor();
+
+// Each card's width class, so no row has empty space at any width: two
+// columns from 640 px, six tracks from 1024 px. Five cards: three of two
+// tracks, then two of three, the last full width on two columns. Three cards:
+// one row of three, the last full width on two columns.
+export function cardSpans(n) {
+  if (n === 5) return ['lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3', 'sm:col-span-2 lg:col-span-3'];
+  return Array.from({ length: n }, (_, i) => (n % 2 === 1 && i === n - 1 ? 'sm:col-span-2 ' : '') + (n % 3 === 0 ? 'lg:col-span-2' : 'lg:col-span-3'));
+}
+
 export const CHARTER_NOTE = 'Charter flights are arranged through vetted, FAA-certificated Part 135 operators across the United States.';

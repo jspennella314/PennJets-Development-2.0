@@ -329,7 +329,7 @@ describe('the short-runway notice', () => {
   it('East Hampton on Midsize names Gabreski (FOK), 19 nm; on Light there is none', async () => {
     const el = await render(() => ok(200, { success: true }));
     await pick(el, 'To', 'JPX');
-    const notice = 'Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet.';
+    const notice = 'Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. A nearby airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet.';
     expect(el.textContent).toContain(notice);
     await click(el.querySelector('input[name="tier"][value="light"]'));
     expect(el.textContent).not.toContain('is short for'); // 4,255 ft fits a light jet
@@ -515,9 +515,9 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     const el = await render(() => ok(200, { success: true }));
     await click(el.querySelector('input[name="tier"][value="light"]'));
     await pick(el, 'To', 'MTP');
-    expect(el.textContent).toContain('Montauk Airport (3,246 ft runway) is short for a light jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Turboprop.');
+    expect(el.textContent).toContain('Montauk Airport (3,246 ft runway) is short for a light jet. A nearby airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Turboprop.');
     await click(el.querySelector('input[name="tier"][value="midsize"]'));
-    expect(el.textContent).toContain('Montauk Airport (3,246 ft runway) is short for a midsize jet. Nearest airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Turboprop.');
+    expect(el.textContent).toContain('Montauk Airport (3,246 ft runway) is short for a midsize jet. A nearby airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Turboprop.');
     await click(el.querySelector('input[name="tier"][value="turboprop"]'));
     expect(el.textContent).not.toMatch(/is short for/);
     await click(el.querySelector('input[name="tier"][value="light"]'));

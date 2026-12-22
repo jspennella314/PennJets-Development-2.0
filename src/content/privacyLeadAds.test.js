@@ -32,7 +32,9 @@ describe('the privacy policy covers a Facebook or Instagram lead form', () => {
   it('lists Pushover and Make after Resend', () => {
     const list = SECTIONS.find((s) => s.id === 'sharing').list;
     const i = list.indexOf('Resend, which delivers our email.');
-    expect(list[i + 1]).toBe("Pushover, which sends the broker's phone a notification when a new lead arrives. The notification carries your name and email address.");
+    // WO-4.79: Joseph's wording of 2026-12-18, exactly.
+    expect(list[i + 1]).toBe("Pushover, which sends the broker's phone a notification when a new lead arrives or when a lead replies by text. The notification carries your name and a short summary of your request, such as the route and date of a charter trip.");
+    expect(list.join(' ')).not.toMatch(/carries your name and email address/);
     expect(list[i + 2]).toBe('Make, which carries a Facebook or Instagram form to our CRM.');
   });
 

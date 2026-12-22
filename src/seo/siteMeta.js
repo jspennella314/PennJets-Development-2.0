@@ -3,6 +3,8 @@
 // per route so social previews and search snippets work without JavaScript.
 // Plain ESM, no JSX, no import.meta: it must load in Node as well as the browser.
 
+import { SHOW_WAITLIST_LINKS, WAITLIST_PATHS } from '../content/waitlistLinks.js';
+
 export const SITE_URL = 'https://www.pennjets.com';
 export const SITE_NAME = 'Penn Jets';
 // The branded link-preview card: the mark in white on primary.600, 1200x630.
@@ -14,7 +16,8 @@ export const DEFAULT_DESCRIPTION =
   'Independent aircraft brokerage and consulting from Teterboro and the New York metro area. Buy, sell, or charter with someone who shows you the numbers.';
 
 // Titles stay under ~60 characters and descriptions under ~160 so they are not truncated.
-export const ROUTES = {
+// ROUTES (below) is this list with the waitlist switch applied.
+const BASE_ROUTES = {
   '/': {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
@@ -79,8 +82,25 @@ export const ROUTES = {
   '/compliance': { title: 'Compliance Statement | Penn Jets', description: 'Penn Jets compliance statement and air charter broker disclosure.' },
 };
 
-// Routes that get a static HTML file at build time and a sitemap entry.
-export const STATIC_ROUTES = Object.keys(ROUTES).filter((r) => !ROUTES[r].noindex);
+// The waitlist switch (WO-4.82, Joseph 2026-12-20): off, /membership and
+// /empty-legs carry noindex, in the prerendered file (postbuild) and in the
+// head the app sets (PageMeta), and so leave the sitemap; on, both are as
+// written above. Their files are written either way.
+export function routesFor(show = SHOW_WAITLIST_LINKS) {
+  if (show) return BASE_ROUTES;
+  const routes = { ...BASE_ROUTES };
+  for (const p of WAITLIST_PATHS) routes[p] = { ...routes[p], noindex: true };
+  return routes;
+}
+export const ROUTES = routesFor();
+
+// Routes without noindex: the sitemap. Every key of ROUTES gets its static
+// HTML file at build time (scripts/postbuild.mjs), noindex or not.
+export function sitemapRoutes(show = SHOW_WAITLIST_LINKS) {
+  const routes = routesFor(show);
+  return Object.keys(routes).filter((r) => !routes[r].noindex);
+}
+export const STATIC_ROUTES = sitemapRoutes();
 
 export function canonicalFor(pathname) {
   const clean = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');

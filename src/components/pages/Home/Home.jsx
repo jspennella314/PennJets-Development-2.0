@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate } from 'react-router-dom';
 import LatestNote from './LatestNote';
 import FeaturedListing from './FeaturedListing';
-import { HOME_HEADING, CARDS, CHARTER_NOTE } from '../../../content/home';
+import { HOME_HEADING, CARDS, CHARTER_NOTE, cardSpans } from '../../../content/home';
 
 // The page, Joseph's spec of 2026-10-21 (WO-4.52): hero (slogan, one line,
 // one button) -> Buy / Sell / Charter tiles -> the newest Market Note -> a
@@ -148,7 +148,7 @@ const Home = () => {
             {CARDS.map((c, i) => (
               <li
                 key={c.to}
-                className={`flex flex-col rounded-2xl border bg-white p-5 shadow-sm ${i === 4 ? 'sm:col-span-2 lg:col-span-3' : i === 3 ? 'lg:col-span-3' : 'lg:col-span-2'}`}
+                className={`flex flex-col rounded-2xl border bg-white p-5 shadow-sm ${cardSpans(CARDS.length)[i]}`}
               >
                 <h3 className="text-lg font-semibold text-gray-900">{c.title}</h3>
                 <p className="mt-2 flex-1 text-sm text-gray-600">{c.line}</p>
