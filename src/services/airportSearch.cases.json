@@ -1,5 +1,5 @@
 {
- "note": "WO-4.75 search cases: codes that must appear in the results, the first code where it matters, the line under the field ('foreign', 'alaskaHawaii', 'none' = the empty-state message; absent = no line). Run for both jet sizes by airportSearch.test.js. 'today': worked at 36009e8, results unchanged.",
+ "note": "WO-4.75 search cases: codes that must appear in the results, the first code where it matters, the line under the field ('foreign', 'usOutsideLower48', 'none' = the empty-state message; absent = no line). Run for both jet sizes by airportSearch.test.js. 'today': worked at 36009e8, results unchanged.",
  "rows": [
   {
    "q": "New Hampshire",
@@ -388,31 +388,31 @@
    "q": "Alaska",
    "codes": [],
    "none": true,
-   "line": "alaskaHawaii"
+   "line": "usOutsideLower48"
   },
   {
    "q": "Hawaii",
    "codes": [],
    "none": true,
-   "line": "alaskaHawaii"
+   "line": "usOutsideLower48"
   },
   {
    "q": "Anchorage",
    "codes": [],
    "none": true,
-   "line": "alaskaHawaii"
+   "line": "usOutsideLower48"
   },
   {
    "q": "Honolulu",
    "codes": [],
    "none": true,
-   "line": "alaskaHawaii"
+   "line": "usOutsideLower48"
   },
   {
    "q": "AK",
    "codes": [],
    "none": true,
-   "line": "alaskaHawaii",
+   "line": "usOutsideLower48",
    "why": "AK is not in the state table: no airports"
   },
   {

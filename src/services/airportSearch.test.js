@@ -335,12 +335,12 @@ describe('WO-4.75 rules', () => {
     expect(index.dict.has('teterboro')).toBe(true);
   });
 
-  it('AK and HI list no airports and show the Alaska and Hawaii line', () => {
+  it('AK and HI list no airports and show the outside-the-lower-48 line', () => {
     for (const q of ['AK', 'HI', 'ak', 'Alaska', 'Hawaii', 'Maui', 'Kauai']) {
       expect(codes(q), q).toEqual([]);
-      expect(outsideLower48(foreignPlaces, q), q).toBe('alaskaHawaii');
+      expect(outsideLower48(foreignPlaces, q), q).toBe('usOutsideLower48');
     }
-    expect(outsideLower48(foreignPlaces, 'Anchorage AK')).toBe('alaskaHawaii');
+    expect(outsideLower48(foreignPlaces, 'Anchorage AK')).toBe('usOutsideLower48');
   });
 
   it('a foreign word that is also a US city shows the airports and the international line', () => {

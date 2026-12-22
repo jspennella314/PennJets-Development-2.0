@@ -55,7 +55,7 @@ const STATE_BY_ABBR = new Map(STATES.map((s) => [s.abbr.toLowerCase(), s]));
 const STATE_BY_NAME = new Map(STATES.map((s) => [s.name, s]));
 export const STATE_ABBRS = STATES.map((s) => s.abbr);
 // Alaska and Hawaii are outside the picker: their abbreviations alone list
-// no airports (the page shows Joseph's Alaska and Hawaii line instead).
+// no airports (the page shows Joseph's outside-the-lower-48 line instead).
 const OUTSIDE_ABBRS = new Set(['ak', 'hi']);
 // Military words are never typo-corrected (Joseph, 2026-12-17): "Air Force"
 // must not become "Air Forge". The words of build.py's military pattern.
@@ -376,21 +376,27 @@ function typoSearch(index, places, rawWords, words, tier, add, limit) {
   }
 }
 
-// Places outside the lower 48 (foreign-places.json): 'alaskaHawaii' or
-// 'foreign' when a run of the typed words is one of them, else null.
+// Places outside the lower 48 (foreign-places.json): 'usOutsideLower48' or
+// 'foreign' when a run of the typed words is one of them, else null. When
+// both lists match, the longer entry wins (WO-4.77): "British Virgin Islands"
+// is foreign though "Virgin Islands" is on the US list; on a tie, the US list.
+const OUTSIDE_KEYS = ['usOutsideLower48', 'foreign'];
 const outsideCache = new WeakMap();
 export function outsideLower48(lists, query) {
   if (!lists) return null;
   let p = outsideCache.get(lists);
   if (!p) {
-    p = { alaskaHawaii: (lists.alaskaHawaii || []).map(normalize), foreign: (lists.foreign || []).map(normalize) };
+    p = Object.fromEntries(OUTSIDE_KEYS.map((k) => [k, (lists[k] || []).map(normalize)]));
     outsideCache.set(lists, p);
   }
   const q = ` ${normalize(query)} `;
   if (q.trim() === '') return null;
-  if (p.alaskaHawaii.some((e) => q.includes(` ${e} `))) return 'alaskaHawaii';
-  if (p.foreign.some((e) => q.includes(` ${e} `))) return 'foreign';
-  return null;
+  let best = null;
+  let bestLen = 0;
+  for (const k of OUTSIDE_KEYS) {
+    for (const e of p[k]) if (e.length > bestLen && q.includes(` ${e} `)) { best = k; bestLen = e.length; }
+  }
+  return best;
 }
 
 export function distanceNm(a, b) {
