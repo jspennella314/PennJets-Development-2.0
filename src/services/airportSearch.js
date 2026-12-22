@@ -18,6 +18,13 @@
 //      word), or a state word ("Teterboro NJ", "Palm Beach FL").
 //   5. Only when 1-4 found nothing: words of five letters or more that
 //      matched nothing, read with one wrong letter (two from eight letters).
+// Twelve Canadian airports (WO-4.83, Joseph 2026-12-21), /charter only, from
+// their own file (src/data/airports/canada-airports.json): searchAirports with
+// `canada: true` adds them BELOW the US results above, beyond the limit if
+// need be. Two things lead instead: Joseph's Canadian place names when the
+// whole text is one ("Ottawa", "Toronto", "Montreal"), and a province
+// abbreviation among other words ("Hamilton ON"), as a state's does. Without
+// `canada` (the Membership waitlist), nothing here changes.
 // "Best first": fits the chosen tier, then airport size (large, medium,
 // small: the file's `z`), then the longer runway, then the code. The tier
 // rules are read from the file's `rules`, never typed here.
@@ -126,6 +133,7 @@ function result(a, extra) {
     meetsTurboprop: a.meetsTurboprop,
     meetsLight: a.meetsLight,
     meetsMidsize: a.meetsMidsize,
+    ...(a.country ? { country: a.country, customs: a.customs } : {}),
     ...extra,
   };
 }
@@ -276,7 +284,7 @@ function wordMatches(index, seen, words, state, tier, alts, need) {
 const bestFirst = (arr, tier) => [...arr].sort((x, y) =>
   (meetsTier(x, tier) ? 0 : 1) - (meetsTier(y, tier) ? 0 : 1) || x.size - y.size || y.runwayFt - x.runwayFt || (x.code < y.code ? -1 : 1));
 
-export function searchAirports(index, query, { tier = 'midsize', places = null, limit = DEFAULT_LIMIT } = {}) {
+function usSearch(index, query, { tier, places, limit, typos = true, seed = [] }) {
   const q = normalize(query);
   const qc = codeOf(query);
   if (!index || !q) return [];
@@ -293,6 +301,10 @@ export function searchAirports(index, query, { tier = 'midsize', places = null, 
     out.push(result(a, extra));
   };
   const fitFirst = (arr) => [...arr.filter((a) => meetsTier(a, tier)), ...arr.filter((a) => !meetsTier(a, tier))];
+
+  // 0. What leads from Canada (WO-4.83): an exact Canadian place name, a
+  // province abbreviation among other words. Empty without `canada`.
+  for (const s of seed) add(s.a, s.extra);
 
   // 1. Place names, in Joseph's order, labelled with the place.
   const stateCode = rawWords.length === 1 && raw.length === 2 && STATE_BY_ABBR.has(raw);
@@ -336,8 +348,161 @@ export function searchAirports(index, query, { tier = 'midsize', places = null, 
   }
 
   // 5. Small typos, only when nothing matched exactly.
-  if (!out.length) typoSearch(index, places, rawWords, words, tier, add, limit);
+  if (typos && !out.length) typoSearch(index, places, rawWords, words, tier, add, limit);
   return out;
+}
+
+export function searchAirports(index, query, { tier = 'midsize', places = null, limit = DEFAULT_LIMIT, canada = false } = {}) {
+  if (!canada || !index?.canada?.length) return usSearch(index, query, { tier, places, limit });
+  const q = normalize(query);
+  if (!q) return [];
+  const raw = plain(query);
+  const rawWords = raw.split(' ');
+  const words = q.split(' ');
+  const lead = canadaLead(index, q, rawWords, words, tier);
+  const us = usSearch(index, query, { tier, places, limit, typos: false, seed: lead });
+  const seen = new Set(us.map((r) => r.code));
+  // Every Canadian match goes below, beyond the six if need be (at most the
+  // twelve).
+  const rest = canadaMatches(index, query, q, raw, rawWords, words, tier, seen, index.canada.length);
+  if (us.length || rest.length) return [...us, ...rest];
+  // Nothing matched exactly anywhere: US typos as before, then Canada's.
+  const usTypos = usSearch(index, query, { tier, places, limit });
+  const seenTypo = new Set(usTypos.map((r) => r.code));
+  return [...usTypos, ...canadaTypos(index, words, tier, seenTypo, limit)];
+}
+
+// ---------- Canada (WO-4.83) ----------
+
+const PROVINCE_BY_ABBR = new Map([['qc', 'QC'], ['on', 'ON']]);
+const PROVINCE_BY_NAME = new Map([['quebec', 'QC'], ['ontario', 'ON']]);
+
+// The Canadian file as it ships, made ready to search once. Its rules are a
+// copy of the US file's (a test holds them equal), so it works alone.
+export function prepareCanada(doc) {
+  const rules = doc?.rules;
+  if (!rules || !Number.isFinite(rules.light_jet_min_paved_ft) || !Number.isFinite(rules.midsize_jet_min_paved_ft)) {
+    throw new Error('Canadian airport file has no runway rules');
+  }
+  const turbopropMin = Number.isFinite(rules.turboprop_min_paved_ft) ? rules.turboprop_min_paved_ft : 0;
+  const dict = new Set();
+  const list = (doc.airports || []).map((a) => {
+    const name = normalize(a.n);
+    const city = normalize(a.m);
+    const extra = [a.f, ...(a.x || [])].map(normalize).join(' | ');
+    const words = [...new Set(`${name} ${city} ${extra.replace(/\|/g, ' ')}`.split(' ').filter(Boolean))];
+    for (const w of words) dict.add(w);
+    const codeList = [a.c, a.t].filter(Boolean);
+    return {
+      code: a.c,
+      iata: a.t || '',
+      icao: a.c,
+      former: [],
+      name: a.n,
+      city: a.m || '',
+      state: a.s,
+      country: 'Canada',
+      customs: a.customs || null,
+      lat: a.la,
+      lon: a.lo,
+      runwayFt: a.r,
+      size: a.r >= 9000 ? 0 : 1,
+      meetsTurboprop: a.r >= turbopropMin,
+      meetsLight: a.r >= rules.light_jet_min_paved_ft,
+      meetsMidsize: a.r >= rules.midsize_jet_min_paved_ft,
+      text: ` ${name} | ${city} | ${extra} | canada `,
+      words,
+      codeList,
+      codes: codeList.join(' '),
+    };
+  });
+  const byCode = new Map(list.map((a) => [a.code, a]));
+  const places = (doc.places || []).map((p) => ({ place: p, names: [p.name, ...(p.also || [])].map(normalize) }));
+  return { rules, list, byCode, dict, places };
+}
+
+// The one index the page searches: the US file's, with Canada's beside it.
+// Either may be missing (a file that did not load): the other still works.
+export function combineAirports(us, ca) {
+  if (!us && !ca) return null;
+  const base = us || { rules: ca.rules, list: [], byCode: new Map(), dict: new Set() };
+  if (!ca) return { ...base, canada: [], caPlaces: [], caDict: new Set() };
+  return { ...base, byCode: new Map([...base.byCode, ...ca.byCode]), canada: ca.list, caPlaces: ca.places, caDict: ca.dict };
+}
+
+// Canada's interpretations of the words, like the US's: a province
+// abbreviation among other words narrows first; a full province name among
+// other words narrows only when the words alone find nothing.
+function canadaInterpretations(rawWords, words) {
+  const out = [];
+  if (words.length > 1) {
+    for (let i = words.length - 1; i >= 0; i--) {
+      const p = PROVINCE_BY_ABBR.get(rawWords[i]);
+      if (p) { out.push({ state: p, words: words.filter((_, j) => j !== i), abbr: true }); break; }
+    }
+  }
+  out.push({ state: null, words });
+  if (words.length > 1) {
+    rawWords.forEach((w, i) => { const p = PROVINCE_BY_NAME.get(w); if (p) out.push({ state: p, words: words.filter((_, j) => j !== i) }); });
+  }
+  return out;
+}
+
+const ca = (index) => ({ list: index.canada });
+
+// What leads: Joseph's Canadian place names when the whole text is one, then
+// a province abbreviation among other words ("Hamilton ON").
+function canadaLead(index, q, rawWords, words, tier) {
+  const lead = [];
+  const seen = new Set();
+  const push = (a, extra) => { if (a && !seen.has(a.code)) { seen.add(a.code); lead.push({ a, extra }); } };
+  for (const p of index.caPlaces) {
+    if (p.names.includes(q)) for (const c of p.place.airports) push(index.byCode.get(c), { match: 'place', place: p.place.name });
+  }
+  const abbr = canadaInterpretations(rawWords, words).find((it) => it.abbr);
+  if (abbr && abbr.words.length) for (const a of wordMatches(ca(index), seen, abbr.words, abbr.state, tier, null, DEFAULT_LIMIT)) push(a, { match: 'text' });
+  return lead;
+}
+
+// Everything else from Canada, below the US results: place names the text
+// starts, an exact code (ICAO, then airline), a whole province, every word.
+function canadaMatches(index, query, q, raw, rawWords, words, tier, seen, limit) {
+  const out = [];
+  const add = (a, extra) => { if (a && !seen.has(a.code) && out.length < limit) { seen.add(a.code); out.push(result(a, extra)); } };
+  for (const p of index.caPlaces) {
+    if (p.names.some((n) => n.startsWith(q))) for (const c of p.place.airports) add(index.byCode.get(c), { match: 'place', place: p.place.name });
+  }
+  const qc = codeOf(query);
+  for (const a of index.canada) if (a.code === qc) add(a, { match: 'icao' });
+  for (const a of index.canada) if (a.iata === qc) add(a, { match: 'iata' });
+  const province = PROVINCE_BY_NAME.get(raw) || (rawWords.length === 1 && PROVINCE_BY_ABBR.get(raw));
+  // A whole province lists its airports and nothing else ("ON" is not the
+  // letters inside "Montréal").
+  if (province) {
+    for (const a of bestFirst(index.canada.filter((x) => x.state === province), tier)) add(a, { match: 'state' });
+    return out;
+  }
+  for (const it of canadaInterpretations(rawWords, words)) {
+    if (!it.words.length) continue;
+    const hits = wordMatches(ca(index), seen, it.words, it.state, tier, null, limit);
+    if (hits.length) { for (const a of hits) add(a, { match: 'text' }); break; }
+  }
+  return out;
+}
+
+// Small typos in Canada, only after the US typos (and only when nothing
+// matched exactly anywhere).
+function canadaTypos(index, words, tier, seen, limit) {
+  const alts = new Map();
+  for (const w of words) {
+    const lim = MILITARY_WORDS.has(w) ? 0 : typoLimit(w);
+    if (!lim || index.canada.some((a) => a.text.includes(w))) continue;
+    const set = new Set();
+    nearWords(w, lim, index.caDict, set);
+    if (set.size) alts.set(w, set);
+  }
+  if (!alts.size) return [];
+  return wordMatches(ca(index), seen, words, null, tier, alts, limit).map((a) => result(a, { match: 'typo' }));
 }
 
 // The place list's words, one list per place list (the typo dictionary's second half).
@@ -379,17 +544,21 @@ function typoSearch(index, places, rawWords, words, tier, add, limit) {
 // Places outside the lower 48 (foreign-places.json): 'alaskaHawaii' or
 // 'foreign' when a run of the typed words is one of them, else null.
 const outsideCache = new WeakMap();
-export function outsideLower48(lists, query) {
+// The four Canadian cities the page now lists (`canadaListed`: Toronto,
+// Montreal, Ottawa, Quebec) are foreign only where Canada is not searched
+// (the Membership waitlist). WO-4.83.
+export function outsideLower48(lists, query, { canada = false } = {}) {
   if (!lists) return null;
   let p = outsideCache.get(lists);
   if (!p) {
-    p = { alaskaHawaii: (lists.alaskaHawaii || []).map(normalize), foreign: (lists.foreign || []).map(normalize) };
+    p = { alaskaHawaii: (lists.alaskaHawaii || []).map(normalize), foreign: (lists.foreign || []).map(normalize), canadaListed: (lists.canadaListed || []).map(normalize) };
     outsideCache.set(lists, p);
   }
   const q = ` ${normalize(query)} `;
   if (q.trim() === '') return null;
   if (p.alaskaHawaii.some((e) => q.includes(` ${e} `))) return 'alaskaHawaii';
   if (p.foreign.some((e) => q.includes(` ${e} `))) return 'foreign';
+  if (!canada && p.canadaListed.some((e) => q.includes(` ${e} `))) return 'foreign';
   return null;
 }
 
@@ -413,9 +582,12 @@ export function nearestFitting(index, airport, tier, places = null) {
     const b = index.byCode.get(c);
     if (b && meetsTier(b, tier)) return { ...pick(b), suggested: true };
   }
+  // Within one country (WO-4.83): a US airport is never answered with a
+  // Canadian one, or the reverse.
+  const pool = from.country ? index.canada || [] : index.list;
   let best = null;
   let bestD = Infinity;
-  for (const b of index.list) {
+  for (const b of pool) {
     if (b === from || !meetsTier(b, tier)) continue;
     const d = distanceNm(from, b);
     if (d < bestD) { bestD = d; best = b; }

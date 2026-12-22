@@ -9,6 +9,7 @@ import useAirportIndex from "../../../hooks/useAirportIndex";
 import { places } from "../../../services/airportData";
 import {
   TIER_LABEL, MIN_PASSENGERS, MAX_PASSENGERS, emptyEnd, shortRunway, shortRunwayText, buildMessage, buildTrip,
+  CANADA_CUSTOMS_LINE, isCanadian,
 } from "./charterTrip";
 
 // The new /charter, Version B: the booking bar. WO-4.70, launch 2026-12-16.
@@ -171,7 +172,7 @@ function BookingBar() {
           </fieldset>
 
           <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-[1fr_auto_1fr_10rem_10rem_auto] lg:items-start">
-            <AirportField label="From" value={from} onChange={setFrom} index={index} tier={tier} onWantData={wantData} quickPicks={narrow} />
+            <AirportField label="From" value={from} onChange={setFrom} index={index} tier={tier} onWantData={wantData} quickPicks={narrow} canada />
             <button
               type="button"
               onClick={swap}
@@ -180,7 +181,7 @@ function BookingBar() {
             >
               <span aria-hidden="true">⇅</span>
             </button>
-            <AirportField label="To" value={to} onChange={setTo} index={index} tier={tier} onWantData={wantData} quickPicks={false} />
+            <AirportField label="To" value={to} onChange={setTo} index={index} tier={tier} onWantData={wantData} quickPicks={false} canada />
             {/* Stacked under 400 px, side by side from 400 (WO-4.73): iOS date fields need the room. */}
             <div className={type === "round_trip" ? "grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 lg:contents" : "lg:contents"}>
               <label className={`${labelClass} min-w-0`}>
@@ -208,6 +209,13 @@ function BookingBar() {
               {shortRunwayText(n)}
             </p>
           ))}
+
+          {/* Canada (WO-4.83): while either end is a Canadian airport. */}
+          {(isCanadian(from) || isCanadian(to)) && (
+            <p role="status" data-customs-line className="mt-3 rounded-xl bg-gray-50 px-3 py-2 text-sm text-gray-800">
+              {CANADA_CUSTOMS_LINE}
+            </p>
+          )}
 
           {status === "success" && (
             <p className="mt-3 text-sm text-green-700" role="status">

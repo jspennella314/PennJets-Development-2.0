@@ -9,10 +9,15 @@
 // a null index as "no suggestions", never as an error.
 //
 // Joseph's place-name list is a few hundred bytes and ships in the bundle.
+//
+// The twelve Canadian airports (WO-4.83) are a second small file, fetched
+// with the US file at the same moment. If one of the two fails, the index is
+// built from the other: Canada alone, or the US alone, as before.
 
 import pickerUrl from '../data/airports/lower48-airports-picker.json?url';
+import canadaUrl from '../data/airports/canada-airports.json?url';
 import places from '../data/airports/places.json';
-import { prepareAirports } from './airportSearch.js';
+import { prepareAirports, prepareCanada, combineAirports } from './airportSearch.js';
 
 export { places };
 
@@ -22,22 +27,24 @@ let index = null;
 // The ready index, or null while it has not arrived.
 export const airportIndex = () => index;
 
-export function loadAirports({ fetchImpl = globalThis.fetch, url = pickerUrl } = {}) {
-  if (index) return Promise.resolve(index);
-  if (pending) return pending;
-  pending = Promise.resolve()
+const fetchFile = (fetchImpl, url, prepare) =>
+  Promise.resolve()
     .then(() => fetchImpl(url))
     .then((res) => {
       if (!res.ok) throw new Error(`airport file: HTTP ${res.status}`);
       return res.json();
     })
-    .then((doc) => {
-      index = prepareAirports(doc);
+    .then(prepare)
+    .catch(() => null);
+
+export function loadAirports({ fetchImpl = globalThis.fetch, url = pickerUrl, caUrl = canadaUrl } = {}) {
+  if (index) return Promise.resolve(index);
+  if (pending) return pending;
+  pending = Promise.all([fetchFile(fetchImpl, url, prepareAirports), fetchFile(fetchImpl, caUrl, prepareCanada)])
+    .then(([us, ca]) => {
+      index = combineAirports(us, ca);
+      if (!index) pending = null; // neither arrived: a later focus may try again
       return index;
-    })
-    .catch(() => {
-      pending = null; // a later focus may try again
-      return null;
     });
   return pending;
 }

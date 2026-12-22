@@ -1,5 +1,5 @@
 {
- "note": "Places outside the lower 48 (WO-4.75 rule 6 and the 1:34/1:45 PM additions). T4's starter draft, 2026-12-17; the list is Joseph's to correct. A search whose words hold one of these shows a line under the field: 'foreign' the page's existing international line, 'alaskaHawaii' Joseph's Alaska and Hawaii line. Where a word is also a picker airport's name or city (Paris TX, London KY, Nassau County), the airports show and the line beneath.",
+ "note": "Places outside the lower 48 (WO-4.75 rule 6 and the 1:34/1:45 PM additions). T4's starter draft, 2026-12-17; the list is Joseph's to correct. A search whose words hold one of these shows a line under the field: 'foreign' the page's existing international line, 'alaskaHawaii' Joseph's Alaska and Hawaii line. Where a word is also a picker airport's name or city (Paris TX, London KY, Nassau County), the airports show and the line beneath. WO-4.83: Toronto, Montreal, Ottawa and Quebec moved from foreign to canadaListed: /charter lists their airports, and the Membership waitlist (US only) still shows them the international line. Canada stays on foreign: the rest of Canada is a direct request.",
  "foreign": [
   "Bahamas", "The Bahamas", "Nassau", "Freeport", "Grand Bahama", "Exuma", "Eleuthera", "Harbour Island", "Abaco", "Marsh Harbour", "Bimini",
   "Caribbean", "Turks and Caicos", "Turks", "Caicos", "Providenciales", "Bermuda", "Cayman", "Cayman Islands", "Grand Cayman",
@@ -11,7 +11,7 @@
   "Mexico", "Cancun", "Cabo", "Cabo San Lucas", "Los Cabos", "San Jose del Cabo", "Tulum", "Cozumel", "Playa del Carmen", "Puerto Vallarta",
   "Punta Mita", "Mexico City", "Guadalajara", "Monterrey", "Oaxaca", "San Miguel de Allende", "Acapulco", "Mazatlan", "Loreto", "La Paz",
   "Belize", "Costa Rica", "Liberia", "Panama", "Guatemala",
-  "Canada", "Toronto", "Montreal", "Vancouver", "Calgary", "Ottawa", "Quebec", "Whistler", "Banff", "Halifax", "Edmonton", "Winnipeg", "Victoria BC",
+  "Canada", "Vancouver", "Calgary", "Whistler", "Banff", "Halifax", "Edmonton", "Winnipeg", "Victoria BC",
   "Europe", "England", "United Kingdom", "UK", "London", "Scotland", "Edinburgh", "Ireland", "Dublin", "France", "Paris", "Nice", "Cannes",
   "Monaco", "Saint Tropez", "St Tropez", "Italy", "Rome", "Milan", "Florence", "Venice", "Naples", "Sardinia", "Olbia", "Sicily",
   "Spain", "Madrid", "Barcelona", "Ibiza", "Mallorca", "Majorca", "Marbella", "Malaga", "Portugal", "Lisbon", "Faro",
@@ -19,6 +19,7 @@
   "Netherlands", "Amsterdam", "Belgium", "Brussels", "Greece", "Athens", "Mykonos", "Santorini", "Croatia", "Dubrovnik", "Split",
   "Turkey", "Istanbul", "Bodrum", "Iceland", "Reykjavik", "Norway", "Sweden", "Denmark", "Copenhagen"
  ],
+ "canadaListed": ["Toronto", "Montreal", "Ottawa", "Quebec"],
  "alaskaHawaii": [
   "Alaska", "AK", "Anchorage", "Fairbanks", "Juneau", "Ketchikan", "Sitka", "Kodiak", "Denali", "Homer", "Kenai",
   "Hawaii", "HI", "Honolulu", "Oahu", "Maui", "Kahului", "Kapalua", "Lahaina", "Kauai", "Lihue", "Princeville",

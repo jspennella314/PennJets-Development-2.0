@@ -2,6 +2,8 @@
 // (WO-4.69, WO-4.75). Moved out of Charter.jsx unchanged in WO-4.76 C, so the
 // Membership waitlist's home airport is the same field, not a second search.
 // Typed text is kept when nothing is picked.
+// `canada` (WO-4.83, /charter only) adds the twelve Canadian airports; the
+// Membership waitlist leaves it off, so its home airport stays US only.
 
 import React, { useId, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -11,20 +13,20 @@ import { places } from "../../../services/airportData";
 import { QUICK_PICKS, emptyEnd, fieldText } from "../../pages/Charter/charterTrip";
 import { NO_AIRPORT_LINE, OUTSIDE_LINE, inputClass, labelClass } from "./airportFieldText";
 
-export default function AirportField({ label, value, onChange, index, tier, onWantData, quickPicks }) {
+export default function AirportField({ label, value, onChange, index, tier, onWantData, quickPicks, canada = false }) {
   const id = useId();
   const listId = `${id}-list`;
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
 
   const results = useMemo(
-    () => (value.airport ? [] : searchAirports(index, value.text, { tier, places })),
-    [index, value, tier]
+    () => (value.airport ? [] : searchAirports(index, value.text, { tier, places, canada })),
+    [index, value, tier, canada]
   );
   const expanded = open && results.length > 0;
   // Outside the lower 48: the line, beneath any airports that match too.
   // Nothing matched: Joseph's words. Neither blocks sending what was typed.
-  const outside = value.airport ? null : outsideLower48(foreignPlaces, value.text);
+  const outside = value.airport ? null : outsideLower48(foreignPlaces, value.text, { canada });
   const noMatch = !value.airport && !!index && !!value.text.trim() && !results.length && !outside;
 
   const choose = (a) => {
@@ -109,7 +111,7 @@ export default function AirportField({ label, value, onChange, index, tier, onWa
               <span className="font-semibold">{r.code}</span> {r.name}
             </span>
             <span className="block text-xs text-gray-500">
-              {[r.city, r.state].filter(Boolean).join(", ")}
+              {[r.city, r.state, r.country].filter(Boolean).join(", ")}
               {r.place ? <>{" "}<span className="ml-1 rounded bg-gray-100 px-1.5 py-0.5 text-gray-700">{r.place}</span></> : null}
               {r.formerly ? <>{" "}<span className="ml-1 text-gray-500">formerly {r.formerly}</span></> : null}
             </span>

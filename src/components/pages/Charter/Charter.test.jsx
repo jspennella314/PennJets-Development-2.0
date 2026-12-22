@@ -11,7 +11,7 @@ import * as TestUtils from 'react-dom/test-utils';
 import fs from 'node:fs';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
-import { prepareAirports } from '../../../services/airportSearch';
+import { prepareAirports, prepareCanada, combineAirports } from '../../../services/airportSearch';
 
 const narrowState = vi.hoisted(() => ({ narrow: true }));
 vi.mock('../../../hooks/useNarrowViewport', () => ({ default: () => narrowState.narrow }));
@@ -33,7 +33,11 @@ import Charter from './Charter';
 import { sendConversion, SEND_TO_FORM, SEND_TO_CALL } from '../../../content/googleAds';
 
 // happy-dom gives import.meta.url a non-file scheme; vitest runs from the repo root.
-airports.index = prepareAirports(JSON.parse(fs.readFileSync('src/data/airports/lower48-airports-picker.json', 'utf8')));
+// Both files, as the page loads them (WO-4.83).
+airports.index = combineAirports(
+  prepareAirports(JSON.parse(fs.readFileSync('src/data/airports/lower48-airports-picker.json', 'utf8'))),
+  prepareCanada(JSON.parse(fs.readFileSync('src/data/airports/canada-airports.json', 'utf8'))),
+);
 
 const act = React.act || TestUtils.act;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -642,5 +646,57 @@ describe('the Call link conversion (WO-4.56)', () => {
     expect(sendConversion).toHaveBeenCalledTimes(1);
     expect(sendConversion).toHaveBeenCalledWith(SEND_TO_CALL);
     expect(gtag).not.toHaveBeenCalled();
+  });
+});
+
+describe('WO-4.83: the twelve Canadian airports on /charter', () => {
+  const customs = (el) => el.querySelector('[data-customs-line]');
+  const LINE = "Flights to and from Canada clear customs. Have each passenger's passport ready; we'll confirm the details with the operator.";
+
+  it('"Montreal" offers CYUL, CYHU, CYMX, shown with the country, and no international line', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    const input = combo(el, 'To');
+    await focus(input);
+    await type(input, 'Montreal');
+    const opts = options(el, input);
+    expect(opts.map((o) => o.querySelector('.font-semibold').textContent)).toEqual(['CYUL', 'CYHU', 'CYMX']);
+    expect(opts[0].textContent).toContain('CYUL Montréal-Trudeau International');
+    expect(opts[0].textContent).toContain('Montréal, QC, Canada');
+    expect(el.textContent).not.toContain('Have an international request? Reach out directly.Montreal');
+    expect([...el.querySelectorAll('section#quote form [role="status"] a')].map((a) => a.textContent)).not.toContain('Have an international request? Reach out directly.');
+  });
+
+  it('the customs line shows while a Canadian airport is chosen in either field, and goes when it is not', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    expect(customs(el)).toBeNull();
+    await pick(el, 'To', 'CYUL');
+    expect(customs(el).textContent).toBe(LINE);
+    await type(combo(el, 'To'), 'PBI');
+    expect(customs(el)).toBeNull();
+    await pick(el, 'From', 'YMX');
+    expect(customs(el).textContent).toBe(LINE);
+  });
+
+  it('TEB to CYUL: the request carries CYUL and Canada, no customs line for PennForce (full service), the conversion once', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    await stepOne(el, { from: 'TEB', to: 'CYUL' });
+    await stepTwoSubmit(el);
+    expect(posts).toHaveLength(1);
+    expect(posts[0].message).toContain('To: CYUL (Montréal, QC, Canada)');
+    expect(posts[0].message).not.toContain('Check customs');
+    expect(posts[0].trip.to).toEqual({ code: 'CYUL', text: 'Montréal-Trudeau International, Montréal, QC, Canada' });
+    expect(posts[0].trip.toSuggested).toBeNull();
+    expect(sendConversion).toHaveBeenCalledWith(SEND_TO_FORM);
+  });
+
+  it('TEB to CYMX: one internal line for limited customs, beside the suggested-airport lines, never shown on the page', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    await stepOne(el, { from: 'TEB', to: 'CYMX' });
+    expect(el.textContent).not.toContain('Check customs');
+    await stepTwoSubmit(el);
+    const lines = posts[0].message.split('\n');
+    expect(lines).toContain('To: CYMX (Montréal, QC, Canada)');
+    expect(lines).toContain('Check customs with the operator: CYMX has limited customs service.');
+    expect(lines.indexOf('Check customs with the operator: CYMX has limited customs service.')).toBe(lines.indexOf('Aircraft: Midsize jet') + 1);
   });
 });
