@@ -6,6 +6,7 @@ import useNarrowViewport from "../../../hooks/useNarrowViewport";
 import AirportField from "../../common/AirportField/AirportField";
 import { INTERNATIONAL_LINE, inputClass, labelClass } from "../../common/AirportField/airportFieldText";
 import useAirportIndex from "../../../hooks/useAirportIndex";
+import { checkPhone, suggestEmail, emailSuggestionLine } from "../../../services/contactChecks";
 import { places } from "../../../services/airportData";
 import {
   TIER_LABEL, MIN_PASSENGERS, MAX_PASSENGERS, emptyEnd, shortRunway, shortRunwayText, buildMessage, buildTrip,
@@ -87,6 +88,12 @@ function BookingBar() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState(prefilledModel ? `Aircraft of interest: ${prefilledModel}` : "");
+  // WO-4.84: the phone must carry a country code unless it is a US number;
+  // the email gets a suggestion for a common misspelling, never a block.
+  const [phoneError, setPhoneError] = useState(null);
+  const [emailLeft, setEmailLeft] = useState(false); // the suggestion shows once the field is left
+  const phoneInput = useRef(null);
+  const emailSuggestion = emailLeft ? suggestEmail(email) : null;
 
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -135,6 +142,7 @@ function BookingBar() {
     setType("round_trip"); setPassengers(4); setTier(null); setSizeMissing(false);
     setFrom(emptyEnd()); setTo(emptyEnd()); setDepart(""); setRet("");
     setName(""); setEmail(""); setPhone(""); setNotes("");
+    setPhoneError(null); setEmailLeft(false);
     setStep(1);
   };
 
@@ -144,6 +152,16 @@ function BookingBar() {
     // No valid size: back to step 1 with the line; nothing is called. There is
     // no fallback size (WO-4.85 item 5).
     if (!hasSize) { askForSize(); return; }
+    // A phone that is neither a US number nor international with its prefix
+    // does not send: Joseph's line under the field, focus on it, no request,
+    // no conversion. The phone is sent as typed when it passes. WO-4.84.
+    const phoneCheck = checkPhone(phone);
+    if (!phoneCheck.ok) {
+      setPhoneError(phoneCheck.message);
+      setEmailLeft(true);
+      phoneInput.current?.focus();
+      return;
+    }
     sending.current = true;
     setIsSubmitting(true);
     setStatus(null);
@@ -283,14 +301,42 @@ function BookingBar() {
               Name *
               <input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={inputClass} />
             </label>
-            <label className={labelClass}>
-              Email *
-              <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" className={inputClass} />
-            </label>
-            <label className={`${labelClass} sm:col-span-2`}>
-              Phone *
-              <input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" className={inputClass} />
-            </label>
+            <div>
+              <label className={labelClass}>
+                Email *
+                <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} onBlur={() => setEmailLeft(true)} autoComplete="email" className={inputClass} />
+              </label>
+              {/* A suggestion only: one tap takes it; it never blocks. WO-4.84. */}
+              <p aria-live="polite" className="mt-1 min-h-0 text-sm">
+                {emailSuggestion && (
+                  <button type="button" data-email-suggestion onClick={() => setEmail(emailSuggestion)} className="text-left text-gray-700 underline decoration-gray-400 hover:text-gray-900">
+                    {emailSuggestionLine(emailSuggestion)}
+                  </button>
+                )}
+              </p>
+            </div>
+            <div className="sm:col-span-2">
+              <label className={labelClass}>
+                Phone *
+                <input
+                  ref={phoneInput}
+                  required
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => {
+                    setPhone(e.target.value);
+                    if (phoneError && checkPhone(e.target.value).ok) setPhoneError(null);
+                  }}
+                  autoComplete="tel"
+                  aria-invalid={phoneError ? "true" : undefined}
+                  aria-describedby={phoneError ? "phone-error" : undefined}
+                  className={inputClass}
+                />
+              </label>
+              {phoneError && (
+                <p id="phone-error" role="alert" className="mt-1 text-sm font-medium text-red-700">{phoneError}</p>
+              )}
+            </div>
             <label className={`${labelClass} sm:col-span-2`}>
               Notes (pets, catering, ground, etc.)
               <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} className={inputClass} />

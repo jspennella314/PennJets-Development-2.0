@@ -847,3 +847,84 @@ describe('WO-4.85: a focused tile never looks chosen', () => {
     expect(label('light').className).toContain('border-gray-900');
   });
 });
+
+describe('WO-4.84: the phone needs a country code unless it is a US number; email typos get a suggestion', () => {
+  const PHONE_LINE = 'Please add your country code, for example +351 for Portugal.';
+  async function fillStepTwo(el, { phone = '5555550100', email = 'evidence@example.com' } = {}) {
+    const f = el.querySelector('section#quote form');
+    await type(f.querySelector('input[autocomplete="name"]'), 'Test Evidence');
+    await type(f.querySelector('input[autocomplete="email"]'), email);
+    await type(f.querySelector('input[autocomplete="tel"]'), phone);
+    return f;
+  }
+  const send = async (f) => { await act(async () => { f.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true })); }); await flush(); };
+
+  it('a nine-digit number without a country code does not send: Joseph\'s line, read out, focus on the field, no request, no conversion', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    await stepOne(el);
+    const f = await fillStepTwo(el, { phone: '912345678' });
+    await send(f);
+    const tel = f.querySelector('input[autocomplete="tel"]');
+    const alert = el.querySelector('#phone-error');
+    expect(alert.textContent).toBe(PHONE_LINE);
+    expect(alert.getAttribute('role')).toBe('alert');
+    expect(tel.getAttribute('aria-invalid')).toBe('true');
+    expect(tel.getAttribute('aria-describedby')).toBe('phone-error');
+    expect(document.activeElement).toBe(tel);
+    expect(posts).toHaveLength(0);
+    expect(sendConversion).not.toHaveBeenCalled();
+    // Adding the country code clears it, and the number is sent as typed.
+    await type(tel, '+351 912 345 678');
+    expect(el.querySelector('#phone-error')).toBeNull();
+    await send(f);
+    expect(posts).toHaveLength(1);
+    expect(posts[0].phone).toBe('+351 912 345 678');
+    expect(sendConversion).toHaveBeenCalledWith(SEND_TO_FORM);
+  });
+
+  it('a US number is sent exactly as typed, with no message', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    await stepOne(el);
+    const f = await fillStepTwo(el, { phone: '(201) 555-0100' });
+    await send(f);
+    expect(el.querySelector('#phone-error')).toBeNull();
+    expect(posts[0].phone).toBe('(201) 555-0100');
+  });
+
+  it('"gymail.com": the suggestion shows once the field is left, one tap takes it, and it never blocks', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    await stepOne(el);
+    const f = await fillStepTwo(el, { email: 'ana@gymail.com' });
+    const mail = f.querySelector('input[autocomplete="email"]');
+    expect(el.querySelector('[data-email-suggestion]')).toBeNull(); // not while typing
+    await act(async () => { mail.focus(); mail.blur(); mail.dispatchEvent(new window.FocusEvent('focusout', { bubbles: true })); });
+    const s = el.querySelector('[data-email-suggestion]');
+    expect(s.textContent).toBe('Did you mean ana@gmail.com?');
+    expect(s.closest('[aria-live="polite"]')).not.toBeNull();
+    expect(mail.value).toBe('ana@gymail.com'); // never changed by itself
+    await send(f);
+    expect(posts[0].email).toBe('ana@gymail.com'); // and never blocks
+  });
+
+  it('tapping the suggestion takes it', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    await stepOne(el);
+    const f = await fillStepTwo(el, { email: 'ana@gmail.con' });
+    const mail = f.querySelector('input[autocomplete="email"]');
+    await act(async () => { mail.focus(); mail.blur(); mail.dispatchEvent(new window.FocusEvent('focusout', { bubbles: true })); });
+    await click(el.querySelector('[data-email-suggestion]'));
+    expect(mail.value).toBe('ana@gmail.com');
+    expect(el.querySelector('[data-email-suggestion]')).toBeNull();
+    await send(f);
+    expect(posts[0].email).toBe('ana@gmail.com');
+  });
+
+  it('ymail.com, a real domain, gets no suggestion', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    await stepOne(el);
+    const f = await fillStepTwo(el, { email: 'ana@ymail.com' });
+    const mail = f.querySelector('input[autocomplete="email"]');
+    await act(async () => { mail.focus(); mail.blur(); mail.dispatchEvent(new window.FocusEvent('focusout', { bubbles: true })); });
+    expect(el.querySelector('[data-email-suggestion]')).toBeNull();
+  });
+});
