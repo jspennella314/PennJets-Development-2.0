@@ -1,13 +1,105 @@
 ---
 wo: WO-4.80
 terminal: T4
-branch: site/wo-4.80-menu-groups (from site main 8a386c9)
+branch: site/wo-4.80-menu-groups (from site main 8a386c9; merged up to site main a98548a on 2026-12-21)
 model: claude-opus-5-5
-date: 2026-12-19
-status: built and pushed; for the lead's audit, then Joseph's look (captures and http://localhost:4177/) before any merge; the Picks' figures and the four pictures' rights are his to see
+date: 2026-12-19; brought onto main with the switch 2026-12-21
+tested_against: "the built branch at b291049 (the merge of site main a98548a, switch off), served with vite preview on http://localhost:4177/, headless Chromium via Playwright, every request off localhost aborted, no form sent, 2026-12-21; plus one build with the switch set on, then set back"
+status: brought onto main a98548a with the waitlist switch applied (off) and pushed 2026-12-21; for the lead's audit, then Joseph's look (captures and http://localhost:4177/) before any merge; the Picks' figures and the four pictures' rights are his to see
 ---
 
 # WO-4.80 report: the menu in groups, Consulting's sections, the Aircraft page, the home cards
+
+## 0. Brought onto main with the waitlist switch (2026-12-21; the order's last sections)
+
+The branch is merged up to site main `a98548a` (a merge, not a rebase; merge commit `b291049`).
+That brings in WO-4.81 and WO-4.82.
+
+- **Conflicts:** only `Header.jsx` and `Header.test.jsx` (the flat link list from WO-4.82
+  against the groups). Both are resolved toward the groups, with the switch applied.
+
+**What changed:**
+- **Menu:** the menu's items moved to `src/components/layout/Header/navigation.js`.
+  `navigationFor(show)` runs each group through WO-4.82's `withWaitlistLinks`, and a group
+  left with one row becomes that row as a plain link.
+  - **Switch off (as shipped):** Home, Charter, **PennShare (a plain link)**, Consulting
+    (Consulting, Buy, Sell, Management, Aircraft), About (About, Market Notes, Contact).
+  - **Switch on:** Programs (PennShare, Membership, Empty Legs), as first built.
+- **Home cards:** `src/content/home.js` now has `cardsFor(show)` (`CARDS = cardsFor()`) and
+  `cardSpans(n)`.
+  - **Switch off:** three cards (Charter, PennShare, Consulting). From 1024 px they sit in one
+    row of three; from 640 px, two then one full width.
+  - **Switch on:** the five, with the same widths as first built.
+  - Joseph's heading and lines are unchanged.
+- **The one line is still the one line:** `SHOW_WAITLIST_LINKS` in
+  `src/content/waitlistLinks.js` now also drives the Programs group and the two cards, besides
+  the links, sitemap and `noindex` from WO-4.82.
+
+**Evidence, switch off** (`WO-4.80-switch-off-evidence.txt`; captures in
+`C:\Users\jspen\AppData\Local\Temp\claude\s\049440712901\scratchpad\m2-captures\`):
+- **Desktop 1024 and 1280:** Home, Charter, PennShare as links, then the Consulting and About
+  groups.
+  - Every row is 44 px.
+  - An outside click closes the open group.
+  - Keyboard walk: Enter or Space opens a group; Arrow keys, Home and End move through it;
+    Escape closes it and returns focus to the group's button.
+- **Drawer 390:** Home, Charter, PennShare, Consulting, About, Contact Us. The two groups open
+  in place, with 44 px rows.
+- **Consulting jumps:** the heading lands clear of the header in every case: 101 px under a
+  64 px header at 390, and 117 px under an 80 px header at 1024 and 1280. Cases checked:
+  - each section on a fresh load;
+  - from another page;
+  - again from the same page;
+  - from the drawer;
+  - the in-app `/buy?model=Citation XLS`, which still fills the request box.
+- **Home cards:** no empty space at any width. The space left in each row is only the gaps
+  between cards:
+  - 390: one per row, 0 left;
+  - 768: two, then one full width; 16 px left (the gap), then 0;
+  - 1024 and 1280: three in one row; 32 px left (the two gaps).
+- **Banner:** the text goes to `/consulting#buy`, and the close button closes it, at 390 and
+  1280.
+- **No sideways scroll** at 320, 375, 390, 430, 768, 1024 and 1280 on `/`, `/consulting`,
+  `/aircraft` or `/charter`.
+- **Built `dist`:** an `href` to `/membership` or `/empty-legs` appears only in the two
+  pages' own files (their canonical link). Both still carry `noindex`. The sitemap has 42 URLs.
+
+**Switch on still builds and passes its tests.** I built once with the line set to `true`, then
+set it back and restored the switch-off build:
+- 44 HTML files, sitemap 44, prerender 44 of 44;
+- the home page's HTML links both waitlist pages (their cards) and has the Programs button.
+
+The tests for the switch-on state:
+- `Header.waitlistOn.test.jsx`: Programs with its three rows, desktop and drawer;
+- `Home.test.jsx`: `cardsFor(true)` gives the five;
+- `Home.test.jsx`: the widths fill every row for three cards and for five, at both
+  breakpoints.
+
+**Lines still a placeholder after the merge** (every "Joseph owes" the order's section of
+2026-12-18 did not answer):
+- **The Picks' figures** (passengers and range for the Citation XLS, Sovereign and Latitude) and
+  my "Up to" labels on them. The figures are the manufacturer's (section 4), and Joseph has not
+  seen them yet.
+- **The pictures:** where the four existing aircraft pictures came from, and who holds the
+  rights.
+- **The card button labels, for his yes** (not a "Joseph owes" line in the order, but my choice):
+  with the switch off, the three buttons are "Request a quote", "Talk to us about PennShare" and
+  "Tell us what you're looking for". "Join the list" comes back with the switch.
+
+Nothing else in the code is a placeholder.
+
+**Checks on `b291049`:**
+- Lint: 0 problems.
+- vitest: 40 files, 505 tests passed.
+- `npm run build`: 44 HTML files, sitemap 42, prerender 44 of 44.
+- `scripts/*.cache.json` restored.
+
+**Running:** only http://localhost:4177/, serving this branch with the switch off. It is a
+hidden background process with no browser window. A form sent from it is a real lead.
+
+---
+
+The sections below are the report as first written on 2026-12-19, before the merge.
 
 All wording is Joseph's, from the order's section of 2026-12-18, used exactly.
 The one exception is the home cards' button labels (item 5 below), which reuse
