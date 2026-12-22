@@ -1,0 +1,12 @@
+390 at load: tiles checked 0; prerendered HTML has a checked tile: false
+390 MTP chosen, no size: notice none
+390 Request a quote with no size: message "Choose an aircraft size."; focus tier=turboprop; tiles top in view at 376px; step 2 shown: false; requests sent: 0
+390 Light chosen: message gone; notice: Montauk Airport (3,246 ft runway) is short for a light jet. A nearby airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Turboprop.
+1280 at load: tiles checked 0; prerendered HTML has a checked tile: false
+1280 MTP chosen, no size: notice none
+1280 Request a quote with no size: message "Choose an aircraft size."; focus tier=turboprop; tiles top in view at 348px; step 2 shown: false; requests sent: 0
+1280 Light chosen: message gone; notice: Montauk Airport (3,246 ft runway) is short for a light jet. A nearby airport that fits: Francis S Gabreski Airport (FOK), 35 nm. We will confirm with the operator, or choose Turboprop.
+keyboard 1280 (from the trip type): Tab -> = checked=undefined | ArrowRight -> = checked=undefined | ArrowRight -> = checked=undefined | ArrowRight -> = checked=undefined | ArrowRight -> = checked=undefined
+request TEB to MTP on Turboprop (send blocked): {"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter","message":"Charter quote request\nFrom: TEB (Teterboro, NJ)\nTo: MTP (Montauk, NY)\nDeparture: 2027-01-15\nReturn: 2027-01-18\nPassengers: 4\nAircraft: Turboprop","pageUrl":"<site>/charter","trip":{"v":1,"type":"round_trip","tier":"turboprop","passengers":4,"depart":"2027-01-15","return":"2027-01-18","from":{"code":"TEB","text":"Teterboro Airport, Teterboro, NJ"},"to":{"code":"MTP","text":"Montauk Airport, Montauk, NY"},"fromSuggested":null,"toSuggested":null}}
+after the send: tiles checked 0
+keyboard Chromium 1280, no tile checked at start: start: BUTTON More passengers | Tab -> tile turboprop checked=false | Space -> tile turboprop checked=true | ArrowRight -> tile light checked=true | ArrowRight -> tile midsize checked=true | ArrowRight -> tile turboprop checked=true | ArrowLeft -> tile midsize checked=true | Tab -> INPUT 
