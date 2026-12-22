@@ -129,7 +129,7 @@ describe('US searches do not change (WO-4.83 item 4)', () => {
       if (JSON.stringify(after) !== JSON.stringify(before) && !leads(q)) changed.push(q);
     }
     expect(changed).toEqual([]);
-  });
+  }, 60000); // about 1,000 searches: past the 5 s default on a busy machine
 });
 
 describe('the Membership field stays US only', () => {

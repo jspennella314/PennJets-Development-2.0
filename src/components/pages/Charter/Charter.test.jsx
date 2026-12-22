@@ -711,6 +711,8 @@ describe('WO-4.83: the twelve Canadian airports on /charter', () => {
     expect(lines).toContain('To: CYMX (Montréal, QC, Canada)');
     expect(lines).toContain('Check customs with the operator: CYMX has limited customs service.');
     expect(lines.indexOf('Check customs with the operator: CYMX has limited customs service.')).toBe(lines.indexOf('Aircraft: Midsize jet') + 1);
+  });
+});
 
 describe('WO-4.85: no aircraft size until the visitor chooses one', () => {
   const LINE = 'Choose an aircraft size.';
