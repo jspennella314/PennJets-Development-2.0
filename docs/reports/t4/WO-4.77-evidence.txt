@@ -1,0 +1,11 @@
+Chromium "New Hampshire" + Enter (nothing highlighted): field "PSM · Portsmouth International Airport at Pease" (first option was "PSM Portsmouth International Airport at Pease"); step 2 opened: false
+Chromium "Zzyzx Ranch" + Enter: field "Zzyzx Ranch"; step 2 opened: false
+Chromium "New Hampshire" + Tab: field "New Hampshire"
+Chromium request, send blocked: message "Charter quote request\nFrom: Zzyzx Ranch\nTo: New Hampshire\nDeparture: 2027-02-12\nReturn: 2027-02-15\nPassengers: 4\nAircraft: Midsize jet"; trip.from {"code":null,"text":"Zzyzx Ranch"}; trip.to {"code":null,"text":"New Hampshire"}
+390 "Puerto Rico": Outside the lower 48 states? Reach out directly.
+390 "Alaska": Outside the lower 48 states? Reach out directly.
+390 "Tortola": Have an international request? Reach out directly.
+WebKit "New Hampshire" + Enter (nothing highlighted): field "PSM · Portsmouth International Airport at Pease" (first option was "PSM Portsmouth International Airport at Pease"); step 2 opened: false
+WebKit "Zzyzx Ranch" + Enter: field "Zzyzx Ranch"; step 2 opened: false
+WebKit "New Hampshire" + Tab: field "New Hampshire"
+WebKit request, send blocked: message "Charter quote request\nFrom: Zzyzx Ranch\nTo: New Hampshire\nDeparture: 2027-02-12\nReturn: 2027-02-15\nPassengers: 4\nAircraft: Midsize jet"; trip.from {"code":null,"text":"Zzyzx Ranch"}; trip.to {"code":null,"text":"New Hampshire"}
