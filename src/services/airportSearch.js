@@ -360,16 +360,14 @@ export function searchAirports(index, query, { tier = 'midsize', places = null, 
   const rawWords = raw.split(' ');
   const words = q.split(' ');
   const lead = canadaLead(index, q, rawWords, words, tier);
-  const us = usSearch(index, query, { tier, places, limit, typos: false, seed: lead });
-  const seen = new Set(us.map((r) => r.code));
-  // Every Canadian match goes below, beyond the six if need be (at most the
-  // twelve).
-  const rest = canadaMatches(index, query, q, raw, rawWords, words, tier, seen, index.canada.length);
+  // Every other Canadian match goes below the US results, beyond the six if
+  // need be (at most the twelve). Found first, so the US search runs once.
+  const rest = canadaMatches(index, query, q, raw, rawWords, words, tier, new Set(lead.map((l) => l.a.code)), index.canada.length);
+  // US typos only when Canada matched nothing exactly either (they run only
+  // when the US found nothing exactly, as before).
+  const us = usSearch(index, query, { tier, places, limit, typos: !rest.length, seed: lead });
   if (us.length || rest.length) return [...us, ...rest];
-  // Nothing matched exactly anywhere: US typos as before, then Canada's.
-  const usTypos = usSearch(index, query, { tier, places, limit });
-  const seenTypo = new Set(usTypos.map((r) => r.code));
-  return [...usTypos, ...canadaTypos(index, words, tier, seenTypo, limit)];
+  return canadaTypos(index, words, tier, new Set(), limit);
 }
 
 // ---------- Canada (WO-4.83) ----------
