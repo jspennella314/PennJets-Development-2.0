@@ -22,7 +22,18 @@ Only /charter uses them.
     prefix.
 
   Anything else returns Joseph's line, used exactly: **"Please add your country code, for example
-  +351 for Portugal."** Letters are refused too.
+  +351 for Portugal."**
+
+  **Judged by the digits** (the lead's change, 2026-12-22). My first version checked an allowed-
+  character list, which refused reachable numbers. Now:
+  1. the text is normalized (NFKC), so a full-width plus or digit becomes the plain one;
+  2. a trailing extension comes off, with or without a comma or semicolon before it;
+  3. a `+` before the first digit is the prefix;
+  4. everything else that is not a digit is ignored: brackets, Unicode hyphens, en dashes, the
+     invisible direction marks iPhone Contacts can add, a word like "cell";
+  5. the length rules decide.
+
+  912345678 and numbers with too few or too many digits are still refused.
   - The order's limit stands: a foreign number of exactly ten digits with no prefix passes as a
     US number. A test holds it.
 - **`suggestEmail(address)`** returns the corrected whole address for a misspelling on a short,
@@ -56,7 +67,7 @@ Phones, as held by `contactChecks.test.js`:
 
 | Accepted | Refused |
 |---|---|
-| 2015550100 · 201-555-0100 · (201) 555-0100 · 201.555.0100 · 1 201 555 0100 · +1 201 555 0100 · 201-555-0100 ext. 12 · (201) 555-0100 x12 · +351 912 345 678 · 00351 912 345 678 · 011 351 912 345 678 · +44 20 7946 0000 · +33 1 23 45 67 89 · +86 138 0013 8000 | **912345678** (the real case: nine digits, no +351) · 555-0100 · 201555010 · 22015550100 · +351 1234 · +1234567890123456 · 00 1234567 · call me · 201-555-01OO · (empty) |
+| 2015550100 · 201-555-0100 · (201) 555-0100 · 201.555.0100 · 1 201 555 0100 · +1 201 555 0100 · 201-555-0100 ext. 12 · (201) 555-0100 x12 · +351 912 345 678 · 00351 912 345 678 · 011 351 912 345 678 · +44 20 7946 0000 · +33 1 23 45 67 89 · +86 138 0013 8000 · **added 2026-12-22:** (+351) 912 345 678 · (201) 555-0100 wrapped in U+202A/U+202C · 201‑555‑0100 with U+2011 hyphens · 201–555–0100 with en dashes · 201-555-0100, ext 12 · 201-555-0100 cell · ＋351 912 345 678 (full-width plus) · ２０１ 555 0100 (full-width digits) | **912345678** (the real case: nine digits, no +351) · 555-0100 · 201555010 · 22015550100 · +351 1234 · +1234567890123456 · 00 1234567 · call me · 201-555-01OO (seven digits) · (empty) · **added 2026-12-22:** 912 345 678 cell · 912345678 wrapped in U+202A/U+202C · (+351) 912 · 201-555-0100-0100-0100 |
 
 Known limit: 6123456789 (ten digits, no prefix) passes as a US number.
 

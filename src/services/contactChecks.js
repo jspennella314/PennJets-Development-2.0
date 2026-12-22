@@ -17,16 +17,24 @@
 export const PHONE_LINE = 'Please add your country code, for example +351 for Portugal.';
 export const emailSuggestionLine = (address) => `Did you mean ${address}?`;
 
-// A trailing extension: "ext 12", "ext. 12", "x12", "#12".
-const EXTENSION = /\s*(?:ext\.?|extension|x|#)\s*\d{1,6}\s*$/i;
+// A trailing extension, with or without a comma or semicolon before it:
+// "ext 12", ", ext. 12", "x12", "#12", "extension: 12".
+const EXTENSION = /[,;]?\s*(?:ext\.?|extension|x|#)\s*:?\s*\d{1,6}\D*$/i;
 
+// Judged by the digits, not by the characters around them (the lead's
+// change, 2026-12-22): NFKC turns a full-width plus or digit into the plain
+// one; a + is the prefix when it comes before the first digit; everything else
+// that is not a digit (brackets, dots, non-breaking or Unicode hyphens, en
+// dashes, the invisible direction marks iPhone Contacts can add, a word like
+// "cell") is ignored. Then the length rules decide.
 export function checkPhone(raw) {
-  const text = String(raw ?? '').trim().replace(EXTENSION, '');
-  // Only digits, spaces and the usual punctuation, with a leading + at most.
-  if (!/^\+?[\d\s().\-/]+$/.test(text)) return { ok: false, message: PHONE_LINE };
+  const text = String(raw ?? '').normalize('NFKC').replace(EXTENSION, '');
+  const firstDigit = text.search(/\d/);
+  if (firstDigit < 0) return { ok: false, message: PHONE_LINE };
+  const plus = text.slice(0, firstDigit).includes('+');
   const digits = text.replace(/\D/g, '');
   let international = null;
-  if (text.startsWith('+')) international = digits;
+  if (plus) international = digits;
   else if (digits.startsWith('011')) international = digits.slice(3);
   else if (digits.startsWith('00')) international = digits.slice(2);
   if (international !== null) {

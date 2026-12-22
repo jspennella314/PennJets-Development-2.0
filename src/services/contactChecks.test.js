@@ -8,10 +8,20 @@ export const PHONES_ACCEPTED = [
   '2015550100', '201-555-0100', '(201) 555-0100', '201.555.0100', '1 201 555 0100', '+1 201 555 0100',
   '201-555-0100 ext. 12', '(201) 555-0100 x12', '+351 912 345 678', '00351 912 345 678', '011 351 912 345 678',
   '+44 20 7946 0000', '+33 1 23 45 67 89', '+86 138 0013 8000',
+  // The lead's cases (2026-12-22): judged by the digits, whatever is around them.
+  '(+351) 912 345 678',
+  '\u202A(201) 555-0100\u202C', // the invisible marks iPhone Contacts can add
+  '201\u2011555\u20110100', // non-breaking hyphens
+  '201\u2013555\u20130100', // en dashes
+  '201-555-0100, ext 12',
+  '201-555-0100 cell',
+  '\uFF0B351 912 345 678', // a full-width plus sign
+  '\uFF12\uFF10\uFF11 555 0100', // full-width digits
 ];
 export const PHONES_REFUSED = [
   '912345678', // the real case: a Portuguese mobile without +351 (made-up digits)
   '555-0100', '201555010', '22015550100', '+351 1234', '+1234567890123456', '00 1234567', 'call me', '201-555-01OO', '',
+  '912 345 678 cell', '\u202A912345678\u202C', '(+351) 912', '201-555-0100-0100-0100', // too few or too many digits
 ];
 
 describe('checkPhone (WO-4.84)', () => {
