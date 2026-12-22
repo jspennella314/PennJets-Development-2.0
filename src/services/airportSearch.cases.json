@@ -416,6 +416,41 @@
    "why": "AK is not in the state table: no airports"
   },
   {
+   "q": "Puerto Rico",
+   "codes": [],
+   "none": true,
+   "line": "usOutsideLower48",
+   "why": "WO-4.77: US territory, moved from foreign"
+  },
+  {
+   "q": "San Juan",
+   "codes": [],
+   "none": true,
+   "line": "usOutsideLower48",
+   "why": "WO-4.77"
+  },
+  {
+   "q": "St Thomas",
+   "codes": [],
+   "none": true,
+   "line": "usOutsideLower48",
+   "why": "WO-4.77"
+  },
+  {
+   "q": "Guam",
+   "codes": [],
+   "none": true,
+   "line": "usOutsideLower48",
+   "why": "WO-4.77"
+  },
+  {
+   "q": "Tortola",
+   "codes": [],
+   "none": true,
+   "line": "foreign",
+   "why": "WO-4.77: the British Virgin Islands stay foreign"
+  },
+  {
    "q": "Zzyzx Ranch",
    "codes": [],
    "none": true,

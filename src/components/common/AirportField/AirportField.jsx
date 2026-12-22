@@ -45,9 +45,14 @@ export default function AirportField({ label, value, onChange, index, tier, onWa
       setOpen(true);
       setActive((i) => (i <= 0 ? results.length - 1 : i - 1));
     } else if (e.key === "Enter") {
-      if (expanded && active >= 0) {
+      // On an open list with airports, Enter takes the highlighted one, or the
+      // first when none is highlighted, as a click would (Joseph, WO-4.77), and
+      // never submits the form on the same keypress. With no airports listed
+      // (the empty-state message, or only an outside-the-lower-48 line) the
+      // typed text stays and is sent. Tab or a click outside keeps the text.
+      if (expanded) {
         e.preventDefault();
-        choose(results[active]);
+        choose(results[active >= 0 ? active : 0]);
       }
     } else if (e.key === "Escape") {
       if (expanded) {

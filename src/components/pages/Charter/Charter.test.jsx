@@ -397,7 +397,7 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     expect(p.trip.to.code).toBe('DJT');
   });
 
-  it('WO-4.75: both ends typed, one with the Alaska and Hawaii line, one with the international line: still sent', async () => {
+  it('WO-4.75: both ends typed, one with the outside-the-lower-48 line (WO-4.77), one with the international line: still sent', async () => {
     const el = await render(() => ok(200, { success: true }));
     const from = combo(el, 'From');
     const to = combo(el, 'To');
@@ -407,7 +407,7 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     await type(to, 'Bahamas');
     const links = [...el.querySelectorAll('[role="status"] a')].map((a) => [a.textContent, a.getAttribute('href')]);
     expect(links).toEqual([
-      ['Alaska or Hawaii? Reach out directly.', '/contact'],
+      ['Outside the lower 48 states? Reach out directly.', '/contact'],
       ['Have an international request? Reach out directly.', '/contact'],
     ]);
     expect(el.textContent).not.toContain('No airport found');
@@ -448,14 +448,38 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     expect(p.trip.to.code).toBe('MHT');
   });
 
-  it('WO-4.75 finding: "New Hampshire" left unpicked (Enter with nothing highlighted) is sent as typed, code null', async () => {
+  // WO-4.77 replaces the WO-4.75 test that pinned Enter with nothing
+  // highlighted as keeping the typed text: Enter now takes the first airport.
+  it('WO-4.77: Enter with nothing highlighted after "New Hampshire" takes the first airport, and does not submit on the same keypress', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    await pick(el, 'From', 'TEB');
+    const to = combo(el, 'To');
+    await focus(to);
+    await type(to, 'New Hampshire');
+    const first = options(el, to)[0].querySelector('.font-semibold').textContent;
+    const ev = new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+    await act(async () => { to.dispatchEvent(ev); });
+    expect(ev.defaultPrevented).toBe(true);
+    expect(to.value.startsWith(`${first} · `)).toBe(true);
+    expect(el.querySelector('section#quote form h2')).toBeNull();
+    await type(dates(el)[0], '2027-02-12');
+    await type(dates(el)[1], '2027-02-15');
+    await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+    await stepTwoSubmit(el);
+    const [p] = posts;
+    expect(p.trip.to.code).toBe(first);
+    expect(p.message).toContain(`To: ${first} (`);
+  });
+
+  it('WO-4.77: Tab away from "New Hampshire" keeps the typed text: To: New Hampshire, code null', async () => {
     const el = await render(() => ok(200, { success: true }));
     await pick(el, 'From', 'TEB');
     const to = combo(el, 'To');
     await focus(to);
     await type(to, 'New Hampshire');
     expect(options(el, to).length).toBeGreaterThan(0);
-    await key(to, 'Enter');
+    await key(to, 'Tab');
+    await act(async () => { to.blur(); to.dispatchEvent(new window.FocusEvent('focusout', { bubbles: true })); });
     expect(to.value).toBe('New Hampshire');
     await type(dates(el)[0], '2027-02-12');
     await type(dates(el)[1], '2027-02-15');
@@ -464,6 +488,16 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     const [p] = posts;
     expect(p.message).toContain('To: New Hampshire');
     expect(p.trip.to).toEqual({ code: null, text: 'New Hampshire' });
+  });
+
+  it('WO-4.77: Enter on "Zzyzx Ranch" (no airports) keeps the typed text', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const to = combo(el, 'To');
+    await focus(to);
+    await type(to, 'Zzyzx Ranch');
+    expect(options(el, to)).toHaveLength(0);
+    await key(to, 'Enter');
+    expect(to.value).toBe('Zzyzx Ranch');
   });
 
   it('WO-4.75: Nassau lists the Long Island airports, with the international line under them in the open list', async () => {
