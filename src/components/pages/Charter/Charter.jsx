@@ -72,7 +72,7 @@ function BookingBar() {
   const [tier, setTier] = useState(null);
   const [sizeMissing, setSizeMissing] = useState(false);
   const [askedAt, setAskedAt] = useState(0); // each ask moves focus again
-  const firstTile = useRef(null);
+  const tileGroup = useRef(null);
   const hasSize = SELECTABLE_TIERS.includes(tier);
   // Before a choice the airport suggestions rank as for a light jet (WO-4.85
   // item 2); the notices below get the real tier, so none shows until then.
@@ -103,15 +103,21 @@ function BookingBar() {
 
   const swap = () => { setFrom(to); setTo(from); };
 
-  // No size: Joseph's line under the tiles, focus on the first tile (a phone
-  // scrolls up to it), step 1, nothing sent. WO-4.85.
+  // No size: Joseph's line under the tiles, step 1, nothing sent. Focus goes
+  // to the group, not to a tile, so no tile looks chosen while the line asks
+  // for one; the next Tab reaches the first tile. The group is brought to the
+  // middle of the screen, with the line under it, clear of the fixed header
+  // and the sticky bar on a phone. WO-4.85 (the lead's change to item 4).
   const askForSize = () => {
     setSizeMissing(true);
     setStep(1);
     setAskedAt((n) => n + 1);
   };
   useEffect(() => {
-    if (askedAt) firstTile.current?.focus();
+    const g = tileGroup.current;
+    if (!askedAt || !g) return;
+    g.focus({ preventScroll: true });
+    g.scrollIntoView?.({ block: "center" });
   }, [askedAt]);
   const chooseTier = (id) => { setTier(id); setSizeMissing(false); };
 
@@ -186,12 +192,14 @@ function BookingBar() {
             </div>
           </div>
 
+          {/* A keyboard user's focus is a blue ring set off from the tile, so it
+              never looks like the chosen tile's dark border (WO-4.85). */}
           {/* Four tiles (WO-4.78): under 640 px two by two (Turboprop, Light jet / Midsize jet, Large jet · Coming soon), Large an ordinary cell; from 640 one row of four. */}
-          <fieldset className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3" aria-describedby={sizeMissing ? "tier-missing" : undefined}>
+          <fieldset ref={tileGroup} tabIndex={-1} className="mt-4 grid grid-cols-2 gap-2 focus:outline-none sm:grid-cols-4 sm:gap-3" aria-describedby={sizeMissing ? "tier-missing" : undefined}>
             <legend className="sr-only">Aircraft</legend>
-            {TIERS.map((t, i) => (
-              <label key={t.id} className={`rounded-xl border p-3 ${t.disabled ? "cursor-not-allowed border-gray-200 bg-gray-50 text-gray-400" : `cursor-pointer focus-within:ring-2 focus-within:ring-gray-900 ${tier === t.id ? "border-gray-900 bg-gray-50" : "border-gray-300"}`}`}>
-                <input ref={i === 0 ? firstTile : undefined} type="radio" name="tier" value={t.id} checked={tier === t.id} disabled={t.disabled} aria-disabled={t.disabled ? "true" : undefined} onChange={() => { if (!t.disabled && SELECTABLE_TIERS.includes(t.id)) chooseTier(t.id); }} className="sr-only" />
+            {TIERS.map((t) => (
+              <label key={t.id} className={`rounded-xl border p-3 ${t.disabled ? "cursor-not-allowed border-gray-200 bg-gray-50 text-gray-400" : `cursor-pointer focus-within:ring-2 focus-within:ring-primary-500 focus-within:ring-offset-2 ${tier === t.id ? "border-gray-900 bg-gray-50" : "border-gray-300"}`}`}>
+                <input type="radio" name="tier" value={t.id} checked={tier === t.id} disabled={t.disabled} aria-disabled={t.disabled ? "true" : undefined} onChange={() => { if (!t.disabled && SELECTABLE_TIERS.includes(t.id)) chooseTier(t.id); }} className="sr-only" />
                 <span className="block text-sm font-semibold">{t.label}</span>
                 {t.line && <span className="block text-xs text-gray-600">{t.line}</span>}
               </label>

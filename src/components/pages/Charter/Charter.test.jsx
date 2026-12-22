@@ -671,7 +671,7 @@ describe('WO-4.85: no aircraft size until the visitor chooses one', () => {
     expect(tiles(el).filter((t) => t.checked)).toEqual([]);
   });
 
-  it('"Request a quote" with no size: Joseph\'s line under the tiles, tied to the group, focus on the first tile, step 1, nothing sent', async () => {
+  it('"Request a quote" with no size: Joseph\'s line under the tiles, tied to the group, focus on the group with no tile checked, step 1, nothing sent', async () => {
     const el = await render(() => ok(200, { success: true, leadId: 'x' }));
     await stepOne(el, { tier: null });
     await flush();
@@ -681,7 +681,9 @@ describe('WO-4.85: no aircraft size until the visitor chooses one', () => {
     const set = tiles(el)[0].closest('fieldset');
     expect(set.getAttribute('aria-describedby')).toBe('tier-missing');
     expect(set.nextElementSibling).toBe(alert);
-    expect(document.activeElement).toBe(tiles(el)[0]);
+    expect(document.activeElement).toBe(set);
+    expect(set.getAttribute('tabindex')).toBe('-1');
+    expect(tiles(el).filter((t) => t.checked)).toEqual([]);
     expect(el.querySelector('section#quote form h2')).toBeNull(); // still step 1
     expect(posts).toHaveLength(0);
     expect(sendConversion).not.toHaveBeenCalled();
@@ -731,5 +733,18 @@ describe('WO-4.85: no aircraft size until the visitor chooses one', () => {
   it('?model= fills Notes and selects no size', async () => {
     const el = await render(() => ok(200, { success: true }), '/charter?model=Citation%20XLS#quote');
     expect(tiles(el).filter((t) => t.checked)).toEqual([]);
+  });
+});
+
+describe('WO-4.85: a focused tile never looks chosen', () => {
+  it('the focus ring is a blue ring set off from the tile; the chosen tile is the dark border', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const label = (id) => el.querySelector(`input[name="tier"][value="${id}"]`).closest('label');
+    expect(label('turboprop').className).toContain('focus-within:ring-primary-500');
+    expect(label('turboprop').className).toContain('focus-within:ring-offset-2');
+    expect(label('turboprop').className).not.toContain('focus-within:ring-gray-900');
+    expect(label('turboprop').className).not.toContain('border-gray-900');
+    await click(el.querySelector('input[name="tier"][value="light"]'));
+    expect(label('light').className).toContain('border-gray-900');
   });
 });
