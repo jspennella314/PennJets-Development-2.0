@@ -1,0 +1,108 @@
+# WO-4.83 evidence (built branch at 3e82d23 on http://localhost:4177/, 2026-12-21)
+
+## Captures log (390 run in a 390x1400 window so the sticky bar sits below the list; 1280x900)
+390 "Montreal": 3 options: CYUL Montréal-Trudeau International · Montréal, QC, Canada Montréal | CYHU Montréal Saint-Hubert Metropolitan · Montréal, QC, Canada Montréal | CYMX Montréal-Mirabel International · Montréal, QC, Canada Montréal; line: none
+390 "Hamilton": 7 options: CUB Jim Hamilton L.B. Owens Airport · Columbia, SC | HAO Butler Co Regional Airport - Hogan Field · Hamilton, OH | HAB Marion County Rankin Fite Airport · Hamilton, AL | VGC Hamilton Municipal Airport · Hamilton, NY | HRF Ravalli County Airport · Hamilton, MT | MNZ Hamilton Municipal Airport · Hamilton, TX | CYHM Hamilton John C. Munro International · Hamilton, ON, Canada; line: none
+390 "Canada": 12 options: CYMX Montréal-Mirabel International · Montréal, QC, Canada | CYYZ Toronto Pearson International · Toronto, ON, Canada | CYUL Montréal-Trudeau International · Montréal, QC, Canada | CYHM Hamilton John C. Munro International · Hamilton, ON, Canada | CYOW Ottawa Macdonald-Cartier International · Ottawa, ON, Canada | CYQB Québec City Jean Lesage International · Quebec, QC, Canada | CYHU Montréal Saint-Hubert Metropolitan · Montréal, QC, Canada | CYND Ottawa/Gatineau Airport · Gatineau, QC, Canada | CYQA Muskoka Airport · Gravenhurst, ON, Canada | CYSC Sherbrooke Airport · Sherbrooke, QC, Canada | CYFJ Mont-Tremblant International · La Macaza, QC, Canada | CZBM Bromont Airport · Bromont, QC, Canada; line: Have an international request? Reach out directly.
+390 after choosing CYUL: field "CYUL · Montréal-Trudeau International"; customs line: Flights to and from Canada clear customs. Have each passenger's passport ready; we'll confirm the details with the operator.
+390 after typing PBI over it: customs line gone
+390 sideways scroll: false
+1280 "Montreal": 3 options: CYUL Montréal-Trudeau International · Montréal, QC, Canada Montréal | CYHU Montréal Saint-Hubert Metropolitan · Montréal, QC, Canada Montréal | CYMX Montréal-Mirabel International · Montréal, QC, Canada Montréal; line: none
+1280 "Hamilton": 7 options: CUB Jim Hamilton L.B. Owens Airport · Columbia, SC | HAO Butler Co Regional Airport - Hogan Field · Hamilton, OH | HAB Marion County Rankin Fite Airport · Hamilton, AL | VGC Hamilton Municipal Airport · Hamilton, NY | HRF Ravalli County Airport · Hamilton, MT | MNZ Hamilton Municipal Airport · Hamilton, TX | CYHM Hamilton John C. Munro International · Hamilton, ON, Canada; line: none
+1280 "Canada": 12 options: CYMX Montréal-Mirabel International · Montréal, QC, Canada | CYYZ Toronto Pearson International · Toronto, ON, Canada | CYUL Montréal-Trudeau International · Montréal, QC, Canada | CYHM Hamilton John C. Munro International · Hamilton, ON, Canada | CYOW Ottawa Macdonald-Cartier International · Ottawa, ON, Canada | CYQB Québec City Jean Lesage International · Quebec, QC, Canada | CYHU Montréal Saint-Hubert Metropolitan · Montréal, QC, Canada | CYND Ottawa/Gatineau Airport · Gatineau, QC, Canada | CYQA Muskoka Airport · Gravenhurst, ON, Canada | CYSC Sherbrooke Airport · Sherbrooke, QC, Canada | CYFJ Mont-Tremblant International · La Macaza, QC, Canada | CZBM Bromont Airport · Bromont, QC, Canada; line: Have an international request? Reach out directly.
+1280 after choosing CYUL: field "CYUL · Montréal-Trudeau International"; customs line: Flights to and from Canada clear customs. Have each passenger's passport ready; we'll confirm the details with the operator.
+1280 after typing PBI over it: customs line gone
+1280 sideways scroll: false
+request TEB to CYUL (send blocked): {"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter","message":"Charter quote request\nFrom: TEB (Teterboro, NJ)\nTo: CYUL (Montréal, QC, Canada)\nDeparture: 2027-01-15\nReturn: 2027-01-18\nPassengers: 4\nAircraft: Midsize jet","pageUrl":"<site>/charter","trip":{"v":1,"type":"round_trip","tier":"midsize","passengers":4,"depart":"2027-01-15","return":"2027-01-18","from":{"code":"TEB","text":"Teterboro Airport, Teterboro, NJ"},"to":{"code":"CYUL","text":"Montréal-Trudeau International, Montréal, QC, Canada"},"fromSuggested":null,"toSuggested":null}}
+request TEB to CYMX (send blocked): {"name":"Test Evidence","email":"evidence@example.com","phone":"5555550100","service":"charter","message":"Charter quote request\nFrom: TEB (Teterboro, NJ)\nTo: CYMX (Montréal, QC, Canada)\nDeparture: 2027-01-15\nReturn: 2027-01-18\nPassengers: 4\nAircraft: Midsize jet\nCheck customs with the operator: CYMX has limited customs service.","pageUrl":"<site>/charter","trip":{"v":1,"type":"round_trip","tier":"midsize","passengers":4,"depart":"2027-01-15","return":"2027-01-18","from":{"code":"TEB","text":"Teterboro Airport, Teterboro, NJ"},"to":{"code":"CYMX","text":"Montréal-Mirabel International, Montréal, QC, Canada"},"fromSuggested":null,"toSuggested":null}}
+
+## readTrip (CRM lib/leads/trip.ts from local main, run with the CRM's tsx; nothing written in the CRM repo)
+body-CYUL.json {"ok":true,"columns":{"tripType":"round_trip","tripTier":"midsize","tripPassengers":4,"tripDepartDate":"2027-01-15T00:00:00.000Z","tripReturnDate":"2027-01-18T00:00:00.000Z","tripFromCode":"TEB","tripFromText":"Teterboro Airport, Teterboro, NJ","tripToCode":"CYUL","tripToText":"Montréal-Trudeau International, Montréal, QC, Canada","tripFromSuggestedCode":null,"tripToSuggestedCode":null,"tripSubmittedAt":"2026-12-22T00:00:00.000Z"}}
+body-CYMX.json {"ok":true,"columns":{"tripType":"round_trip","tripTier":"midsize","tripPassengers":4,"tripDepartDate":"2027-01-15T00:00:00.000Z","tripReturnDate":"2027-01-18T00:00:00.000Z","tripFromCode":"TEB","tripFromText":"Teterboro Airport, Teterboro, NJ","tripToCode":"CYMX","tripToText":"Montréal-Mirabel International, Montréal, QC, Canada","tripFromSuggestedCode":null,"tripToSuggestedCode":null,"tripSubmittedAt":"2026-12-22T00:00:00.000Z"}}
+
+## The sweep: main's search (a98548a) beside this branch's, first results
+queries 5970 x 3 tiers = 17910
+/charter (canada): US results kept as the first results: 17907 of 17910
+Membership (no canada): identical to main: 17910 of 17910
+midsize | Ottawa | before PCW 8N2 OWX OWI Z98 | after CYOW CYND PCW 8N2 OWX OWI
+light | Ottawa | before PCW 8N2 OWX OWI Z98 | after CYOW CYND PCW 8N2 OWX OWI
+turboprop | Ottawa | before PCW 8N2 OWX OWI Z98 | after CYOW CYND PCW 8N2 OWX OWI
+
+## Search time
+### In the page, 390, Chromium CPU throttled 6x, median and max of 7 (before: main's search on the WO-4.80 build; after: this branch). The two runs were minutes apart with T3 testing on the same machine: noisy.
+before (main's search, 6x CPU throttle, 390) | M | median 45.2 ms | max 81.4 ms | 6 options
+before (main's search, 6x CPU throttle, 390) | Mo | median 20.1 ms | max 24.7 ms | 6 options
+before (main's search, 6x CPU throttle, 390) | Mon | median 68.4 ms | max 78.7 ms | 6 options
+before (main's search, 6x CPU throttle, 390) | Mont | median 28.8 ms | max 58.3 ms | 6 options
+before (main's search, 6x CPU throttle, 390) | Montr | median 13.9 ms | max 33.6 ms | 1 options
+before (main's search, 6x CPU throttle, 390) | Montreal | median 30.6 ms | max 67.5 ms | 0 options
+before (main's search, 6x CPU throttle, 390) | Ottawa | median 17.0 ms | max 18.9 ms | 5 options
+before (main's search, 6x CPU throttle, 390) | Hamilton | median 21.7 ms | max 33.4 ms | 6 options
+before (main's search, 6x CPU throttle, 390) | Hamilton ON | median 19.2 ms | max 53.8 ms | 6 options
+before (main's search, 6x CPU throttle, 390) | teterborro | median 29.8 ms | max 49.1 ms | 1 options
+before (main's search, 6x CPU throttle, 390) | New Hampshire | median 6.9 ms | max 20.1 ms | 6 options
+before (main's search, 6x CPU throttle, 390) | Canada | median 16.6 ms | max 40.1 ms | 0 options
+before (main's search, 6x CPU throttle, 390) | Cal | median 29.0 ms | max 46.5 ms | 6 options
+before (main's search, 6x CPU throttle, 390) | Zzyzx Ranch | median 19.1 ms | max 25.9 ms | 0 options
+after (WO-4.83, 6x CPU throttle, 390) | M | median 93.0 ms | max 479.1 ms | 14 options
+after (WO-4.83, 6x CPU throttle, 390) | Mo | median 45.1 ms | max 86.8 ms | 11 options
+after (WO-4.83, 6x CPU throttle, 390) | Mon | median 40.0 ms | max 106.1 ms | 11 options
+after (WO-4.83, 6x CPU throttle, 390) | Mont | median 18.8 ms | max 21.9 ms | 11 options
+after (WO-4.83, 6x CPU throttle, 390) | Montr | median 16.7 ms | max 19.8 ms | 4 options
+after (WO-4.83, 6x CPU throttle, 390) | Montreal | median 29.0 ms | max 164.2 ms | 3 options
+after (WO-4.83, 6x CPU throttle, 390) | Ottawa | median 85.5 ms | max 104.8 ms | 6 options
+after (WO-4.83, 6x CPU throttle, 390) | Hamilton | median 124.2 ms | max 156.9 ms | 7 options
+after (WO-4.83, 6x CPU throttle, 390) | Hamilton ON | median 70.5 ms | max 138.8 ms | 6 options
+after (WO-4.83, 6x CPU throttle, 390) | teterborro | median 169.7 ms | max 444.3 ms | 1 options
+after (WO-4.83, 6x CPU throttle, 390) | New Hampshire | median 49.7 ms | max 125.0 ms | 6 options
+after (WO-4.83, 6x CPU throttle, 390) | Canada | median 80.8 ms | max 285.0 ms | 12 options
+after (WO-4.83, 6x CPU throttle, 390) | Cal | median 87.4 ms | max 284.1 ms | 6 options
+after (WO-4.83, 6x CPU throttle, 390) | Zzyzx Ranch | median 67.9 ms | max 213.4 ms | 0 options
+
+### Main's search beside this branch's in one process, alternating, median of 40 (unthrottled; the fair comparison)
+M | main 0.04 ms | WO-4.83 0.07 ms
+Mo | main 0.42 ms | WO-4.83 0.52 ms
+Mon | main 8.57 ms | WO-4.83 7.87 ms
+Mont | main 2.72 ms | WO-4.83 2.23 ms
+Montr | main 1.80 ms | WO-4.83 1.46 ms
+Montreal | main 5.55 ms | WO-4.83 2.31 ms
+Ottawa | main 4.73 ms | WO-4.83 4.13 ms
+Hamilton | main 4.06 ms | WO-4.83 3.59 ms
+Hamilton ON | main 2.14 ms | WO-4.83 1.96 ms
+teterborro | main 6.81 ms | WO-4.83 6.47 ms
+New Hampshire | main 0.27 ms | WO-4.83 0.29 ms
+Canada | main 7.44 ms | WO-4.83 3.85 ms
+Cal | main 4.39 ms | WO-4.83 3.89 ms
+Zzyzx Ranch | main 3.49 ms | WO-4.83 2.87 ms
+
+### Final build (3e82d23), in the page, same method
+after (WO-4.83 at 3e82d23, 6x CPU throttle, 390) | M | median 57.3 ms | max 541.5 ms | 14 options
+after (WO-4.83 at 3e82d23, 6x CPU throttle, 390) | Mo | median 45.1 ms | max 72.0 ms | 11 options
+after (WO-4.83 at 3e82d23, 6x CPU throttle, 390) | Mon | median 80.0 ms | max 156.2 ms | 11 options
+after (WO-4.83 at 3e82d23, 6x CPU throttle, 390) | Mont | median 64.9 ms | max 89.2 ms | 11 options
+after (WO-4.83 at 3e82d23, 6x CPU throttle, 390) | Montr | median 63.8 ms | max 114.0 ms | 4 options
+after (WO-4.83 at 3e82d23, 6x CPU throttle, 390) | Montreal | median 87.4 ms | max 112.5 ms | 3 options
+after (WO-4.83 at 3e82d23, 6x CPU throttle, 390) | Ottawa | median 61.4 ms | max 91.9 ms | 6 options
+after (WO-4.83 at 3e82d23, 6x CPU throttle, 390) | Hamilton | median 30.7 ms | max 79.7 ms | 7 options
+after (WO-4.83 at 3e82d23, 6x CPU throttle, 390) | Hamilton ON | median 47.5 ms | max 75.7 ms | 6 options
+after (WO-4.83 at 3e82d23, 6x CPU throttle, 390) | teterborro | median 34.5 ms | max 107.0 ms | 1 options
+after (WO-4.83 at 3e82d23, 6x CPU throttle, 390) | New Hampshire | median 27.9 ms | max 29.4 ms | 6 options
+after (WO-4.83 at 3e82d23, 6x CPU throttle, 390) | Canada | median 53.3 ms | max 69.5 ms | 12 options
+after (WO-4.83 at 3e82d23, 6x CPU throttle, 390) | Cal | median 59.0 ms | max 121.5 ms | 6 options
+after (WO-4.83 at 3e82d23, 6x CPU throttle, 390) | Zzyzx Ranch | median 37.3 ms | max 41.6 ms | 0 options
+
+### Main's search again, run straight after (WO-4.80 build on 4177): the same queries swing as widely, so the in-page numbers measure the machine's load, not the search
+before (main's search via the WO-4.80 build) | M | median 130.5 ms | max 281.9 ms | 6 options
+before (main's search via the WO-4.80 build) | Mo | median 13.0 ms | max 21.2 ms | 6 options
+before (main's search via the WO-4.80 build) | Mon | median 33.3 ms | max 82.3 ms | 6 options
+before (main's search via the WO-4.80 build) | Mont | median 25.8 ms | max 47.5 ms | 6 options
+before (main's search via the WO-4.80 build) | Montr | median 15.6 ms | max 32.8 ms | 1 options
+before (main's search via the WO-4.80 build) | Montreal | median 92.9 ms | max 160.5 ms | 0 options
+before (main's search via the WO-4.80 build) | Ottawa | median 58.1 ms | max 144.2 ms | 5 options
+before (main's search via the WO-4.80 build) | Hamilton | median 113.7 ms | max 276.3 ms | 6 options
+before (main's search via the WO-4.80 build) | Hamilton ON | median 81.7 ms | max 129.9 ms | 6 options
+before (main's search via the WO-4.80 build) | teterborro | median 139.0 ms | max 179.5 ms | 1 options
+before (main's search via the WO-4.80 build) | New Hampshire | median 67.1 ms | max 113.7 ms | 6 options
+before (main's search via the WO-4.80 build) | Canada | median 107.0 ms | max 169.7 ms | 0 options
+before (main's search via the WO-4.80 build) | Cal | median 108.6 ms | max 195.6 ms | 6 options
+before (main's search via the WO-4.80 build) | Zzyzx Ranch | median 27.0 ms | max 97.0 ms | 0 options

@@ -9,6 +9,7 @@ import useAirportIndex from "../../../hooks/useAirportIndex";
 import { places } from "../../../services/airportData";
 import {
   TIER_LABEL, MIN_PASSENGERS, MAX_PASSENGERS, emptyEnd, shortRunway, shortRunwayText, buildMessage, buildTrip,
+  CANADA_CUSTOMS_LINE, isCanadian,
 } from "./charterTrip";
 
 // The new /charter, Version B: the booking bar. WO-4.70, launch 2026-12-16.
@@ -26,8 +27,13 @@ const BROKER_DISCLOSURE =
 
 // Large jet is shown last but cannot be chosen (WO-4.70, 5:20 PM): no request
 // carries it. No description line. Turboprop first, smallest to largest
-// (Joseph, WO-4.78); Midsize stays the one selected at load and on reset.
+// (Joseph, WO-4.78). None is selected at load or after a reset (Joseph,
+// WO-4.85, 2026-12-21): a request cannot be sent without the visitor's own
+// choice, and no path invents one.
 const SELECTABLE_TIERS = ["turboprop", "light", "midsize"];
+// Joseph's words (WO-4.85), shown under the tiles when "Request a quote" is
+// pressed with no size chosen.
+const NO_SIZE_LINE = "Choose an aircraft size.";
 const TIERS = [
   { id: "turboprop", label: TIER_LABEL.turboprop, line: "Shorter runways, shorter trips" },
   { id: "light", label: TIER_LABEL.light, line: "Smaller cabin, shorter trips" },
@@ -64,7 +70,14 @@ function BookingBar() {
 
   const [type, setType] = useState("round_trip");
   const [passengers, setPassengers] = useState(4);
-  const [tier, setTier] = useState("midsize");
+  const [tier, setTier] = useState(null);
+  const [sizeMissing, setSizeMissing] = useState(false);
+  const [askedAt, setAskedAt] = useState(0); // each ask moves focus again
+  const tileGroup = useRef(null);
+  const hasSize = SELECTABLE_TIERS.includes(tier);
+  // Before a choice the airport suggestions rank as for a light jet (WO-4.85
+  // item 2); the notices below get the real tier, so none shows until then.
+  const rankTier = tier ?? "light";
   const [from, setFrom] = useState(() => emptyEnd(searchParams.get("from") || ""));
   const [to, setTo] = useState(() => emptyEnd(searchParams.get("to") || ""));
   const [depart, setDepart] = useState("");
@@ -91,16 +104,35 @@ function BookingBar() {
 
   const swap = () => { setFrom(to); setTo(from); };
 
+  // No size: Joseph's line under the tiles, step 1, nothing sent. Focus goes
+  // to the group, not to a tile, so no tile looks chosen while the line asks
+  // for one; the next Tab reaches the first tile. The group is brought to the
+  // middle of the screen, with the line under it, clear of the fixed header
+  // and the sticky bar on a phone. WO-4.85 (the lead's change to item 4).
+  const askForSize = () => {
+    setSizeMissing(true);
+    setStep(1);
+    setAskedAt((n) => n + 1);
+  };
+  useEffect(() => {
+    const g = tileGroup.current;
+    if (!askedAt || !g) return;
+    g.focus({ preventScroll: true });
+    g.scrollIntoView?.({ block: "center" });
+  }, [askedAt]);
+  const chooseTier = (id) => { setTier(id); setSizeMissing(false); };
+
   // "Request a quote" only moves to step 2. It never fires the conversion.
   const toStepTwo = (e) => {
     e.preventDefault();
+    if (!hasSize) { askForSize(); return; }
     if (tripForm.current && !tripForm.current.reportValidity()) return;
     setStatus(null);
     setStep(2);
   };
 
   const reset = () => {
-    setType("round_trip"); setPassengers(4); setTier("midsize");
+    setType("round_trip"); setPassengers(4); setTier(null); setSizeMissing(false);
     setFrom(emptyEnd()); setTo(emptyEnd()); setDepart(""); setRet("");
     setName(""); setEmail(""); setPhone(""); setNotes("");
     setStep(1);
@@ -109,10 +141,13 @@ function BookingBar() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (sending.current) return; // a double press sends once
+    // No valid size: back to step 1 with the line; nothing is called. There is
+    // no fallback size (WO-4.85 item 5).
+    if (!hasSize) { askForSize(); return; }
     sending.current = true;
     setIsSubmitting(true);
     setStatus(null);
-    const values = { from, to, depart, ret, type, passengers, tier: SELECTABLE_TIERS.includes(tier) ? tier : "midsize", notes, fromNotice, toNotice };
+    const values = { from, to, depart, ret, type, passengers, tier, notes, fromNotice, toNotice };
     try {
       await blogApi.submitLead({
         name, email, phone, service: "charter",
@@ -158,20 +193,25 @@ function BookingBar() {
             </div>
           </div>
 
+          {/* A keyboard user's focus is a blue ring set off from the tile, so it
+              never looks like the chosen tile's dark border (WO-4.85). */}
           {/* Four tiles (WO-4.78): under 640 px two by two (Turboprop, Light jet / Midsize jet, Large jet · Coming soon), Large an ordinary cell; from 640 one row of four. */}
-          <fieldset className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+          <fieldset ref={tileGroup} tabIndex={-1} className="mt-4 grid grid-cols-2 gap-2 focus:outline-none sm:grid-cols-4 sm:gap-3" aria-describedby={sizeMissing ? "tier-missing" : undefined}>
             <legend className="sr-only">Aircraft</legend>
             {TIERS.map((t) => (
-              <label key={t.id} className={`rounded-xl border p-3 ${t.disabled ? "cursor-not-allowed border-gray-200 bg-gray-50 text-gray-400" : `cursor-pointer focus-within:ring-2 focus-within:ring-gray-900 ${tier === t.id ? "border-gray-900 bg-gray-50" : "border-gray-300"}`}`}>
-                <input type="radio" name="tier" value={t.id} checked={tier === t.id} disabled={t.disabled} aria-disabled={t.disabled ? "true" : undefined} onChange={() => { if (!t.disabled && SELECTABLE_TIERS.includes(t.id)) setTier(t.id); }} className="sr-only" />
+              <label key={t.id} className={`rounded-xl border p-3 ${t.disabled ? "cursor-not-allowed border-gray-200 bg-gray-50 text-gray-400" : `cursor-pointer focus-within:ring-2 focus-within:ring-primary-500 focus-within:ring-offset-2 ${tier === t.id ? "border-gray-900 bg-gray-50" : "border-gray-300"}`}`}>
+                <input type="radio" name="tier" value={t.id} checked={tier === t.id} disabled={t.disabled} aria-disabled={t.disabled ? "true" : undefined} onChange={() => { if (!t.disabled && SELECTABLE_TIERS.includes(t.id)) chooseTier(t.id); }} className="sr-only" />
                 <span className="block text-sm font-semibold">{t.label}</span>
                 {t.line && <span className="block text-xs text-gray-600">{t.line}</span>}
               </label>
             ))}
           </fieldset>
+          {sizeMissing && (
+            <p id="tier-missing" role="alert" className="mt-2 text-sm font-medium text-red-700">{NO_SIZE_LINE}</p>
+          )}
 
           <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-[1fr_auto_1fr_10rem_10rem_auto] lg:items-start">
-            <AirportField label="From" value={from} onChange={setFrom} index={index} tier={tier} onWantData={wantData} quickPicks={narrow} />
+            <AirportField label="From" value={from} onChange={setFrom} index={index} tier={rankTier} onWantData={wantData} quickPicks={narrow} canada />
             <button
               type="button"
               onClick={swap}
@@ -180,7 +220,7 @@ function BookingBar() {
             >
               <span aria-hidden="true">⇅</span>
             </button>
-            <AirportField label="To" value={to} onChange={setTo} index={index} tier={tier} onWantData={wantData} quickPicks={false} />
+            <AirportField label="To" value={to} onChange={setTo} index={index} tier={rankTier} onWantData={wantData} quickPicks={false} canada />
             {/* Stacked under 400 px, side by side from 400 (WO-4.73): iOS date fields need the room. */}
             <div className={type === "round_trip" ? "grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 lg:contents" : "lg:contents"}>
               <label className={`${labelClass} min-w-0`}>
@@ -208,6 +248,13 @@ function BookingBar() {
               {shortRunwayText(n)}
             </p>
           ))}
+
+          {/* Canada (WO-4.83): while either end is a Canadian airport. */}
+          {(isCanadian(from) || isCanadian(to)) && (
+            <p role="status" data-customs-line className="mt-3 rounded-xl bg-gray-50 px-3 py-2 text-sm text-gray-800">
+              {CANADA_CUSTOMS_LINE}
+            </p>
+          )}
 
           {status === "success" && (
             <p className="mt-3 text-sm text-green-700" role="status">

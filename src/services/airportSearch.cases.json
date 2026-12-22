@@ -451,6 +451,12 @@
    "why": "WO-4.77: the British Virgin Islands stay foreign"
   },
   {
+   "q": "El Dorado",
+   "codes": ["ELD", "EQA", "F43", "87K"],
+   "first": "ELD",
+   "why": "WO-4.77 (the lead): Dorado is not on the US list, so El Dorado (AR, KS, MO) gets its airports and no line; 'Dorado Puerto Rico' still matches through Puerto Rico"
+  },
+  {
    "q": "Zzyzx Ranch",
    "codes": [],
    "none": true,

@@ -356,6 +356,8 @@ describe('WO-4.75 rules', () => {
     expect(outsideLower48(foreignPlaces, 'Tortola British Virgin Islands')).toBe('foreign');
     expect(outsideLower48(foreignPlaces, 'St Thomas Virgin Islands')).toBe('usOutsideLower48');
     expect(foreignPlaces.alaskaHawaii).toBeUndefined();
+    expect(outsideLower48(foreignPlaces, 'El Dorado')).toBeNull();
+    expect(outsideLower48(foreignPlaces, 'Dorado Puerto Rico')).toBe('usOutsideLower48');
   });
 
   it('a foreign word that is also a US city shows the airports and the international line', () => {

@@ -1,5 +1,5 @@
 {
- "note": "Places outside the lower 48 (WO-4.75 rule 6 and the 1:34/1:45 PM additions; WO-4.77). The list is Joseph's to correct. A search whose words hold one of these shows a line under the field: 'foreign' the page's existing international line, 'usOutsideLower48' Joseph's \"Outside the lower 48 states? Reach out directly.\" (Alaska, Hawaii, Puerto Rico, the US Virgin Islands, Guam, American Samoa, the Northern Marianas). When both lists match, the longer entry wins, so British Virgin Islands is foreign and Virgin Islands is not. Where a word is also a picker airport's name or city (Paris TX, London KY, Nassau County), the airports show and the line beneath.",
+ "note": "Places outside the lower 48 (WO-4.75 rule 6 and the 1:34/1:45 PM additions; WO-4.77). The list is Joseph's to correct. A search whose words hold one of these shows a line under the field: 'foreign' the page's existing international line, 'usOutsideLower48' Joseph's \"Outside the lower 48 states? Reach out directly.\" (Alaska, Hawaii, Puerto Rico, the US Virgin Islands, Guam, American Samoa, the Northern Marianas). When both lists match, the longer entry wins, so British Virgin Islands is foreign and Virgin Islands is not. Where a word is also a picker airport's name or city (Paris TX, London KY, Nassau County), the airports show and the line beneath. WO-4.83: Toronto, Montreal, Ottawa and Quebec moved from foreign to canadaListed: /charter lists their airports, and the Membership waitlist (US only) still shows them the international line. Canada stays on foreign: the rest of Canada is a direct request.",
  "foreign": [
   "Bahamas", "The Bahamas", "Nassau", "Freeport", "Grand Bahama", "Exuma", "Eleuthera", "Harbour Island", "Abaco", "Marsh Harbour",
   "Bimini", "Caribbean", "Turks and Caicos", "Turks", "Caicos", "Providenciales", "Bermuda", "Cayman", "Cayman Islands",
@@ -9,19 +9,20 @@
   "Tobago", "Aruba", "Curacao", "Bonaire", "Dominican Republic", "Punta Cana", "Santo Domingo", "Casa de Campo", "La Romana",
   "Haiti", "Cuba", "Havana", "Mexico", "Cancun", "Cabo", "Cabo San Lucas", "Los Cabos", "San Jose del Cabo", "Tulum", "Cozumel",
   "Playa del Carmen", "Puerto Vallarta", "Punta Mita", "Mexico City", "Guadalajara", "Monterrey", "Oaxaca", "San Miguel de Allende",
-  "Acapulco", "Mazatlan", "Loreto", "La Paz", "Belize", "Costa Rica", "Liberia", "Panama", "Guatemala", "Canada", "Toronto",
-  "Montreal", "Vancouver", "Calgary", "Ottawa", "Quebec", "Whistler", "Banff", "Halifax", "Edmonton", "Winnipeg", "Victoria BC",
-  "Europe", "England", "United Kingdom", "UK", "London", "Scotland", "Edinburgh", "Ireland", "Dublin", "France", "Paris", "Nice",
-  "Cannes", "Monaco", "Saint Tropez", "St Tropez", "Italy", "Rome", "Milan", "Florence", "Venice", "Naples", "Sardinia", "Olbia",
-  "Sicily", "Spain", "Madrid", "Barcelona", "Ibiza", "Mallorca", "Majorca", "Marbella", "Malaga", "Portugal", "Lisbon", "Faro",
-  "Germany", "Munich", "Berlin", "Frankfurt", "Switzerland", "Geneva", "Zurich", "Gstaad", "St Moritz", "Austria", "Vienna",
-  "Netherlands", "Amsterdam", "Belgium", "Brussels", "Greece", "Athens", "Mykonos", "Santorini", "Croatia", "Dubrovnik", "Split",
-  "Turkey", "Istanbul", "Bodrum", "Iceland", "Reykjavik", "Norway", "Sweden", "Denmark", "Copenhagen"
+  "Acapulco", "Mazatlan", "Loreto", "La Paz", "Belize", "Costa Rica", "Liberia", "Panama", "Guatemala", "Canada", "Vancouver",
+  "Calgary", "Whistler", "Banff", "Halifax", "Edmonton", "Winnipeg", "Victoria BC", "Europe", "England", "United Kingdom", "UK",
+  "London", "Scotland", "Edinburgh", "Ireland", "Dublin", "France", "Paris", "Nice", "Cannes", "Monaco", "Saint Tropez", "St Tropez",
+  "Italy", "Rome", "Milan", "Florence", "Venice", "Naples", "Sardinia", "Olbia", "Sicily", "Spain", "Madrid", "Barcelona", "Ibiza",
+  "Mallorca", "Majorca", "Marbella", "Malaga", "Portugal", "Lisbon", "Faro", "Germany", "Munich", "Berlin", "Frankfurt",
+  "Switzerland", "Geneva", "Zurich", "Gstaad", "St Moritz", "Austria", "Vienna", "Netherlands", "Amsterdam", "Belgium", "Brussels",
+  "Greece", "Athens", "Mykonos", "Santorini", "Croatia", "Dubrovnik", "Split", "Turkey", "Istanbul", "Bodrum", "Iceland",
+  "Reykjavik", "Norway", "Sweden", "Denmark", "Copenhagen"
  ],
+ "canadaListed": ["Toronto", "Montreal", "Ottawa", "Quebec"],
  "usOutsideLower48": [
   "Alaska", "AK", "Anchorage", "Fairbanks", "Juneau", "Ketchikan", "Sitka", "Kodiak", "Denali", "Homer", "Kenai", "Hawaii", "HI",
   "Honolulu", "Oahu", "Maui", "Kahului", "Kapalua", "Lahaina", "Kauai", "Lihue", "Princeville", "Kona", "Kailua Kona", "Hilo",
-  "Big Island", "Lanai", "Molokai", "Puerto Rico", "San Juan", "Vieques", "Culebra", "Ponce", "Aguadilla", "Fajardo", "Dorado",
+  "Big Island", "Lanai", "Molokai", "Puerto Rico", "San Juan", "Vieques", "Culebra", "Ponce", "Aguadilla", "Fajardo",
   "Rincon", "Virgin Islands", "US Virgin Islands", "USVI", "St Thomas", "St Croix", "St John", "Charlotte Amalie", "Christiansted",
   "Frederiksted", "Guam", "Hagatna", "Tumon", "American Samoa", "Pago Pago", "Northern Mariana Islands", "Northern Marianas",
   "Mariana Islands", "Saipan", "Tinian"

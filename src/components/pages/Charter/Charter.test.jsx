@@ -11,7 +11,7 @@ import * as TestUtils from 'react-dom/test-utils';
 import fs from 'node:fs';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
-import { prepareAirports } from '../../../services/airportSearch';
+import { prepareAirports, prepareCanada, combineAirports } from '../../../services/airportSearch';
 
 const narrowState = vi.hoisted(() => ({ narrow: true }));
 vi.mock('../../../hooks/useNarrowViewport', () => ({ default: () => narrowState.narrow }));
@@ -33,7 +33,11 @@ import Charter from './Charter';
 import { sendConversion, SEND_TO_FORM, SEND_TO_CALL } from '../../../content/googleAds';
 
 // happy-dom gives import.meta.url a non-file scheme; vitest runs from the repo root.
-airports.index = prepareAirports(JSON.parse(fs.readFileSync('src/data/airports/lower48-airports-picker.json', 'utf8')));
+// Both files, as the page loads them (WO-4.83).
+airports.index = combineAirports(
+  prepareAirports(JSON.parse(fs.readFileSync('src/data/airports/lower48-airports-picker.json', 'utf8'))),
+  prepareCanada(JSON.parse(fs.readFileSync('src/data/airports/canada-airports.json', 'utf8'))),
+);
 
 const act = React.act || TestUtils.act;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -92,13 +96,25 @@ async function pick(el, field, query) {
   return input;
 }
 
-async function stepOne(el, { from = 'TEB', to = 'PBI', depart = '2027-01-15', ret = '2027-01-18', oneWay = false } = {}) {
+// No size is chosen at load (WO-4.85). The helpers choose Midsize when no
+// size has been chosen yet, or the size given; tier: null leaves it unchosen.
+async function ensureTier(el, tier) {
+  if (tier === null) return;
+  if (tier) await click(el.querySelector(`input[name="tier"][value="${tier}"]`));
+  else if (!el.querySelector('input[name="tier"]:checked')) await click(el.querySelector('input[name="tier"][value="midsize"]'));
+}
+async function submitStepOne(el, tier) {
+  await ensureTier(el, tier);
+  await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+}
+async function stepOne(el, { from = 'TEB', to = 'PBI', depart = '2027-01-15', ret = '2027-01-18', oneWay = false, tier } = {}) {
+  await ensureTier(el, tier);
   if (oneWay) await click([...el.querySelectorAll('input[name="trip-type"]')].find((r) => r.value === 'one_way'));
   await pick(el, 'From', from);
   await pick(el, 'To', to);
   await type(dates(el)[0], depart);
   if (!oneWay) await type(dates(el)[1], ret);
-  await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+  await submitStepOne(el, tier);
 }
 
 async function stepTwoSubmit(el, { notes } = {}) {
@@ -130,7 +146,7 @@ afterEach(async () => {
 });
 
 describe('the page (Joseph\'s approved copy, 2026-12-16)', () => {
-  it('shows the approved lines, Midsize selected, round trip first', async () => {
+  it('shows the approved lines, no aircraft size selected (WO-4.85), round trip first', async () => {
     const el = await render(() => ok(200, { success: true }));
     const text = el.textContent;
     for (const line of [
@@ -147,7 +163,7 @@ describe('the page (Joseph\'s approved copy, 2026-12-16)', () => {
       'Penn Jets LLC is an air charter broker, not a direct air carrier',
     ]) expect(text).toContain(line);
     expect(el.querySelector('h1').textContent).toBe('Where are you flying?');
-    expect(el.querySelector('input[name="tier"]:checked').value).toBe('midsize');
+    expect(el.querySelector('input[name="tier"]:checked')).toBeNull();
     expect(text).not.toMatch(/New York (&|and) New Jersey/);
     const tiers = [...el.querySelectorAll('input[name="tier"]')];
     expect(tiers.map((r) => r.value)).toEqual(['turboprop', 'light', 'midsize', 'large']);
@@ -219,7 +235,7 @@ describe('the page (Joseph\'s approved copy, 2026-12-16)', () => {
     expect(set.className).toContain('sm:grid-cols-4');
     const label = (id) => el.querySelector(`input[name="tier"][value="${id}"]`).closest('label');
     for (const id of ['turboprop', 'light', 'midsize', 'large']) expect(label(id).className).not.toContain('col-span');
-    expect(el.querySelector('input[name="tier"][value="midsize"]').checked).toBe(true);
+    expect(el.querySelector('input[name="tier"]:checked')).toBeNull();
   });
 });
 
@@ -328,6 +344,7 @@ describe('the airport combobox', () => {
 describe('the short-runway notice', () => {
   it('East Hampton on Midsize names Gabreski (FOK), 19 nm; on Light there is none', async () => {
     const el = await render(() => ok(200, { success: true }));
+    await click(el.querySelector('input[name="tier"][value="midsize"]')); // no size at load (WO-4.85)
     await pick(el, 'To', 'JPX');
     const notice = 'Town of East Hampton Airport (4,255 ft runway) is short for a midsize jet. A nearby airport that fits: Francis S Gabreski Airport (FOK), 19 nm. We will confirm with the operator, or choose Light jet.';
     expect(el.textContent).toContain(notice);
@@ -389,7 +406,7 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     await pick(el, 'To', 'PBI');
     await type(dates(el)[0], '2027-01-15');
     await type(dates(el)[1], '2027-01-18');
-    await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+    await submitStepOne(el);
     await stepTwoSubmit(el);
     const [p] = posts;
     expect(p.message).toContain('From: Zzyzx Ranch');
@@ -413,7 +430,7 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     expect(el.textContent).not.toContain('No airport found');
     await type(dates(el)[0], '2027-01-15');
     await type(dates(el)[1], '2027-01-18');
-    await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+    await submitStepOne(el);
     await stepTwoSubmit(el);
     const [p] = posts;
     expect(p.message).toContain('From: Anchorage');
@@ -440,7 +457,7 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     expect(to.value).toBe('MHT · Manchester-Boston Regional Airport');
     await type(dates(el)[0], '2027-02-12');
     await type(dates(el)[1], '2027-02-15');
-    await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+    await submitStepOne(el);
     await stepTwoSubmit(el);
     const [p] = posts;
     expect(p.message).toContain('From: Zzyzx Ranch');
@@ -483,7 +500,7 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     expect(to.value).toBe('New Hampshire');
     await type(dates(el)[0], '2027-02-12');
     await type(dates(el)[1], '2027-02-15');
-    await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+    await submitStepOne(el);
     await stepTwoSubmit(el);
     const [p] = posts;
     expect(p.message).toContain('To: New Hampshire');
@@ -529,7 +546,7 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     await type(to, 'Lake Como villa strip');
     await type(dates(el)[0], '2027-01-15');
     await type(dates(el)[1], '2027-01-18');
-    await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+    await submitStepOne(el);
     await stepTwoSubmit(el);
     const [p] = posts;
     expect(p.message).toContain('To: Lake Como villa strip');
@@ -555,7 +572,7 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     await click(el.querySelector('input[name="tier"][value="turboprop"]'));
     expect(el.textContent).not.toMatch(/is short for/);
     await click(el.querySelector('input[name="tier"][value="light"]'));
-    await stepOne(el, { from: 'TEB', to: 'MTP' });
+    await stepOne(el, { from: 'TEB', to: 'MTP', tier: 'light' });
     await stepTwoSubmit(el);
     const [p] = posts;
     expect(p.message.split('\n').slice(-2)).toEqual(['Aircraft: Light jet', 'Suggested airport: FOK (Westhampton Beach, NY)']);
@@ -588,7 +605,7 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
   it('pressing Large changes nothing, and no request carries Large', async () => {
     const el = await render(() => ok(200, { success: true }));
     await click(el.querySelector('input[name="tier"][value="large"]'));
-    expect(el.querySelector('input[name="tier"]:checked').value).toBe('midsize');
+    expect(el.querySelector('input[name="tier"]:checked')).toBeNull();
     await stepOne(el);
     await stepTwoSubmit(el);
     const [p] = posts;
@@ -676,5 +693,146 @@ describe('the Call link conversion (WO-4.56)', () => {
     expect(sendConversion).toHaveBeenCalledTimes(1);
     expect(sendConversion).toHaveBeenCalledWith(SEND_TO_CALL);
     expect(gtag).not.toHaveBeenCalled();
+  });
+});
+
+describe('WO-4.83: the twelve Canadian airports on /charter', () => {
+  const customs = (el) => el.querySelector('[data-customs-line]');
+  const LINE = "Flights to and from Canada clear customs. Have each passenger's passport ready; we'll confirm the details with the operator.";
+
+  it('"Montreal" offers CYUL, CYHU, CYMX, shown with the country, and no international line', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    const input = combo(el, 'To');
+    await focus(input);
+    await type(input, 'Montreal');
+    const opts = options(el, input);
+    expect(opts.map((o) => o.querySelector('.font-semibold').textContent)).toEqual(['CYUL', 'CYHU', 'CYMX']);
+    expect(opts[0].textContent).toContain('CYUL Montréal-Trudeau International');
+    expect(opts[0].textContent).toContain('Montréal, QC, Canada');
+    expect(el.textContent).not.toContain('Have an international request? Reach out directly.Montreal');
+    expect([...el.querySelectorAll('section#quote form [role="status"] a')].map((a) => a.textContent)).not.toContain('Have an international request? Reach out directly.');
+  });
+
+  it('the customs line shows while a Canadian airport is chosen in either field, and goes when it is not', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    expect(customs(el)).toBeNull();
+    await pick(el, 'To', 'CYUL');
+    expect(customs(el).textContent).toBe(LINE);
+    await type(combo(el, 'To'), 'PBI');
+    expect(customs(el)).toBeNull();
+    await pick(el, 'From', 'YMX');
+    expect(customs(el).textContent).toBe(LINE);
+  });
+
+  it('TEB to CYUL: the request carries CYUL and Canada, no customs line for PennForce (full service), the conversion once', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    await stepOne(el, { from: 'TEB', to: 'CYUL' });
+    await stepTwoSubmit(el);
+    expect(posts).toHaveLength(1);
+    expect(posts[0].message).toContain('To: CYUL (Montréal, QC, Canada)');
+    expect(posts[0].message).not.toContain('Check customs');
+    expect(posts[0].trip.to).toEqual({ code: 'CYUL', text: 'Montréal-Trudeau International, Montréal, QC, Canada' });
+    expect(posts[0].trip.toSuggested).toBeNull();
+    expect(sendConversion).toHaveBeenCalledWith(SEND_TO_FORM);
+  });
+
+  it('TEB to CYMX: one internal line for limited customs, beside the suggested-airport lines, never shown on the page', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    await stepOne(el, { from: 'TEB', to: 'CYMX' });
+    expect(el.textContent).not.toContain('Check customs');
+    await stepTwoSubmit(el);
+    const lines = posts[0].message.split('\n');
+    expect(lines).toContain('To: CYMX (Montréal, QC, Canada)');
+    expect(lines).toContain('Check customs with the operator: CYMX has limited customs service.');
+    expect(lines.indexOf('Check customs with the operator: CYMX has limited customs service.')).toBe(lines.indexOf('Aircraft: Midsize jet') + 1);
+
+describe('WO-4.85: no aircraft size until the visitor chooses one', () => {
+  const LINE = 'Choose an aircraft size.';
+  const tiles = (el) => [...el.querySelectorAll('input[name="tier"]')];
+
+  it('nothing is selected at load, and nothing after a sent request', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    expect(tiles(el).filter((t) => t.checked)).toEqual([]);
+    await stepOne(el, { tier: 'light' });
+    await stepTwoSubmit(el);
+    expect(posts).toHaveLength(1);
+    expect(tiles(el).filter((t) => t.checked)).toEqual([]);
+  });
+
+  it('"Request a quote" with no size: Joseph\'s line under the tiles, tied to the group, focus on the group with no tile checked, step 1, nothing sent', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    await stepOne(el, { tier: null });
+    await flush();
+    const alert = el.querySelector('#tier-missing');
+    expect(alert.textContent).toBe(LINE);
+    expect(alert.getAttribute('role')).toBe('alert');
+    const set = tiles(el)[0].closest('fieldset');
+    expect(set.getAttribute('aria-describedby')).toBe('tier-missing');
+    expect(set.nextElementSibling).toBe(alert);
+    expect(document.activeElement).toBe(set);
+    expect(set.getAttribute('tabindex')).toBe('-1');
+    expect(tiles(el).filter((t) => t.checked)).toEqual([]);
+    expect(el.querySelector('section#quote form h2')).toBeNull(); // still step 1
+    expect(posts).toHaveLength(0);
+    expect(sendConversion).not.toHaveBeenCalled();
+    // Choosing a size clears it.
+    await click(el.querySelector('input[name="tier"][value="turboprop"]'));
+    expect(el.querySelector('#tier-missing')).toBeNull();
+    expect(set.getAttribute('aria-describedby')).toBeNull();
+  });
+
+  for (const [tier, label] of [['turboprop', 'Turboprop'], ['light', 'Light jet'], ['midsize', 'Midsize jet']]) {
+    it(`${label} chosen is the size sent, in message and trip`, async () => {
+      const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+      await stepOne(el, { tier });
+      await stepTwoSubmit(el);
+      expect(posts[0].message).toContain(`Aircraft: ${label}`);
+      expect(posts[0].trip.tier).toBe(tier);
+    });
+  }
+
+  it('no runway notice for Montauk before a size is chosen; the right one after', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    await pick(el, 'To', 'MTP');
+    expect(el.textContent).not.toContain('is short for');
+    await click(el.querySelector('input[name="tier"][value="light"]'));
+    expect(el.textContent).toContain('Montauk Airport (3,246 ft runway) is short for a light jet.');
+  });
+
+  it('before a choice the suggestions are ranked as for a light jet', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    const input = combo(el, 'To');
+    await focus(input);
+    await type(input, 'New Hampshire');
+    const before = options(el, input).map((o) => o.querySelector('.font-semibold').textContent);
+    await click(el.querySelector('input[name="tier"][value="light"]'));
+    await type(input, 'New Hampshir');
+    await type(input, 'New Hampshire');
+    const light = options(el, input).map((o) => o.querySelector('.font-semibold').textContent);
+    expect(before).toEqual(light);
+    await click(el.querySelector('input[name="tier"][value="midsize"]'));
+    await type(input, 'New Hampshir');
+    await type(input, 'New Hampshire');
+    const midsize = options(el, input).map((o) => o.querySelector('.font-semibold').textContent);
+    expect(before.length).toBeGreaterThan(0);
+    expect(midsize.length).toBeGreaterThan(0);
+  });
+
+  it('?model= fills Notes and selects no size', async () => {
+    const el = await render(() => ok(200, { success: true }), '/charter?model=Citation%20XLS#quote');
+    expect(tiles(el).filter((t) => t.checked)).toEqual([]);
+  });
+});
+
+describe('WO-4.85: a focused tile never looks chosen', () => {
+  it('the focus ring is a blue ring set off from the tile; the chosen tile is the dark border', async () => {
+    const el = await render(() => ok(200, { success: true }));
+    const label = (id) => el.querySelector(`input[name="tier"][value="${id}"]`).closest('label');
+    expect(label('turboprop').className).toContain('focus-within:ring-primary-500');
+    expect(label('turboprop').className).toContain('focus-within:ring-offset-2');
+    expect(label('turboprop').className).not.toContain('focus-within:ring-gray-900');
+    expect(label('turboprop').className).not.toContain('border-gray-900');
+    await click(el.querySelector('input[name="tier"][value="light"]'));
+    expect(label('light').className).toContain('border-gray-900');
   });
 });

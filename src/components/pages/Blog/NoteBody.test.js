@@ -147,10 +147,12 @@ beforeAll(async () => {
   await B.page.waitForTimeout(500);
 }, 120000);
 
+// Closing Chromium passed vitest's 10 s hook limit on a busy machine (the
+// lead, 2026-12-22); the tests themselves pass. 60 s, as for the setup above.
 afterAll(async () => {
   if (browser) await browser.close();
   if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
-});
+}, 60000);
 
 describe('attack: the order\'s string through the shipped NoteBody', () => {
   it('no <script> in the rendered note', () => expect(attack.scripts).toBe(0));
