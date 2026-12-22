@@ -9,3 +9,59 @@ WebKit "New Hampshire" + Enter (nothing highlighted): field "PSM · Portsmouth I
 WebKit "Zzyzx Ranch" + Enter: field "Zzyzx Ranch"; step 2 opened: false
 WebKit "New Hampshire" + Tab: field "New Hampshire"
 WebKit request, send blocked: message "Charter quote request\nFrom: Zzyzx Ranch\nTo: New Hampshire\nDeparture: 2027-02-12\nReturn: 2027-02-15\nPassengers: 4\nAircraft: Midsize jet"; trip.from {"code":null,"text":"Zzyzx Ranch"}; trip.to {"code":null,"text":"New Hampshire"}
+
+## Stacked on WO-4.83 and WO-4.85 (built branch at f4cc026, 2026-12-22)
+Chromium "New Hampshire" + Enter (nothing highlighted): field "PSM · Portsmouth International Airport at Pease" (first option was "PSM Portsmouth International Airport at Pease"); step 2 opened: false
+Chromium "Zzyzx Ranch" + Enter: field "Zzyzx Ranch"; step 2 opened: false
+Chromium "New Hampshire" + Tab: field "New Hampshire"
+Chromium request, send blocked: message "Charter quote request\nFrom: Zzyzx Ranch\nTo: New Hampshire\nDeparture: 2027-02-12\nReturn: 2027-02-15\nPassengers: 4\nAircraft: Midsize jet"; trip.from {"code":null,"text":"Zzyzx Ranch"}; trip.to {"code":null,"text":"New Hampshire"}
+Chromium "Montreal" + Enter: field "CYUL · Montréal-Trudeau International"; customs line shown; step 2 opened: false
+390 "Puerto Rico": Outside the lower 48 states? Reach out directly.
+390 "Alaska": Outside the lower 48 states? Reach out directly.
+390 "Tortola": Have an international request? Reach out directly.
+WebKit "New Hampshire" + Enter (nothing highlighted): field "PSM · Portsmouth International Airport at Pease" (first option was "PSM Portsmouth International Airport at Pease"); step 2 opened: false
+WebKit "Zzyzx Ranch" + Enter: field "Zzyzx Ranch"; step 2 opened: false
+WebKit "New Hampshire" + Tab: field "New Hampshire"
+WebKit request, send blocked: message "Charter quote request\nFrom: Zzyzx Ranch\nTo: New Hampshire\nDeparture: 2027-02-12\nReturn: 2027-02-15\nPassengers: 4\nAircraft: Midsize jet"; trip.from {"code":null,"text":"Zzyzx Ranch"}; trip.to {"code":null,"text":"New Hampshire"}
+WebKit "Montreal" + Enter: field "CYUL · Montréal-Trudeau International"; customs line shown; step 2 opened: false
+
+### The US sweep and the Canada query table on the stacked branch
+queries 5975 x 3 tiers = 17925
+/charter: US results kept as the first results: 17922 of 17925
+Membership: identical to main: 17925 of 17925
+The line under the field (midsize pass, 5975 queries): unchanged 5970; changed: Puerto Rico: foreign -> usOutsideLower48; San Juan: foreign -> usOutsideLower48; St Thomas: foreign -> usOutsideLower48; Guam: null -> usOutsideLower48; Ottawa: foreign -> null
+midsize | Ottawa | before PCW 8N2 OWX OWI Z98 | after CYOW CYND PCW 8N2 OWX OWI
+light | Ottawa | before PCW 8N2 OWX OWI Z98 | after CYOW CYND PCW 8N2 OWX OWI
+turboprop | Ottawa | before PCW 8N2 OWX OWI Z98 | after CYOW CYND PCW 8N2 OWX OWI
+
+| Typed | Main (first six) | Line on main | This branch, /charter | Line now |
+|---|---|---|---|---|
+| Montreal | none | international line | **CYUL** **CYHU** **CYMX** |  |
+| Montréal | none | international line | **CYUL** **CYHU** **CYMX** |  |
+| Quebec | none | international line | **CYQB** **CYMX** **CYUL** **CYHU** **CYND** **CYSC** **CYFJ** **CZBM** |  |
+| Québec | none | international line | **CYQB** **CYMX** **CYUL** **CYHU** **CYND** **CYSC** **CYFJ** **CZBM** |  |
+| Tremblant | none |  | **CYFJ** |  |
+| Eastern Townships | none |  | **CZBM** **CYSC** |  |
+| YUL | none |  | **CYUL** |  |
+| CYUL | none |  | **CYUL** |  |
+| Dorval | none |  | **CYUL** |  |
+| Hamilton | CUB HAO HAB VGC HRF MNZ |  | CUB HAO HAB VGC HRF MNZ **CYHM** |  |
+| Hamilton ON | CUB HAO HAB VGC HRF MNZ |  | **CYHM** CUB HAO HAB VGC HRF |  |
+| Ontario | ONT ONO IUA |  | ONT ONO IUA **CYYZ** **CYHM** **CYOW** **CYQA** |  |
+| ON | ONT RHI ONO SCX IUA DEN |  | ONT RHI ONO SCX IUA DEN **CYYZ** **CYHM** **CYOW** **CYQA** |  |
+| QC | none |  | **CYMX** **CYUL** **CYQB** **CYHU** **CYND** **CYSC** **CYFJ** **CZBM** |  |
+| Canada | none | international line | **CYMX** **CYYZ** **CYUL** **CYHM** **CYOW** **CYQB** **CYHU** **CYND** **CYQA** **CYSC** **CYFJ** **CZBM** | international line |
+| Ottawa | PCW 8N2 OWX OWI Z98 | international line | **CYOW** **CYND** PCW 8N2 OWX OWI |  |
+| Toronto | none | international line | **CYYZ** **CYHM** |  |
+| Bahamas | none | international line | none | international line |
+| London | LOZ GON UYF W90 | international line | LOZ GON UYF W90 | international line |
+| Bagotville | none |  | none |  |
+| Trenton | TTN TRX N87 S17 |  | TTN TRX N87 S17 |  |
+| Charlevoix | CVX |  | CVX |  |
+| Trois-Rivieres | none |  | none |  |
+| Puerto Rico | none | international line | none | outside-the-lower-48 line |
+| San Juan | none | international line | none | outside-the-lower-48 line |
+| Guam | none |  | none | outside-the-lower-48 line |
+| Tortola | none | international line | none | international line |
+| Alaska | none | Alaska/Hawaii line | none | outside-the-lower-48 line |
+| El Dorado | ELD EQA 87K F43 27R |  | ELD EQA 87K F43 27R |  |

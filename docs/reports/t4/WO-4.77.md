@@ -5,7 +5,7 @@ branch: site/wo-4.77-enter-outside48 (from site main a98548a)
 model: claude-opus-5-5
 tested_against: "the built branch at 7e938f9, served with vite preview on http://localhost:4177/, Playwright Chromium and WebKit at 1280 (and Chromium at 390 for the captures); every request off localhost aborted, the webhook POST stubbed (nothing sent); 2026-12-22"
 date: 2026-12-22
-status: built and pushed; for the lead's gate
+status: built and pushed; stacked on WO-4.83 (itself on WO-4.85) 2026-12-22 at the lead's word; for the lead's gate
 ---
 
 # WO-4.77 report: Enter takes the first airport; one line for US places outside the lower 48
@@ -47,6 +47,9 @@ These go through the browser as before.
   their well-known places. Puerto Rico, San Juan, Vieques, Culebra, Virgin Islands, St Thomas,
   St Croix and St John moved out of `foreign`. Added: Ponce, Aguadilla, Fajardo, Dorado, Rincon,
   US Virgin Islands, USVI, Charlotte Amalie, Christiansted, Frederiksted, Hagatna and Tumon.
+  "Dorado" was added at first and then taken off at the lead's word, because "El Dorado" (AR, KS,
+  MO) holds it as a whole word. "Dorado Puerto Rico" still matches through Puerto Rico. An
+  "El Dorado" case row holds it (ELD first, no line).
 - **Other US territories,** added to the same list as the order says: American Samoa, Pago Pago,
   Northern Mariana Islands, Northern Marianas, Mariana Islands, Saipan, Tinian.
   - Left out: "Rota" (a Northern Marianas island, but also a Spanish town) and "Saint John"
@@ -105,7 +108,53 @@ Captures at 390:
 - `npm run build`: 44 HTML files, sitemap 42, prerender 44 of 44.
 - `scripts/*.cache.json` restored.
 
-## Merge notes
+## Stacked on WO-4.83 and WO-4.85 (the lead, 2026-12-22)
+
+All steps are merge commits: no rebase, no force push.
+
+1. **WO-4.85 into WO-4.83** (`e81f3a5`): the `AirportField`s get both `canada` and
+   `tier={rankTier}`, and both sets of tests are kept.
+   - The merge dropped the Canada test block's closing braces. They are restored in `5e89508`.
+   - In the same commit, the US-results sample test gets a 60 s limit: it passed the 5 s default
+     under the full suite on a busy machine.
+2. **That into WO-4.77** (`052bd32`, then `f4cc026` with the brace fix brought in). The
+   resolution:
+   - `usOutsideLower48` with the longest-match rule;
+   - `canadaListed` foreign only without `canada`;
+   - the data file is WO-4.77's lists, with Toronto, Montreal, Ottawa and Quebec moved to
+     `canadaListed`.
+
+   The merge commit also carries the lead's two edits: Dorado off the US list with the
+   "El Dorado" case row, and `NoteBody.test.js`'s `afterAll` given 60 s.
+3. **WO-4.77's Enter test** sends through WO-4.85's `submitStepOne`, since a size is now
+   required. A new test holds that "Montreal" + Enter takes CYUL.
+
+**Checked on the stacked branch:**
+- **The sweep against main:** every case row plus every US code and city, 5,975 queries × 3
+  sizes = 17,925 searches.
+  - /charter keeps main's results first in 17,922. The other three are "Ottawa", as approved in
+    WO-4.83.
+  - The Membership field is identical in all 17,925.
+  - The line under the field changes for exactly five queries: Puerto Rico, San Juan, St
+    Thomas and Guam get the new line, and Ottawa loses the international line because Canada
+    lists it now.
+- **The Canada query table** is in the evidence file, with the territory and El Dorado rows
+  added.
+- **Browsers:** on the built copy in Chromium and WebKit, "Montreal" + Enter takes "CYUL ·
+  Montréal-Trudeau International" and shows the customs line, with no step 2. The earlier
+  Enter, Tab and Zzyzx results hold.
+- **Checks:**
+  - `npm run lint`: exit 0.
+  - `npx vitest run`: 41 files, 534 tests passed.
+  - `npm run build`: 44 of 44.
+
+**Lead's question:** checking the new single words against the picker's names and cities found
+only Dorado among this order's additions. Three words from WO-4.75's Alaska list clash the same
+way, and I left them alone, as outside this order: "AK" (AK-Chin Regional, Maricopa, AZ),
+"Juneau" (Juneau, WI) and "Homer" (Homer, LA). Each shows its airport with the
+outside-the-lower-48 line beneath.
+
+## Merge notes (before stacking)
 
 - **WO-4.83 also edits `outsideLower48` and `foreign-places.json`.** It adds `canadaListed` and
   a `canada` option, and takes Toronto, Montreal, Ottawa and Quebec off `foreign`.
@@ -116,4 +165,4 @@ Captures at 390:
 
 ## Running
 
-http://localhost:4177/ serves this branch. Any form sent from it is a real lead.
+Nothing. The 4177 preview and the test browsers are closed.
