@@ -481,7 +481,7 @@ describe('the payload (PENNJETS-SITE.md §3, the launch format)', () => {
     expect(el.querySelector('section#quote form h2')).toBeNull();
     await type(dates(el)[0], '2027-02-12');
     await type(dates(el)[1], '2027-02-15');
-    await act(async () => { el.querySelector('section#quote form').requestSubmit(); });
+    await submitStepOne(el);
     await stepTwoSubmit(el);
     const [p] = posts;
     expect(p.trip.to.code).toBe(first);
@@ -711,6 +711,15 @@ describe('WO-4.83: the twelve Canadian airports on /charter', () => {
     expect(opts[0].textContent).toContain('Montréal, QC, Canada');
     expect(el.textContent).not.toContain('Have an international request? Reach out directly.Montreal');
     expect([...el.querySelectorAll('section#quote form [role="status"] a')].map((a) => a.textContent)).not.toContain('Have an international request? Reach out directly.');
+  });
+
+  it('WO-4.77 with WO-4.83: "Montreal" + Enter, nothing highlighted, takes CYUL', async () => {
+    const el = await render(() => ok(200, { success: true, leadId: 'x' }));
+    const input = combo(el, 'To');
+    await focus(input);
+    await type(input, 'Montreal');
+    await key(input, 'Enter');
+    expect(input.value).toBe('CYUL · Montréal-Trudeau International');
   });
 
   it('the customs line shows while a Canadian airport is chosen in either field, and goes when it is not', async () => {
