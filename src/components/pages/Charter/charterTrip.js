@@ -36,7 +36,9 @@ export const emptyEnd = (text = '') => ({ text, airport: null });
 // What the field shows once an airport is chosen: its FAA code and name.
 export const fieldText = (a) => `${a.code} · ${a.name}`;
 
-const cityState = (a) => [a.city, a.state].filter(Boolean).join(', ');
+// A Canadian airport carries its country (WO-4.83): "Montréal, QC, Canada".
+// That is the request's Canada mark; a US airport is as before.
+const cityState = (a) => [a.city, a.state, a.country].filter(Boolean).join(', ');
 
 // `From:` / `To:` in message.
 export const endForMessage = (end) => (end.airport ? `${end.airport.code} (${cityState(end.airport)})` : end.text.trim());
@@ -44,7 +46,7 @@ export const endForMessage = (end) => (end.airport ? `${end.airport.code} (${cit
 // trip.from / trip.to.
 export const endForTrip = (end) =>
   end.airport
-    ? { code: end.airport.code, text: [end.airport.name, end.airport.city, end.airport.state].filter(Boolean).join(', ') }
+    ? { code: end.airport.code, text: [end.airport.name, end.airport.city, end.airport.state, end.airport.country].filter(Boolean).join(', ') }
     : { code: null, text: end.text.trim() };
 
 // An airport that fits near a chosen airport that is short for the
@@ -91,6 +93,18 @@ export function shortRunway(index, end, tier, places) {
 
 export const shortRunwayText = (notice) => SENTENCE[notice.tier || 'midsize'](notice);
 
+// The customs line the page shows while a Canadian airport is chosen in
+// either field (Joseph, WO-4.83, approved as drafted, used exactly).
+export const CANADA_CUSTOMS_LINE = "Flights to and from Canada clear customs. Have each passenger's passport ready; we'll confirm the details with the operator.";
+export const isCanadian = (end) => end?.airport?.country === 'Canada';
+
+// For PennForce only, never shown: one line for each chosen airport whose
+// customs service is limited (WO-4.83 item 8).
+const customsLines = (from, to) => [from, to]
+  .filter((e) => isCanadian(e) && e.airport.customs === 'limited')
+  .map((e) => `Check customs with the operator: ${e.airport.code} has limited customs service.`)
+  .filter((l, i, all) => all.indexOf(l) === i);
+
 export function buildMessage({ from, to, depart, ret, type, passengers, tier, notes, fromNotice, toNotice }) {
   const suggested = [fromNotice, toNotice]
     .filter(Boolean)
@@ -104,6 +118,7 @@ export function buildMessage({ from, to, depart, ret, type, passengers, tier, no
     `Passengers: ${clampPassengers(passengers)}`,
     `Aircraft: ${TIER_LABEL[tier]}`,
     ...suggested,
+    ...customsLines(from, to),
     notes && notes.trim() ? `Notes: ${notes.trim()}` : null,
   ]
     .filter(Boolean)

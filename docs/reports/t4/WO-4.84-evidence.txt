@@ -1,0 +1,26 @@
+before-wo-4.77-base: US number (201) 555-0100, send blocked: {"name":"Test Evidence","email":"evidence@example.com","phone":"(201) 555-0100","service":"charter","message":"Charter quote request\nFrom: TEB (Teterboro, NJ)\nTo: DJT (West Palm Beach, FL)\nDeparture: 2027-01-15\nReturn: 2027-01-18\nPassengers: 4\nAircraft: Midsize jet","pageUrl":"<site>/charter","trip":{"v":1,"type":"round_trip","tier":"midsize","passengers":4,"depart":"2027-01-15","return":"2027-01-18","from":{"code":"TEB","text":"Teterboro Airport, Teterboro, NJ"},"to":{"code":"DJT","text":"President Donald J. Trump International Airport, West Palm Beach, FL"},"fromSuggested":null,"toSuggested":null}}
+after-wo-4.84: US number (201) 555-0100, send blocked: {"name":"Test Evidence","email":"evidence@example.com","phone":"(201) 555-0100","service":"charter","message":"Charter quote request\nFrom: TEB (Teterboro, NJ)\nTo: DJT (West Palm Beach, FL)\nDeparture: 2027-01-15\nReturn: 2027-01-18\nPassengers: 4\nAircraft: Midsize jet","pageUrl":"<site>/charter","trip":{"v":1,"type":"round_trip","tier":"midsize","passengers":4,"depart":"2027-01-15","return":"2027-01-18","from":{"code":"TEB","text":"Teterboro Airport, Teterboro, NJ"},"to":{"code":"DJT","text":"President Donald J. Trump International Airport, West Palm Beach, FL"},"fromSuggested":null,"toSuggested":null}}
+390 email "ana@gymail.com", field left: suggestion "Did you mean ana@gmail.com?"; field still "ana@gymail.com"
+390 phone 912345678, Send: line "Please add your country code, for example +351 for Portugal."; focus on tel; requests 0; conversions 0
+390 accessibility tree of the form after the refusal:
+- text: Email *
+- textbox "Email *": ana@gymail.com
+  - button "Did you mean ana@gmail.com?"
+- text: Phone *
+- textbox "Phone *" [invalid]: "912345678"
+- alert: Please add your country code, for example +351 for Portugal.
+390 tap on the suggestion: email "ana@gmail.com"
+390 +351 912 345 678 typed: line gone
+390 sent (blocked): phone "+351 912 345 678", email "ana@gmail.com"; conversions 1
+1280 email "ana@gymail.com", field left: suggestion "Did you mean ana@gmail.com?"; field still "ana@gymail.com"
+1280 phone 912345678, Send: line "Please add your country code, for example +351 for Portugal."; focus on tel; requests 0; conversions 0
+1280 accessibility tree of the form after the refusal:
+- text: Email *
+- textbox "Email *": ana@gymail.com
+  - button "Did you mean ana@gmail.com?"
+- text: Phone *
+- textbox "Phone *" [invalid]: "912345678"
+- alert: Please add your country code, for example +351 for Portugal.
+1280 tap on the suggestion: email "ana@gmail.com"
+1280 +351 912 345 678 typed: line gone
+1280 sent (blocked): phone "+351 912 345 678", email "ana@gmail.com"; conversions 1

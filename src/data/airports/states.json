@@ -1,5 +1,5 @@
 {
- "note": "The lower 48 and DC: two-letter abbreviation and full name (WO-4.75 rule 1). Alaska and Hawaii are not here: they are on foreign-places.json's alaskaHawaii list.",
+ "note": "The lower 48 and DC: two-letter abbreviation and full name (WO-4.75 rule 1). Alaska and Hawaii are not here: they are on foreign-places.json's usOutsideLower48 list, with Puerto Rico, the US Virgin Islands, Guam and the other US territories.",
  "states": [
   {
    "abbr": "AL",
