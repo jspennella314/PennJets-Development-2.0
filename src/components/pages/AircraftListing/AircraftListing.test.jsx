@@ -95,10 +95,16 @@ describe('Penn Jets Picks (WO-4.80)', () => {
     expect(picks.textContent).not.toContain(LEAD_LINE);
     expect(picks.textContent).not.toMatch(/availability|pricing|\$/i);
     const cards = [...picks.querySelectorAll('article')];
-    expect(cards.map((c) => c.querySelector('h3').textContent)).toEqual(['Citation XLS', 'Citation Sovereign', 'Citation Latitude']);
+    expect(cards.map((c) => c.querySelector('h3').textContent)).toEqual(['Citation XLS+', 'Citation Sovereign+', 'Citation Latitude']);
+    // Joseph's figures (2026-12-27), labelled "up to".
+    expect(cards.map((c) => [...c.querySelectorAll('li')].map((li) => li.textContent))).toEqual([
+      ['Midsize jet', 'Up to 9 passengers', 'Range up to 2,100 nm'],
+      ['Midsize jet', 'Up to 9 passengers', 'Range up to 3,200 nm'],
+      ['Midsize jet', 'Up to 9 passengers', 'Range up to 2,700 nm'],
+    ]);
     expect(picks.querySelector('img')).toBeNull();
     expect(cards.map((c) => c.querySelector('a').getAttribute('href'))).toEqual([
-      '/consulting?model=Citation%20XLS', '/consulting?model=Citation%20Sovereign', '/consulting?model=Citation%20Latitude',
+      '/consulting?model=Citation%20XLS%2B', '/consulting?model=Citation%20Sovereign%2B', '/consulting?model=Citation%20Latitude',
     ]);
     for (const [i, c] of cards.entries()) {
       expect(c.textContent).toContain(PICKS[i].line);

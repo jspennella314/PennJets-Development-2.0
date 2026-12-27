@@ -21,15 +21,20 @@ export const LEAD_LINE =
 // Penn Jets Picks (Joseph, WO-4.80, 2026-12-18): his editorial picks of
 // aircraft types. Not listings, not for sale, not charter availability. Each
 // line is Joseph's, approved; do not reword. No picture (the lead's default:
-// no one's photograph is taken). The figures are the manufacturer's published
-// maximums (Textron Aviation, read 2026-12-19; sources in the WO-4.80
-// report), shown as "up to", since no typical figure is published.
+// no one's photograph is taken). The models and figures are Joseph's
+// (2026-12-27): the "plus" versions, shown as "up to". Source, read by the
+// lead 2026-12-27: Textron 2020 Fact Book,
+// https://www.textron.com/assets/FB/2020/aviation.html, "Std/Max Seating
+// Capacity (including pilots)" and "Maximum Range (nm) (IFR w/NBAA reserves)":
+// XLS+ 11/14 and 2,100; Sovereign+ 11/14 and 3,200; Latitude 11 and 2,700.
+// Passengers are the standard cabin, less two pilots: 9 on all three (the
+// maximum less two pilots would be 12 on the XLS+ and the Sovereign+).
 export const PICKS_LEAD_LINE =
   'Aircraft types we recommend looking at. These are suggestions, not listings. Tell us the mission and we will say whether one fits.';
 export const PICKS = [
-  { id: 'citation-xls', model: 'Citation XLS', category: 'Midsize jet', maxPassengers: 12, rangeNm: 2100,
+  { id: 'citation-xls-plus', model: 'Citation XLS+', category: 'Midsize jet', maxPassengers: 9, rangeNm: 2100,
     line: 'A dependable midsize jet for regional trips with a small group. A good first step up from a light jet.' },
-  { id: 'citation-sovereign', model: 'Citation Sovereign', category: 'Midsize jet', maxPassengers: 12, rangeNm: 3000,
+  { id: 'citation-sovereign-plus', model: 'Citation Sovereign+', category: 'Midsize jet', maxPassengers: 9, rangeNm: 3200,
     line: 'More cabin and more range than most midsize jets, and it handles shorter runways well for its size.' },
   { id: 'citation-latitude', model: 'Citation Latitude', category: 'Midsize jet', maxPassengers: 9, rangeNm: 2700,
     line: 'A flat floor and a stand-up cabin in a midsize jet. Comfortable on longer trips.' },

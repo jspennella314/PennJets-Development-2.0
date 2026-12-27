@@ -15,17 +15,18 @@ export const HOME_HEADING = 'Charter, share or own, with someone who shows you t
 
 // Five cards in Joseph's order (WO-4.80): a title, one line, one button. The
 // lines are Joseph's, approved as drafted; "Coming soon" cards go to their
-// waitlist pages. The button labels reuse wording already approved on the
-// site (the /charter button, the PennShare button, the waitlist pages'
-// button, the aircraft cards' button): for Joseph to confirm, WO-4.80 report.
+// waitlist pages. The buttons are Joseph's (2026-12-27): "Request a quote",
+// "Explore PennShare", "Start a conversation"; the waitlist cards keep "Join
+// the list". The PennShare page's own button and the aircraft cards' button
+// keep their words.
 // Charter's old tile sentence ("Tell us the trip, and we'll compare vetted
 // operators and show you the quotes.") came off with the lone tile.
 const ALL_CARDS = [
   { to: '/charter', title: 'Charter', line: 'Best for one trip at a time.', button: 'Request a quote' },
-  { to: '/pennshare', title: 'PennShare', line: 'Best for flying often without owning the whole aircraft.', button: 'Talk to us about PennShare' },
+  { to: '/pennshare', title: 'PennShare', line: 'Best for flying often without owning the whole aircraft.', button: 'Explore PennShare' },
   { to: '/membership', title: 'Membership', line: 'Coming soon', button: 'Join the list' },
   { to: '/empty-legs', title: 'Empty Legs', line: 'Coming soon', button: 'Join the list' },
-  { to: '/consulting', title: 'Consulting', line: 'Best for buying, selling or managing an aircraft with someone on your side.', button: "Tell us what you're looking for" },
+  { to: '/consulting', title: 'Consulting', line: 'Best for buying, selling or managing an aircraft with someone on your side.', button: 'Start a conversation' },
 ];
 // The waitlist switch (WO-4.82; WO-4.80's last section, Joseph agreed
 // 2026-12-20): off, the two "Coming soon" cards leave and three remain

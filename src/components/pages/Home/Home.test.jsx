@@ -68,6 +68,8 @@ describe('the tiles', () => {
       ['Consulting', 'Best for buying, selling or managing an aircraft with someone on your side.', '/consulting'],
     ]);
     for (const li of cards) { expect(li.querySelectorAll('a')).toHaveLength(1); expect(li.querySelector('a').className).toContain('min-h-[44px]'); }
+    // Joseph's buttons (2026-12-27).
+    expect(cards.map((li) => li.querySelector('a').textContent.trim())).toEqual(['Request a quote', 'Explore PennShare', 'Start a conversation']);
     expect(section.querySelector('[data-home-cards] + p').textContent).toBe(CHARTER_NOTE);
     expect(CARDS).toHaveLength(3);
     expect(cards.map((li) => li.className.match(/(sm|lg):col-span-\d/g) || [])).toEqual([['lg:col-span-2'], ['lg:col-span-2'], ['sm:col-span-2', 'lg:col-span-2']]);

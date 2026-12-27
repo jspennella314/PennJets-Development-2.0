@@ -87,4 +87,20 @@ describe('Consulting (WO-4.76 B)', () => {
     expect(el.querySelector('h1').textContent).toBe('Aviation Consulting');
     expect(el.querySelector('textarea').value).toBe('Aircraft of interest: Citation II');
   });
+
+  // WO-4.80 (2026-12-27): the "+" of the plus models survives the link.
+  for (const model of ['Citation XLS+', 'Citation Sovereign+']) {
+    it(`?model=${encodeURIComponent(model)} fills "${model}", the plus kept`, async () => {
+      const el = await render(`/consulting?model=${encodeURIComponent(model)}`);
+      expect(el.querySelector('textarea').value).toBe(`Aircraft of interest: ${model}`);
+    });
+    it(`/buy?model=${encodeURIComponent(model)} lands filled with "${model}"`, async () => {
+      function ToConsulting() {
+        const { search, hash } = useLocation();
+        return <Navigate to={{ pathname: '/consulting', search, hash }} replace />;
+      }
+      const el = await render(`/buy?model=${encodeURIComponent(model)}`, <ToConsulting />, '/buy');
+      expect(el.querySelector('textarea').value).toBe(`Aircraft of interest: ${model}`);
+    });
+  }
 });
