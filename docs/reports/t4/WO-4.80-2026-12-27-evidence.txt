@@ -1,0 +1,12 @@
+390 Picks: Citation XLS+ | Midsize jet | Up to 9 passengers | Range up to 2,100 nm | A dependable midsize jet for regional trips with a small group. A good first step up from a light jet. | Tell us what you're looking for || Citation Sovereign+ | Midsize jet | Up to 9 passengers | Range up to 3,200 nm | More cabin and more range than most midsize jets, and it handles shorter runways well for its size. | Tell us what you're looking for || Citation Latitude | Midsize jet | Up to 9 passengers | Range up to 2,700 nm | A flat floor and a stand-up cabin in a midsize jet. Comfortable on longer trips. | Tell us what you're looking for
+390 Picks links: /consulting?model=Citation%20XLS%2B /consulting?model=Citation%20Sovereign%2B /consulting?model=Citation%20Latitude
+390 Sovereign+ button: url /consulting?model=Citation%20Sovereign%2B; box "Aircraft of interest: Citation Sovereign+"
+390 /buy?model=Citation%20XLS%2B (in the app; the static buy.html goes to the production address, aborted here): url /consulting?model=Citation%20XLS%2B#buy; box "Aircraft of interest: Citation XLS+"
+390 home cards: Charter: "Request a quote" -> /charter | PennShare: "Explore PennShare" -> /pennshare | Consulting: "Start a conversation" -> /consulting
+390 sideways scroll on /: false
+1280 Picks: Citation XLS+ | Midsize jet | Up to 9 passengers | Range up to 2,100 nm | A dependable midsize jet for regional trips with a small group. A good first step up from a light jet. | Tell us what you're looking for || Citation Sovereign+ | Midsize jet | Up to 9 passengers | Range up to 3,200 nm | More cabin and more range than most midsize jets, and it handles shorter runways well for its size. | Tell us what you're looking for || Citation Latitude | Midsize jet | Up to 9 passengers | Range up to 2,700 nm | A flat floor and a stand-up cabin in a midsize jet. Comfortable on longer trips. | Tell us what you're looking for
+1280 Picks links: /consulting?model=Citation%20XLS%2B /consulting?model=Citation%20Sovereign%2B /consulting?model=Citation%20Latitude
+1280 Sovereign+ button: url /consulting?model=Citation%20Sovereign%2B; box "Aircraft of interest: Citation Sovereign+"
+1280 /buy?model=Citation%20XLS%2B (in the app; the static buy.html goes to the production address, aborted here): url /consulting?model=Citation%20XLS%2B#buy; box "Aircraft of interest: Citation XLS+"
+1280 home cards: Charter: "Request a quote" -> /charter | PennShare: "Explore PennShare" -> /pennshare | Consulting: "Start a conversation" -> /consulting
+1280 sideways scroll on /: false

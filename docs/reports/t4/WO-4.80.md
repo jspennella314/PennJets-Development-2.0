@@ -1,14 +1,82 @@
 ---
 wo: WO-4.80
 terminal: T4
-branch: site/wo-4.80-menu-groups (from site main 8a386c9; merged up to site main a98548a on 2026-12-21)
+branch: site/wo-4.80-menu-groups (from site main 8a386c9; merged up to site main a98548a on 2026-12-21 and up to 5afb8f2 on 2026-12-27)
 model: claude-opus-5-5
 date: 2026-12-19; brought onto main with the switch 2026-12-21
-tested_against: "the built branch at b291049 (the merge of site main a98548a, switch off), served with vite preview on http://localhost:4177/, headless Chromium via Playwright, every request off localhost aborted, no form sent, 2026-12-21; plus one build with the switch set on, then set back"
-status: brought onto main a98548a with the waitlist switch applied (off) and pushed 2026-12-21; for the lead's audit, then Joseph's look (captures and http://localhost:4177/) before any merge; the Picks' figures and the four pictures' rights are his to see
+tested_against: "the built branch at ca166ae (site main 5afb8f2 merged in as 5798005, then Joseph's answers), served hidden with vite preview on http://localhost:4177/ (stopped afterwards), headless Chromium via Playwright at 390 and 1280, every request off localhost aborted, no form sent, 2026-12-27; plus one build with the switch set on, then set back. Earlier sections: b291049, 2026-12-21"
+status: Joseph's answers of 2026-12-27 built on site main 5afb8f2 and pushed; for the lead, then Joseph's look; nothing merged before he has seen it
 ---
 
 # WO-4.80 report: the menu in groups, Consulting's sections, the Aircraft page, the home cards
+
+## 00. Joseph's answers, built 2026-12-27 (the order's section "Added 2026-12-27")
+
+**Base:** site `origin/main` `5afb8f2` (WO-4.85, 4.83, 4.77 and 4.84 live), merged in as
+`5798005` with no conflict. The change itself is `ca166ae`.
+
+**What changed:**
+1. **The Picks** are now the "plus" models with Joseph's figures, labelled "up to":
+
+   | Model | Passengers | Range |
+   |---|---|---|
+   | Citation XLS+ | Up to 9 passengers | Range up to 2,100 nm |
+   | Citation Sovereign+ | Up to 9 passengers | Range up to 3,200 nm |
+   | Citation Latitude | Up to 9 passengers | Range up to 2,700 nm |
+
+   - The comment over `PICKS` now cites the lead's source: Textron 2020 Fact Book,
+     https://www.textron.com/assets/FB/2020/aviation.html, read 2026-12-27.
+   - **"Up to 9" is confirmed by Joseph for all three** (2026-12-27). It is the standard cabin
+     less two pilots.
+   - His three lines and the lead line are unchanged, word for word.
+   - **The "+" survives the link.** The buttons go to `/consulting?model=Citation%20XLS%2B`
+     and `…Sovereign%2B`, which fill "Citation XLS+" and "Citation Sovereign+".
+     `/buy?model=Citation%20XLS%2B` fills "Citation XLS+" too. Tests cover both plus models,
+     direct and through `/buy`, and the card hrefs.
+2. **The home card buttons:** Charter "Request a quote", PennShare "Explore PennShare",
+   Consulting "Start a conversation".
+   - The PennShare page's own button ("Talk to us about PennShare") and the aircraft cards'
+     button ("Tell us what you're looking for") keep their words.
+   - With the switch on, the waitlist cards keep "Join the list".
+   - A test holds the three labels.
+3. **The four Recent Inquiries pictures** are Joseph's own: he made them with ChatGPT
+   (2026-12-27). They stay as they are, and nothing changed on them.
+4. **`canada-airports.json`:** its public `source` now reads "Penn Jets airport list,
+   Canada". The origin (the CRM's `docs/orders/t4/WO-4.83-canada-airports.csv`, rows marked no
+   left out, T4's display names) is kept in a comment in `src/services/airportData.js`. The
+   data rows are unchanged; the diff is one line.
+
+**Evidence** (`WO-4.80-2026-12-27-evidence.txt`; captures in
+`C:\Users\jspen\AppData\Local\Temp\claude\s\049440712901\scratchpad\m3-captures\`):
+- **The aircraft page's Picks at 390 and 1280:** the three cards with the figures above.
+  - Captures: `wo480-390-picks.png`, `wo480-1280-picks.png`.
+  - The Sovereign+ button lands on `/consulting?model=Citation%20Sovereign%2B` with the box
+    "Aircraft of interest: Citation Sovereign+".
+  - In the app, `/buy?model=Citation%20XLS%2B` lands on
+    `/consulting?model=Citation%20XLS%2B#buy` with "Aircraft of interest: Citation XLS+".
+  - The static `buy.html` page redirects to the production address, which the harness blocks
+    on purpose, so that page was not followed here. It passes the query string through unchanged
+    (`location.search`), so the `%2B` arrives intact.
+- **The home cards at 390 and 1280:** "Request a quote", "Explore PennShare", "Start a
+  conversation".
+  - Captures: `wo480-390-home-cards.png`, `wo480-1280-home-cards.png`.
+  - No sideways scroll.
+- **Checks on `ca166ae`:**
+  - `npm run lint`: exit 0.
+  - `npx vitest run`: 42 files, 556 tests passed.
+  - `npm run build`: 44 HTML files, sitemap 42, prerender 44 of 44.
+- **Switch on**, one build, then set back: 44 files, sitemap 44, prerender 44 of 44. The home
+  page shows the Programs button and both "Join the list" cards.
+
+**Nothing in the code is a placeholder now.**
+
+**Housekeeping, for the record:** before the merge, 601 tracked files were missing from this
+worktree's disk, apparently from a cleanup of the temp folder. The commits were not affected. I
+restored the files with `git checkout -- .` and recreated the `node_modules` link. The merge
+was built from the index and is unaffected.
+
+---
+
 
 ## 0. Brought onto main with the waitlist switch (2026-12-21; the order's last sections)
 
@@ -75,8 +143,8 @@ The tests for the switch-on state:
 - `Home.test.jsx`: the widths fill every row for three cards and for five, at both
   breakpoints.
 
-**Lines still a placeholder after the merge** (every "Joseph owes" the order's section of
-2026-12-18 did not answer):
+**Lines still a placeholder after the merge** (as of 2026-12-21; all answered on 2026-12-27, see
+section 00):
 - **The Picks' figures** (passengers and range for the Citation XLS, Sovereign and Latitude) and
   my "Up to" labels on them. The figures are the manufacturer's (section 4), and Joseph has not
   seen them yet.
@@ -235,7 +303,7 @@ not the inquiry cards' "Typically N seats". That label is mine: confirm or rewor
 - The three Picks have no picture. I took no photograph from anyone.
 - The four inquiry pictures (`public/images/aircraft/falcon-900.webp`, `hawker-800xp.webp`, `hawker-400xp.webp`, `citation-ii.webp`, 7 to 8 kB each) arrived in one commit:
   - `409cfc2`, 2026-09-20: "Add the five off-market white-tail images as sized WebP. Joseph's PNG originals (0.9 to 1.5 MB each) converted to 800 px wide WebP at quality 82, flattened on white … Originals kept outside the repo."
-  - So the repo records them as **Joseph's originals**. Where he got them, and the rights, are not recorded: that is his to answer.
+  - So the repo records them as **Joseph's originals**. Joseph confirmed on 2026-12-27 that they are his own, made with ChatGPT.
 
 ## 5. The home cards
 
@@ -279,11 +347,9 @@ These links are now redundant or slightly off:
 
 ## Lines still a placeholder
 
-**None in the code.** Two things wait on Joseph:
-- the Picks' figures and their "up to" labels;
-- the home cards' four button labels.
-
-He also owes the rights to the four pictures.
+None. All of them were answered on 2026-12-27 (section 00): the Picks' figures and "up to" labels
+(Up to 9 confirmed), the home cards' buttons, and the four pictures, which are Joseph's own, made
+with ChatGPT.
 
 ## Checks
 
