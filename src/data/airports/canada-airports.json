@@ -1,0 +1,274 @@
+{
+ "source": "docs/orders/t4/WO-4.83-canada-airports.csv in the CRM repository (Joseph's answers, 2026-12-21); rows marked no (CYML, CYRQ) left out. Built by T4 for WO-4.83. n is T4's display name, f the file's full name (searchable).",
+ "rules": {
+  "turboprop_min_paved_ft": 3000,
+  "light_jet_min_paved_ft": 3500,
+  "midsize_jet_min_paved_ft": 5000,
+  "floor_ft": 3000
+ },
+ "provinces": {
+  "QC": "Quebec",
+  "ON": "Ontario"
+ },
+ "places": [
+  {
+   "name": "Montréal",
+   "also": [
+    "Montreal"
+   ],
+   "airports": [
+    "CYUL",
+    "CYHU",
+    "CYMX"
+   ]
+  },
+  {
+   "name": "Québec",
+   "also": [
+    "Quebec City",
+    "Québec City"
+   ],
+   "airports": [
+    "CYQB"
+   ]
+  },
+  {
+   "name": "Mont-Tremblant",
+   "also": [
+    "Mont Tremblant",
+    "Tremblant"
+   ],
+   "airports": [
+    "CYFJ"
+   ]
+  },
+  {
+   "name": "Eastern Townships",
+   "also": [
+    "Cantons-de-l'Est"
+   ],
+   "airports": [
+    "CZBM",
+    "CYSC"
+   ]
+  },
+  {
+   "name": "Ottawa",
+   "also": [],
+   "airports": [
+    "CYOW",
+    "CYND"
+   ]
+  },
+  {
+   "name": "Toronto",
+   "also": [],
+   "airports": [
+    "CYYZ",
+    "CYHM"
+   ]
+  }
+ ],
+ "airports": [
+  {
+   "c": "CYUL",
+   "t": "YUL",
+   "n": "Montréal-Trudeau International",
+   "f": "Montreal / Pierre Elliott Trudeau International Airport",
+   "m": "Montréal",
+   "s": "QC",
+   "la": 45.46783,
+   "lo": -73.74229,
+   "r": 11000,
+   "x": [
+    "Montréal",
+    "Montreal",
+    "Trudeau",
+    "Dorval"
+   ],
+   "customs": "full"
+  },
+  {
+   "c": "CYHU",
+   "t": "YHU",
+   "n": "Montréal Saint-Hubert Metropolitan",
+   "f": "Montréal / Saint-Hubert Metropolitan Airport",
+   "m": "Montréal",
+   "s": "QC",
+   "la": 45.5175,
+   "lo": -73.4169,
+   "r": 7840,
+   "x": [
+    "Montréal",
+    "Montreal",
+    "Saint-Hubert",
+    "St-Hubert",
+    "Longueuil"
+   ],
+   "customs": "limited"
+  },
+  {
+   "c": "CYMX",
+   "t": "YMX",
+   "n": "Montréal-Mirabel International",
+   "f": "Montreal Mirabel International Airport",
+   "m": "Montréal",
+   "s": "QC",
+   "la": 45.6795,
+   "lo": -74.03869,
+   "r": 12000,
+   "x": [
+    "Montréal",
+    "Montreal",
+    "Mirabel"
+   ],
+   "customs": "limited"
+  },
+  {
+   "c": "CYQB",
+   "t": "YQB",
+   "n": "Québec City Jean Lesage International",
+   "f": "Quebec Jean Lesage International Airport",
+   "m": "Quebec",
+   "s": "QC",
+   "la": 46.7911,
+   "lo": -71.3933,
+   "r": 9000,
+   "x": [
+    "Québec",
+    "Quebec City",
+    "Québec City"
+   ],
+   "customs": "full"
+  },
+  {
+   "c": "CYFJ",
+   "t": "YTM",
+   "n": "Mont-Tremblant International",
+   "f": "Mont-Tremblant International Airport",
+   "m": "La Macaza",
+   "s": "QC",
+   "la": 46.4094,
+   "lo": -74.77999,
+   "r": 5587,
+   "x": [
+    "Mont-Tremblant",
+    "Mont Tremblant",
+    "Tremblant",
+    "Laurentians"
+   ],
+   "customs": "limited"
+  },
+  {
+   "c": "CZBM",
+   "t": "ZBM",
+   "n": "Bromont Airport",
+   "f": "Bromont (Roland Désourdy) Airport",
+   "m": "Bromont",
+   "s": "QC",
+   "la": 45.29079,
+   "lo": -72.7414,
+   "r": 5000,
+   "x": [
+    "Bromont",
+    "Eastern Townships",
+    "Cantons-de-l'Est"
+   ],
+   "customs": "limited"
+  },
+  {
+   "c": "CYSC",
+   "t": "YSC",
+   "n": "Sherbrooke Airport",
+   "f": "Sherbrooke Airport",
+   "m": "Sherbrooke",
+   "s": "QC",
+   "la": 45.43859,
+   "lo": -71.69139,
+   "r": 6000,
+   "x": [
+    "Sherbrooke",
+    "Eastern Townships"
+   ],
+   "customs": "limited"
+  },
+  {
+   "c": "CYND",
+   "t": "YND",
+   "n": "Ottawa/Gatineau Airport",
+   "f": "Ottawa / Gatineau Airport",
+   "m": "Gatineau",
+   "s": "QC",
+   "la": 45.5217,
+   "lo": -75.56359,
+   "r": 6000,
+   "x": [
+    "Gatineau",
+    "Ottawa"
+   ],
+   "customs": "limited"
+  },
+  {
+   "c": "CYOW",
+   "t": "YOW",
+   "n": "Ottawa Macdonald-Cartier International",
+   "f": "Ottawa Macdonald-Cartier International Airport",
+   "m": "Ottawa",
+   "s": "ON",
+   "la": 45.32249,
+   "lo": -75.66919,
+   "r": 10005,
+   "x": [
+    "Ottawa"
+   ],
+   "customs": "full"
+  },
+  {
+   "c": "CYYZ",
+   "t": "YYZ",
+   "n": "Toronto Pearson International",
+   "f": "Toronto Pearson International Airport",
+   "m": "Toronto",
+   "s": "ON",
+   "la": 43.67593,
+   "lo": -79.62942,
+   "r": 11120,
+   "x": [
+    "Toronto"
+   ],
+   "customs": "full"
+  },
+  {
+   "c": "CYQA",
+   "t": "YQA",
+   "n": "Muskoka Airport",
+   "f": "Muskoka Airport",
+   "m": "Gravenhurst",
+   "s": "ON",
+   "la": 44.97537,
+   "lo": -79.30654,
+   "r": 6000,
+   "x": [
+    "Muskoka",
+    "Gravenhurst"
+   ],
+   "customs": "limited"
+  },
+  {
+   "c": "CYHM",
+   "t": "YHM",
+   "n": "Hamilton John C. Munro International",
+   "f": "John C. Munro Hamilton International Airport",
+   "m": "Hamilton",
+   "s": "ON",
+   "la": 43.1713,
+   "lo": -79.92941,
+   "r": 10006,
+   "x": [
+    "Hamilton",
+    "Toronto"
+   ],
+   "customs": "full"
+  }
+ ]
+}

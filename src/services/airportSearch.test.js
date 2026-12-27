@@ -286,7 +286,8 @@ describe('the search case file (WO-4.75)', () => {
     const qs = cases.rows.map((r) => r.q);
     for (const q of ['New Hampshire', 'NH', 'Teterboro NJ', 'TEB Teterboro', 'ft lauderdale', 'Ft. Lauderdale', 'Saint Louis', 'Marthas Vineyard',
       'teterborro', 'Bahamas', 'Nassau', 'TEB', 'KTEB', 'PBI', 'JFK', 'Newark', 'Hamptons', 'Aspen', 'Nantucket', "Martha's Vineyard",
-      'fort lauderdale', 'nyc', 'Lake Tahoe', 'Scottsdale', 'SCF', 'Alaska', 'Hawaii', 'Anchorage', 'Honolulu', 'AK', 'Zzyzx Ranch']) {
+      'fort lauderdale', 'nyc', 'Lake Tahoe', 'Scottsdale', 'SCF', 'Alaska', 'Hawaii', 'Anchorage', 'Honolulu', 'AK', 'Zzyzx Ranch',
+      'Puerto Rico', 'San Juan', 'St Thomas', 'Guam', 'Tortola']) {
       expect(qs, q).toContain(q);
     }
   });
@@ -335,12 +336,28 @@ describe('WO-4.75 rules', () => {
     expect(index.dict.has('teterboro')).toBe(true);
   });
 
-  it('AK and HI list no airports and show the Alaska and Hawaii line', () => {
+  it('AK and HI list no airports and show the outside-the-lower-48 line', () => {
     for (const q of ['AK', 'HI', 'ak', 'Alaska', 'Hawaii', 'Maui', 'Kauai']) {
       expect(codes(q), q).toEqual([]);
-      expect(outsideLower48(foreignPlaces, q), q).toBe('alaskaHawaii');
+      expect(outsideLower48(foreignPlaces, q), q).toBe('usOutsideLower48');
     }
-    expect(outsideLower48(foreignPlaces, 'Anchorage AK')).toBe('alaskaHawaii');
+    expect(outsideLower48(foreignPlaces, 'Anchorage AK')).toBe('usOutsideLower48');
+  });
+
+  it('WO-4.77: every US place outside the lower 48 gets one line; the British Virgin Islands stay foreign', () => {
+    for (const q of ['Puerto Rico', 'San Juan', 'Vieques', 'Culebra', 'Virgin Islands', 'US Virgin Islands', 'USVI', 'St Thomas', 'Saint Thomas', 'St Croix', 'St John',
+      'Guam', 'American Samoa', 'Pago Pago', 'Saipan', 'Northern Mariana Islands', 'Alaska', 'Hawaii', 'Honolulu']) {
+      expect(outsideLower48(foreignPlaces, q), q).toBe('usOutsideLower48');
+    }
+    for (const q of ['British Virgin Islands', 'BVI', 'Tortola', 'Virgin Gorda', 'Bahamas', 'Nassau', 'Jamaica', 'Canada']) {
+      expect(outsideLower48(foreignPlaces, q), q).toBe('foreign');
+    }
+    // The longer entry wins when both lists match.
+    expect(outsideLower48(foreignPlaces, 'Tortola British Virgin Islands')).toBe('foreign');
+    expect(outsideLower48(foreignPlaces, 'St Thomas Virgin Islands')).toBe('usOutsideLower48');
+    expect(foreignPlaces.alaskaHawaii).toBeUndefined();
+    expect(outsideLower48(foreignPlaces, 'El Dorado')).toBeNull();
+    expect(outsideLower48(foreignPlaces, 'Dorado Puerto Rico')).toBe('usOutsideLower48');
   });
 
   it('a foreign word that is also a US city shows the airports and the international line', () => {

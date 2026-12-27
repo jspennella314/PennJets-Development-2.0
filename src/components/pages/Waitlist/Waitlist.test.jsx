@@ -68,7 +68,7 @@ const field = (el, label) => [...el.querySelectorAll('label')].find((l) => l.tex
 const control = (el, label) => { const l = field(el, label); return l.querySelector('input,select,textarea') || el.querySelector(`#${CSS.escape(l.getAttribute('for'))}`); };
 const submit = async (el) => { await act(async () => { el.querySelector('form').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true })); }); await flush(); };
 // The payload with the parts that depend on the test page left out.
-const shown = (p) => { const { pageUrl, ...rest } = p; return rest; };
+const shown = (p) => { const rest = { ...p }; delete rest.pageUrl; return rest; };
 
 describe('/membership', () => {
   it('shows Joseph\'s words, and no price, benefit, leg or date', async () => {
