@@ -119,7 +119,7 @@ function Gate({ view, onPassed }) {
         <button
           type="submit"
           disabled={sending}
-          className="min-h-[44px] rounded-xl bg-gray-900 px-5 py-3 text-base font-semibold text-white enabled:hover:bg-black disabled:opacity-40"
+          className="min-h-[44px] shrink-0 whitespace-nowrap rounded-xl bg-gray-900 px-5 py-3 text-base font-semibold text-white enabled:hover:bg-black disabled:opacity-40"
         >
           {GATE_SUBMIT_PLACEHOLDER}
         </button>

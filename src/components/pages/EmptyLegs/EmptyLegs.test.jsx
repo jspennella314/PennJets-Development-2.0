@@ -196,6 +196,10 @@ describe('the contact gate (Joseph, 2027-01-01, sixth message)', () => {
     expect(labels).toEqual(['Name', 'Email', 'Phone']);
     for (const ac of ['name', 'email', 'tel']) expect(form.querySelector(`input[autocomplete="${ac}"]`).required).toBe(true);
     expect(form.textContent).toContain('By submitting, you agree to be contacted by Penn Jets about empty leg flights.');
+    // The button's words stay on one line at every width (the lead, first pass).
+    const button = form.querySelector('button[type="submit"]');
+    expect(button.className).toContain('whitespace-nowrap');
+    expect(button.className).toContain('shrink-0');
   });
 
   it('the payload exactly: the same path as the other forms, service empty-legs, one fixed line, no new key', async () => {
