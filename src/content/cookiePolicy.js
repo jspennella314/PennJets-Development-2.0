@@ -25,7 +25,12 @@
 // where Market Note pictures are served from (it sets nothing). Wording
 // drafted by the lead and approved by Joseph as drafted.
 
-export const LAST_UPDATED = '29 October 2026';
+export const LAST_UPDATED = '1 January 2027';
+// The day the inventory below was measured. It was the same as LAST_UPDATED
+// until WO-4.86 changed the page's words without a new walk of the site
+// (its one sentence is about a form that stores nothing), so it is its own
+// value now: the page must not claim a measurement that was not made.
+export const MEASURED_ON = '29 October 2026';
 
 export const INTRO =
   'Most cookie policies describe a website other than the one you are reading. This one was written by measuring what pennjets.com actually puts on your device, page by page, in a browser with nothing stored in it.';

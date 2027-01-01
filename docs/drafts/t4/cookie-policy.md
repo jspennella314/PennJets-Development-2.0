@@ -8,7 +8,7 @@
 
 ---
 
-**Penn Jets LLC. Last updated 29 October 2026.**
+**Penn Jets LLC. Last updated 1 January 2027.**
 
 Most cookie policies describe a website other than the one you are reading. This one was written by measuring what pennjets.com actually puts on your device, page by page, in a browser with nothing stored in it.
 

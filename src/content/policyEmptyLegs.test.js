@@ -25,3 +25,12 @@ describe('the policies and the Empty Legs page (WO-4.86)', () => {
     }
   });
 });
+
+describe('the policies\' dates (WO-4.86 merge date)', () => {
+  it('both say 1 January 2027', () => {
+    expect(privacy.LAST_UPDATED).toBe('1 January 2027');
+    expect(cookie.LAST_UPDATED).toBe('1 January 2027');
+    // The cookie inventory was not measured again: its date stays the day it was.
+    expect(cookie.MEASURED_ON).toBe('29 October 2026');
+  });
+});

@@ -49,9 +49,16 @@ nothing else. The lead is asking Joseph for his yes.
 A test (`policyEmptyLegs.test.js`) holds the three sentences. It also holds that, while the
 switch is off, neither policy says a frame loads or names the partner, its storage or its hosts.
 
-Two things I did not change in the policies, for the lead:
-- **`LAST_UPDATED`** is untouched in both files (19 December 2026 and 29 October 2026). The
-  merge date is the lead's to set, as before.
+**The policies' dates** (the lead's word, the last commit): `LAST_UPDATED` is "1 January 2027" in
+both files, the merge date. The drafts are regenerated and the tests that pin the date updated.
+- **One thing I kept true:** the cookie policy also printed "Measured on" from the same date.
+  The cookie inventory was not measured again for this order, so that line now has its own value,
+  `MEASURED_ON = '29 October 2026'`, used by the page and the drafts script. The page says
+  "Last updated 1 January 2027" and "Measured on 29 October 2026".
+- **Checks on this commit:** `npm run lint` exit 0; `npx vitest run` 45 files, 578 tests. No
+  new build was run for the date change; the lead's own build covers the merge.
+
+One thing I did not change in the policies, for the lead:
 - **The waitlist sentence** in the privacy policy still says "A waitlist sign-up holds… the routes
   you fly." Only Membership has a waitlist now, where routes are optional. It is Joseph's
   sentence, so I left it.
