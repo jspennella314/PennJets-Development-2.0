@@ -63,3 +63,13 @@ Content-Security-Policy: frame-ancestors 'self' https://skyaccess.com https://*.
 390 /empty-legs?view=map sent (stubbed, nothing reached PennForce): [{"name":"Test Evidence","email":"evidence@example.com","phone":"2015550100","service":"empty-legs","message":"Empty legs: asked to see the map.","pageUrl":"<site>/empty-legs?view=map"}]
 390 /empty-legs?view=map after PennForce's success: frames [{"title":"Empty legs map","src":"https://widget.skyaccess.com/widget/v1/embed?widgetKey=bwgt_cmx0swc1_af5f06dbe32a","h":650,"w":358}]; select value map; partner requests (aborted here) 1
 390 /empty-legs?view=map the site's own storage after the gate: {"local":[],"session":[],"cookie":""}; cookies in the context: []
+
+## The gate's button at eight widths (built branch at 6d90d95, served hidden on 127.0.0.1:4179)
+320: button "Show empty legs" 238x48px, text on 1 line(s); sideways scroll false
+375: button "Show empty legs" 293x48px, text on 1 line(s); sideways scroll false
+390: button "Show empty legs" 308x48px, text on 1 line(s); sideways scroll false
+430: button "Show empty legs" 348x48px, text on 1 line(s); sideways scroll false
+640: button "Show empty legs" 173x48px, text on 1 line(s); sideways scroll false
+768: button "Show empty legs" 173x48px, text on 1 line(s); sideways scroll false
+1024: button "Show empty legs" 173x48px, text on 1 line(s); sideways scroll false
+1280: button "Show empty legs" 173x48px, text on 1 line(s); sideways scroll false

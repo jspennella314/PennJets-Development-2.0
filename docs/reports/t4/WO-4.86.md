@@ -175,6 +175,20 @@ regenerates the drafts.
 - No other HTML file holds the name.
 - The widget address is only in the app bundle.
 
+## First-pass fix (the lead, 2027-01-01)
+
+At 1280 the gate's submit button wrapped onto two lines beside the consent line. It now keeps its
+words on one line at every width (`shrink-0 whitespace-nowrap`, `6d90d95`), and a test holds the
+classes.
+
+On the built copy, measured at 320, 375, 390, 430, 640, 768, 1024 and 1280: the text is on one
+line, the button is 48 px tall at every width, and there is no sideways scroll. The widths are
+in the evidence file. Captures: `wo486-390-gate-button.png`, `wo486-1280-gate-button.png`.
+
+The policy sentences stay out of the files until Joseph approves them. Once the partner allows
+pennjets.com, the cookies, storage and hosts will be measured again from the framed page on the
+built copy, and this report updated.
+
 ## Checks
 
 - `npm run lint`: exit 0.
