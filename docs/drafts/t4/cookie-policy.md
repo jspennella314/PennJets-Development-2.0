@@ -34,6 +34,8 @@ Opening a Market Note puts a single value in your browser's session storage, und
 
 It exists so that our own view count is accurate. If the page reports the same view more than once, the id lets us recognise it as one visit rather than two. It is sent to our own system along with the campaign parameters on the link you arrived from and the page your browser says you came from.
 
+The form on the Empty Legs page stores nothing in your browser: reload the page and it asks again.
+
 It is an identifier on your device for as long as the tab is open, and we would rather say that plainly than describe it as nothing. What it is not: persistent, shared with anyone, or connected to you as a person. It cannot be, unless you later fill in a form and tell us who you are.
 
 ## Google Ads conversion tracking

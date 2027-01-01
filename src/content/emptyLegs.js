@@ -15,6 +15,16 @@ export const SUBLINE = 'One-way flights on aircraft already positioned for a tri
 export const DISCLOSURE_LINE =
   'Penn Jets sources these empty legs through its booking partner, SkyAccess, which quotes, contracts and arranges each trip with FAA-certificated operators. Penn Jets earns a broker fee from SkyAccess when a flight is flown. Penn Jets LLC is an air charter broker under 14 CFR Part 295 and does not own or operate aircraft. Not seeing your route or dates? Penn Jets arranges charter nationwide for any trip not on this list.';
 
+// The switch on the frames (Joseph, 2027-01-01, seventh message: "Ship it
+// now, before SkyAccess activates"). Off: the form and its lead as built, and
+// after it the page shows COMING_SOON and the /charter link; no dropdown, no
+// frame, and no request to the partner on any path. On: the dropdown and the
+// frames as built. To switch on, set this one line to true (its own branch,
+// with the frame's policy sentences and the framed re-measurement).
+export const SHOW_FRAMES = false;
+// Joseph's words, exactly, with the full stop.
+export const COMING_SOON = 'Coming soon.';
+
 // The dropdown's two choices; List is the default, Map is ?view=map.
 export const VIEWS = [
   { id: 'list', label: 'List' },

@@ -48,6 +48,8 @@ A charter request also holds the trip you entered: the airports, the dates, the 
 
 A waitlist sign-up holds what you entered: your name, your email, your phone number if you gave one, and the routes you fly. A Membership sign-up also holds your home airport, the hours you fly in a year and the aircraft size you chose.
 
+The Empty Legs page asks for your name, email and phone, so that we can follow up with you about empty leg flights. Sending it creates a lead in our CRM like the other forms.
+
 We use this to answer you and to do the work you asked about. Nothing more.
 
 ## When you fill in one of our forms on Facebook or Instagram
@@ -73,6 +75,8 @@ We count requests per IP address for a short period to stop abuse of the public 
 We set no cookies of our own. Google's advertising tag sets one, _gcl_au, for 90 days, and keeps a related value in local storage, so that a charter quote request or a call can be matched to the Google ad that led to it. The cookie policy lists exactly what is stored and for how long.
 
 One value is kept in your browser session storage, an anonymous session id used by the view counting described above. It is cleared when you close the tab and it identifies a visit rather than a person.
+
+The Empty Legs page's form remembers nothing in your browser: reload the page and it asks again.
 
 There is no cookie banner. The cookie policy explains what the one cookie does and how to block it.
 

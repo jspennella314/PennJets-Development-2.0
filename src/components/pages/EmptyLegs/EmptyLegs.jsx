@@ -6,7 +6,8 @@
 // Phone). No dropdown, no frame and no request to the partner until PennForce
 // has answered success. After: the dropdown, one frame (List, or Map when the
 // address says ?view=map), and a plain link to /charter, the disclosure line
-// still above.
+// still above. While SHOW_FRAMES is off (Joseph: ship before the partner
+// activates), "Coming soon." stands where the dropdown and frame would be.
 //
 // The unlock lives in this component's state only: no cookie, no local or
 // session storage. Switching List and Map does not ask again; a reload does.
@@ -24,6 +25,7 @@ import { ERROR_LINE } from '../../../content/waitlists';
 import {
   HEADING, SUBLINE, DISCLOSURE_LINE, VIEWS, FRAMES, CHARTER_LINK, viewFrom,
   GATE_LABELS, GATE_CONSENT, GATE_SUBMIT_PLACEHOLDER, GATE_SERVICE, gateMessage,
+  SHOW_FRAMES, COMING_SOON,
 } from '../../../content/emptyLegs';
 
 const canMountFrame = () => typeof window !== 'undefined' && !window.__pjPrerendering;
@@ -157,6 +159,18 @@ export default function EmptyLegs() {
 
         {!unlocked ? (
           <Gate view={view} onPassed={() => setUnlocked(true)} />
+        ) : !SHOW_FRAMES ? (
+          // The frames are switched off (content/emptyLegs.js): Joseph's two
+          // words where the dropdown and frame would be, and the /charter
+          // link. Nothing of the partner's is in the page or requested.
+          <>
+            <p className="mt-6 text-lg font-medium text-gray-900" role="status" data-coming-soon>{COMING_SOON}</p>
+            <p className="mt-6">
+              <Link to={CHARTER_LINK.to} className="font-medium text-gray-900 underline decoration-gray-400 hover:decoration-gray-900">
+                {CHARTER_LINK.label}
+              </Link>
+            </p>
+          </>
         ) : (
           <>
             {/* A real select, named by the heading: keyboard and screen-reader usable, 44 px tall. */}

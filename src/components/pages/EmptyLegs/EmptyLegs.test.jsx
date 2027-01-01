@@ -12,6 +12,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom';
+// This file holds the switch-ON state (SHOW_FRAMES true), as built and
+// audited. The shipped, switch-off state is in EmptyLegs.framesOff.test.jsx.
+vi.mock('../../../content/emptyLegs', async (importOriginal) => ({ ...(await importOriginal()), SHOW_FRAMES: true }));
 const sent = vi.hoisted(() => ({ calls: [], fail: false }));
 vi.mock('../../../services/blogApi', () => ({
   blogApi: { submitLead: async (p) => { sent.calls.push(p); if (sent.fail) throw new Error('refused'); return { success: true }; } },
