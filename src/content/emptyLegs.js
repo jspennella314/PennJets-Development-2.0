@@ -45,4 +45,16 @@ export const FRAMES = {
 // the sticky bar): the order gives the link, not new words for it.
 export const CHARTER_LINK = { to: '/charter', label: 'Request a Charter Quote' };
 
+// The contact gate (Joseph, 2027-01-01, sixth message): Name, Email and
+// Phone, all required, before either frame loads. The labels are the existing
+// forms'; the consent line is his, exactly.
+export const GATE_LABELS = { name: 'Name', email: 'Email', phone: 'Phone' };
+export const GATE_CONSENT = 'By submitting, you agree to be contacted by Penn Jets about empty leg flights.';
+// PLACEHOLDER, waiting for Joseph's words (the lead suggested these). Not to
+// be merged until he has written the button.
+export const GATE_SUBMIT_PLACEHOLDER = 'Show empty legs';
+// The lead, as the order gives it: service 'empty-legs' and one fixed line.
+export const GATE_SERVICE = 'empty-legs';
+export const gateMessage = (view) => `Empty legs: asked to see ${view === 'map' ? 'the map' : 'the list'}.`;
+
 export const viewFrom = (search) => (new URLSearchParams(search).get('view') === 'map' ? 'map' : 'list');
