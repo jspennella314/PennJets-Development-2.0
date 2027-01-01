@@ -39,10 +39,11 @@ const BASE_ROUTES = {
     description:
       'A membership for people who charter often. We are building it now. Join the list and we will tell you when it opens.',
   },
+  // Joseph's title and description (WO-4.86, 2027-01-01). No partner name.
   '/empty-legs': {
-    title: 'Empty Legs · Coming soon | Penn Jets',
+    title: 'Empty Leg Flights | Penn Jets',
     description:
-      'One-way flights on aircraft that would otherwise fly empty. Tell us the routes you fly, and we will let you know when empty legs open on Penn Jets.',
+      'Penn Jets brings you live empty leg flights, one-way trips on aircraft already positioned for a flight, at a fraction of the usual charter cost. Browse and book here, or ask Penn Jets to quote the trip directly.',
   },
   '/consulting': {
     title: 'Aviation Consulting | Penn Jets',
@@ -82,8 +83,8 @@ const BASE_ROUTES = {
   '/compliance': { title: 'Compliance Statement | Penn Jets', description: 'Penn Jets compliance statement and air charter broker disclosure.' },
 };
 
-// The waitlist switch (WO-4.82, Joseph 2026-12-20): off, /membership and
-// /empty-legs carry noindex, in the prerendered file (postbuild) and in the
+// The waitlist switch (WO-4.82, Joseph 2026-12-20): off, /membership (and
+// until WO-4.86 /empty-legs) carries noindex, in the prerendered file (postbuild) and in the
 // head the app sets (PageMeta), and so leave the sitemap; on, both are as
 // written above. Their files are written either way.
 export function routesFor(show = SHOW_WAITLIST_LINKS) {

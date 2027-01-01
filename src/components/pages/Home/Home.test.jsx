@@ -56,8 +56,9 @@ describe('the hero', () => {
 });
 
 describe('the tiles', () => {
-  // The waitlist switch is off (WO-4.82): three cards. The five are held below.
-  it('the heading, then three cards in Joseph\'s order, each a title, one line and one button; the Part 135 line under them (WO-4.80)', async () => {
+  // The waitlist switch is off (WO-4.82): four cards, Empty Legs fourth
+  // (WO-4.86). The five are held below.
+  it('the heading, then four cards in Joseph\'s order, each a title, one line and one button; the Part 135 line under them (WO-4.80)', async () => {
     const el = await render();
     const section = el.querySelector('section[aria-labelledby="paths"]');
     expect(section.querySelector('h2').textContent.trim()).toBe('Charter, share or own, with someone who shows you the numbers.');
@@ -66,26 +67,29 @@ describe('the tiles', () => {
       ['Charter', 'Best for one trip at a time.', '/charter'],
       ['PennShare', 'Best for flying often without owning the whole aircraft.', '/pennshare'],
       ['Consulting', 'Best for buying, selling or managing an aircraft with someone on your side.', '/consulting'],
+      ['Empty Legs', 'Live one-way flights at a fraction of the charter price.', '/empty-legs'],
     ]);
     for (const li of cards) { expect(li.querySelectorAll('a')).toHaveLength(1); expect(li.querySelector('a').className).toContain('min-h-[44px]'); }
     // Joseph's buttons (2026-12-27).
-    expect(cards.map((li) => li.querySelector('a').textContent.trim())).toEqual(['Request a quote', 'Explore PennShare', 'Start a conversation']);
+    expect(cards.map((li) => li.querySelector('a').textContent.trim())).toEqual(['Request a quote', 'Explore PennShare', 'Start a conversation', 'Browse empty legs']);
+    // Joseph's rule (WO-4.86): no partner name on the home page.
+    expect(el.textContent).not.toMatch(/skyaccess/i);
     expect(section.querySelector('[data-home-cards] + p').textContent).toBe(CHARTER_NOTE);
-    expect(CARDS).toHaveLength(3);
-    expect(cards.map((li) => li.className.match(/(sm|lg):col-span-\d/g) || [])).toEqual([['lg:col-span-2'], ['lg:col-span-2'], ['sm:col-span-2', 'lg:col-span-2']]);
+    expect(CARDS).toHaveLength(4);
+    expect(cards.map((li) => li.className.match(/(sm|lg):col-span-\d/g) || [])).toEqual([['lg:col-span-3'], ['lg:col-span-3'], ['lg:col-span-3'], ['lg:col-span-3']]);
     expect(el.textContent).not.toContain('Tell us the mission and the budget');
   });
 
-  it('with the switch on, the five cards as first built, Membership and Empty Legs "Coming soon" to their waitlist pages', () => {
+  it('with the switch on, five cards: Membership "Coming soon" to its waitlist page, Empty Legs after Consulting (WO-4.86)', () => {
     const five = cardsFor(true);
     expect(five.map((c) => [c.title, c.line, c.to])).toEqual([
       ['Charter', 'Best for one trip at a time.', '/charter'],
       ['PennShare', 'Best for flying often without owning the whole aircraft.', '/pennshare'],
       ['Membership', 'Coming soon', '/membership'],
-      ['Empty Legs', 'Coming soon', '/empty-legs'],
       ['Consulting', 'Best for buying, selling or managing an aircraft with someone on your side.', '/consulting'],
+      ['Empty Legs', 'Live one-way flights at a fraction of the charter price.', '/empty-legs'],
     ]);
-    expect(cardsFor(false).map((c) => c.title)).toEqual(['Charter', 'PennShare', 'Consulting']);
+    expect(cardsFor(false).map((c) => c.title)).toEqual(['Charter', 'PennShare', 'Consulting', 'Empty Legs']);
   });
 
   it('the spans fill every row: two columns from 640 px, six tracks from 1024 px', () => {
@@ -100,7 +104,7 @@ describe('the tiles', () => {
       }
       return used === 0;
     };
-    for (const n of [3, 5]) {
+    for (const n of [3, 4, 5]) {
       const spans = cardSpans(n);
       expect(spans).toHaveLength(n);
       expect(fill(spans, 2, 'sm')).toBe(true);

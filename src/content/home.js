@@ -13,9 +13,9 @@ import { SHOW_WAITLIST_LINKS, withWaitlistLinks } from './waitlistLinks.js';
 // replaced "Buy, sell, or charter with someone who shows you the numbers."
 export const HOME_HEADING = 'Charter, share or own, with someone who shows you the numbers.';
 
-// Five cards in Joseph's order (WO-4.80): a title, one line, one button. The
-// lines are Joseph's, approved as drafted; "Coming soon" cards go to their
-// waitlist pages. The buttons are Joseph's (2026-12-27): "Request a quote",
+// The cards in Joseph's order (WO-4.80; Empty Legs fourth, WO-4.86): a title,
+// one line, one button. The lines are Joseph's; the "Coming soon" card goes to
+// its waitlist page. The buttons are Joseph's (2026-12-27): "Request a quote",
 // "Explore PennShare", "Start a conversation"; the waitlist cards keep "Join
 // the list". The PennShare page's own button and the aircraft cards' button
 // keep their words.
@@ -25,12 +25,14 @@ const ALL_CARDS = [
   { to: '/charter', title: 'Charter', line: 'Best for one trip at a time.', button: 'Request a quote' },
   { to: '/pennshare', title: 'PennShare', line: 'Best for flying often without owning the whole aircraft.', button: 'Explore PennShare' },
   { to: '/membership', title: 'Membership', line: 'Coming soon', button: 'Join the list' },
-  { to: '/empty-legs', title: 'Empty Legs', line: 'Coming soon', button: 'Join the list' },
   { to: '/consulting', title: 'Consulting', line: 'Best for buying, selling or managing an aircraft with someone on your side.', button: 'Start a conversation' },
+  // Fourth, after Consulting (Joseph, WO-4.86, 2027-01-01): his title, line
+  // and button. No partner name on the home page.
+  { to: '/empty-legs', title: 'Empty Legs', line: 'Live one-way flights at a fraction of the charter price.', button: 'Browse empty legs' },
 ];
 // The waitlist switch (WO-4.82; WO-4.80's last section, Joseph agreed
-// 2026-12-20): off, the two "Coming soon" cards leave and three remain
-// (Charter, PennShare, Consulting); on, the five as first built.
+// 2026-12-20): off, the Membership "Coming soon" card leaves and four remain
+// (Charter, PennShare, Consulting, Empty Legs); on, five.
 export function cardsFor(show = SHOW_WAITLIST_LINKS) {
   return withWaitlistLinks(ALL_CARDS, show, (c) => c.to);
 }

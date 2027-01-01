@@ -11,7 +11,10 @@
 // airport data). waitlists.js re-exports it.
 export const SHOW_WAITLIST_LINKS = false;
 
-export const WAITLIST_PATHS = ['/membership', '/empty-legs'];
+// /empty-legs left the list with WO-4.86: it is the partner booking page,
+// in the menu (Programs), indexable and in the sitemap. Membership stays
+// behind the switch.
+export const WAITLIST_PATHS = ['/membership'];
 
 const isWaitlistPath = (href) => WAITLIST_PATHS.includes(String(href).split(/[?#]/)[0]);
 

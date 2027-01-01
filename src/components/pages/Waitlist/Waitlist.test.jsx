@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// /membership and /empty-legs (WO-4.76 part C): Joseph's words, the waitlist
+// /membership (WO-4.76 part C; the Empty Legs waitlist left with WO-4.86): Joseph's words, the waitlist
 // fields, and the payload each form sends (printed: the order's evidence is a
 // payload from a test, not a real request).
 
@@ -21,9 +21,8 @@ vi.mock('../../../content/googleAds', async (importOriginal) => {
   return { ...actual, sendConversion: vi.fn() };
 });
 
-import { Membership, EmptyLegs } from './Waitlist';
+import { Membership } from './Waitlist';
 import { sendConversion } from '../../../content/googleAds';
-import { ROUTES_MAX } from '../../../content/waitlists';
 
 airports.index = prepareAirports(JSON.parse(fs.readFileSync('src/data/airports/lower48-airports-picker.json', 'utf8')));
 const { act } = React;
@@ -122,55 +121,5 @@ describe('/membership', () => {
     expect([...control(el, 'Aircraft size').options].map((o) => o.textContent)).toEqual(['Select', 'Turboprop', 'Light jet', 'Midsize jet', 'Large jet']);
     expect(control(el, 'Hours you fly').required).toBe(true);
     expect(control(el, 'Routes you fly').required).toBe(false);
-  });
-});
-
-describe('/empty-legs', () => {
-  it('shows Joseph\'s words', async () => {
-    const el = await render(EmptyLegs);
-    expect(el.textContent).toContain('Empty legs · Coming soon');
-    expect(el.querySelector('h1').textContent).toBe('One-way flights on aircraft that would otherwise fly empty.');
-    expect(el.textContent).toContain('Tell us the routes you fly, and we will let you know when empty legs open on Penn Jets.');
-    expect(el.querySelector('button[type="submit"]').textContent).toBe('Join the list');
-    expect(field(el, 'Home airport')).toBeUndefined();
-  });
-
-  it('sends the two lines; routes are required and capped at 1,000 characters', async () => {
-    const el = await render(EmptyLegs);
-    const routes = control(el, 'Routes you fly');
-    expect(routes.required).toBe(true);
-    expect(routes.maxLength).toBe(ROUTES_MAX);
-    expect(ROUTES_MAX).toBe(1000);
-    await set(control(el, 'Name'), 'Test Flyer');
-    await set(control(el, 'Email'), 'flyer@example.com');
-    await set(routes, 'HPN to MIA, Dec to Mar');
-    await submit(el);
-    console.log('Empty legs payload:', JSON.stringify(shown(posts[0]), null, 1));
-    expect(shown(posts[0])).toEqual({
-      name: 'Test Flyer', email: 'flyer@example.com', service: 'empty-legs-waitlist',
-      message: 'Empty legs waitlist request\nRoutes: HPN to MIA, Dec to Mar',
-    });
-    expect(sendConversion).not.toHaveBeenCalled();
-  });
-
-  it('the hidden bot field, when filled, sends nothing', async () => {
-    const el = await render(EmptyLegs);
-    await set(el.querySelector('input[name="website"]'), 'spam');
-    await set(control(el, 'Name'), 'Bot');
-    await set(control(el, 'Email'), 'bot@example.com');
-    await set(control(el, 'Routes you fly'), 'x');
-    await submit(el);
-    expect(posts).toEqual([]);
-  });
-
-  it('a refused request shows the Contact page\'s error line', async () => {
-    answer = () => ({ ok: false, status: 500, json: async () => ({ success: false }) });
-    vi.spyOn(console, 'error').mockImplementation(() => {});
-    const el = await render(EmptyLegs);
-    await set(control(el, 'Name'), 'Test Flyer');
-    await set(control(el, 'Email'), 'flyer@example.com');
-    await set(control(el, 'Routes you fly'), 'HPN to MIA');
-    await submit(el);
-    expect(el.querySelector('[role="alert"]').textContent).toBe("Sorry, that didn't go through. Please try again, email joe@pennjets.com, or call (201) 241-2749.");
   });
 });

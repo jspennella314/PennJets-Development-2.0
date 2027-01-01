@@ -1,0 +1,48 @@
+// The Empty Legs page (WO-4.86, Joseph 2027-01-01): a List and a Map, each a
+// partner booking frame, one at a time. Every visible line here is Joseph's,
+// used exactly. The two frame addresses and their keys live here and nowhere
+// else (Joseph confirmed both keys in writing, 2027-01-01, third message).
+//
+// His rule: the partner's name appears only in the disclosure line (and in
+// the policy sentences that have to name it). Not in the menu, the home page,
+// the title, the description, the heading or the frames' titles.
+
+export const HEADING = 'Empty Legs';
+export const SUBLINE = 'One-way flights on aircraft already positioned for a trip, at a fraction of the charter price.';
+
+// Joseph's final disclosure line (2027-01-01, fifth message: "approved, no
+// counsel review"). Above the frame, on both views.
+export const DISCLOSURE_LINE =
+  'Penn Jets sources these empty legs through its booking partner, SkyAccess, which quotes, contracts and arranges each trip with FAA-certificated operators. Penn Jets earns a broker fee from SkyAccess when a flight is flown. Penn Jets LLC is an air charter broker under 14 CFR Part 295 and does not own or operate aircraft. Not seeing your route or dates? Penn Jets arranges charter nationwide for any trip not on this list.';
+
+// The dropdown's two choices; List is the default, Map is ?view=map.
+export const VIEWS = [
+  { id: 'list', label: 'List' },
+  { id: 'map', label: 'Map' },
+];
+
+// The embed codes as Joseph gave them, with two changes only: the titles he
+// chose, and the height the measurement called for (WO-4.86 item 5; the
+// report has the numbers). The list draws as one long page, so its box is as
+// tall as its twelve cards at each width (measured 4,555 px at 390, about
+// 2,550 px from 640 to 1023, 1,779 px from 1024, rounded up); the map fills
+// its box and scrolls its own list inside, so 650 px is enough.
+export const FRAMES = {
+  list: {
+    src: 'https://widget.skyaccess.com/widget/v1/embed?widgetKey=bwgt_cmx0swc1_2466e4ce050d',
+    title: 'Empty legs list',
+    heightClass: 'h-[4640px] sm:h-[2620px] lg:h-[1840px]',
+  },
+  map: {
+    src: 'https://widget.skyaccess.com/widget/v1/embed?widgetKey=bwgt_cmx0swc1_af5f06dbe32a',
+    title: 'Empty legs map',
+    heightClass: 'h-[650px]',
+  },
+};
+
+// The plain link to /charter under the frame. Its words are the site's
+// existing charter button ("Request a Charter Quote", the home page hero and
+// the sticky bar): the order gives the link, not new words for it.
+export const CHARTER_LINK = { to: '/charter', label: 'Request a Charter Quote' };
+
+export const viewFrom = (search) => (new URLSearchParams(search).get('view') === 'map' ? 'map' : 'list');

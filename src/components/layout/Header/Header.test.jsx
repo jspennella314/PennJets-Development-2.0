@@ -130,12 +130,14 @@ describe('the header and menu (WO-4.49)', () => {
   // (WO-4.82): Home, Charter, PennShare as a plain link (a group of one is not
   // a group), then Consulting and About, each a button that opens its rows.
   // The switch-on menu (Programs) is held in Header.waitlistOn.test.jsx.
-  it('the drawer: Home, Charter, PennShare, two groups that open in place, then the Contact Us button', async () => {
+  // WO-4.86: Empty Legs is in Programs (PennShare, Empty Legs) with the switch
+  // off; Membership stays out.
+  it('the drawer: Home, Charter, three groups that open in place (Programs: PennShare, Empty Legs), then the Contact Us button', async () => {
     const el = await render('/charter');
     await act(async () => { el.querySelector('header .lg\\:hidden button').click(); });
     const menu = el.querySelector('[data-mobile-menu]');
     const top = [...menu.querySelectorAll(':scope > div > a, :scope > div > div > button')];
-    expect(top.map((n) => n.textContent.trim())).toEqual(['Home', 'Charter', 'PennShare', 'Consulting', 'About', 'Contact Us']);
+    expect(top.map((n) => n.textContent.trim())).toEqual(['Home', 'Charter', 'Programs', 'Consulting', 'About', 'Contact Us']);
     expect(menu.querySelectorAll('[data-drawer-group] a')).toHaveLength(0);
     const groups = {};
     for (const b of menu.querySelectorAll('[data-drawer-group] > button')) {
@@ -147,20 +149,25 @@ describe('the header and menu (WO-4.49)', () => {
       for (const a of b.parentElement.querySelectorAll('a')) expect(a.className).toMatch(/min-h-\[44px\]/);
     }
     expect(groups).toEqual({
+      Programs: [['PennShare', '/pennshare'], ['Empty Legs', '/empty-legs']],
       Consulting: [['Consulting', '/consulting'], ['Buy', '/consulting#buy'], ['Sell', '/consulting#sell'], ['Management', '/consulting#management'], ['Aircraft', '/aircraft']],
       About: [['About', '/about'], ['Market Notes', '/blog'], ['Contact', '/contact']],
     });
     expect([...menu.querySelectorAll('a')].at(-1).querySelector('button').className).toMatch(/min-h-\[44px\]/);
   });
 
-  it('desktop: Home, Charter and PennShare are links; each group opens on click with aria-expanded, closes on an outside click', async () => {
+  it('desktop: Home and Charter are links; each group opens on click with aria-expanded, closes on an outside click', async () => {
     const el = await render('/charter');
     const desktop = [...el.querySelectorAll('header .hidden.lg\\:flex')][0];
-    expect([...desktop.querySelectorAll(':scope > a')].map((a) => [a.textContent.trim(), a.getAttribute('href')])).toEqual([['Home', '/'], ['Charter', '/charter'], ['PennShare', '/pennshare']]);
-    expect(el.querySelector('a[href="/membership"], a[href="/empty-legs"]')).toBeNull();
+    expect([...desktop.querySelectorAll(':scope > a')].map((a) => [a.textContent.trim(), a.getAttribute('href')])).toEqual([['Home', '/'], ['Charter', '/charter']]);
+    expect(el.querySelector('a[href="/membership"]')).toBeNull();
     const buttons = [...desktop.querySelectorAll('[data-nav-group] > button')];
-    expect(buttons.map((b) => b.textContent.trim())).toEqual(['Consulting', 'About']);
+    expect(buttons.map((b) => b.textContent.trim())).toEqual(['Programs', 'Consulting', 'About']);
     expect(desktop.querySelectorAll('[data-nav-group] a')).toHaveLength(0);
+    await act(async () => { buttons[0].click(); });
+    const programs = el.querySelector(`#${CSS.escape(buttons[0].getAttribute('aria-controls'))}`);
+    expect([...programs.querySelectorAll('a')].map((a) => [a.textContent.trim(), a.getAttribute('href')])).toEqual([['PennShare', '/pennshare'], ['Empty Legs', '/empty-legs']]);
+    buttons.shift(); // the Consulting and About checks below, as before
     await act(async () => { buttons[0].click(); });
     expect(buttons[0].getAttribute('aria-expanded')).toBe('true');
     const list = el.querySelector(`#${CSS.escape(buttons[0].getAttribute('aria-controls'))}`);
