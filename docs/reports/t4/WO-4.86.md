@@ -2,13 +2,87 @@
 wo: WO-4.86
 terminal: T4
 branch: site/wo-4.86-empty-legs (from origin/site/wo-4.80-menu-groups a6f7b5e; WO-4.80 is not merged yet)
-model: claude-opus-5-5
+model: claude-opus-5-5 (first build, the gate, the button fix); claude-fable-5-2 (the frames switch, 2530e69)
 tested_against: "the built branch at 1bc0b26, served hidden with vite preview on 127.0.0.1:4179 (4177 is the lead's preview), headless Chromium via Playwright at 390 and 1280, every request off the site aborted, the PennForce webhook stubbed (nothing sent); the two partner frames measured 2027-01-01 by opening each widget address directly as a visitor from an empty profile (the framed page could not be seen: see the blocker)"
 date: 2027-01-01
-status: built and pushed; not merged. Waits for the partner to allow pennjets.com to frame both widgets, Joseph's button words and his approval of the policy sentences, WO-4.80's merge and WO-3.118
+status: built and pushed with the frames switched off (Joseph: ship before the partner activates); not merged. Waits for Joseph's button words and his yes on the form's policy sentences, WO-4.80's merge and WO-3.118
 ---
 
 # WO-4.86 report: the Empty Legs page, List and Map, behind a contact gate
+
+## Shipped state: the frames switched off (Joseph, 2027-01-01, seventh message; `2530e69`)
+
+Read this section first. It is what the branch ships. The sections after it describe the
+switch-on state and the measurements behind it.
+
+**The switch:** `export const SHOW_FRAMES = false;` in `src/content/emptyLegs.js`. To switch the
+frames on, set that one line to `true`; nothing else in the code changes. The switch-on is its own
+later branch, with the frame's policy sentences and the framed re-measurement.
+
+**With the switch off:**
+- The gate is exactly as built, and the lead is sent exactly as built: service `empty-legs` and
+  the fixed line.
+- After PennForce answers success, the page shows **"Coming soon."** (Joseph's words, with the
+  full stop) where the dropdown and frame would be, and the `/charter` link under it.
+- There is no dropdown, no iframe and no partner address in the document, on any path, including
+  `?view=map`.
+- A failed send keeps the form. A reload asks again.
+
+**With the switch on:** everything as built and audited.
+
+**Tests:**
+- `EmptyLegs.framesOff.test.jsx` holds the shipped state: five tests, on `/empty-legs` and on
+  `?view=map`.
+- `EmptyLegs.test.jsx` holds the switch-on state, by mocking the switch to true.
+
+**Policies, for this merge:** only the form is described. The drafts in `docs/drafts/t4/` are
+regenerated with `node scripts/legal-drafts.mjs`, and their diff is these three sentences and
+nothing else. The lead is asking Joseph for his yes.
+- **Privacy policy, "When you send us a form":** "The Empty Legs page asks for your name, email
+  and phone, so that we can follow up with you about empty leg flights. Sending it creates a lead
+  in our CRM like the other forms."
+- **Privacy policy, "Cookies and browser storage":** "The Empty Legs page's form remembers nothing
+  in your browser: reload the page and it asks again."
+- **Cookie policy, "The one thing we store ourselves":** "The form on the Empty Legs page stores
+  nothing in your browser: reload the page and it asks again."
+
+A test (`policyEmptyLegs.test.js`) holds the three sentences. It also holds that, while the
+switch is off, neither policy says a frame loads or names the partner, its storage or its hosts.
+
+Two things I did not change in the policies, for the lead:
+- **`LAST_UPDATED`** is untouched in both files (19 December 2026 and 29 October 2026). The
+  merge date is the lead's to set, as before.
+- **The waitlist sentence** in the privacy policy still says "A waitlist sign-up holds… the routes
+  you fly." Only Membership has a waitlist now, where routes are optional. It is Joseph's
+  sentence, so I left it.
+
+**Evidence, on the built copy at 390 and 1280, on `/empty-legs` and `?view=map`:**
+- The button's words are on one line.
+- The stubbed send carries the payload as built ("…the list." or "…the map.").
+- After success: "Coming soon.", the `/charter` link, 0 iframes, 0 selects, no partner address
+  in the document, and the site's own storage and cookies empty.
+- **Requests to the partner or its hosts: 0** in all four runs. The only outside host the page
+  asked for was www.googletagmanager.com, the site's existing Google Ads tag, which the harness
+  blocks.
+- The one resource hint in the page is the site's existing preconnect to PennForce. Nothing is
+  preconnected or prefetched for the partner.
+- **Built files:** `empty-legs.html` has 0 iframes and 0 partner addresses. The partner's name is
+  in no other HTML file. The frame addresses are still in the app bundle as text (the constants the
+  switch-on needs), but nothing requests them.
+- **Captures** (in `C:\Users\jspen\AppData\Local\Temp\claude\s\049440712901\scratchpad\legs-captures\`):
+  `wo486-off-390-1-gate.png`, `wo486-off-1280-1-gate.png`,
+  `wo486-off-390-2-coming-soon.png`, `wo486-off-1280-2-coming-soon.png`, and the two
+  `-map-2-coming-soon` captures.
+
+**Checks on `2530e69`:**
+- `npm run lint`: exit 0.
+- `npx vitest run`: 45 files, 577 tests passed.
+- `npm run build`: 47 HTML files, sitemap 46, prerender 47 of 47.
+
+**Still a placeholder:** the submit button's words, "Show empty legs"
+(`GATE_SUBMIT_PLACEHOLDER`), waiting for Joseph.
+
+---
 
 ## Blocker: the partner does not allow pennjets.com to frame either widget
 
@@ -107,7 +181,7 @@ is `empty-legs.html`, and there only inside the disclosure line; its `<head>` ha
 - **The map** fills its box and scrolls its own list inside. At 650 px the page inside the frame
   does not scroll, so 650 px stays.
 
-## Policy sentences, drafted from the measurement (for the lead to show Joseph; not yet in the files)
+## Policy sentences for the switch-on, drafted from the measurement (not in the files; they wait for the switch-on branch and the framed re-measurement)
 
 They name the partner only where a sentence has to change.
 

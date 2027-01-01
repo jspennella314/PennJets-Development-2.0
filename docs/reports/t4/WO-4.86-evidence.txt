@@ -73,3 +73,13 @@ Content-Security-Policy: frame-ancestors 'self' https://skyaccess.com https://*.
 768: button "Show empty legs" 173x48px, text on 1 line(s); sideways scroll false
 1024: button "Show empty legs" 173x48px, text on 1 line(s); sideways scroll false
 1280: button "Show empty legs" 173x48px, text on 1 line(s); sideways scroll false
+
+## Frames switched off, as shipped (built branch at 2530e69, served hidden on 127.0.0.1:4179; webhook stubbed)
+390 /empty-legs: button words on 1 line; sent (stubbed) [{"name":"Test Evidence","email":"evidence@example.com","phone":"2015550100","service":"empty-legs","message":"Empty legs: asked to see the list.","pageUrl":"<site>/empty-legs"}]
+390 /empty-legs: after success {"comingSoon":"Coming soon.","charter":true,"iframes":0,"selects":0,"partnerInDom":false,"hints":1,"local":[],"session":[],"cookie":""}; requests to the partner or its hosts: 0; other hosts aborted: www.googletagmanager.com
+1280 /empty-legs: button words on 1 line; sent (stubbed) [{"name":"Test Evidence","email":"evidence@example.com","phone":"2015550100","service":"empty-legs","message":"Empty legs: asked to see the list.","pageUrl":"<site>/empty-legs"}]
+1280 /empty-legs: after success {"comingSoon":"Coming soon.","charter":true,"iframes":0,"selects":0,"partnerInDom":false,"hints":1,"local":[],"session":[],"cookie":""}; requests to the partner or its hosts: 0; other hosts aborted: www.googletagmanager.com
+390 /empty-legs?view=map: button words on 1 line; sent (stubbed) [{"name":"Test Evidence","email":"evidence@example.com","phone":"2015550100","service":"empty-legs","message":"Empty legs: asked to see the map.","pageUrl":"<site>/empty-legs?view=map"}]
+390 /empty-legs?view=map: after success {"comingSoon":"Coming soon.","charter":true,"iframes":0,"selects":0,"partnerInDom":false,"hints":1,"local":[],"session":[],"cookie":""}; requests to the partner or its hosts: 0; other hosts aborted: www.googletagmanager.com
+1280 /empty-legs?view=map: button words on 1 line; sent (stubbed) [{"name":"Test Evidence","email":"evidence@example.com","phone":"2015550100","service":"empty-legs","message":"Empty legs: asked to see the map.","pageUrl":"<site>/empty-legs?view=map"}]
+1280 /empty-legs?view=map: after success {"comingSoon":"Coming soon.","charter":true,"iframes":0,"selects":0,"partnerInDom":false,"hints":1,"local":[],"session":[],"cookie":""}; requests to the partner or its hosts: 0; other hosts aborted: www.googletagmanager.com
