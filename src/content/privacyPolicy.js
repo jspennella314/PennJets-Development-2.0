@@ -32,7 +32,7 @@
 // WO-4.79, 2026-12-19: the Pushover item says what the phone notification
 // carries (Joseph's wording, 2026-12-18). LAST_UPDATED takes the merge date
 // the lead gives.
-export const LAST_UPDATED = '19 December 2026';
+export const LAST_UPDATED = '1 January 2027';
 
 // Until real aliases exist, every published address on this site is
 // joe@pennjets.com. privacy@, compliance@, info@ and inquiries@ were all dead
@@ -57,6 +57,13 @@ export const SHORT_VERSION = [
 // WO-4.76 C, 2026-12-18: the waitlists' sentence, Joseph's, used exactly.
 export const WAITLIST_SENTENCE =
   'A waitlist sign-up holds what you entered: your name, your email, your phone number if you gave one, and the routes you fly. A Membership sign-up also holds your home airport, the hours you fly in a year and the aircraft size you chose.';
+// WO-4.86 (2027-01-01): the Empty Legs page's form. T4's drafts from the
+// order, with Joseph for his yes; only the form is described while the
+// booking frames are switched off (no sentence may say a frame loads).
+export const EMPTY_LEGS_FORM_SENTENCE =
+  'The Empty Legs page asks for your name, email and phone, so that we can follow up with you about empty leg flights. Sending it creates a lead in our CRM like the other forms.';
+export const EMPTY_LEGS_NOTHING_KEPT_SENTENCE =
+  'The Empty Legs page\'s form remembers nothing in your browser: reload the page and it asks again.';
 export const CHARTER_TRIP_SENTENCE =
   'A charter request also holds the trip you entered: the airports, the dates, the number of passengers, whether it is one way or a round trip, and the aircraft size you chose.';
 
@@ -91,6 +98,7 @@ export const SECTIONS = [
       'A lead holds your name and email address, along with whichever of phone, company and message you typed. It also records which service you chose, which Market Note you came from if you came from one, the campaign parameters on your link, and the address of the page you submitted from.',
       ...(CHARTER_TRIP_SENTENCE ? [CHARTER_TRIP_SENTENCE] : []),
       WAITLIST_SENTENCE,
+      EMPTY_LEGS_FORM_SENTENCE,
       'We use this to answer you and to do the work you asked about. Nothing more.',
     ],
   },
@@ -124,6 +132,7 @@ export const SECTIONS = [
     body: [
       'We set no cookies of our own. Google\'s advertising tag sets one, _gcl_au, for 90 days, and keeps a related value in local storage, so that a charter quote request or a call can be matched to the Google ad that led to it. The cookie policy lists exactly what is stored and for how long.',
       'One value is kept in your browser session storage, an anonymous session id used by the view counting described above. It is cleared when you close the tab and it identifies a visit rather than a person.',
+      EMPTY_LEGS_NOTHING_KEPT_SENTENCE,
       'There is no cookie banner. The cookie policy explains what the one cookie does and how to block it.',
     ],
   },

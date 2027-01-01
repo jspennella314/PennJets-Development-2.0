@@ -10,7 +10,7 @@ import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Home from './Home';
-import { TILES, CHARTER_NOTE } from '../../../content/home';
+import { CARDS, CHARTER_NOTE, cardsFor, cardSpans } from '../../../content/home';
 
 const act = React.act || TestUtils.act;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -56,21 +56,60 @@ describe('the hero', () => {
 });
 
 describe('the tiles', () => {
-  it('the heading, then the Charter tile alone (Buy and Sell off, WO-4.76 B), a link, the Part 135 line under it', async () => {
+  // The waitlist switch is off (WO-4.82): four cards, Empty Legs fourth
+  // (WO-4.86). The five are held below.
+  it('the heading, then four cards in Joseph\'s order, each a title, one line and one button; the Part 135 line under them (WO-4.80)', async () => {
     const el = await render();
     const section = el.querySelector('section[aria-labelledby="paths"]');
-    // The heading stays as it reads (the order: report it, do not reword it).
-    expect(section.querySelector('h2').textContent.trim()).toBe('Charter with someone who shows you the numbers.');
-    const links = [...section.querySelectorAll('[data-home-tiles] > li > a')];
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/charter']);
-    expect(links[0].textContent).toContain(TILES[0].title);
-    expect(links[0].className).toContain('min-h-[44px]');
-    expect(links[0].parentElement.querySelector('p').textContent).toBe(CHARTER_NOTE);
-    // The approved wording, pinned (Joseph, 2026-10-21; row 9 reworded).
-    expect(links[0].querySelector('span.mt-2').textContent).toBe("Tell us the trip, and we'll compare vetted operators and show you the quotes.");
-    // One column, one tile wide: no empty slots beside it.
-    expect(section.querySelector('[data-home-tiles]').className).not.toMatch(/grid-cols-3/);
-    expect(el.textContent).not.toContain("Tell us the mission and the budget");
+    expect(section.querySelector('h2').textContent.trim()).toBe('Charter, share or own, with someone who shows you the numbers.');
+    const cards = [...section.querySelectorAll('[data-home-cards] > li')];
+    expect(cards.map((li) => [li.querySelector('h3').textContent, li.querySelector('p').textContent, li.querySelector('a').getAttribute('href')])).toEqual([
+      ['Charter', 'Best for one trip at a time.', '/charter'],
+      ['PennShare', 'Best for flying often without owning the whole aircraft.', '/pennshare'],
+      ['Consulting', 'Best for buying, selling or managing an aircraft with someone on your side.', '/consulting'],
+      ['Empty Legs', 'Live one-way flights at a fraction of the charter price.', '/empty-legs'],
+    ]);
+    for (const li of cards) { expect(li.querySelectorAll('a')).toHaveLength(1); expect(li.querySelector('a').className).toContain('min-h-[44px]'); }
+    // Joseph's buttons (2026-12-27).
+    expect(cards.map((li) => li.querySelector('a').textContent.trim())).toEqual(['Request a quote', 'Explore PennShare', 'Start a conversation', 'Browse empty legs']);
+    // Joseph's rule (WO-4.86): no partner name on the home page.
+    expect(el.textContent).not.toMatch(/skyaccess/i);
+    expect(section.querySelector('[data-home-cards] + p').textContent).toBe(CHARTER_NOTE);
+    expect(CARDS).toHaveLength(4);
+    expect(cards.map((li) => li.className.match(/(sm|lg):col-span-\d/g) || [])).toEqual([['lg:col-span-3'], ['lg:col-span-3'], ['lg:col-span-3'], ['lg:col-span-3']]);
+    expect(el.textContent).not.toContain('Tell us the mission and the budget');
+  });
+
+  it('with the switch on, five cards: Membership "Coming soon" to its waitlist page, Empty Legs after Consulting (WO-4.86)', () => {
+    const five = cardsFor(true);
+    expect(five.map((c) => [c.title, c.line, c.to])).toEqual([
+      ['Charter', 'Best for one trip at a time.', '/charter'],
+      ['PennShare', 'Best for flying often without owning the whole aircraft.', '/pennshare'],
+      ['Membership', 'Coming soon', '/membership'],
+      ['Consulting', 'Best for buying, selling or managing an aircraft with someone on your side.', '/consulting'],
+      ['Empty Legs', 'Live one-way flights at a fraction of the charter price.', '/empty-legs'],
+    ]);
+    expect(cardsFor(false).map((c) => c.title)).toEqual(['Charter', 'PennShare', 'Consulting', 'Empty Legs']);
+  });
+
+  it('the spans fill every row: two columns from 640 px, six tracks from 1024 px', () => {
+    const fill = (spans, cols, prefix) => {
+      // Lay the cards out and check that every row is full.
+      let used = 0;
+      for (const s of spans) {
+        const m = s.match(new RegExp(prefix + ':col-span-(\\d)'));
+        const w = Math.min(cols, m ? Number(m[1]) : 1);
+        if (used + w > cols) { if (used !== cols) return false; used = 0; }
+        used += w; if (used === cols) used = 0;
+      }
+      return used === 0;
+    };
+    for (const n of [3, 4, 5]) {
+      const spans = cardSpans(n);
+      expect(spans).toHaveLength(n);
+      expect(fill(spans, 2, 'sm')).toBe(true);
+      expect(fill(spans, 6, 'lg')).toBe(true);
+    }
   });
 });
 

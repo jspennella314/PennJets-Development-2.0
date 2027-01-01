@@ -1,0 +1,85 @@
+== list at 390: frame loaded false
+  inner: null
+  cookies: []
+  hosts: {"https://www.pennjets.com":1,"https://widget.skyaccess.com":1,"https://o4512512354222080.ingest.us.sentry.io":1}
+  at height 650: null
+== list at 1280: frame loaded false
+  inner: null
+  cookies: []
+  hosts: {"https://www.pennjets.com":1,"https://widget.skyaccess.com":1,"https://o4512512354222080.ingest.us.sentry.io":1}
+  at height 650: null
+== map at 390: frame loaded false
+  inner: null
+  cookies: []
+  hosts: {"https://www.pennjets.com":1,"https://widget.skyaccess.com":1,"https://o4512512354222080.ingest.us.sentry.io":1}
+  at height 650: null
+== map at 1280: frame loaded false
+  inner: null
+  cookies: []
+  hosts: {"https://www.pennjets.com":1,"https://widget.skyaccess.com":1,"https://o4512512354222080.ingest.us.sentry.io":1}
+  at height 650: null
+
+== list opened directly at 390: HTTP 200
+  page: {"docScrollHeight":4555,"innerH":844,"title":"Flight search","text":"Flights by Penn Jets LLC From (KTEB) Teterboro, New Jersey, United States Teterboro Airport KTEB (UA-0129) Otvazhnoe, Ukraine Koktebel Gliding Center UA-0129 To Date Anytime Passengers 1 Search Flights Filters Date (Earl","scrollers":[],"localStorage":["nextauth.message"],"sessionStorage":[],"indexedDB":[],"serviceWorkers":0}
+  cookies: []
+  hosts: {"https://widget.skyaccess.com":28,"https://api.skyaccess.com":5,"https://skyaccess-bucket.s3.us-east-2.amazonaws.com":11}
+  in a 650 px box: {"docScrollHeight":4555,"innerH":650,"pageScrollsAt650":true,"innerScrollers":0}
+== list opened directly at 1280: HTTP 200
+  page: {"docScrollHeight":1779,"innerH":900,"title":"Flight search","text":"Flights by Penn Jets LLC From (KTEB) Teterboro, New Jersey, United States Teterboro Airport KTEB (UA-0129) Otvazhnoe, Ukraine Koktebel Gliding Center UA-0129 To Date Anytime Passengers 1 Search Flights Filters Date (Earl","scrollers":[],"localStorage":["nextauth.message"],"sessionStorage":[],"indexedDB":[],"serviceWorkers":0}
+  cookies: []
+  hosts: {"https://widget.skyaccess.com":27,"https://api.skyaccess.com":5,"https://skyaccess-bucket.s3.us-east-2.amazonaws.com":11}
+  in a 650 px box: {"docScrollHeight":1779,"innerH":650,"pageScrollsAt650":true,"innerScrollers":0}
+== map opened directly at 390: HTTP 200
+  page: {"docScrollHeight":844,"innerH":844,"title":"Flight search","text":"Empty Legs Filter Empty Legs Subscribe to Flight Specials Heavy Jet Depart: Vancouver, British Columbia, Canada - Vancouver International Airport Arrive: Scottsdale, Arizona, United States - Scottsdale Airport Bombardier","scrollers":[{"tag":"div","cls":"flex-1 overflow-y-auto px-3 pb-2","clientH":447,"scrollH":7929}],"localStorage":["mapbox.eventData.uuidTimestamp:c2t5YWNjZXNz","mapbox.eventData:c2t5YWNjZXNz","mapbox.eventData.uuid:c2t5YWNjZXNz"],"sessionStorage":[],"indexedDB":[],"serviceWorkers":0}
+  cookies: []
+  hosts: {"https://widget.skyaccess.com":24,"https://api.skyaccess.com":4,"blob://":3,"https://api.mapbox.com":23,"https://events.mapbox.com":4,"https://skyaccess-bucket.s3.us-east-2.amazonaws.com":6}
+  in a 650 px box: {"docScrollHeight":650,"innerH":650,"pageScrollsAt650":false,"innerScrollers":1}
+== map opened directly at 1280: HTTP 200
+  page: {"docScrollHeight":900,"innerH":900,"title":"Flight search","text":"Empty Legs Filter Empty Legs Subscribe to Flight Specials Heavy Jet Depart: Vancouver, British Columbia, Canada - Vancouver International Airport Arrive: Scottsdale, Arizona, United States - Scottsdale Airport Bombardier","scrollers":[{"tag":"div","cls":"flex-1 overflow-y-auto px-3 pb-2","clientH":447,"scrollH":8089}],"localStorage":["mapbox.eventData.uuidTimestamp:c2t5YWNjZXNz","mapbox.eventData:c2t5YWNjZXNz","mapbox.eventData.uuid:c2t5YWNjZXNz"],"sessionStorage":[],"indexedDB":[],"serviceWorkers":0}
+  cookies: []
+  hosts: {"https://widget.skyaccess.com":24,"https://api.skyaccess.com":4,"blob://":3,"https://api.mapbox.com":34,"https://events.mapbox.com":4,"https://skyaccess-bucket.s3.us-east-2.amazonaws.com":6}
+  in a 650 px box: {"docScrollHeight":650,"innerH":650,"pageScrollsAt650":false,"innerScrollers":1}
+list opened directly at 640: content height 2549px
+list opened directly at 768: content height 2473px
+list opened directly at 1024: content height 1779px
+
+frame-ancestors (list key, one curl request):
+Content-Security-Policy: frame-ancestors 'self' https://skyaccess.com https://*.skyaccess.com https://theskyaccess.com https://*.theskyaccess.com https://rahizi.org https://a70335b2-53a2-4c88-8f60-ba688d965832.filesusr.com https://flyimperialconcierge.com https://flyprivate.contentpad.io https://www.thenasholdings.com https://www.blacktietravelcorp.com https://www-blacktietravelcorp-com.filesusr.com https://myairlinestrip.com https://www.myairlinestrip.com https://88ecde5f-8aa1-4a96-8e45-bd3e62cbfa01.app-preview.com https://dodgerblue-kangaroo-725514.hostingersite.com https://www.miamilt.com https://www-miamilt-com.filesusr.com https://thejetsale.com https://quikcharter.com
+
+## The built page, gate and frames (built branch at 1bc0b26, served hidden on 127.0.0.1:4179; partner requests aborted; webhook stubbed)
+390 /empty-legs before the form: iframes 0, select 0, requests to the partner 0
+390 /empty-legs sent (stubbed, nothing reached PennForce): [{"name":"Test Evidence","email":"evidence@example.com","phone":"2015550100","service":"empty-legs","message":"Empty legs: asked to see the list.","pageUrl":"<site>/empty-legs"}]
+390 /empty-legs after PennForce's success: frames [{"title":"Empty legs list","src":"https://widget.skyaccess.com/widget/v1/embed?widgetKey=bwgt_cmx0swc1_2466e4ce050d","h":4640,"w":358}]; select value list; partner requests (aborted here) 1
+390 /empty-legs the site's own storage after the gate: {"local":[],"session":[],"cookie":""}; cookies in the context: []
+390 /empty-legs Map chosen: url /empty-legs?view=map; frames ["Empty legs map"]; form shown again false; sends 1
+390 /empty-legs reload: form shown true; iframes 0
+1280 /empty-legs before the form: iframes 0, select 0, requests to the partner 0
+1280 /empty-legs sent (stubbed, nothing reached PennForce): [{"name":"Test Evidence","email":"evidence@example.com","phone":"2015550100","service":"empty-legs","message":"Empty legs: asked to see the list.","pageUrl":"<site>/empty-legs"}]
+1280 /empty-legs after PennForce's success: frames [{"title":"Empty legs list","src":"https://widget.skyaccess.com/widget/v1/embed?widgetKey=bwgt_cmx0swc1_2466e4ce050d","h":1840,"w":1104}]; select value list; partner requests (aborted here) 1
+1280 /empty-legs the site's own storage after the gate: {"local":[],"session":[],"cookie":""}; cookies in the context: []
+1280 /empty-legs Map chosen: url /empty-legs?view=map; frames ["Empty legs map"]; form shown again false; sends 1
+1280 /empty-legs reload: form shown true; iframes 0
+390 /empty-legs?view=map before the form: iframes 0, select 0, requests to the partner 0
+390 /empty-legs?view=map sent (stubbed, nothing reached PennForce): [{"name":"Test Evidence","email":"evidence@example.com","phone":"2015550100","service":"empty-legs","message":"Empty legs: asked to see the map.","pageUrl":"<site>/empty-legs?view=map"}]
+390 /empty-legs?view=map after PennForce's success: frames [{"title":"Empty legs map","src":"https://widget.skyaccess.com/widget/v1/embed?widgetKey=bwgt_cmx0swc1_af5f06dbe32a","h":650,"w":358}]; select value map; partner requests (aborted here) 1
+390 /empty-legs?view=map the site's own storage after the gate: {"local":[],"session":[],"cookie":""}; cookies in the context: []
+
+## The gate's button at eight widths (built branch at 6d90d95, served hidden on 127.0.0.1:4179)
+320: button "Show empty legs" 238x48px, text on 1 line(s); sideways scroll false
+375: button "Show empty legs" 293x48px, text on 1 line(s); sideways scroll false
+390: button "Show empty legs" 308x48px, text on 1 line(s); sideways scroll false
+430: button "Show empty legs" 348x48px, text on 1 line(s); sideways scroll false
+640: button "Show empty legs" 173x48px, text on 1 line(s); sideways scroll false
+768: button "Show empty legs" 173x48px, text on 1 line(s); sideways scroll false
+1024: button "Show empty legs" 173x48px, text on 1 line(s); sideways scroll false
+1280: button "Show empty legs" 173x48px, text on 1 line(s); sideways scroll false
+
+## Frames switched off, as shipped (built branch at 2530e69, served hidden on 127.0.0.1:4179; webhook stubbed)
+390 /empty-legs: button words on 1 line; sent (stubbed) [{"name":"Test Evidence","email":"evidence@example.com","phone":"2015550100","service":"empty-legs","message":"Empty legs: asked to see the list.","pageUrl":"<site>/empty-legs"}]
+390 /empty-legs: after success {"comingSoon":"Coming soon.","charter":true,"iframes":0,"selects":0,"partnerInDom":false,"hints":1,"local":[],"session":[],"cookie":""}; requests to the partner or its hosts: 0; other hosts aborted: www.googletagmanager.com
+1280 /empty-legs: button words on 1 line; sent (stubbed) [{"name":"Test Evidence","email":"evidence@example.com","phone":"2015550100","service":"empty-legs","message":"Empty legs: asked to see the list.","pageUrl":"<site>/empty-legs"}]
+1280 /empty-legs: after success {"comingSoon":"Coming soon.","charter":true,"iframes":0,"selects":0,"partnerInDom":false,"hints":1,"local":[],"session":[],"cookie":""}; requests to the partner or its hosts: 0; other hosts aborted: www.googletagmanager.com
+390 /empty-legs?view=map: button words on 1 line; sent (stubbed) [{"name":"Test Evidence","email":"evidence@example.com","phone":"2015550100","service":"empty-legs","message":"Empty legs: asked to see the map.","pageUrl":"<site>/empty-legs?view=map"}]
+390 /empty-legs?view=map: after success {"comingSoon":"Coming soon.","charter":true,"iframes":0,"selects":0,"partnerInDom":false,"hints":1,"local":[],"session":[],"cookie":""}; requests to the partner or its hosts: 0; other hosts aborted: www.googletagmanager.com
+1280 /empty-legs?view=map: button words on 1 line; sent (stubbed) [{"name":"Test Evidence","email":"evidence@example.com","phone":"2015550100","service":"empty-legs","message":"Empty legs: asked to see the map.","pageUrl":"<site>/empty-legs?view=map"}]
+1280 /empty-legs?view=map: after success {"comingSoon":"Coming soon.","charter":true,"iframes":0,"selects":0,"partnerInDom":false,"hints":1,"local":[],"session":[],"cookie":""}; requests to the partner or its hosts: 0; other hosts aborted: www.googletagmanager.com

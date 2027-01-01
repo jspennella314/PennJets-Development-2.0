@@ -1,4 +1,4 @@
-// The Membership and Empty Legs "Coming soon" pages and their waitlists
+// The Membership "Coming soon" page and its waitlist
 // (WO-4.76 part C). Every page line is Joseph's (the order, 2026-12-18
 // 1:12 AM), used exactly. The field labels and the hours and aircraft-size
 // options are T4's proposal, one constant each, approved by Joseph.
@@ -18,14 +18,8 @@ export const MEMBERSHIP = {
   thanks: "Thanks. You are on the list. We'll be in touch.",
 };
 
-export const EMPTY_LEGS = {
-  service: 'empty-legs-waitlist',
-  label: 'Empty legs · Coming soon',
-  headline: 'One-way flights on aircraft that would otherwise fly empty.',
-  line: 'Tell us the routes you fly, and we will let you know when empty legs open on Penn Jets.',
-  button: 'Join the list',
-  thanks: "Thanks. You are on the list. We'll be in touch.",
-};
+// The Empty Legs waitlist left with its page (Joseph, WO-4.86, 2027-01-01):
+// /empty-legs is the partner booking page now (content/emptyLegs.js).
 
 // The labels, T4's proposal, approved by Joseph as proposed (2026-12-18).
 export const FIELD_LABELS = {
@@ -69,8 +63,4 @@ export function membershipMessage({ homeAirport, hours, size, routes }) {
   ];
   if (clip(routes)) lines.push(`Routes: ${clip(routes)}`);
   return lines.join('\n');
-}
-
-export function emptyLegsMessage({ routes }) {
-  return ['Empty legs waitlist request', `Routes: ${clip(routes)}`].join('\n');
 }

@@ -63,11 +63,14 @@ export function servicesStubHtml() {
 
 // The removed /gallery page, written to dist/gallery.html. WO-4.63.
 // The removed /buy and /sell pages (WO-4.76 B) to Consulting, noindex; the
-// query string carried (a /buy?model=... link fills the request there).
-export function consultingStubHtml() {
+// query string carried (a /buy?model=... link fills the request there). Each
+// lands on its own section, #buy or #sell (WO-4.80), unless the visitor's
+// address has its own hash.
+export function consultingStubHtml(hash = '') {
   return stubHtml({
     title: 'Penn Jets',
     base: `${SITE_URL}/consulting`,
+    hash,
     noindex: true,
     moved: 'This page has moved:',
   });

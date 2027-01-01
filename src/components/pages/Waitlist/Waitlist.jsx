@@ -1,5 +1,6 @@
-// /membership and /empty-legs: "Coming soon" holding pages, each with a short
-// waitlist (WO-4.76 part C). Joseph's words only (content/waitlists.js); no
+// /membership: the "Coming soon" holding page with a short waitlist (WO-4.76
+// part C). The Empty Legs waitlist left with its page (WO-4.86); /empty-legs
+// is the partner booking page now. Joseph's words only (content/waitlists.js); no
 // price, no benefits, no legs, no dates. The waitlist posts to the existing
 // lead webhook through blogApi.submitLead: the payload's shape is unchanged,
 // `service` names the list, and `message` carries labelled lines. No
@@ -12,8 +13,8 @@ import { inputClass, labelClass } from '../../common/AirportField/airportFieldTe
 import useAirportIndex from '../../../hooks/useAirportIndex';
 import { emptyEnd } from '../Charter/charterTrip';
 import {
-  MEMBERSHIP, EMPTY_LEGS, FIELD_LABELS, SELECT_PROMPT, HOURS_OPTIONS, SIZE_OPTIONS,
-  ROUTES_MAX, CONSENT_LINE, ERROR_LINE, membershipMessage, emptyLegsMessage,
+  MEMBERSHIP, FIELD_LABELS, SELECT_PROMPT, HOURS_OPTIONS, SIZE_OPTIONS,
+  ROUTES_MAX, CONSENT_LINE, ERROR_LINE, membershipMessage,
 } from '../../../content/waitlists';
 
 // The home airport's search ranks by the size chosen: Turboprop ranks by the
@@ -41,9 +42,7 @@ function WaitlistForm({ page, membership }) {
     if (website) return;
     setIsSubmitting(true);
     setStatus(null);
-    const message = membership
-      ? membershipMessage({ homeAirport, hours, size, routes })
-      : emptyLegsMessage({ routes });
+    const message = membershipMessage({ homeAirport, hours, size, routes });
     try {
       await blogApi.submitLead({ name, email, phone, service: page.service, message });
       setStatus('success');
@@ -153,4 +152,3 @@ function WaitlistPage({ page, membership = false }) {
 }
 
 export const Membership = () => <WaitlistPage page={MEMBERSHIP} membership />;
-export const EmptyLegs = () => <WaitlistPage page={EMPTY_LEGS} />;

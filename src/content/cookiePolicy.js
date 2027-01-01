@@ -25,7 +25,12 @@
 // where Market Note pictures are served from (it sets nothing). Wording
 // drafted by the lead and approved by Joseph as drafted.
 
-export const LAST_UPDATED = '29 October 2026';
+export const LAST_UPDATED = '1 January 2027';
+// The day the inventory below was measured. It was the same as LAST_UPDATED
+// until WO-4.86 changed the page's words without a new walk of the site
+// (its one sentence is about a form that stores nothing), so it is its own
+// value now: the page must not claim a measurement that was not made.
+export const MEASURED_ON = '29 October 2026';
 
 export const INTRO =
   'Most cookie policies describe a website other than the one you are reading. This one was written by measuring what pennjets.com actually puts on your device, page by page, in a browser with nothing stored in it.';
@@ -77,6 +82,8 @@ export const SECTIONS = [
     body: [
       'Opening a Market Note puts a single value in your browser\'s session storage, under the name pj_view_session. It is a randomly generated id, it is not a cookie, and it disappears when you close the tab.',
       'It exists so that our own view count is accurate. If the page reports the same view more than once, the id lets us recognise it as one visit rather than two. It is sent to our own system along with the campaign parameters on the link you arrived from and the page your browser says you came from.',
+      // WO-4.86: the Empty Legs form stores nothing (T4's draft, with Joseph).
+      'The form on the Empty Legs page stores nothing in your browser: reload the page and it asks again.',
       'It is an identifier on your device for as long as the tab is open, and we would rather say that plainly than describe it as nothing. What it is not: persistent, shared with anyone, or connected to you as a person. It cannot be, unless you later fill in a form and tell us who you are.',
     ],
   },

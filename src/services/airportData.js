@@ -10,6 +10,11 @@
 //
 // Joseph's place-name list is a few hundred bytes and ships in the bundle.
 //
+// canada-airports.json is served publicly, so its "source" is neutral. Its
+// origin: the CRM repository's docs/orders/t4/WO-4.83-canada-airports.csv
+// (rows marked no, CYML and CYRQ, left out); the display names are T4's,
+// the full names searchable (WO-4.83, WO-4.80 item 4).
+//
 // The twelve Canadian airports (WO-4.83) are a second small file, fetched
 // with the US file at the same moment. If one of the two fails, the index is
 // built from the other: Canada alone, or the US alone, as before.

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
-// WO-4.82: with SHOW_WAITLIST_LINKS set to true, the header's row and drawer
-// carry Membership and Empty Legs again, where WO-4.76 C put them. The
+// WO-4.82 and WO-4.80: with SHOW_WAITLIST_LINKS set to true, the header's row
+// and drawer carry the Programs group (PennShare, Membership, Empty Legs). The
 // switch-off lists are held in Header.test.jsx.
 
 import { describe, it, expect, afterEach, vi } from 'vitest';
@@ -26,7 +26,7 @@ let root; let el;
 afterEach(() => { act(() => root.unmount()); el.remove(); });
 
 describe('Header with the waitlist links switched on (WO-4.82)', () => {
-  it('the desktop row and the drawer list Membership and Empty Legs after Charter', async () => {
+  it('the desktop row and the drawer carry Programs: PennShare, Membership, Empty Legs', async () => {
     el = document.createElement('div');
     document.body.appendChild(el);
     root = createRoot(el);
@@ -37,12 +37,19 @@ describe('Header with the waitlist links switched on (WO-4.82)', () => {
         </MemoryRouter>
       );
     });
-    const seven = ['Charter', 'Membership', 'Empty Legs', 'PennShare', 'Consulting', 'About', 'Market Notes'];
+    // The menu in groups (WO-4.80) with the switch on: Programs as first built.
     const desktop = el.querySelector('header .hidden.lg\\:flex');
-    expect([...desktop.querySelectorAll('a')].map((a) => a.textContent.trim())).toEqual(seven);
-    await act(async () => { el.querySelector('header .lg\\:hidden button').click(); });
-    expect([...el.querySelectorAll('[data-mobile-menu] a')].map((a) => a.getAttribute('href'))).toEqual(
-      ['/charter', '/membership', '/empty-legs', '/pennshare', '/consulting', '/about', '/blog', '/contact']
+    expect([...desktop.querySelectorAll(':scope > a')].map((a) => a.textContent.trim())).toEqual(['Home', 'Charter']);
+    const buttons = [...desktop.querySelectorAll('[data-nav-group] > button')];
+    expect(buttons.map((b) => b.textContent.trim())).toEqual(['Programs', 'Consulting', 'About']);
+    await act(async () => { buttons[0].click(); });
+    const list = el.querySelector(`#${CSS.escape(buttons[0].getAttribute('aria-controls'))}`);
+    expect([...list.querySelectorAll('a')].map((a) => [a.textContent.trim(), a.getAttribute('href')])).toEqual(
+      [['PennShare', '/pennshare'], ['Membership', '/membership'], ['Empty Legs', '/empty-legs']]
     );
+    await act(async () => { el.querySelector('header .lg\\:hidden button').click(); });
+    const menu = el.querySelector('[data-mobile-menu]');
+    const top = [...menu.querySelectorAll(':scope > div > a, :scope > div > div > button')];
+    expect(top.map((n) => n.textContent.trim())).toEqual(['Home', 'Charter', 'Programs', 'Consulting', 'About', 'Contact Us']);
   });
 });
