@@ -1,5 +1,5 @@
 {
- "source": "docs/orders/t4/WO-4.83-canada-airports.csv in the CRM repository (Joseph's answers, 2026-12-21); rows marked no (CYML, CYRQ) left out. Built by T4 for WO-4.83. n is T4's display name, f the file's full name (searchable).",
+ "source": "Penn Jets airport list, Canada",
  "rules": {
   "turboprop_min_paved_ft": 3000,
   "light_jet_min_paved_ft": 3500,
