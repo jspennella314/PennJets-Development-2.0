@@ -9,6 +9,11 @@
 // still above. While SHOW_FRAMES is off (Joseph: ship before the partner
 // activates), "Coming soon." stands where the dropdown and frame would be.
 //
+// Since WO-4.87, with the frames off, the site's own feed comes first: when
+// this build has flights, they are listed after the gate (LegsList.jsx) and
+// the disclosure line is the one written for them. With none, the page is
+// exactly as it was.
+//
 // The unlock lives in this component's state only: no cookie, no local or
 // session storage. Switching List and Map does not ask again; a reload does.
 // Nothing typed here goes to the partner or into the frame's address. The
@@ -21,11 +26,14 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { blogApi } from '../../../services/blogApi';
 import { checkPhone, suggestEmail, emailSuggestionLine } from '../../../services/contactChecks';
 import { inputClass, labelClass } from '../../common/AirportField/airportFieldText';
+import { areaFrom, currentLegs, loadFeed } from '../../../services/emptyLegsFeed';
+import { prerendered, record } from '../../../services/pageData';
+import LegsList from './LegsList';
 import { ERROR_LINE } from '../../../content/waitlists';
 import {
   HEADING, SUBLINE, DISCLOSURE_LINE, VIEWS, FRAMES, CHARTER_LINK, viewFrom,
   GATE_LABELS, GATE_CONSENT, GATE_SUBMIT_PLACEHOLDER, GATE_SERVICE, gateMessage,
-  SHOW_FRAMES, COMING_SOON,
+  SHOW_FRAMES, COMING_SOON, LEGS_DISCLOSURE_LINE,
 } from '../../../content/emptyLegs';
 
 const canMountFrame = () => typeof window !== 'undefined' && !window.__pjPrerendering;
@@ -59,7 +67,7 @@ function Gate({ view, onPassed }) {
     setFailed(false);
     try {
       await blogApi.submitLead({ name, email, phone, service: GATE_SERVICE, message: gateMessage(view) });
-      onPassed();
+      onPassed({ name, email, phone });
     } catch (err) {
       console.error('Empty legs contact form failed:', err);
       setFailed(true);
@@ -137,7 +145,20 @@ export default function EmptyLegs() {
   const view = viewFrom(location.search);
   const frame = FRAMES[view];
   const headingId = useId();
-  const [unlocked, setUnlocked] = useState(false); // memory only: a reload asks again
+  const [contact, setContact] = useState(null); // memory only: a reload asks again
+  const unlocked = contact !== null;
+  // null until the feed is read. The static page records only whether it had
+  // flights, so its disclosure line is right before any script runs.
+  const [legs, setLegs] = useState(null);
+  const hadLegs = useRef(prerendered('emptyLegs') === true).current;
+  const hasLegs = !SHOW_FRAMES && (legs ? legs.length > 0 : hadLegs);
+  useEffect(() => {
+    if (SHOW_FRAMES) return undefined;
+    let live = true;
+    loadFeed().then((feed) => { if (live) setLegs(currentLegs(feed)); });
+    return () => { live = false; };
+  }, []);
+  useEffect(() => { record('emptyLegs', hasLegs); }, [hasLegs]);
   const [canFrame, setCanFrame] = useState(false);
   useEffect(() => { if (canMountFrame()) setCanFrame(true); }, []);
 
@@ -150,21 +171,34 @@ export default function EmptyLegs() {
     navigate({ pathname: location.pathname, search: q ? `?${q}` : '' });
   };
 
+  // ?area=florida, the same way; the utm values stay in the address.
+  const chooseArea = (next) => {
+    const params = new URLSearchParams(location.search);
+    if (next) params.set('area', next);
+    else params.delete('area');
+    const q = params.toString();
+    navigate({ pathname: location.pathname, search: q ? `?${q}` : '' }, { replace: true });
+  };
+
   return (
     <div className="bg-white pt-36 pb-16 sm:pt-40">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <h1 id={headingId} className="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">{HEADING}</h1>
         <p className="mt-3 max-w-3xl text-gray-700">{SUBLINE}</p>
-        <p className="mt-4 max-w-4xl text-sm text-gray-600" data-disclosure>{DISCLOSURE_LINE}</p>
+        <p className="mt-4 max-w-4xl text-sm text-gray-600" data-disclosure>{hasLegs ? LEGS_DISCLOSURE_LINE : DISCLOSURE_LINE}</p>
 
         {!unlocked ? (
-          <Gate view={view} onPassed={() => setUnlocked(true)} />
+          <Gate view={view} onPassed={setContact} />
         ) : !SHOW_FRAMES ? (
           // The frames are switched off (content/emptyLegs.js): Joseph's two
           // words where the dropdown and frame would be, and the /charter
           // link. Nothing of the partner's is in the page or requested.
           <>
-            <p className="mt-6 text-lg font-medium text-gray-900" role="status" data-coming-soon>{COMING_SOON}</p>
+            {legs?.length ? (
+              <LegsList legs={legs} area={areaFrom(location.search)} onArea={chooseArea} contact={contact} />
+            ) : (
+              <p className="mt-6 text-lg font-medium text-gray-900" role="status" data-coming-soon>{COMING_SOON}</p>
+            )}
             <p className="mt-6">
               <Link to={CHARTER_LINK.to} className="font-medium text-gray-900 underline decoration-gray-400 hover:decoration-gray-900">
                 {CHARTER_LINK.label}

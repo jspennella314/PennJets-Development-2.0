@@ -12,6 +12,8 @@ on:
   # day. This stays as the safety net under the dispatch below. WO-4.45.
   schedule:
     - cron: '0 6 * * *'
+    # A second run so the empty legs are refreshed twice a day. WO-4.87.
+    - cron: '0 18 * * *'
   workflow_dispatch:
   # The CRM posts a repository_dispatch when a Market Note is published or
   # edited (T1's WO-1.31), with client_payload { reason, slug, at }. The job
@@ -94,6 +96,9 @@ jobs:
         VITE_CRM_API_URL: https://www.pennforce.pennjets.com
         VITE_CONTACT_WEBHOOK_ID: cmi7ljjn50001vsesrk6f58p6
         VITE_WEBHOOK_JOE_PENNELLA: cmi7ljjow0003vsesltpym6s3
+        # Repository secret, read by scripts/empty-legs.mjs only. Not VITE_,
+        # so it never reaches the browser. Unset: no flights shown. WO-4.87.
+        AVIAPAGES_TOKEN: ${{ secrets.AVIAPAGES_TOKEN }}
 
     - name: Copy CNAME file
       run: cp public/CNAME dist/CNAME
