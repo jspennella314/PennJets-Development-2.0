@@ -67,4 +67,23 @@ export const GATE_SUBMIT_PLACEHOLDER = 'Show empty legs';
 export const GATE_SERVICE = 'empty-legs';
 export const gateMessage = (view) => `Empty legs: asked to see ${view === 'map' ? 'the map' : 'the list'}.`;
 
+// The flights from the site's own feed (WO-4.87, src/services/emptyLegsFeed.js),
+// shown in place of COMING_SOON whenever the build has any.
+//
+// FOR JOSEPH, NOT TO BE MERGED UNTIL HE HAS READ THEM: the lines below are
+// drafts. In the disclosure line, the first two sentences are new and the
+// rest is his approved line (2027-01-01) without the SkyAccess sentences,
+// which are not true of these flights.
+export const LEGS_DISCLOSURE_LINE =
+  'These empty legs come from a charter marketplace and can change or sell at any time. Penn Jets confirms availability, the price and the operator with you before you book. Penn Jets LLC is an air charter broker under 14 CFR Part 295 and does not own or operate aircraft. Not seeing your route or dates? Penn Jets arranges charter nationwide for any trip not on this list.';
+export const LEGS = {
+  areaLabel: 'Departing from',
+  allAreas: 'All areas',
+  request: 'Request this flight',
+  sent: 'Requested. Penn Jets will contact you about this flight.',
+  none: 'No empty legs are listed from this area right now.',
+};
+export const legMessage = (leg, dates) =>
+  `Empty legs: requested ${leg.from.icao} to ${leg.to.icao}, ${dates}${leg.aircraft ? `, ${leg.aircraft}` : ''} (Aviapages empty leg ${leg.id}).`;
+
 export const viewFrom = (search) => (new URLSearchParams(search).get('view') === 'map' ? 'map' : 'list');
